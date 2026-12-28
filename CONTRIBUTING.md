@@ -23,15 +23,16 @@ pnpm e2e           # browser tests, run against the last build
 
 The GEDCOM records are the only truth. Everything else is worked out from them.
 
-| Step                                                  | Where                                                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Bytes to text                                         | `encoding/`                                                                           |
-| Text to records, and back                             | `gedcom/`                                                                             |
-| Records to people and families                        | `family-tree/`                                                                        |
-| Changes, as functions from records to new records     | `tree-editing/`                                                                       |
-| History, undo and automatic storage                   | `tree-document/`, `tree-archive/`                                                     |
-| Opening and saving files                              | `tree-import/`, `tree-export/`                                                        |
-| Working out relations, lives, next steps and drawings | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
+| Step                                                        | Where                                                                                 |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Bytes to text                                               | `encoding/`                                                                           |
+| Text to records, and back                                   | `gedcom/`                                                                             |
+| Records to people and families                              | `family-tree/`                                                                        |
+| Changes, as functions from records to new records           | `tree-editing/`                                                                       |
+| History, undo and automatic storage                         | `tree-document/`, `tree-archive/`                                                     |
+| Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
+| Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
+| Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
 
 These rules keep it that way:
 

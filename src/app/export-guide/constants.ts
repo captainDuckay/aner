@@ -10,7 +10,7 @@ export const exportGuides: readonly ExportGuideText[] = [
       'Choose Begin the export, and wait for the download link. It also comes by email.',
     ],
     remark:
-      'Photos are only included as links, and the links may stop working later. Download the photos you care about too.',
+      'Photos are only included as links, and the links may stop working later. Download your albums too, and Aner can put the photos back on the right people.',
   },
   {
     service: 'Ancestry',

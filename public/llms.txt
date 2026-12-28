@@ -2,7 +2,7 @@
 
 > Aner is a free, open source family tree that runs entirely in the browser. It opens a GEDCOM file or starts from scratch. There is no account, no server and no tracking, and the tree never leaves the device.
 
-Aner is Danish for ancestors. It shows ancestors, descendants, a fan chart and a timeline, has a page with the life story of each person, and suggests what to find out next. Everything can be edited and saved as GEDCOM 5.5.1 or 7.0.
+Aner is Danish for ancestors. It shows ancestors, descendants, a fan chart and a timeline, has a page with the life story of each person, and suggests what to find out next. Everything can be edited and saved as GEDCOM 5.5.1 or 7.0. Photos can be added to people and are saved together with the tree in one file (`.gdz` or `.zip`).
 
 There is no API, because there is no server. A person has to choose the file in their own browser.
 
@@ -15,7 +15,7 @@ There is no API, because there is no server. A person has to choose the file in 
 ## Read
 
 - [GEDCOM viewer](https://aner.app/gedcom-viewer/): what a GEDCOM file is, and how to open one without uploading it
-- [Move your tree](https://aner.app/move-your-tree/): how to export a tree from MyHeritage, Ancestry, Geni, Findmypast and FamilySearch
+- [Move your tree](https://aner.app/move-your-tree/): how to export a tree and its photos from MyHeritage, Ancestry, Geni, Findmypast and FamilySearch
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
 

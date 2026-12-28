@@ -25,7 +25,7 @@ export const comparison: readonly ComparisonRow[] = [
   { subject: 'DNA tests', aner: 'No', myheritage: 'Yes' },
   {
     subject: 'Photos',
-    aner: 'Not yet',
+    aner: 'No limit but the room on your device',
     myheritage: '500 MB on the free plan',
   },
   {
