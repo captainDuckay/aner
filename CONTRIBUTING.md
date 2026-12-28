@@ -40,6 +40,24 @@ These rules keep it that way:
 - Browser tests cover whole journeys. Everything smaller is a unit test.
 - Icons come from `@captains-chest/material-symbols-rounded-icons`.
 
+## Publishing aner.app
+
+Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. The [Publish workflow](.github/workflows/publish.yml) does the rest:
+
+1. It checks and builds that commit.
+2. It sends that same build to Cloudflare.
+3. It runs the browser tests against the live site.
+
+To go back to an earlier version, run the workflow of that release again.
+
+The address is set in `cloudflare.config.ts` and the headers in `public/_headers`. The workflow signs in with two secrets in the `production` environment, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, which only tags that start with `v` can use. Three settings live only in Cloudflare:
+
+- `http` goes to `https` (Always Use HTTPS).
+- `www.aner.app` goes to `aner.app` (a redirect rule). Trees are stored per address, so there must only be one.
+- Network Error Logging is off, so browsers do not report failed visits to Cloudflare.
+
+Never publish a second address with the same site, such as `workers.dev`, for the same reason.
+
 ## Adding a free archive
 
 Archives are listed by country in [`src/app/archives/constants.ts`](src/app/archives/constants.ts). An archive belongs there when anyone can use it for free and it holds original records or an index to them.
