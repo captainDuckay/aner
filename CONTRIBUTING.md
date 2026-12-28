@@ -50,6 +50,8 @@ These rules keep it that way:
 
 `scripts/finish-site.ts` runs after the build. It puts the styles into the pages, allows exactly the inline scripts that are there in the content security policy, removes the code from the pages to read, and writes `sitemap.xml`.
 
+`src/offline.js` keeps the site working without a connection. It saves every file first and only then answers for the site, so a first visit never waits for it. The finish script fills in the list of files.
+
 Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
 
 ## Publishing aner.app
@@ -62,10 +64,11 @@ Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. 
 
 To go back to an earlier version, run the workflow of that release again.
 
-The address is set in `cloudflare.config.ts` and the headers in `public/_headers`. The workflow signs in with two secrets in the `production` environment, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, which only tags that start with `v` can use. Three settings live only in Cloudflare:
+The address is set in `cloudflare.config.ts` and the headers in `public/_headers`. The workflow signs in with two secrets in the `production` environment, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, which only tags that start with `v` can use. Four settings live only in Cloudflare:
 
 - `http` goes to `https` (Always Use HTTPS).
 - `www.aner.app` goes to `aner.app` (a redirect rule). Trees are stored per address, so there must only be one.
+- Web Analytics is off (a configuration rule). Otherwise Cloudflare adds a script to every page for visitors outside the EU.
 - Network Error Logging is off, so browsers do not report failed visits to Cloudflare.
 
 Never publish a second address with the same site, such as `workers.dev`, for the same reason.

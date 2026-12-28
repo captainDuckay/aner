@@ -52,7 +52,6 @@
               ],
               "outputHashing": "all",
               "statsJson": true,
-              "serviceWorker": "ngsw-config.json",
               "optimization": {
                 "scripts": true,
                 "styles": {

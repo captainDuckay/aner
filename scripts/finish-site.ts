@@ -77,6 +77,26 @@ for (const page of pages) {
   writeFileSync(file, finish(page, readFileSync(file, 'utf8')));
 }
 
+const savedForOffline = [
+  'main-*.js',
+  'chunk-*.js',
+  'media/*',
+  'examples/*',
+  'icon.svg',
+  'manifest.webmanifest',
+];
+
+const offlineFiles = globSync(savedForOffline, { cwd: site }).sort();
+const version = createHash('sha256');
+for (const file of [frontPage, ...offlineFiles]) version.update(readFileSync(join(site, file)));
+
+writeFileSync(
+  join(site, 'offline.js'),
+  readFileSync(join(import.meta.dirname, '../src/offline.js'), 'utf8')
+    .replace('/* version */', version.digest('hex').slice(0, 12))
+    .replace('/* files */', () => ['./', ...offlineFiles].map((file) => `'${file}'`).join(', ')),
+);
+
 const addresses = pages
   .map((page) =>
     /<link rel="canonical" href="([^"]+)">/.exec(readFileSync(join(site, page), 'utf8')),

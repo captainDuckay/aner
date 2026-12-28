@@ -3,17 +3,8 @@ import { card, openExample } from './journeys';
 
 const savingTakesAtMostMs = 30_000;
 
-const listSiteFiles = (page: Page): Promise<string[]> =>
-  page.evaluate(async () => {
-    const manifest = await (await fetch('ngsw.json')).json();
-    return Object.keys(manifest.hashTable);
-  });
-
-const countUnsaved = (page: Page, files: readonly string[]): Promise<number> =>
-  page.evaluate(async (paths) => {
-    const saved = await Promise.all(paths.map((path) => caches.match(path)));
-    return saved.filter((response) => !response).length;
-  }, files);
+const isSavedForOffline = (page: Page): Promise<boolean> =>
+  page.evaluate(() => navigator.serviceWorker.controller !== null);
 
 test.setTimeout(savingTakesAtMostMs * 2);
 
@@ -22,8 +13,7 @@ test('nothing leaves the site, and it works without a connection', async ({ page
   context.on('request', (request) => requests.push(new URL(request.url())));
 
   await openExample(page);
-  const files = await listSiteFiles(page);
-  await expect.poll(() => countUnsaved(page, files), { timeout: savingTakesAtMostMs }).toBe(0);
+  await expect.poll(() => isSavedForOffline(page), { timeout: savingTakesAtMostMs }).toBe(true);
 
   await context.setOffline(true);
   await page.reload();

@@ -6,7 +6,7 @@ import { App } from './app/app';
 const showApp = () => document.documentElement.classList.remove('is-opening');
 
 const keepForOffline = async () => {
-  if (!isDevMode()) await navigator.serviceWorker?.register('ngsw-worker.js');
+  if (!isDevMode()) await navigator.serviceWorker?.register('offline.js');
 };
 
 bootstrapApplication(App, appConfig)

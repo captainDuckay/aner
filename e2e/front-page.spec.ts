@@ -69,6 +69,20 @@ test('the front page has a plain address, and other pages stay behind the #', as
   await expect(page).toHaveURL('/');
 });
 
+test('a slow first visit does not hold up the next page', async ({ page, context }) => {
+  const delayMs = 200;
+  await context.route('**/*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    await route.continue();
+  });
+  await page.goto('/');
+  await page.waitForFunction(() => navigator.serviceWorker.getRegistration());
+  await page.getByRole('link', { name: 'Start from scratch' }).click();
+  await expect(page.getByRole('heading', { name: 'Start with yourself' })).toBeVisible({
+    timeout: delayMs * 8,
+  });
+});
+
 test('the example is only kept once', async ({ page }) => {
   await openExample(page);
   await openExample(page);
