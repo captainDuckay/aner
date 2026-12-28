@@ -1,0 +1,31 @@
+<h1>Compare with another tree</h1>
+<p>
+  Has someone in the family sent you their tree, or do you have a newer file from another program?
+  Open it here, and see what it knows that you do not. Nothing is added before you say so, and the
+  file does not leave this device.
+</p>
+<button
+  type="button"
+  class="button is-primary"
+  [disabled]="comparison.isReading()"
+  (click)="choose()"
+>
+  <msr-file-open-icon aria-hidden="true" />
+  {{ comparison.isReading() ? 'Reading the file…' : 'Choose a file' }}
+</button>
+@if (comparison.problem(); as problem) {
+  <p role="alert"><strong>{{ problem.title }}.</strong> {{ problem.advice }}</p>
+}
+@if (trees().length > 0) {
+  <h2>Or one of your other trees</h2>
+  <ul>
+    @for (choice of trees(); track choice.tree.id) {
+      <li>
+        <button type="button" (click)="comparison.openSaved(choice.tree)">
+          <strong>{{ choice.tree.title }}</strong>
+          <span>{{ choice.people }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

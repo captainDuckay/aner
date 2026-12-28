@@ -1,0 +1,25 @@
+<div>
+  <ul>
+    @for (link of links(); track link.person.id) {
+      <li>
+        <h3>{{ link.person.name }} <span class="years">{{ link.person.lifespan }}</span></h3>
+        <p>
+          {{ link.relation }} of
+          <a [routerLink]="link.address">{{ link.relative.name }}</a>
+          @if (link.kinship) {
+            <span class="kinship">({{ link.kinship }})</span>
+          }
+        </p>
+      </li>
+    }
+  </ul>
+  @if (others()) {
+    <p class="others">Through them: {{ others() }}</p>
+  }
+</div>
+<div class="actions">
+  <button type="button" class="button" (click)="addAll()">{{ addAllLabel() }}</button>
+  @if (addNearestLabel()) {
+    <button type="button" class="button" (click)="addNearest()">{{ addNearestLabel() }}</button>
+  }
+</div>

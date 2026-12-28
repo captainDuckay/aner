@@ -14,7 +14,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 
 - **Your file stays yours.** Everything happens in your browser. The site makes no requests to other servers, and its content security policy forbids them.
 - **The host never sees your tree.** aner.app is served by Cloudflare, which can see that you visited, as any web host can. Your family is not part of what is sent.
-- **Nobody is matched with anybody.** There are no accounts, no shared database and no tracking.
+- **Nobody is matched with anybody.** There are no accounts, no shared database and no tracking. You can compare your tree with a file you have been given, and that happens in your browser too.
 - **You can always leave.** The GEDCOM file is the tree. Details that Aner does not show are kept and written back.
 - **Free, for good.** MIT licensed, with no paid version.
 
@@ -25,6 +25,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
 - **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
 - **Photos:** add them to a person, write who is in them, and see them in the tree. Saving puts the tree and the photos in one file, a `.gdz` (GEDZIP) for GEDCOM 7 and otherwise a `.zip`.
+- **Comparing:** open a file someone in the family sent you beside your own tree. See which people and details it has that you lack, where the two disagree, and take over what you believe, with the sources behind it.
 - **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
 - **Sharing:** download the whole tree, or a copy without details about living people.
 - **Offline:** after the first visit it works without a connection.
@@ -56,7 +57,6 @@ pnpm start       # http://localhost:4200
 ## Not there yet
 
 - Other languages than English.
-- A comparison of two files.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help. Adding a free archive for your country is a good first change.
 

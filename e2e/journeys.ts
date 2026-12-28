@@ -42,13 +42,22 @@ export const withoutFilePickers = (page: Page): Promise<unknown> =>
     Reflect.deleteProperty(window, 'showSaveFilePicker');
   });
 
-export const openFile = async (page: Page, { name, text }: GedcomFile): Promise<void> => {
+export const choose = async (
+  page: Page,
+  button: string,
+  files: Parameters<Page['setInputFiles']>[1],
+): Promise<void> => {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Open a GEDCOM file' }).click();
-  await (
-    await chooser
-  ).setFiles({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
+  await page.getByRole('button', { name: button }).first().click();
+  await (await chooser).setFiles(files);
 };
+
+export const openFile = (page: Page, { name, text }: GedcomFile): Promise<void> =>
+  choose(page, 'Open a GEDCOM file', {
+    name,
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from(text),
+  });
 
 export const openExample = async (page: Page): Promise<void> => {
   await page.goto('/');

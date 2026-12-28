@@ -1,0 +1,62 @@
+@if (comparison()) {
+  <article>
+    <header>
+      <h1>Compared with {{ service.title() }}</h1>
+      <p>{{ summary() }}</p>
+      <button type="button" class="button" (click)="service.close()">Compare with another</button>
+    </header>
+
+    @if (parts().length > 0) {
+      <div class="switch" role="group" aria-label="What to look at">
+        @for (option of parts(); track option.part) {
+          <button
+            type="button"
+            [attr.aria-pressed]="option.part === part()"
+            (click)="show(option.part)"
+          >
+            {{ option.label }} <span class="count">{{ option.count }}</span>
+          </button>
+        }
+      </div>
+      <div class="lead">
+        <p>{{ explanation() }}</p>
+        @if (addAllLabel()) {
+          <button type="button" class="button" (click)="addAll()">{{ addAllLabel() }}</button>
+        }
+      </div>
+      <ul>
+        @switch (part()) {
+          @case ('people') {
+            @for (branch of branches(); track branch.key) {
+              <li app-branch-entry [branch]="branch"></li>
+            }
+          }
+          @case ('details') {
+            @for (entry of details(); track entry.person.id) {
+              <li app-person-differences [details]="entry"></li>
+            }
+          }
+          @case ('disagreements') {
+            @for (entry of disagreements(); track entry.person.id) {
+              <li app-person-differences [details]="entry"></li>
+            }
+          }
+          @case ('onlyHere') {
+            @for (person of onlyHere(); track person.id) {
+              <li><app-person-link [person]="person" [opensProfile]="true" /></li>
+            }
+          }
+        }
+      </ul>
+      @if (hiddenCount() > 0) {
+        <button type="button" class="button more" (click)="showMore()">
+          Show more ({{ hiddenCount() }} left)
+        </button>
+      }
+    } @else if (comparison()?.pairs?.people?.size) {
+      <p class="same">There is nothing in this file that your tree does not already have.</p>
+    }
+  </article>
+} @else {
+  <app-compare-choices />
+}

@@ -10,6 +10,7 @@
   <a routerLink="/"><msr-folder-open-icon /> All your trees</a>
   <button type="button" (click)="editor.open({ kind: 'title' })"><msr-edit-icon /> Rename</button>
   <a [routerLink]="welcomeLink()"><msr-flag-icon /> Choose who it starts from</a>
+  <a [routerLink]="compareLink()"><msr-compare-arrows-icon /> Compare with another tree</a>
   <hr />
   @if (export.canChooseFile) {
     <button type="button" (click)="export.saveAs()">

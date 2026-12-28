@@ -1,5 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
-import { card, openExample, openFile, smallFile, withoutFilePickers } from './journeys';
+import { card, choose, openExample, openFile, smallFile, withoutFilePickers } from './journeys';
 
 const picture = {
   name: 'Clara på stranden.png',
@@ -8,12 +8,6 @@ const picture = {
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
     'base64',
   ),
-};
-
-const choose = async (page: Page, button: string, files: Parameters<Page['setInputFiles']>[1]) => {
-  const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: button }).first().click();
-  await (await chooser).setFiles(files);
 };
 
 const isShown = (page: Page, name: string) =>
@@ -83,4 +77,49 @@ test('photos in a folder are found and matched', async ({ page }) => {
   await expect(page.getByText('Found 1 of 1 photo')).toBeVisible();
   await isShown(page, 'Nora Berg');
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+});
+
+test('a photo from another tree does not replace one with the same file name', async ({ page }) => {
+  const drawing = (colour: string) => ({
+    name: 'nora.svg',
+    mimeType: 'image/svg+xml',
+    buffer: Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9"><path fill="${colour}" d="M0 0h9v9H0z"/></svg>`,
+    ),
+  });
+  for (const [title, colour] of [
+    ['mothers tree', 'red'],
+    ['my tree', 'blue'],
+  ]) {
+    await page.goto('/#/');
+    await openFile(page, { name: `${title}.ged`, text: smallFile.text });
+    await page.getByRole('button', { name: /Nora Berg/ }).click();
+    await card(page, 'Nora Berg').click();
+    await page.getByRole('link', { name: 'Life story' }).click();
+    await choose(page, 'Add photos', drawing(colour));
+    await expect(page.getByRole('list').getByRole('button', { name: /^Photo of/ })).toHaveCount(1);
+  }
+
+  await page.getByRole('button', { name: /2 people$/ }).click();
+  await page.getByRole('link', { name: 'Compare with another tree' }).click();
+  await page.getByRole('button', { name: /Mothers tree/ }).click();
+  const entry = page.locator('li[app-person-differences]');
+  await expect(entry).toContainText('Photo');
+  await entry.getByRole('button', { name: /^Add/ }).click();
+  await expect(page.getByText('There is nothing in this file that your tree')).toBeVisible();
+  await page.goBack();
+  const photos = page.locator('[app-person-photos] li img');
+  await expect(photos).toHaveCount(2);
+  const colours = await photos.evaluateAll((images) =>
+    Promise.all(
+      images.map(async (image) => {
+        const picture = image as HTMLImageElement;
+        await picture.decode();
+        const canvas = new OffscreenCanvas(1, 1).getContext('2d');
+        canvas?.drawImage(picture, 0, 0, 1, 1);
+        return canvas?.getImageData(0, 0, 1, 1).data.join();
+      }),
+    ),
+  );
+  expect(new Set(colours).size).toBe(2);
 });

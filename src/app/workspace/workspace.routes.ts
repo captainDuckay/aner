@@ -50,6 +50,12 @@ export const workspaceRoutes: Routes = [
         title: 'Next steps',
       },
       {
+        path: 'compare/:id',
+        loadComponent: () =>
+          import('../compare-page/compare-page').then(({ ComparePage }) => ComparePage),
+        title: 'Compare',
+      },
+      {
         path: 'person/:id',
         loadComponent: () =>
           import('../person-profile/person-profile').then(({ PersonProfile }) => PersonProfile),

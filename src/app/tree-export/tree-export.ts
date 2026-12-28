@@ -30,6 +30,7 @@ export class TreeExport {
     () => this.#document.hasUnkeptPhotos() && !this.#document.hasUnkeptChanges(),
   );
   readonly #newerFile = signal<File | undefined>(undefined);
+  readonly newerFile = this.#newerFile.asReadonly();
   readonly hasNewerFile = computed(() => this.#newerFile() !== undefined);
   readonly #treeId = computed(() => this.#document.entry()?.id);
 

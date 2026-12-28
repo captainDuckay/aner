@@ -19,3 +19,5 @@ export const treeFileTypes: readonly FileTypeFilter[] = [
 export const packageFileTypes: readonly FileTypeFilter[] = [
   { description: 'Family tree with photos', accept: { 'application/zip': ['.zip', '.gdz'] } },
 ];
+
+export const treeExtensions: readonly string[] = ['.ged', '.gedcom', '.gdz', '.zip'];

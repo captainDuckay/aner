@@ -1,0 +1,68 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 620;
+}
+
+.years {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+p {
+  margin: 2px 0 0;
+}
+
+a {
+  color: var(--ink);
+}
+
+.kinship,
+.others {
+  color: var(--muted);
+}
+
+.kinship {
+  margin-left: 4px;
+}
+
+.others {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.actions {
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}

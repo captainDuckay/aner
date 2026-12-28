@@ -37,11 +37,14 @@ export const offerDownload = (fileName: string, content: Blob): void => {
   setTimeout(() => URL.revokeObjectURL(url));
 };
 
-export const chooseFiles = (source: 'folder' | readonly string[]): Promise<readonly File[]> =>
+export const chooseFiles = (
+  source: 'folder' | readonly string[],
+  isMultiple = true,
+): Promise<readonly File[]> =>
   new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.multiple = true;
+    input.multiple = isMultiple;
     if (source === 'folder') input.webkitdirectory = true;
     else input.accept = source.join();
     input.onchange = () => resolve([...(input.files ?? [])]);

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MsrCompareArrowsIconComponent } from '@captains-chest/material-symbols-rounded-icons/compare-arrows';
 import { MsrDescriptionIconComponent } from '@captains-chest/material-symbols-rounded-icons/description';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
@@ -15,11 +16,13 @@ import { countOf } from '../text/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
 import { TreeRoute } from '../tree-route/tree-route';
+import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'app-tree-menu',
   imports: [
     FindPhotos,
+    MsrCompareArrowsIconComponent,
     MsrDescriptionIconComponent,
     MsrDownloadIconComponent,
     MsrEditIconComponent,
@@ -42,9 +45,11 @@ export class TreeMenu {
     countOf(this.document.tree()?.people.size ?? 0, 'person', 'people'),
   );
   protected readonly welcomeLink = computed(() => ['/tree', this.#route.treeId() ?? '', 'welcome']);
+  protected readonly compareLink = computed(() => this.#store.linkTo('compare'));
 
   protected readonly missingPhotos = computed(() => this.#photos.missing().length);
 
   readonly #photos = inject(Photos);
   readonly #route = inject(TreeRoute);
+  readonly #store = inject(TreeStore);
 }

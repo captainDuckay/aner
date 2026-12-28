@@ -1,0 +1,51 @@
+<header>
+  <h3>
+    <a [routerLink]="profileLink()">{{ details().person.name }}</a>
+    <span class="years">{{ details().person.lifespan }}</span>
+  </h3>
+  @if (relation()) {
+    <p>{{ relation() }}</p>
+  }
+  @if (canAddAll()) {
+    <button type="button" class="button" (click)="take(...details().differences)">
+      Add all {{ details().differences.length }}
+    </button>
+  }
+</header>
+<ul>
+  @for (difference of details().differences; track difference.key) {
+    <li>
+      <span class="label">{{ difference.label }}</span>
+      <span class="values">
+        <span class="theirs">{{ difference.theirs || 'Known, but not when or where' }}</span>
+        @if (difference.mine) {
+          <span class="mine">You have: {{ difference.mine }}</span>
+        }
+      </span>
+      <span class="actions">
+        @if (difference.from) {
+          <button
+            type="button"
+            class="button"
+            [attr.aria-label]="
+              (difference.mine ? 'Use ' : 'Add ') + difference.label + ': ' + difference.theirs
+            "
+            (click)="take(difference)"
+          >
+            {{ difference.mine ? 'Use this' : 'Add' }}
+          </button>
+        }
+        @if (difference.kind === 'disagrees') {
+          <button
+            type="button"
+            class="button"
+            [attr.aria-label]="'Keep ' + difference.label + ': ' + difference.mine"
+            (click)="keepMine(difference)"
+          >
+            Keep mine
+          </button>
+        }
+      </span>
+    </li>
+  }
+</ul>

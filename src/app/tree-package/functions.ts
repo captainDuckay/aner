@@ -10,7 +10,10 @@ import { UnpackedTree } from './models';
 const isPlaceInPackage = (file: string): boolean =>
   !/^\/|\\|^\w+:|(?:^|\/)\.\.(?:\/|$)|%(?![\da-f]{2})/i.test(file);
 
-const moveFiles = (record: GedcomRecord, placeOf: ReadonlyMap<string, string>): GedcomRecord => {
+export const moveFiles = (
+  record: GedcomRecord,
+  placeOf: ReadonlyMap<string, string>,
+): GedcomRecord => {
   const place = record.tag === 'FILE' ? placeOf.get(record.value.trim()) : undefined;
   let isChanged = place !== undefined && place !== record.value;
   const children = record.children.map((child) => {

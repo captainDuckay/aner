@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) 24px 64px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 44px 0 14px;
+  font-size: 20px;
+}
+
+p {
+  margin: 14px 0 26px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+
+  &:hover {
+    background: var(--hover);
+  }
+}
+
+li strong {
+  font-size: 17px;
+}
+
+li span {
+  color: var(--muted);
+  font-size: 14px;
+}

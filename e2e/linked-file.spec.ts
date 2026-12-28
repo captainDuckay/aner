@@ -60,6 +60,8 @@ test('follows changes another program made, and asks when both changed', async (
   await rename(page, 'Edvard Berg', 'Edvard Johan');
   await writeFile(page, smallFile.text.replace('Emil', 'Elias'));
   await returnToPage(page);
+  await page.getByRole('button', { name: 'See what differs' }).click();
+  await expect(page.locator('li[app-person-differences]')).toContainText('Elias Berg');
   await page.getByRole('button', { name: 'The one here' }).click();
   await expect(page.getByText(`Saved to ${fileName}`)).toBeVisible();
   expect(await readFile(page)).toContain('Edvard Johan /Berg/');
