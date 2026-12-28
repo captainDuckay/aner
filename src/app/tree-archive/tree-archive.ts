@@ -39,7 +39,7 @@ export class TreeArchive {
   readonly #lastChange = signal<ArchiveChange | undefined>(undefined);
   readonly lastChange = this.#lastChange.asReadonly();
 
-  readonly #trees = resource({ loader: () => this.#list() });
+  readonly #trees = resource({ loader: () => this.list() });
   readonly savedTrees = computed(() => {
     if (this.#trees.hasValue()) return this.#trees.value();
     return this.#trees.error() ? [] : undefined;
@@ -51,6 +51,14 @@ export class TreeArchive {
       this.#trees.reload();
     };
     inject(DestroyRef).onDestroy(() => this.#channel.close());
+  }
+
+  async list(): Promise<readonly SavedTree[]> {
+    const transaction = await this.#begin('readonly');
+    const trees = await settle<SavedTree[]>(transaction.objectStore(entryStore).getAll());
+    if (trees.length > 0) localStorage.setItem(returningKey, 'yes');
+    else localStorage.removeItem(returningKey);
+    return trees.sort((a, b) => b.changedAt - a.changedAt);
   }
 
   async read(id: string): Promise<OpenedTree | undefined> {
@@ -76,14 +84,6 @@ export class TreeArchive {
     transaction.objectStore(contentStore).delete(id);
     await complete(transaction);
     this.#announce({ treeId: id, isRemoved: true });
-  }
-
-  async #list(): Promise<readonly SavedTree[]> {
-    const transaction = await this.#begin('readonly');
-    const trees = await settle<SavedTree[]>(transaction.objectStore(entryStore).getAll());
-    if (trees.length > 0) localStorage.setItem(returningKey, 'yes');
-    else localStorage.removeItem(returningKey);
-    return trees.sort((a, b) => b.changedAt - a.changedAt);
   }
 
   async #begin(mode: IDBTransactionMode): Promise<IDBTransaction> {

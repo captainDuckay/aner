@@ -49,3 +49,31 @@ test('nothing jumps while the site opens, for new and returning visitors', async
   expect(await measureShift(page)).toBeLessThan(unnoticeableShift);
   expect(problems).toEqual([]);
 });
+
+test('the front page has a plain address, and other pages stay behind the #', async ({ page }) => {
+  await page.goto('/#/');
+  await expect(page).toHaveURL('/');
+
+  await page.getByRole('link', { name: 'Start from scratch' }).click();
+  await expect(page).toHaveURL('/#/start');
+
+  await page.getByRole('link', { name: 'Back' }).click();
+  await expect(page).toHaveURL('/');
+
+  await page.goBack();
+  await expect(page).toHaveURL('/#/start');
+
+  await openExample(page);
+  await expect(page).toHaveURL(/\/#\/tree\//);
+  await page.goBack();
+  await expect(page).toHaveURL('/');
+});
+
+test('the example is only kept once', async ({ page }) => {
+  await openExample(page);
+  await openExample(page);
+  await page.goto('/#/example');
+  await expect(card(page, 'Clara Linden')).toBeVisible();
+  await page.goto('/#/');
+  await expect(page.getByRole('heading', { name: 'Your tree', exact: true })).toBeVisible();
+});

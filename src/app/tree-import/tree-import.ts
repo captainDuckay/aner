@@ -64,6 +64,8 @@ export class TreeImport {
   }
 
   async openExample(): Promise<string> {
+    const saved = (await this.#archive.list()).find(({ title }) => title === exampleTitle);
+    if (saved) return `/tree/${saved.id}`;
     const [{ readTree }, response] = await Promise.all([loadReader(), fetch(exampleFile)]);
     const read = readTree(exampleFile, await response.arrayBuffer());
     if ('advice' in read) throw new Error(read.title);
@@ -76,7 +78,7 @@ export class TreeImport {
   }
 
   async #findOpened(handle: FileSystemFileHandle): Promise<SavedTree | undefined> {
-    const trees = this.#archive.savedTrees() ?? [];
+    const trees = await this.#archive.list();
     const matches = await Promise.all(
       trees.map(async ({ file }) => (await file?.handle.isSameEntry(handle)) ?? false),
     );
