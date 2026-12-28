@@ -33,3 +33,5 @@ export const qualifierWords: Readonly<Record<string, readonly string[]>> = {
   BEF: ['before', 'bef', 'for', 'inden', 'vor', 'innan'],
   AFT: ['after', 'aft', 'efter', 'nach', 'etter'],
 };
+
+export const yearsAroundAbout = 5;

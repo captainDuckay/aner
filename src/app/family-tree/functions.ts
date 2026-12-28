@@ -10,7 +10,13 @@ import {
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { normaliseForSearch } from '../text/functions';
-import { birthTags, deathTags, eventLabels, longestLikelyLifeYears } from './constants';
+import {
+  birthTags,
+  deathTags,
+  eventLabels,
+  longestLikelyLifeYears,
+  unknownName,
+} from './constants';
 import {
   Citation,
   Crop,
@@ -281,7 +287,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const formatName = (value: string) => value.replaceAll('/', '').replace(/\s+/g, ' ').trim();
   const surname =
     /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
-  const name = formatName(nameRecord?.value ?? '') || 'Name unknown';
+  const name = formatName(nameRecord?.value ?? '') || unknownName;
   const partnerFamilyIds = orderFamilies(
     links.partnerFamilyIds.get(id),
     referencedIds(record, 'FAMS'),

@@ -1,5 +1,7 @@
 import { Evidence } from './types';
 
+export const unknownName = 'Name unknown';
+
 export const longestLikelyLifeYears = 110;
 
 export const birthTags: readonly string[] = ['BIRT', 'CHR', 'BAPM'];

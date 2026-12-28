@@ -1,19 +1,26 @@
 import { normaliseForSearch } from '../text/functions';
-import { monthLabels, monthNames, qualifierWords } from './constants';
+import { monthLabels, monthNames, qualifierWords, yearsAroundAbout } from './constants';
 import { GedcomDate, WrittenDate } from './models';
+import { DateSpan } from './types';
 
 interface SingleDate {
   readonly text: string;
   readonly year: number;
   readonly sortValue: number;
+  readonly span: DateSpan;
 }
 
 const daysPerMonthSlot = 32;
+const lastDayInSlot = 31;
 const shortestMonthName = 3;
 const undated: Omit<GedcomDate, 'text' | 'shortText'> = {
   year: undefined,
   sortValue: Number.POSITIVE_INFINITY,
+  span: undefined,
 };
+
+const positionOf = (year: number, month: number, day: number): number =>
+  year + (month + day / daysPerMonthSlot) / monthLabels.length;
 
 const parseSingleDate = (value: string): SingleDate | undefined => {
   const match = /^(?:(\d{1,2}) )?(?:([A-Z]{3}) )?(\d{3,4})(?:\/\d{2,4})?$/i.exec(value.trim());
@@ -24,24 +31,41 @@ const parseSingleDate = (value: string): SingleDate | undefined => {
     : 0;
   if (month < 0 || (day && !monthName)) return undefined;
   const year = Number(yearText);
+  const sortValue = positionOf(year, month, Number(day ?? 0));
+  const lastMonth = monthName ? month : monthLabels.length - 1;
   return {
     text: [day && String(Number(day)), monthName && monthLabels[month], yearText]
       .filter(Boolean)
       .join(' '),
     year,
-    sortValue: year + (month + Number(day ?? 0) / daysPerMonthSlot) / monthLabels.length,
+    sortValue,
+    span: [sortValue, day ? sortValue : positionOf(year, lastMonth, lastDayInSlot)],
   };
 };
 
-const datePrefixes: Readonly<Record<string, { long: string; short: string }>> = {
-  ABT: { long: 'about ', short: 'c. ' },
-  CAL: { long: 'about ', short: 'c. ' },
-  EST: { long: 'about ', short: 'c. ' },
-  INT: { long: 'about ', short: 'c. ' },
-  BEF: { long: 'before ', short: 'before ' },
-  AFT: { long: 'after ', short: 'after ' },
-  FROM: { long: 'from ', short: 'from ' },
-  TO: { long: 'until ', short: 'until ' },
+interface DatePrefix {
+  readonly long: string;
+  readonly short: string;
+  widen(span: DateSpan): DateSpan;
+}
+
+const about: DatePrefix = {
+  long: 'about ',
+  short: 'c. ',
+  widen: ([start, end]) => [start - yearsAroundAbout, end + yearsAroundAbout],
+};
+const untilThen = ([, end]: DateSpan): DateSpan => [Number.NEGATIVE_INFINITY, end];
+const sinceThen = ([start]: DateSpan): DateSpan => [start, Number.POSITIVE_INFINITY];
+
+const datePrefixes: Readonly<Record<string, DatePrefix>> = {
+  ABT: about,
+  CAL: about,
+  EST: about,
+  INT: about,
+  BEF: { long: 'before ', short: 'before ', widen: untilThen },
+  AFT: { long: 'after ', short: 'after ', widen: sinceThen },
+  FROM: { long: 'from ', short: 'from ', widen: sinceThen },
+  TO: { long: 'until ', short: 'until ', widen: untilThen },
 };
 
 const parseCalendarDate = (raw: string): GedcomDate => {
@@ -58,6 +82,7 @@ const parseCalendarDate = (raw: string): GedcomDate => {
           ? `from ${from.text} to ${to.text}`
           : `${from.text} – ${to.text}`,
       shortText: from.year === to.year ? String(from.year) : `${from.year}–${to.year}`,
+      span: [from.span[0], to.span[1]],
     };
   }
 
@@ -69,13 +94,20 @@ const parseCalendarDate = (raw: string): GedcomDate => {
       ...qualified,
       text: prefix.long + qualified.text,
       shortText: prefix.short + qualified.year,
+      span: prefix.widen(qualified.span),
     };
   }
 
   const text = raw.replace(/^\((.*)\)$/s, '$1');
   const year = /(?<!\d)\d{4}(?!\d)/.exec(text)?.[0];
   return year
-    ? { text, shortText: `c. ${year}`, year: Number(year), sortValue: Number(year) }
+    ? {
+        text,
+        shortText: `c. ${year}`,
+        year: Number(year),
+        sortValue: Number(year),
+        span: about.widen([Number(year), Number(year) + 1]),
+      }
     : { ...undated, text, shortText: text };
 };
 

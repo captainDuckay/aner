@@ -76,12 +76,26 @@ export const addRecord = (records: GedcomRecords, record: GedcomRecord): GedcomR
   return [...records.slice(0, end), record, ...records.slice(end)];
 };
 
-export const nextId = (records: GedcomRecords, prefix: string): string => {
-  const highest = records.reduce((top, { id }) => {
+const highestNumber = (records: GedcomRecords, prefix: string): number =>
+  records.reduce((top, { id }) => {
     const number = id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : Number.NaN;
     return Number.isInteger(number) ? Math.max(top, number) : top;
   }, 0);
-  return `${prefix}${highest + 1}`;
+
+export const nextId = (records: GedcomRecords, prefix: string): string =>
+  `${prefix}${highestNumber(records, prefix) + 1}`;
+
+export const createIds = (
+  records: GedcomRecords,
+  prefixes: Readonly<Record<string, string>>,
+): ((tag: string) => string) => {
+  const latest = new Map<string, number>();
+  return (tag) => {
+    const prefix = prefixes[tag] ?? 'X';
+    const number = (latest.get(prefix) ?? highestNumber(records, prefix)) + 1;
+    latest.set(prefix, number);
+    return `${prefix}${number}`;
+  };
 };
 
 export const findRecord = (records: GedcomRecords, id: string): GedcomRecord | undefined =>
