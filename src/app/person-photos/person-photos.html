@@ -1,0 +1,47 @@
+<div class="heading">
+  <h2>Photos</h2>
+  <button type="button" class="quiet no-print" (click)="choose()">Add photos</button>
+</div>
+
+@if (pictures().length > 0) {
+  <ul>
+    @for (media of pictures(); track media.file) {
+      <li>
+        <button type="button" (click)="openKey.set(media.key)">
+          <img app-photo [media]="media" [isSmall]="true" [alt]="describe(media)" />
+        </button>
+      </li>
+    }
+  </ul>
+} @else if (person().media.length === 0) {
+  <button type="button" class="place no-print" (click)="choose()">
+    <msr-add-photo-alternate-icon aria-hidden="true" />
+    {{ isOver() ? 'Let go to add it' : 'Choose a photo, or drop it here' }}
+  </button>
+}
+
+@for (other of others(); track other.media.key) {
+  <p class="other">
+    @if (other.isLink) {
+      <a [href]="other.media.file" target="_blank" rel="noopener noreferrer">{{ other.label }}</a>
+    } @else {
+      <msr-draft-icon aria-hidden="true" />
+      @if (other.isHere) {
+        <button type="button" class="quiet" (click)="keepCopy(other.media)">
+          {{ other.label }}
+        </button>
+      } @else {
+        {{ other.label }}
+      }
+    }
+  </p>
+}
+
+@if (missing()) {
+  <p class="missing no-print">
+    The file mentions {{ missing() }}, kept in a folder on a computer.
+    <button app-find-photos class="button"></button>
+  </p>
+}
+
+<dialog app-photo-viewer [(openKey)]="openKey" [pictures]="pictures()" [person]="person()"></dialog>

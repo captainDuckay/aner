@@ -36,15 +36,15 @@ const monthCodes = [
   'DEC',
 ];
 
-const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
+export const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
   ...record,
   children,
 });
 
-const addChild = (record: GedcomRecord, child: GedcomRecord): GedcomRecord =>
+export const addChild = (record: GedcomRecord, child: GedcomRecord): GedcomRecord =>
   withChildren(record, [...record.children, child]);
 
-const replaceChildAt = (
+export const replaceChildAt = (
   record: GedcomRecord,
   index: number,
   child: GedcomRecord | undefined,
@@ -57,7 +57,7 @@ const replaceChildAt = (
     }),
   );
 
-const setChildValue = (record: GedcomRecord, tag: string, value: string): GedcomRecord => {
+export const setChildValue = (record: GedcomRecord, tag: string, value: string): GedcomRecord => {
   const index = record.children.findIndex((child) => child.tag === tag);
   if (index < 0) return value ? addChild(record, createRecord(tag, value)) : record;
   const current = record.children[index];
@@ -65,18 +65,18 @@ const setChildValue = (record: GedcomRecord, tag: string, value: string): Gedcom
   return replaceChildAt(record, index, isLeftEmpty ? undefined : { ...current, value });
 };
 
-const changeRecord = (
+export const changeRecord = (
   records: GedcomRecords,
   id: string,
   change: (record: GedcomRecord) => GedcomRecord,
 ): GedcomRecords => records.map((record) => (record.id === id ? change(record) : record));
 
-const addRecord = (records: GedcomRecords, record: GedcomRecord): GedcomRecords => {
+export const addRecord = (records: GedcomRecords, record: GedcomRecord): GedcomRecords => {
   const end = records.findLastIndex(({ tag }) => tag !== 'TRLR') + 1;
   return [...records.slice(0, end), record, ...records.slice(end)];
 };
 
-const nextId = (records: GedcomRecords, prefix: string): string => {
+export const nextId = (records: GedcomRecords, prefix: string): string => {
   const highest = records.reduce((top, { id }) => {
     const number = id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : Number.NaN;
     return Number.isInteger(number) ? Math.max(top, number) : top;

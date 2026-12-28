@@ -7,7 +7,7 @@
     }}</small>
   </span>
 </button>
-<input #input type="file" accept=".ged,.gedcom" hidden (change)="openChosen(input)" />
+<input #input type="file" accept=".ged,.gedcom,.gdz,.zip" hidden (change)="openChosen(input)" />
 @if (import.problem(); as problem) {
   <p role="alert"><strong>{{ problem.title }}.</strong> {{ problem.advice }}</p>
 }

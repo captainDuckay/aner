@@ -1,9 +1,10 @@
-@if (document.hasUnkeptChanges() || document.hasSaveFailed()) {
+@if (document.hasUnkeptChanges() || document.hasSaveFailed() || export.onlyLacksPhotos()) {
   <span class="state" [class.is-alarming]="document.hasSaveFailed()" [title]="explanation()">
-    {{ document.hasSaveFailed() ? 'Not stored' : 'Only in this browser' }}
+    {{ state() }}
   </span>
   <button type="button" class="button is-primary" [title]="explanation()" (click)="export.save()">
-    <msr-download-icon aria-hidden="true" /> Save file
+    <msr-download-icon aria-hidden="true" />
+    {{ export.onlyLacksPhotos() ? 'Save with photos' : 'Save file' }}
   </button>
 } @else {
   <span class="state" [title]="'Same as ' + (keptIn() || 'your last download')">

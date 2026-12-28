@@ -1,0 +1,62 @@
+@if (media(); as media) {
+  <button type="button" class="close" aria-label="Close" title="Close (Esc)" (click)="leave()">
+    <msr-close-icon />
+  </button>
+  <button
+    type="button"
+    class="picture"
+    [class.is-large]="isLarge()"
+    [attr.aria-pressed]="isLarge()"
+    [attr.aria-label]="isLarge() ? 'Show the whole photo' : 'Show the photo in full size'"
+    (click)="isLarge.set(!isLarge())"
+  >
+    <img app-photo [media]="media" [alt]="media.title || 'Photo of ' + person().name" />
+  </button>
+  <footer>
+    @if (media.index !== undefined) {
+      <form (submit)="saveCaption($event)">
+        <input
+          type="text"
+          autocomplete="off"
+          aria-label="Caption"
+          placeholder="Who is in it, where and when?"
+          [formField]="fields.caption"
+          (blur)="saveCaption()"
+        />
+      </form>
+    } @else {
+      <p>{{ media.title }}</p>
+    }
+    <div class="tools">
+      @if (pictures().length > 1) {
+        <button
+          type="button"
+          class="round"
+          aria-label="Previous photo"
+          [disabled]="position() === 0"
+          (click)="step(-1)"
+        >
+          <msr-arrow-back-icon />
+        </button>
+        <span>{{ position() + 1 }} of {{ pictures().length }}</span>
+        <button
+          type="button"
+          class="round"
+          aria-label="Next photo"
+          [disabled]="position() === pictures().length - 1"
+          (click)="step(1)"
+        >
+          <msr-arrow-forward-icon />
+        </button>
+      }
+      @if (isMain()) {
+        <span class="main"><msr-check-icon aria-hidden="true" /> Main photo</span>
+      } @else if (isOwn() && media.index !== undefined) {
+        <button type="button" (click)="makeMain()">Use as main photo</button>
+      }
+      @if (media.index !== undefined) {
+        <button type="button" (click)="remove()">Remove</button>
+      }
+    </div>
+  </footer>
+}

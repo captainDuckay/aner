@@ -19,7 +19,16 @@
   <button type="button" (click)="export.download()">
     <msr-download-icon /> Download the whole tree
   </button>
+  @if (export.hasPhotos()) {
+    <button type="button" (click)="export.download(false)">
+      <msr-description-icon /> Download without photos
+    </button>
+  }
   <button type="button" (click)="export.downloadWithoutLiving()">
     <msr-shield-person-icon /> Download without living people
   </button>
+  @if (missingPhotos()) {
+    <hr />
+    <button app-find-photos></button>
+  }
 </div>

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MsrDescriptionIconComponent } from '@captains-chest/material-symbols-rounded-icons/description';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { MsrFlagIconComponent } from '@captains-chest/material-symbols-rounded-icons/flag';
@@ -8,6 +9,8 @@ import { MsrSaveIconComponent } from '@captains-chest/material-symbols-rounded-i
 import { MsrShieldPersonIconComponent } from '@captains-chest/material-symbols-rounded-icons/shield-person';
 import { MsrUnfoldMoreIconComponent } from '@captains-chest/material-symbols-rounded-icons/unfold-more';
 import { Editor } from '../editor/editor';
+import { FindPhotos } from '../find-photos/find-photos';
+import { Photos } from '../photos/photos';
 import { countOf } from '../text/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
@@ -16,6 +19,8 @@ import { TreeRoute } from '../tree-route/tree-route';
 @Component({
   selector: 'app-tree-menu',
   imports: [
+    FindPhotos,
+    MsrDescriptionIconComponent,
     MsrDownloadIconComponent,
     MsrEditIconComponent,
     MsrFlagIconComponent,
@@ -38,5 +43,8 @@ export class TreeMenu {
   );
   protected readonly welcomeLink = computed(() => ['/tree', this.#route.treeId() ?? '', 'welcome']);
 
+  protected readonly missingPhotos = computed(() => this.#photos.missing().length);
+
+  readonly #photos = inject(Photos);
   readonly #route = inject(TreeRoute);
 }

@@ -1,10 +1,12 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { Person } from '../family-tree/models';
+import { Photo } from '../photo/photo';
+import { Photos } from '../photos/photos';
 
 @Component({
   selector: 'button[app-person-card]',
-  imports: [EvidenceMark],
+  imports: [EvidenceMark, Photo],
   templateUrl: './person-card.html',
   styleUrl: './person-card.scss',
   host: {
@@ -22,4 +24,7 @@ export class PersonCard {
   readonly isPartner = input(false);
   readonly isSelected = input(false);
   readonly isRepeated = input(false);
+
+  readonly #photos = inject(Photos);
+  protected readonly portrait = computed(() => this.#photos.portraitOf(this.person()));
 }

@@ -1,3 +1,6 @@
+@if (portrait(); as portrait) {
+  <img app-photo alt="" [media]="portrait" [isSmall]="true" />
+}
 <span class="name">{{ person().name }}</span>
 <span class="facts">
   <span class="years">{{ person().lifespan }}</span>

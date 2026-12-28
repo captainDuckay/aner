@@ -17,6 +17,10 @@ export class SaveStatus {
   protected readonly keptIn = computed(
     () => this.export.linkedFileName() ?? this.document.entry()?.fileName ?? '',
   );
+  protected readonly state = computed(() => {
+    if (this.document.hasSaveFailed()) return 'Not stored';
+    return this.export.onlyLacksPhotos() ? 'Photos only here' : 'Only in this browser';
+  });
   protected readonly explanation = computed(() =>
     this.document.hasSaveFailed()
       ? 'This browser could not store your latest changes. Save the file now, before you close the page.'

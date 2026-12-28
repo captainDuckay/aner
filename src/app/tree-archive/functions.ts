@@ -1,20 +1,30 @@
+import { usesVersion7 } from '../gedcom/functions';
+import { GedcomRecords } from '../gedcom/types';
 import { SavedTree } from './models';
 
 export const hasUnkeptChanges = ({ changedAt, keptAt }: SavedTree): boolean => changedAt > keptAt;
 
+export const hasUnkeptPhotos = ({ photosChangedAt = 0, photosKeptAt = 0 }: SavedTree): boolean =>
+  photosChangedAt > photosKeptAt;
+
 export const titleFromFileName = (fileName: string): string => {
   const label = fileName
-    .replace(/\.(?:ged|gedcom|txt)$/i, '')
+    .replace(/\.(?:ged|gedcom|gdz|zip|txt)$/i, '')
     .replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, '')
     .replace(/[-_]+/g, ' ')
     .trim();
   return label ? label.charAt(0).toUpperCase() + label.slice(1) : 'Family tree';
 };
 
-export const fileNameFor = (title: string): string => {
+export const fileNameFor = (title: string, extension = '.ged'): string => {
   const name = title
     .replace(/[\\/:*?"<>|]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return `${name || 'Family tree'}.ged`;
+  return `${name || 'Family tree'}${extension}`;
 };
+
+export const isPackage = (fileName: string): boolean => /\.(?:gdz|zip)$/i.test(fileName);
+
+export const packageExtension = (records: GedcomRecords): string =>
+  usesVersion7(records) ? '.gdz' : '.zip';

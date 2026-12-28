@@ -1,6 +1,11 @@
 @if (person(); as person) {
   <article>
     <header>
+      @if (portrait(); as portrait) {
+        <button type="button" class="portrait" (click)="openPhotoKey.set(portrait.key)">
+          <img app-photo [media]="portrait" [isSmall]="true" [alt]="'Photo of ' + person.name" />
+        </button>
+      }
       <h1>{{ person.name }}</h1>
       <p class="facts">
         <span>{{ person.lifespan }}</span>
@@ -100,6 +105,7 @@
           <app-relatives [person]="person" [opensProfile]="true" [canDisconnect]="isConnecting()" />
           <app-add-relatives class="no-print" [person]="person" />
         </section>
+        <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>
         <section [class.no-print]="person.notes.length === 0">
           <div class="heading">
             <h2>Notes</h2>
@@ -150,18 +156,6 @@
             <h2>Other names</h2>
             @for (name of person.otherNames; track $index) {
               <p>{{ name }}</p>
-            }
-          </section>
-        }
-        @if (person.media.length > 0) {
-          <section>
-            <h2>Photos and documents</h2>
-            @for (media of person.media; track $index) {
-              <p>
-                <a [href]="media.url" target="_blank" rel="noopener noreferrer">{{
-                  media.title
-                }}</a>
-              </p>
             }
           </section>
         }

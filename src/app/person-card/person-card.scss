@@ -18,6 +18,11 @@
     background: color-mix(in oklab, var(--tint) 20%, var(--surface));
   }
 
+  &:has(img) {
+    position: relative;
+    padding-left: 62px;
+  }
+
   &.is-partner {
     border-style: dashed;
     background: var(--surface);
@@ -43,6 +48,15 @@
     outline: 2px solid var(--link);
     outline-offset: 2px;
   }
+}
+
+img {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 52px;
+  height: 100%;
+  border-radius: 9px 0 0 9px;
+  object-fit: cover;
 }
 
 .name {

@@ -1,4 +1,7 @@
 <header>
+  @if (portrait(); as portrait) {
+    <img app-photo [media]="portrait" [isSmall]="true" [alt]="'Photo of ' + person().name" />
+  }
   <h2>{{ person().name }}</h2>
   <button type="button" title="Close (Esc)" aria-label="Close" (click)="store.select(undefined)">
     <msr-close-icon />

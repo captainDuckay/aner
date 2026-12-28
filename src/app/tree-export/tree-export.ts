@@ -1,5 +1,5 @@
 import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
-import { gedcomFileTypes } from '../file-access/constants';
+import { gedcomFileTypes, gedcomType, packageFileTypes } from '../file-access/constants';
 import {
   askPermission,
   findFilePickers,
@@ -8,10 +8,12 @@ import {
   offerDownload,
   writeToFile,
 } from '../file-access/functions';
-import { readGedcom, writeGedcom } from '../gedcom/functions';
+import { writeGedcom } from '../gedcom/functions';
+import { GedcomRecords } from '../gedcom/types';
 import { hideLiving } from '../living/functions';
 import { Notices } from '../notices/notices';
-import { fileNameFor } from '../tree-archive/functions';
+import { Photos } from '../photos/photos';
+import { fileNameFor, isPackage, packageExtension } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { keepStartPerson, stampHeader } from '../tree-editing/functions';
 
@@ -19,9 +21,14 @@ import { keepStartPerson, stampHeader } from '../tree-editing/functions';
 export class TreeExport {
   readonly #document = inject(TreeDocument);
   readonly #notices = inject(Notices);
+  readonly #photos = inject(Photos);
 
   readonly canChooseFile = findFilePickers() !== undefined;
   readonly linkedFileName = computed(() => this.#document.entry()?.file?.handle.name);
+  readonly hasPhotos = computed(() => this.#photos.stored().size > 0);
+  readonly onlyLacksPhotos = computed(
+    () => this.#document.hasUnkeptPhotos() && !this.#document.hasUnkeptChanges(),
+  );
   readonly #newerFile = signal<File | undefined>(undefined);
   readonly hasNewerFile = computed(() => this.#newerFile() !== undefined);
   readonly #treeId = computed(() => this.#document.entry()?.id);
@@ -41,7 +48,8 @@ export class TreeExport {
 
   async save(): Promise<void> {
     const file = this.#document.entry()?.file;
-    if (!file) return this.canChooseFile ? this.saveAs() : this.download();
+    const cannotHoldPhotos = this.onlyLacksPhotos() && !isPackage(file?.handle.name ?? '');
+    if (!file || cannotHoldPhotos) return this.canChooseFile ? this.saveAs() : this.download();
     if (!(await askPermission(file.handle, 'readwrite'))) return this.download();
     const current = await file.handle.getFile();
     if (current.lastModified > file.modifiedAt) {
@@ -54,8 +62,8 @@ export class TreeExport {
   async saveAs(): Promise<void> {
     try {
       const handle = await findFilePickers()?.showSaveFilePicker({
-        suggestedName: this.#fileName(),
-        types: gedcomFileTypes,
+        suggestedName: this.#fileName(this.#extension()),
+        types: this.hasPhotos() ? packageFileTypes : gedcomFileTypes,
       });
       if (handle) await this.#writeTo(handle);
     } catch (error) {
@@ -63,26 +71,34 @@ export class TreeExport {
     }
   }
 
-  download(): void {
-    offerDownload(this.#fileName(), this.#writeAll());
-    this.#document.markKept();
+  async download(includesPhotos = this.hasPhotos()): Promise<void> {
+    const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
+    offerDownload(name, await this.#createFile(includesPhotos));
+    this.#document.markKept({ includesPhotos });
     this.#notices.show('Downloaded. Keep the file somewhere safe.');
   }
 
   downloadWithoutLiving(): void {
     const tree = this.#document.tree();
     if (!tree) return;
-    const text = writeGedcom(hideLiving(this.#document.records(), tree, new Date()));
-    offerDownload(this.#fileName(' without living people'), text);
+    const records = hideLiving(this.#document.records(), tree, new Date());
+    offerDownload(this.#fileName('.ged', ' without living people'), this.#toFile(records));
     this.#notices.show('Downloaded a copy without details about living people.');
   }
 
   async useNewerFile(): Promise<void> {
     const [file, linked] = [this.#newerFile(), this.#document.entry()?.file];
     if (!file || !linked) return;
-    const records = keepStartPerson(readGedcom(await file.arrayBuffer()), this.#document.records());
-    this.#document.replaceWith(records, { ...linked, modifiedAt: file.lastModified });
+    const { readFile } = await import('../tree-import/functions');
+    const read = await readFile(file);
     this.#newerFile.set(undefined);
+    if ('advice' in read) {
+      this.#notices.show(`${read.title}. The version here is unchanged.`);
+      return;
+    }
+    if (isPackage(file.name)) await this.#photos.replaceWith(read.photos);
+    const records = keepStartPerson(read.content.records, this.#document.records());
+    this.#document.replaceWith(records, { ...linked, modifiedAt: file.lastModified });
     this.#notices.show(`${file.name} was changed by another program. This is the new version.`);
   }
 
@@ -103,16 +119,35 @@ export class TreeExport {
   }
 
   async #writeTo(handle: FileSystemFileHandle): Promise<void> {
-    const file = await writeToFile(handle, this.#writeAll());
-    this.#document.markKept({ handle, modifiedAt: file.lastModified });
+    const includesPhotos = isPackage(handle.name);
+    const file = await writeToFile(handle, await this.#createFile(includesPhotos));
+    this.#document.markKept({
+      file: { handle, modifiedAt: file.lastModified },
+      includesPhotos,
+    });
     this.#notices.show(`Saved to ${handle.name}`);
   }
 
-  #writeAll(): string {
-    return writeGedcom(stampHeader(this.#document.records(), new Date()));
+  async #createFile(includesPhotos: boolean): Promise<Blob> {
+    const now = new Date();
+    const records = stampHeader(this.#document.records(), now);
+    if (!includesPhotos) return this.#toFile(records);
+    const [{ packTree }, photos] = await Promise.all([
+      import('../tree-package/functions'),
+      this.#photos.readAll(),
+    ]);
+    return packTree(records, photos, this.#fileName('.ged'), now);
   }
 
-  #fileName(suffix = ''): string {
-    return fileNameFor(`${this.#document.entry()?.title ?? ''}${suffix}`);
+  #toFile(records: GedcomRecords): Blob {
+    return new Blob([writeGedcom(records)], { type: gedcomType });
+  }
+
+  #extension(): string {
+    return this.hasPhotos() ? packageExtension(this.#document.records()) : '.ged';
+  }
+
+  #fileName(extension: string, suffix = ''): string {
+    return fileNameFor(`${this.#document.entry()?.title ?? ''}${suffix}`, extension);
   }
 }

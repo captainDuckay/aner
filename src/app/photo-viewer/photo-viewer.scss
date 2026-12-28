@@ -1,0 +1,152 @@
+:host {
+  --glass: rgb(255 255 255 / 12%);
+
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #0d1110;
+  color: #e9efed;
+  color-scheme: dark;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    animation: photo-in 180ms ease-out backwards;
+  }
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 16px 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  &.is-large {
+    place-items: start;
+    overflow: auto;
+    cursor: zoom-out;
+
+    img {
+      max-width: none;
+      max-height: none;
+      margin: auto;
+    }
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+}
+
+.close,
+.round {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 17 16 / 70%);
+  font-size: 22px;
+
+  &:hover:enabled {
+    background: var(--glass);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+}
+
+form {
+  flex: 1 1 320px;
+}
+
+p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--glass);
+  font-size: 16px;
+
+  &::placeholder {
+    color: #a9b6b2;
+    opacity: 1;
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+
+  button:not(.round) {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--glass);
+    font-weight: 550;
+
+    &:hover {
+      background: rgb(255 255 255 / 20%);
+    }
+  }
+}
+
+.main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host[open] {
+    animation-duration: 1ms;
+  }
+}

@@ -8,6 +8,8 @@ import { AddRelatives } from '../add-relatives/add-relatives';
 import { Editor } from '../editor/editor';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { LifeEvent, Person } from '../family-tree/models';
+import { Photo } from '../photo/photo';
+import { Photos } from '../photos/photos';
 import { Relatives } from '../relatives/relatives';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -22,6 +24,7 @@ const isDefined = (event: LifeEvent | undefined): event is LifeEvent => event !=
     MsrCloseIconComponent,
     MsrEditIconComponent,
     MsrPersonIconComponent,
+    Photo,
     Relatives,
     RouterLink,
   ],
@@ -32,8 +35,10 @@ const isDefined = (event: LifeEvent | undefined): event is LifeEvent => event !=
 export class PersonSummary {
   readonly person = input.required<Person>();
 
+  readonly #photos = inject(Photos);
   protected readonly store = inject(TreeStore);
   protected readonly editor = inject(Editor);
+  protected readonly portrait = computed(() => this.#photos.portraitOf(this.person()));
   protected readonly relation = computed(() => this.store.relationOf()(this.person()));
   protected readonly profileLink = computed(() => this.store.linkTo('person', this.person()));
   protected readonly centreLink = computed(() =>

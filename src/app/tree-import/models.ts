@@ -1,3 +1,4 @@
+import { PhotoSource } from '../photo-archive/models';
 import { TreeContent } from '../tree-archive/models';
 
 export interface ImportProblem {
@@ -9,4 +10,5 @@ export interface ReadTree {
   readonly content: TreeContent;
   readonly peopleCount: number;
   readonly hasStartPerson: boolean;
+  readonly photos: readonly PhotoSource[];
 }

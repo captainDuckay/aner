@@ -8,6 +8,8 @@ export interface SavedTree {
   readonly createdAt: number;
   readonly changedAt: number;
   readonly keptAt: number;
+  readonly photosChangedAt?: number;
+  readonly photosKeptAt?: number;
   readonly file: LinkedFile | undefined;
 }
 

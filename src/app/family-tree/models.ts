@@ -32,9 +32,22 @@ export interface LifeEvent {
   readonly partnerId: string | undefined;
 }
 
-export interface MediaLink {
+export interface Crop {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface Media {
+  readonly key: string;
+  readonly ownerId: string;
+  readonly index: number | undefined;
   readonly title: string;
-  readonly url: string;
+  readonly file: string;
+  readonly format: string;
+  readonly isPreferred: boolean;
+  readonly crop: Crop | undefined;
 }
 
 export interface Family {
@@ -45,6 +58,7 @@ export interface Family {
   readonly events: readonly LifeEvent[];
   readonly notes: readonly Note[];
   readonly citations: readonly Citation[];
+  readonly media: readonly Media[];
 }
 
 export interface Person {
@@ -63,7 +77,7 @@ export interface Person {
   readonly occupation: string;
   readonly notes: readonly Note[];
   readonly citations: readonly Citation[];
-  readonly media: readonly MediaLink[];
+  readonly media: readonly Media[];
   readonly parentFamilyIds: readonly string[];
   readonly partnerFamilyIds: readonly string[];
   readonly evidence: Evidence;

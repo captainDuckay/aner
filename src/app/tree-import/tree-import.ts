@@ -1,7 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { gedcomFileTypes } from '../file-access/constants';
+import { treeFileTypes } from '../file-access/constants';
 import { findFilePickers, isCancelled } from '../file-access/functions';
+import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
@@ -13,6 +14,7 @@ const loadReader = () => import('./functions');
 @Injectable({ providedIn: 'root' })
 export class TreeImport {
   readonly #archive = inject(TreeArchive);
+  readonly #photos = inject(PhotoArchive);
   readonly #router = inject(Router);
 
   readonly #problem = signal<ImportProblem | undefined>(undefined);
@@ -25,7 +27,7 @@ export class TreeImport {
   async pick(): Promise<void> {
     try {
       const [handle] =
-        (await findFilePickers()?.showOpenFilePicker({ types: gedcomFileTypes })) ?? [];
+        (await findFilePickers()?.showOpenFilePicker({ types: treeFileTypes })) ?? [];
       if (handle) await this.open(await handle.getFile(), handle);
     } catch (error) {
       if (!isCancelled(error)) throw error;
@@ -41,8 +43,8 @@ export class TreeImport {
         await this.#router.navigateByUrl(`/tree/${opened.id}`);
         return;
       }
-      const [{ readTree }, data] = await Promise.all([loadReader(), file.arrayBuffer()]);
-      const read = readTree(file.name, data);
+      const { readFile } = await loadReader();
+      const read = await readFile(file);
       if ('advice' in read) {
         this.#problem.set(read);
         return;
@@ -86,7 +88,7 @@ export class TreeImport {
   }
 
   async #keep(
-    { content, peopleCount, hasStartPerson }: ReadTree,
+    { content, peopleCount, hasStartPerson, photos }: ReadTree,
     source: Pick<SavedTree, 'title' | 'fileName' | 'file'>,
     isKeptElsewhere = true,
   ): Promise<string> {
@@ -100,6 +102,7 @@ export class TreeImport {
       changedAt: now,
       keptAt: isKeptElsewhere ? now : 0,
     };
+    if (photos.length > 0) await this.#photos.save(id, photos);
     await this.#archive.save(entry, content);
     void navigator.storage?.persist?.();
     return `/tree/${id}/${hasStartPerson ? 'ancestors/start' : 'welcome'}`;

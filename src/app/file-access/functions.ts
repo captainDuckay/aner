@@ -21,18 +21,30 @@ export const askPermission = async (
   (await isPermitted(handle, mode)) ||
   (await (handle as PermittedHandle).requestPermission({ mode })) === 'granted';
 
-export const writeToFile = async (handle: FileSystemFileHandle, text: string): Promise<File> => {
+export const writeToFile = async (handle: FileSystemFileHandle, content: Blob): Promise<File> => {
   const stream = await handle.createWritable();
-  await stream.write(text);
+  await stream.write(content);
   await stream.close();
   return handle.getFile();
 };
 
-export const offerDownload = (fileName: string, text: string): void => {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/vnd.familysearch.gedcom' }));
+export const offerDownload = (fileName: string, content: Blob): void => {
+  const url = URL.createObjectURL(content);
   const link = document.createElement('a');
   link.href = url;
   link.download = fileName;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url));
 };
+
+export const chooseFiles = (source: 'folder' | readonly string[]): Promise<readonly File[]> =>
+  new Promise((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.multiple = true;
+    if (source === 'folder') input.webkitdirectory = true;
+    else input.accept = source.join();
+    input.onchange = () => resolve([...(input.files ?? [])]);
+    input.oncancel = () => resolve([]);
+    input.click();
+  });

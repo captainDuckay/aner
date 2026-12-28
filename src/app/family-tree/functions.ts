@@ -13,10 +13,11 @@ import { normaliseForSearch } from '../text/functions';
 import { birthTags, deathTags, eventLabels, longestLikelyLifeYears } from './constants';
 import {
   Citation,
+  Crop,
   Family,
   FamilyTree,
   LifeEvent,
-  MediaLink,
+  Media,
   Note,
   Partnership,
   Person,
@@ -203,17 +204,47 @@ const readSex = (record: GedcomRecord): Sex => {
   return sexes[valueOf(record, 'SEX')] ?? 'unknown';
 };
 
-const readMedia = (record: GedcomRecord, index: RecordIndex): readonly MediaLink[] =>
-  childrenWithTag(record, 'OBJE')
-    .map((link) => index.get(referencedId(link.value)) ?? link)
-    .map((media, position) => ({
-      title:
-        valueOf(media, 'TITL') ||
-        valueOf(childWithTag(media, 'FILE'), 'TITL') ||
-        `Media ${position + 1}`,
-      url: valueOf(media, 'FILE'),
-    }))
-    .filter(({ url }) => /^https?:\/\//.test(url));
+const readCrop = (link: GedcomRecord): Crop | undefined => {
+  const crop = childWithTag(link, 'CROP');
+  const [left, top, width, height] = ['LEFT', 'TOP', 'WIDTH', 'HEIGHT'].map(
+    (tag) => Number(valueOf(crop, tag)) || 0,
+  );
+  return width > 0 && height > 0 ? { left, top, width, height } : undefined;
+};
+
+const readMedia = (record: GedcomRecord, index: RecordIndex): readonly Media[] => {
+  const ownerId = record.id ?? '';
+  return record.children.flatMap((link, position) => {
+    if (link.tag !== 'OBJE') return [];
+    const media = index.get(referencedId(link.value)) ?? link;
+    return childrenWithTag(media, 'FILE')
+      .filter(({ value }) => value.trim())
+      .map((file, part) => ({
+        key: `${ownerId}-${position}-${part}`,
+        ownerId,
+        index: position,
+        title: toPlainText(
+          valueOf(link, 'TITL') || valueOf(media, 'TITL') || valueOf(file, 'TITL'),
+        ),
+        file: file.value.trim(),
+        format: valueOf(file, 'FORM') || valueOf(media, 'FORM'),
+        isPreferred: valueOf(link, '_PRIM') === 'Y',
+        crop: readCrop(link),
+      }));
+  });
+};
+
+const readEventMedia = (record: GedcomRecord, index: RecordIndex): readonly Media[] =>
+  record.children.flatMap((event, position) =>
+    event.tag in eventLabels
+      ? readMedia(event, index).map((media) => ({
+          ...media,
+          key: `${record.id}-${position}${media.key}`,
+          ownerId: record.id ?? '',
+          index: undefined,
+        }))
+      : [],
+  );
 
 export const partnerIdIn = (family: Family, personId: string): string | undefined =>
   family.fatherId === personId ? family.motherId : family.fatherId;
@@ -298,7 +329,11 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
     occupation: ownEvents.find(({ tag, detail }) => tag === 'OCCU' && detail)?.detail ?? '',
     notes,
     citations,
-    media: readMedia(record, index),
+    media: [
+      ...readMedia(record, index),
+      ...readEventMedia(record, index),
+      ...partnerFamilies.flatMap(({ media }) => media),
+    ],
     parentFamilyIds: orderFamilies(links.parentFamilyIds.get(id), referencedIds(record, 'FAMC')),
     partnerFamilyIds,
     evidence: assessEvidence(
@@ -317,6 +352,7 @@ const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
   events: readEvents(record, index),
   notes: readNotes(record, index),
   citations: readCitations(record, index),
+  media: [...readMedia(record, index), ...readEventMedia(record, index)],
 });
 
 export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {

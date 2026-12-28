@@ -12,13 +12,13 @@ import { buildFamilyTree } from '../family-tree/functions';
 import { areSameRecords, parseRecords, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { Notices } from '../notices/notices';
-import { hasUnkeptChanges } from '../tree-archive/functions';
+import { hasUnkeptChanges, hasUnkeptPhotos } from '../tree-archive/functions';
 import { LinkedFile, OpenedTree, SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { RecordChange } from '../tree-editing/types';
 import { TreeRoute } from '../tree-route/tree-route';
 import { advance, startHistory, stepBack, stepForward } from './functions';
-import { History } from './models';
+import { History, KeptCopy } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class TreeDocument {
@@ -57,6 +57,10 @@ export class TreeDocument {
   readonly hasUnkeptChanges = computed(() => {
     const entry = this.#entry();
     return entry !== undefined && hasUnkeptChanges(entry);
+  });
+  readonly hasUnkeptPhotos = computed(() => {
+    const entry = this.#entry();
+    return entry !== undefined && hasUnkeptPhotos(entry);
   });
   readonly canUndo = computed(() => (this.#history()?.past.length ?? 0) > 0);
   readonly canRedo = computed(() => (this.#history()?.future.length ?? 0) > 0);
@@ -110,9 +114,17 @@ export class TreeDocument {
     this.#updateEntry({ title });
   }
 
-  markKept(file?: LinkedFile): void {
+  markKept({ file, includesPhotos }: KeptCopy): void {
     this.#keptVersions = new WeakSet([this.records()]);
-    this.#updateEntry({ keptAt: Date.now(), ...(file && { file, fileName: file.handle.name }) });
+    this.#updateEntry({
+      keptAt: Date.now(),
+      ...(includesPhotos && { photosKeptAt: Date.now() }),
+      ...(file && { file, fileName: file.handle.name }),
+    });
+  }
+
+  markPhotosChanged(): void {
+    this.#updateEntry({ photosChangedAt: Date.now() });
   }
 
   replaceWith(records: GedcomRecords, file: LinkedFile): void {

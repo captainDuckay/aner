@@ -8,33 +8,14 @@ import {
   returningKey,
 } from './constants';
 import { GedcomRecords } from '../gedcom/types';
+import { complete, openDatabase, settle } from '../indexed-db/functions';
+import { PhotoArchive } from '../photo-archive/photo-archive';
 import { ArchiveChange, OpenedTree, SavedTree, TreeContent } from './models';
-
-const settle = <T>(request: IDBRequest<T>): Promise<T> =>
-  new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-
-const complete = (transaction: IDBTransaction): Promise<void> =>
-  new Promise((resolve, reject) => {
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error);
-    transaction.onabort = () => reject(transaction.error);
-  });
-
-const openDatabase = (): Promise<IDBDatabase> => {
-  const request = indexedDB.open(databaseName, databaseVersion);
-  request.onupgradeneeded = () => {
-    request.result.createObjectStore(entryStore, { keyPath: 'id' });
-    request.result.createObjectStore(contentStore);
-  };
-  return settle(request);
-};
 
 @Injectable({ providedIn: 'root' })
 export class TreeArchive {
   readonly #channel = new BroadcastChannel(changeChannel);
+  readonly #photos = inject(PhotoArchive);
   #database: Promise<IDBDatabase> | undefined;
   #latest: TreeContent | undefined;
 
@@ -87,6 +68,7 @@ export class TreeArchive {
     transaction.objectStore(entryStore).delete(id);
     transaction.objectStore(contentStore).delete(id);
     await complete(transaction);
+    await this.#photos.remove(id);
     this.#announce({ treeId: id, isRemoved: true });
   }
 
@@ -97,7 +79,10 @@ export class TreeArchive {
   }
 
   async #begin(mode: IDBTransactionMode): Promise<IDBTransaction> {
-    this.#database ??= openDatabase();
+    this.#database ??= openDatabase(databaseName, databaseVersion, (database) => {
+      database.createObjectStore(entryStore, { keyPath: 'id' });
+      database.createObjectStore(contentStore);
+    });
     return (await this.#database).transaction([entryStore, contentStore], mode);
   }
 

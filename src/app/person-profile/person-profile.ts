@@ -14,6 +14,9 @@ import { partnershipsOf } from '../family-tree/functions';
 import { lineOfDescent } from '../kinship/functions';
 import { LifeMoment } from '../life-moment/life-moment';
 import { listMoments, tellLife } from '../life-story/functions';
+import { PersonPhotos } from '../person-photos/person-photos';
+import { Photo } from '../photo/photo';
+import { Photos } from '../photos/photos';
 import { Relatives } from '../relatives/relatives';
 import { RichText } from '../rich-text/rich-text';
 import { SourceNote } from '../source-note/source-note';
@@ -33,6 +36,8 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrChevronRightIconComponent,
     MsrFamilyHistoryIconComponent,
     MsrHubIconComponent,
+    PersonPhotos,
+    Photo,
     Relatives,
     RichText,
     RouterLink,
@@ -46,6 +51,15 @@ export class PersonProfile {
   protected readonly editor = inject(Editor);
   protected readonly newNoteIndex = newNoteIndex;
   protected readonly person = this.store.focus;
+  readonly #personId = computed(() => this.person()?.id);
+  protected readonly openPhotoKey = linkedSignal<string | undefined, string | undefined>({
+    source: this.#personId,
+    computation: () => undefined,
+  });
+  protected readonly portrait = computed(() => {
+    const person = this.person();
+    return person && this.#photos.portraitOf(person);
+  });
 
   protected readonly relation = computed(() => {
     const person = this.person();
@@ -67,7 +81,7 @@ export class PersonProfile {
     this.showsFamily() ? this.#moments() : this.#moments().filter(({ relative }) => !relative),
   );
   protected readonly isConnecting = linkedSignal({
-    source: () => this.person()?.id,
+    source: this.#personId,
     computation: () => false,
   });
   protected readonly descent = computed(() => {
@@ -93,6 +107,8 @@ export class PersonProfile {
     fan: this.store.linkTo('fan', this.person()),
     hourglass: this.store.linkTo('hourglass', this.person()),
   }));
+
+  readonly #photos = inject(Photos);
 
   protected addEvent(personId: string): void {
     this.editor.open({ kind: 'event', personId, ownerId: personId, index: undefined });

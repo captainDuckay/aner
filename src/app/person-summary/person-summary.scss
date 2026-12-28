@@ -41,6 +41,28 @@ header {
   }
 }
 
+header:has(img) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+
+  img {
+    grid-row: 1 / span 3;
+    width: 72px;
+    height: 90px;
+    border-radius: 12px;
+    background: var(--hover);
+    object-fit: cover;
+  }
+
+  p {
+    grid-column: 2 / -1;
+  }
+
+  app-evidence-mark {
+    grid-column: 2 / -1;
+  }
+}
+
 h2 {
   font-size: 22px;
   letter-spacing: -0.01em;
