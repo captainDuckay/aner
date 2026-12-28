@@ -450,7 +450,7 @@ export const drawChart = (
 };
 
 const pathPrefixes = (path: string): readonly string[] =>
-  [...path].map((_, index) => path.slice(0, index));
+  path.split('').map((_, index) => path.slice(0, index));
 
 export const revealAncestor = (
   tree: FamilyTree,

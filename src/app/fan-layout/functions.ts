@@ -50,7 +50,7 @@ export const ringRadius = (generation: number): number =>
 
 export const sectorOf = (path: string): Sector => {
   const generation = path.length;
-  const position = [...path].reduce((index, step) => index * 2 + (step === 'm' ? 1 : 0), 0);
+  const position = path.split('').reduce((index, step) => index * 2 + (step === 'm' ? 1 : 0), 0);
   const angle = fanAngle / 2 ** generation;
   const startAngle = -fanAngle / 2 + position * angle;
   return { generation, startAngle, endAngle: startAngle + angle };

@@ -159,7 +159,7 @@ export const lineOfDescent = (
     .filter(({ person }) => person.id === target.id)
     .sort((a, b) => a.generation - b.generation)[0]?.path;
   if (!path) return [];
-  const steps = [...path];
+  const steps = path.split('');
   return steps.reduce<Person[]>(
     (chain, step) => {
       const current = chain[chain.length - 1];

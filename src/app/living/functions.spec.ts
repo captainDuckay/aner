@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
 import { hideLiving } from './functions';

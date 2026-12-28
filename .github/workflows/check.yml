@@ -19,16 +19,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx prettier --check .
-      - run: npm test
-      - run: npm run build
-      - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run e2e
+          node-version: '24'
+          cache: true
+      - run: vp check
+      - run: vp test run
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm e2e
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'release'
         with:

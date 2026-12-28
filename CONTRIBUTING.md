@@ -9,14 +9,14 @@ Aner stays free, private and personal. Changes that need an account, a server, a
 ## Working on it
 
 ```bash
-npm install
-npx playwright install chromium
+pnpm install
+pnpm exec playwright install chromium
 
-npm start          # development server
-npm test           # unit tests
-npm run build
-npm run e2e        # browser tests, run against the last build
-npm run format
+pnpm start         # development server
+vp check --fix     # formatting, linting and types
+vp test            # unit tests
+pnpm build
+pnpm e2e           # browser tests, run against the last build
 ```
 
 ## How it is built
@@ -64,4 +64,4 @@ Archives are listed by country in [`src/app/archives/constants.ts`](src/app/arch
 
 1. Find the country, or add one with the names people write for it in a place, in lower case.
 2. Add the `name`, the `url` and one short sentence about what it `holds`.
-3. Run `npm test`.
+3. Run `vp test`.

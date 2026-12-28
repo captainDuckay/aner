@@ -45,11 +45,11 @@ In Chrome and Edge, Aner saves straight into the file you opened. If another pro
 You need Node.js 24 or newer.
 
 ```bash
-npm install
-npm start        # http://localhost:4200
+pnpm install
+pnpm start       # http://localhost:4200
 ```
 
-`npm run build` puts the finished site in `dist/aner/browser`. It is plain files with relative links, so it can be served from any static host or folder. The host must use HTTPS for offline use and saving to work.
+`pnpm build` puts the finished site in `dist/aner/browser`. It is plain files with relative links, so it can be served from any static host or folder. The host must use HTTPS for offline use and saving to work.
 
 ## Not there yet
 

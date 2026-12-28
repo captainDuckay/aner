@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment jsdom
+import { describe, expect, it } from 'vite-plus/test';
 import { areSameRecords, parseRecords, toPlainText, writeGedcom } from './functions';
 
 const roundTrip = (text: string) => writeGedcom(parseRecords(text));

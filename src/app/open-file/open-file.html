@@ -9,7 +9,5 @@
 </button>
 <input #input type="file" accept=".ged,.gedcom" hidden (change)="openChosen(input)" />
 @if (import.problem(); as problem) {
-  <p role="alert">
-    <strong>{{ problem.title }}.</strong> {{ problem.advice }}
-  </p>
+  <p role="alert"><strong>{{ problem.title }}.</strong> {{ problem.advice }}</p>
 }

@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it } from 'vite-plus/test';
 import { splitLinks } from './functions';
 
 it('shows a link by its site and leaves the full stop outside', () => {

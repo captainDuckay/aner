@@ -3,9 +3,7 @@
   <h3>
     {{ event().label }}
     @if (partner(); as partner) {
-      <span class="partner">
-        with <a [routerLink]="partner.link">{{ partner.name }}</a>
-      </span>
+      <span class="partner"> with <a [routerLink]="partner.link">{{ partner.name }}</a> </span>
     }
     <button
       type="button"
