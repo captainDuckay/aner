@@ -4,6 +4,7 @@
   "description": "A family tree that stays with you. Open a GEDCOM file or start from scratch, in the browser, with no account.",
   "license": "MIT",
   "private": true,
+  "type": "module",
   "packageManager": "npm@11.21.3",
   "engines": {
     "node": "^24.15.0 || >=26.0.0"

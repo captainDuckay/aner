@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Cloudflare
+/.cloudflare
+
 # Node
 /node_modules
 npm-debug.log

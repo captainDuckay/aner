@@ -4,6 +4,8 @@ A family tree that stays with you. Open the GEDCOM file you already have, or sta
 
 _Aner_ is Danish for ancestors.
 
+**Use it at [aner.app](https://aner.app).**
+
 ![The tree of an invented family, with ancestors above and descendants below](docs/tree.png)
 
 ## What it is for
@@ -11,6 +13,7 @@ _Aner_ is Danish for ancestors.
 Family tree services keep your tree on their servers, compare it with everyone else's, and charge you to see the result. Aner does none of that. It is about your own journey: what you know, what you can find out next, and the lives you put together on the way.
 
 - **Your file stays yours.** Everything happens in your browser. The site makes no requests to other servers, and its content security policy forbids them.
+- **The host never sees your tree.** aner.app is served by Cloudflare, which can see that you visited, as any web host can. Your family is not part of what is sent.
 - **Nobody is matched with anybody.** There are no accounts, no shared database and no tracking.
 - **You can always leave.** The GEDCOM file is the tree. Details that Aner does not show are kept and written back.
 - **Free, for good.** MIT licensed, with no paid version.
