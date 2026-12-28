@@ -35,7 +35,7 @@ export class TreeDocument {
   );
   readonly #history = linkedSignal<History | undefined>(() => {
     const opened = this.#loaded();
-    return opened && startHistory(parseRecords(opened.gedcom));
+    return opened && startHistory(opened.records ?? parseRecords(opened.gedcom));
   });
   readonly #entry = linkedSignal<SavedTree | undefined>(() => this.#loaded()?.entry);
   readonly #hasSaveFailed = signal(false);
@@ -145,7 +145,8 @@ export class TreeDocument {
       const entry = this.#entry();
       if (!entry) return;
       try {
-        await this.#archive.save(entry, writeGedcom(this.records()));
+        const records = this.records();
+        await this.#archive.save(entry, { gedcom: writeGedcom(records), records });
         this.#hasSaveFailed.set(false);
       } catch {
         this.#hasSaveFailed.set(true);

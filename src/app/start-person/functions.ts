@@ -7,20 +7,33 @@ const suggestionCount = 6;
 const hasChildren = (tree: FamilyTree, person: Person): boolean =>
   person.partnerFamilyIds.some((id) => (tree.families.get(id)?.childIds.length ?? 0) > 0);
 
+type ParentIndex = ReadonlyMap<Person, readonly Person[]>;
+
+const indexParents = (tree: FamilyTree): ParentIndex =>
+  new Map(
+    [...tree.people.values()].map((person) => {
+      const { father, mother } = parentsOf(tree, person);
+      return [person, [father, mother].filter((parent) => parent !== undefined)];
+    }),
+  );
+
 const measureAncestry = (
-  tree: FamilyTree,
+  parents: ParentIndex,
   person: Person,
 ): Pick<StartSuggestion, 'ancestorCount' | 'generations'> => {
   const seen = new Set([person]);
-  let generation = [person];
+  let generation: readonly Person[] = [person];
   let generations = 0;
   while (generation.length > 0) {
-    const parents = generation.flatMap((child) => {
-      const { father, mother } = parentsOf(tree, child);
-      return [father, mother].filter((parent) => parent !== undefined);
-    });
-    generation = [...new Set(parents)].filter((parent) => !seen.has(parent));
-    for (const parent of generation) seen.add(parent);
+    const next: Person[] = [];
+    for (const child of generation) {
+      for (const parent of parents.get(child) ?? []) {
+        if (seen.has(parent)) continue;
+        seen.add(parent);
+        next.push(parent);
+      }
+    }
+    generation = next;
     generations++;
   }
   return { ancestorCount: seen.size - 1, generations };
@@ -34,8 +47,9 @@ export const suggestStartPeople = (tree: FamilyTree): readonly StartSuggestion[]
   const families = new Map(
     youngest.map((person) => [person.parentFamilyIds[0] ?? person.id, person] as const),
   );
+  const parents = indexParents(tree);
   const deepest = [...families.values()]
-    .map((person): StartSuggestion => ({ person, ...measureAncestry(tree, person) }))
+    .map((person): StartSuggestion => ({ person, ...measureAncestry(parents, person) }))
     .sort((a, b) => b.ancestorCount - a.ancestorCount || latestBirth(b) - latestBirth(a));
   const siblings = deepest
     .slice(0, suggestionCount)

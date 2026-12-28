@@ -18,11 +18,15 @@ export class TreeStore {
   readonly hasFailed = this.#document.isMissing;
   readonly chartView = this.#route.lastChartView;
 
+  readonly startSuggestions = computed(() => {
+    const tree = this.tree();
+    return tree ? suggestStartPeople(tree) : [];
+  });
   readonly startPerson = computed<Person | undefined>(() => {
     const tree = this.tree();
     if (!tree) return undefined;
     const chosen = readStartPersonId(this.#document.records());
-    return tree.people.get(chosen ?? '') ?? suggestStartPeople(tree)[0]?.person;
+    return tree.people.get(chosen ?? '') ?? this.startSuggestions()[0]?.person;
   });
   readonly focus = computed<Person | undefined>(() => {
     const id = this.#route.personId() ?? startPersonAlias;

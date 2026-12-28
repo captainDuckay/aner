@@ -30,7 +30,7 @@ const findImportProblem = (
 };
 
 export const describeTree = (records: GedcomRecords): ReadTree => ({
-  gedcom: writeGedcom(records),
+  content: { gedcom: writeGedcom(records), records },
   peopleCount: records.filter(({ tag }) => tag === 'INDI').length,
   hasStartPerson: readStartPersonId(records) !== undefined,
 });

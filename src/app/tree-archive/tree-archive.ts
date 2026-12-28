@@ -7,7 +7,8 @@ import {
   entryStore,
   returningKey,
 } from './constants';
-import { ArchiveChange, OpenedTree, SavedTree } from './models';
+import { GedcomRecords } from '../gedcom/types';
+import { ArchiveChange, OpenedTree, SavedTree, TreeContent } from './models';
 
 const settle = <T>(request: IDBRequest<T>): Promise<T> =>
   new Promise((resolve, reject) => {
@@ -35,6 +36,7 @@ const openDatabase = (): Promise<IDBDatabase> => {
 export class TreeArchive {
   readonly #channel = new BroadcastChannel(changeChannel);
   #database: Promise<IDBDatabase> | undefined;
+  #latest: TreeContent | undefined;
 
   readonly #lastChange = signal<ArchiveChange | undefined>(undefined);
   readonly lastChange = this.#lastChange.asReadonly();
@@ -67,14 +69,16 @@ export class TreeArchive {
       settle<SavedTree | undefined>(transaction.objectStore(entryStore).get(id)),
       settle<string | undefined>(transaction.objectStore(contentStore).get(id)),
     ]);
-    return entry && gedcom !== undefined ? { entry, gedcom } : undefined;
+    if (!entry || gedcom === undefined) return undefined;
+    return { entry, gedcom, records: this.#handOver(gedcom) };
   }
 
-  async save(entry: SavedTree, gedcom?: string): Promise<void> {
+  async save(entry: SavedTree, content?: TreeContent): Promise<void> {
     const transaction = await this.#begin('readwrite');
     transaction.objectStore(entryStore).put(entry);
-    if (gedcom !== undefined) transaction.objectStore(contentStore).put(gedcom, entry.id);
+    if (content) transaction.objectStore(contentStore).put(content.gedcom, entry.id);
     await complete(transaction);
+    this.#latest = content;
     this.#announce({ treeId: entry.id, isRemoved: false });
   }
 
@@ -84,6 +88,12 @@ export class TreeArchive {
     transaction.objectStore(contentStore).delete(id);
     await complete(transaction);
     this.#announce({ treeId: id, isRemoved: true });
+  }
+
+  #handOver(gedcom: string): GedcomRecords | undefined {
+    const latest = this.#latest;
+    this.#latest = undefined;
+    return latest?.gedcom === gedcom ? latest.records : undefined;
   }
 
   async #begin(mode: IDBTransactionMode): Promise<IDBTransaction> {

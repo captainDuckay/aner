@@ -1,3 +1,5 @@
+import { GedcomRecords } from '../gedcom/types';
+
 export interface SavedTree {
   readonly id: string;
   readonly title: string;
@@ -14,9 +16,15 @@ export interface LinkedFile {
   readonly modifiedAt: number;
 }
 
+export interface TreeContent {
+  readonly gedcom: string;
+  readonly records: GedcomRecords;
+}
+
 export interface OpenedTree {
   readonly entry: SavedTree;
   readonly gedcom: string;
+  readonly records: GedcomRecords | undefined;
 }
 
 export interface ArchiveChange {

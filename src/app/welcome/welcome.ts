@@ -1,14 +1,13 @@
-import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { Person } from '../family-tree/models';
-import { suggestStartPeople } from '../start-person/functions';
 import { countOf, normaliseForSearch } from '../text/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { readStartPersonId, setStartPerson } from '../tree-editing/functions';
 import { StartChoice } from '../start-choice/start-choice';
 import { TreeRoute } from '../tree-route/tree-route';
+import { TreeStore } from '../tree-store/tree-store';
 
 const mostResults = 8;
 
@@ -22,6 +21,7 @@ export class Welcome {
   readonly #document = inject(TreeDocument);
   readonly #route = inject(TreeRoute);
   readonly #router = inject(Router);
+  readonly #store = inject(TreeStore);
 
   protected readonly search = form(signal({ query: '' }));
 
@@ -35,14 +35,10 @@ export class Welcome {
     return `${countOf(tree.people.size, 'person', 'people')} in ${countOf(tree.families.size, 'family', 'families')}${span}.`;
   });
   protected readonly currentId = computed(() => readStartPersonId(this.#document.records()));
-  readonly #suggestions = computed(() => {
-    const tree = this.#document.tree();
-    return tree ? suggestStartPeople(tree) : [];
-  });
   protected readonly choices = computed(() => {
     const words = normaliseForSearch(this.search.query().value()).split(/\s+/).filter(Boolean);
     if (words.length === 0) {
-      return this.#suggestions().map(({ person, ancestorCount, generations }) => ({
+      return this.#store.startSuggestions().map(({ person, ancestorCount, generations }) => ({
         person,
         remark:
           ancestorCount > 0

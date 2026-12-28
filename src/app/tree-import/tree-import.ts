@@ -86,7 +86,7 @@ export class TreeImport {
   }
 
   async #keep(
-    { gedcom, peopleCount, hasStartPerson }: ReadTree,
+    { content, peopleCount, hasStartPerson }: ReadTree,
     source: Pick<SavedTree, 'title' | 'fileName' | 'file'>,
     isKeptElsewhere = true,
   ): Promise<string> {
@@ -100,7 +100,7 @@ export class TreeImport {
       changedAt: now,
       keptAt: isKeptElsewhere ? now : 0,
     };
-    await this.#archive.save(entry, gedcom);
+    await this.#archive.save(entry, content);
     void navigator.storage?.persist?.();
     return `/tree/${id}/${hasStartPerson ? 'ancestors/start' : 'welcome'}`;
   }
