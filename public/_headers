@@ -3,6 +3,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=()
   Referrer-Policy: no-referrer
+  Speculation-Rules: "/speculation-rules.json"
   X-Content-Type-Options: nosniff
 
 /chunk-*
@@ -16,3 +17,6 @@
 
 /media/*
   Cache-Control: public, max-age=31536000, immutable
+
+/speculation-rules.json
+  Content-Type: application/speculationrules+json

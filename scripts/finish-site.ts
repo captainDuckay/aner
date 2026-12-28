@@ -3,10 +3,33 @@ import { globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:
 import { dirname, join, relative } from 'node:path';
 
 const site = join(import.meta.dirname, '../dist/aner/browser');
+const treeSource = 'src/app/workspace/workspace.routes.ts';
 const frontPage = 'index.html';
 const notFoundPage = '404.html';
 
 const [mainFont] = globSync('media/familjen-grotesk-latin-wght-normal-*.woff2', { cwd: site });
+
+interface OutputFile {
+  readonly entryPoint?: string;
+  readonly imports: readonly { readonly path: string; readonly kind: string }[];
+}
+
+const { outputs } = JSON.parse(readFileSync(join(site, '../browser-stats.json'), 'utf8')) as {
+  readonly outputs: Readonly<Record<string, OutputFile>>;
+};
+
+const listTreeFiles = (): readonly string[] => {
+  const files = Object.keys(outputs).filter((file) => outputs[file].entryPoint === treeSource);
+  for (const file of files) {
+    for (const { path, kind } of outputs[file]?.imports ?? []) {
+      if (kind === 'import-statement' && !files.includes(path)) files.push(path);
+    }
+  }
+  return files.filter((file) => outputs[file]?.entryPoint !== 'src/main.ts');
+};
+
+const namePreloads = (html: string): string =>
+  html.replace('/* tree files */', () => JSON.stringify(listTreeFiles()).slice(1, -1));
 
 const inlineStyles = (html: string): string =>
   html.replace(
@@ -39,7 +62,7 @@ const linkFrom = (page: string, html: string): string => {
 
 const finish = (page: string, html: string): string => {
   const styled = inlineStyles(html);
-  if (page === frontPage) return linkFrom(page, allowInlineScripts(styled));
+  if (page === frontPage) return linkFrom(page, allowInlineScripts(namePreloads(styled)));
   if (page === notFoundPage) return removeScripts(styled);
   return linkFrom(page, removeScripts(styled));
 };

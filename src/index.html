@@ -14,11 +14,17 @@
     <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)" />
     <script>
+      const isAtTree = location.hash.length > 2;
       try {
-        if (location.hash.length > 2 || localStorage.getItem('aner-returning')) {
+        if (isAtTree || localStorage.getItem('aner-returning')) {
           document.documentElement.className = 'is-opening';
         }
       } catch {}
+      for (const file of isAtTree ? [/* tree files */] : []) {
+        document.head.append(
+          Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file }),
+        );
+      }
     </script>
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="apple-touch-icon" href="icon-180.png" />
