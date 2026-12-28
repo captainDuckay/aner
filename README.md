@@ -1,0 +1,61 @@
+# Aner
+
+A family tree that stays with you. Open the GEDCOM file you already have, or start with yourself. It runs in the browser, with no account and no server behind it.
+
+_Aner_ is Danish for ancestors.
+
+![The tree of an invented family, with ancestors above and descendants below](docs/tree.png)
+
+## What it is for
+
+Family tree services keep your tree on their servers, compare it with everyone else's, and charge you to see the result. Aner does none of that. It is about your own journey: what you know, what you can find out next, and the lives you put together on the way.
+
+- **Your file stays yours.** Everything happens in your browser. The site makes no requests to other servers, and its content security policy forbids them.
+- **Nobody is matched with anybody.** There are no accounts, no shared database and no tracking.
+- **You can always leave.** The GEDCOM file is the tree. Details that Aner does not show are kept and written back.
+- **Free, for good.** MIT licensed, with no paid version.
+
+## What it does
+
+- **Tree views:** ancestors, descendants, both ways, and a fan. Zoom, pinch, fold branches in and out, and print on one sheet with empty boxes for the people you are missing.
+- **Timeline:** see who was alive at the same time.
+- **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
+- **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
+- **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
+- **Sharing:** download the whole tree, or a copy without details about living people.
+- **Offline:** after the first visit it works without a connection.
+
+![A fan chart with seven generations](docs/fan.png)
+![A person's life story](docs/life-story.png)
+![Next steps, with progress for each generation](docs/next-steps.png)
+
+The family in the pictures is invented. You can open it from the front page.
+
+## Where your tree is kept
+
+Aner stores the tree in the browser while you work. **Browsers can clear what they store**, and Safari does so after seven days without a visit, so save the file when you are done. The header shows when there are changes that are only in the browser.
+
+In Chrome and Edge, Aner saves straight into the file you opened. If another program changes that file, Aner picks up the new version, and asks first if you have changes of your own. In other browsers you download the file instead.
+
+## Run it yourself
+
+You need Node.js 24 or newer.
+
+```bash
+npm install
+npm start        # http://localhost:4200
+```
+
+`npm run build` puts the finished site in `dist/aner/browser`. It is plain files with relative links, so it can be served from any static host or folder. The host must use HTTPS for offline use and saving to work.
+
+## Not there yet
+
+- Photos and documents. Links in the file are shown, but pictures cannot be added, and `.gdz` packages must be unpacked first.
+- Other languages than English.
+- A comparison of two files.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help. Adding a free archive for your country is a good first change.
+
+## Licence
+
+[MIT](LICENSE)
