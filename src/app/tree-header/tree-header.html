@@ -1,0 +1,26 @@
+<app-tree-menu />
+<nav app-main-nav class="top-nav" aria-label="Views"></nav>
+<app-person-search />
+@if (document.canUndo() || document.canRedo()) {
+  <div class="history">
+    <button
+      type="button"
+      aria-label="Undo"
+      title="Undo"
+      [disabled]="!document.canUndo()"
+      (click)="document.undo()"
+    >
+      <msr-undo-icon />
+    </button>
+    <button
+      type="button"
+      aria-label="Redo"
+      title="Redo"
+      [disabled]="!document.canRedo()"
+      (click)="document.redo()"
+    >
+      <msr-redo-icon />
+    </button>
+  </div>
+}
+<app-save-status />

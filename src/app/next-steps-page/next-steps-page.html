@@ -1,0 +1,57 @@
+<article>
+  <header>
+    <h1>How far you have come</h1>
+    <p>{{ reach() }}</p>
+    <ol class="generations">
+      @for (generation of progress(); track generation.generation) {
+        <li app-generation-progress [progress]="generation"></li>
+      }
+    </ol>
+  </header>
+
+  <div class="columns">
+    <section>
+      <h2>What to do next</h2>
+      @if (kinds().length > 0) {
+        <div class="switch" role="group" aria-label="Kind of step">
+          @for (option of kinds(); track option.kind) {
+            <button
+              type="button"
+              [attr.aria-pressed]="option.kind === kind()"
+              (click)="show(option.kind)"
+            >
+              {{ option.label }} <span class="count">{{ option.count }}</span>
+            </button>
+          }
+        </div>
+        <p class="explanation">{{ explanation() }}</p>
+        <ol class="steps">
+          @for (step of steps(); track step.key) {
+            <li app-step-entry [step]="step"></li>
+          }
+        </ol>
+        @if (hiddenCount() > 0) {
+          <button type="button" class="button" (click)="showMore()">
+            Show more ({{ hiddenCount() }} left)
+          </button>
+        }
+      } @else {
+        <p class="explanation">
+          Nothing stands out right now. Add another person, or ask the oldest in your family what
+          they remember.
+        </p>
+      }
+      @if (dismissedCount() > 0) {
+        <p class="dismissed">
+          You have hidden {{ dismissedCount() }}.
+          <button type="button" (click)="restore()">Show them again</button>
+        </p>
+      }
+    </section>
+
+    <aside>
+      <h2>Free places to look</h2>
+      <app-archive-links [country]="country()" [hasWorldwide]="true" />
+    </aside>
+  </div>
+</article>

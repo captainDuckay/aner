@@ -1,0 +1,7 @@
+<h1>{{ trees().length === 1 ? 'Your tree' : 'Your trees' }}</h1>
+<ul>
+  @for (tree of trees(); track tree.id) {
+    <li app-saved-tree [tree]="tree"></li>
+  }
+</ul>
+<app-open-choices />

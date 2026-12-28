@@ -1,0 +1,14 @@
+<span class="who">
+  <span class="name">{{ lifeline().person.name }}</span>
+  <span class="years">{{ lifeline().person.lifespan }}</span>
+</span>
+<span class="track">
+  <span
+    class="bar"
+    [class.is-start-open]="!lifeline().isStartKnown"
+    [class.is-end-open]="!lifeline().isEndKnown"
+    [style.left.%]="lifeline().left"
+    [style.width.%]="lifeline().width"
+    [title]="description()"
+  ></span>
+</span>

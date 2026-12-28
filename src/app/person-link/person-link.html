@@ -1,0 +1,13 @@
+<a
+  [routerLink]="target().link"
+  [queryParams]="target().query"
+  [queryParamsHandling]="opensProfile() ? 'replace' : 'merge'"
+  [replaceUrl]="!opensProfile()"
+>
+  @if (role()) {
+    <span class="role">{{ role() }}</span>
+  }
+  <span class="name">{{ person().name }}</span>
+  <span class="years">{{ person().lifespan }}</span>
+  <app-evidence-mark [evidence]="person().evidence" />
+</a>

@@ -1,0 +1,95 @@
+import {
+  anchorMarginPx,
+  largestFitScale,
+  legendHeightPx,
+  maxScale,
+  minScale,
+  revealMarginPx,
+} from './constants';
+import { Bounds, Gesture, Point, Size, View } from './models';
+
+const clampScale = (scale: number): number => Math.min(Math.max(scale, minScale), maxScale);
+
+const centre = (start: number, length: number, room: number): number => (room - length) / 2 - start;
+
+export const fitView = (bounds: Bounds, viewport: Size): View => {
+  const freeHeight = viewport.height - legendHeightPx;
+  const scale = clampScale(
+    Math.min(viewport.width / bounds.width, freeHeight / bounds.height, largestFitScale),
+  );
+  return {
+    scale,
+    x: centre(bounds.left * scale, bounds.width * scale, viewport.width),
+    y: centre(bounds.top * scale, bounds.height * scale, freeHeight),
+  };
+};
+
+const keepInside = (position: number, length: number): number => {
+  const margin = Math.min(anchorMarginPx, length / 2);
+  return Math.min(Math.max(position, margin), length - margin);
+};
+
+export const startView = (
+  bounds: Bounds,
+  viewport: Size,
+  anchor: Point,
+  smallestScale: number,
+): View => {
+  const fitted = fitView(bounds, viewport);
+  if (fitted.scale >= smallestScale) return fitted;
+  const [width, height] = [bounds.width * smallestScale, bounds.height * smallestScale];
+  const freeHeight = viewport.height - legendHeightPx;
+  return {
+    scale: smallestScale,
+    x:
+      width <= viewport.width
+        ? centre(bounds.left * smallestScale, width, viewport.width)
+        : keepInside(viewport.width * anchor.x, viewport.width),
+    y:
+      height <= freeHeight
+        ? centre(bounds.top * smallestScale, height, freeHeight)
+        : keepInside(viewport.height * anchor.y, viewport.height),
+  };
+};
+
+export const zoomAt = (view: View, point: Point, factor: number): View => {
+  const scale = clampScale(view.scale * factor);
+  const change = scale / view.scale;
+  return {
+    scale,
+    x: point.x - (point.x - view.x) * change,
+    y: point.y - (point.y - view.y) * change,
+  };
+};
+
+export const revealPoint = (view: View, viewport: Size, target: Point): View => {
+  const x = view.x + target.x * view.scale;
+  const y = view.y + target.y * view.scale;
+  const isVisible =
+    x > revealMarginPx &&
+    x < viewport.width - revealMarginPx &&
+    y > revealMarginPx / 2 &&
+    y < viewport.height - revealMarginPx / 2;
+  return isVisible
+    ? view
+    : {
+        scale: view.scale,
+        x: viewport.width / 2 - target.x * view.scale,
+        y: viewport.height / 2 - target.y * view.scale,
+      };
+};
+
+export const describeGesture = ([first, second = first]: readonly Point[]): Gesture => ({
+  centre: { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 },
+  spread: Math.hypot(second.x - first.x, second.y - first.y),
+});
+
+export const pinch = (view: View, before: Gesture, after: Gesture): View => {
+  const factor = before.spread > 0 && after.spread > 0 ? after.spread / before.spread : 1;
+  const zoomed = zoomAt(view, before.centre, factor);
+  return {
+    scale: zoomed.scale,
+    x: zoomed.x + after.centre.x - before.centre.x,
+    y: zoomed.y + after.centre.y - before.centre.y,
+  };
+};

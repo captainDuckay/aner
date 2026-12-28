@@ -1,0 +1,12 @@
+@if (document.hasUnkeptChanges() || document.hasSaveFailed()) {
+  <span class="state" [class.is-alarming]="document.hasSaveFailed()" [title]="explanation()">
+    {{ document.hasSaveFailed() ? 'Not stored' : 'Only in this browser' }}
+  </span>
+  <button type="button" class="button is-primary" [title]="explanation()" (click)="export.save()">
+    <msr-download-icon aria-hidden="true" /> Save file
+  </button>
+} @else {
+  <span class="state" [title]="'Same as ' + (keptIn() || 'your last download')">
+    <msr-check-icon aria-hidden="true" /> Saved
+  </span>
+}

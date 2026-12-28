@@ -1,0 +1,14 @@
+export const fanAngle = 230;
+export const centreRadius = 74;
+export const arcTextGenerations = 3;
+export const arcRingWidth = 66;
+export const radialRingWidth = 160;
+export const fanPadding = 24;
+export const maxFontSize = 13;
+export const minFontSize = 2.5;
+export const roomyFontSize = 9.5;
+export const readableFontSize = 6.5;
+export const mostFontShrink = 0.72;
+export const lineHeight = 1.25;
+export const averageGlyphWidth = 0.53;
+export const roundingSlack = 0.001;

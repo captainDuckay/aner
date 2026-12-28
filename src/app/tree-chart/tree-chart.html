@@ -1,0 +1,60 @@
+<app-chart-toolbar class="no-print" [view]="kind()">
+  @if (personOutsideChart(); as person) {
+    <button type="button" class="button" (click)="centreOn(person)">
+      {{ person.givenName }} is not in this chart. Centre on them
+    </button>
+  }
+  <app-number-stepper
+    label="Generations"
+    [max]="maxGenerations"
+    [value]="generations()"
+    (valueChange)="settings.setGenerations(kind(), $event)"
+  />
+  <button
+    type="button"
+    class="button turn"
+    [title]="orientation() === 'horizontal' ? 'Turn upright' : 'Turn sideways'"
+    (click)="settings.turn(kind())"
+  >
+    @if (orientation() === 'horizontal') {
+      <msr-swap-vert-icon aria-hidden="true" /><span>Turn upright</span>
+    } @else {
+      <msr-swap-horiz-icon aria-hidden="true" /><span>Turn sideways</span>
+    }
+  </button>
+</app-chart-toolbar>
+
+@if (chart(); as chart) {
+  <div class="area">
+    <app-pan-zoom
+      [bounds]="chart.bounds"
+      [anchor]="anchor()"
+      [viewKey]="viewKey()"
+      [target]="selectedPoint()"
+      [targetKey]="store.selected()?.id"
+    >
+      <svg width="1" height="1" aria-hidden="true">
+        @for (link of chart.links; track link.key) {
+          <path [attr.d]="link.path" [attr.data-line]="link.line" />
+        }
+      </svg>
+      @for (card of chart.cards; track card.key) {
+        <app-chart-card
+          [card]="card"
+          [size]="cardSize()"
+          [isSelected]="card.person !== undefined && card.person.id === store.selected()?.id"
+          (choose)="store.select($event)"
+          (centre)="centreOn($event)"
+          (toggle)="toggle($event)"
+          (fill)="fill($event)"
+        />
+      }
+    </app-pan-zoom>
+    @if (kind() !== 'descendants') {
+      <app-line-legend />
+    }
+    @if (chart.cards.length === 1) {
+      <p class="empty">No children are recorded for this person. Select the card to add one.</p>
+    }
+  </div>
+}

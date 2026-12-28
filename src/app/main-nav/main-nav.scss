@@ -1,0 +1,55 @@
+:host {
+  display: flex;
+  gap: 2px;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  &.is-active {
+    background: var(--hover);
+    color: var(--ink);
+    font-weight: 650;
+  }
+}
+
+:host ::ng-deep .msr-icon {
+  font-size: 19px;
+}
+
+:host(.bottom-nav) {
+  flex: none;
+  justify-content: space-around;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+
+  a {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    height: 50px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  ::ng-deep .msr-icon {
+    font-size: 23px;
+  }
+}

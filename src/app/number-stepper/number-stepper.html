@@ -1,0 +1,18 @@
+<span class="label">{{ label() }}</span>
+<button
+  type="button"
+  [attr.aria-label]="'Fewer ' + label().toLowerCase()"
+  [disabled]="value() <= min()"
+  (click)="change(-1)"
+>
+  <msr-remove-icon />
+</button>
+<output>{{ value() }}</output>
+<button
+  type="button"
+  [attr.aria-label]="'More ' + label().toLowerCase()"
+  [disabled]="value() >= max()"
+  (click)="change(1)"
+>
+  <msr-add-icon />
+</button>

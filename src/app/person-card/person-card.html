@@ -1,0 +1,8 @@
+<span class="name">{{ person().name }}</span>
+<span class="facts">
+  <span class="years">{{ person().lifespan }}</span>
+  @if (isRepeated()) {
+    <span class="repeated" title="This person appears more than once in the chart">repeated</span>
+  }
+  <app-evidence-mark [evidence]="person().evidence" />
+</span>

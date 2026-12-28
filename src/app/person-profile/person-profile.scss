@@ -1,0 +1,163 @@
+:host {
+  flex: 1;
+  overflow: auto;
+}
+
+article {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+h1 {
+  max-width: 24ch;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 19px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 12px 0 20px;
+  font-size: 17px;
+}
+
+.story {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav {
+  margin-top: 36px;
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .msr-icon {
+    color: var(--muted);
+    font-size: 18px;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 56px;
+  margin-top: 40px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: var(--action);
+  }
+}
+
+.quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 14px;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+app-add-relatives {
+  margin-top: 16px;
+}
+
+.life ol {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.none {
+  color: var(--muted);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.note {
+  font-size: 14px;
+
+  & + & {
+    margin-top: 12px;
+  }
+}
+
+details + details {
+  margin-top: 6px;
+}
+
+@media (max-width: 960px) {
+  article {
+    padding: 28px 16px 64px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media print {
+  :host {
+    overflow: visible;
+  }
+}

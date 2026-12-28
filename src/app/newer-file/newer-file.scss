@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--evidence-noted) 16%, var(--surface));
+}
+
+p {
+  flex: 1 1 320px;
+  margin: 0;
+}

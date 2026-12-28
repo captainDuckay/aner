@@ -1,0 +1,7 @@
+@for (entry of entries(); track entry.line) {
+  <span class="entry" [attr.data-line]="entry.line" [title]="entry.person.name">
+    <span class="swatch"></span>
+    <span class="label">{{ entry.label }}</span>
+    <strong>{{ entry.person.surname || entry.person.name }}</strong>
+  </span>
+}

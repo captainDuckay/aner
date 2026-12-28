@@ -1,0 +1,365 @@
+import { parseDate } from '../dates/functions';
+import {
+  childWithTag,
+  childrenWithTag,
+  readGedcom,
+  referencedId,
+  toPlainText,
+  valueOf,
+} from '../gedcom/functions';
+import { GedcomRecord } from '../gedcom/models';
+import { GedcomRecords } from '../gedcom/types';
+import { normaliseForSearch } from '../text/functions';
+import { birthTags, deathTags, eventLabels, longestLikelyLifeYears } from './constants';
+import {
+  Citation,
+  Family,
+  FamilyTree,
+  LifeEvent,
+  MediaLink,
+  Note,
+  Partnership,
+  Person,
+} from './models';
+import { Evidence, Sex } from './types';
+
+type RecordIndex = ReadonlyMap<string, GedcomRecord>;
+
+const tagsBeforeLife = birthTags.length;
+
+const treeCopyPattern = /smart match|discovery/i;
+const sourceNotePattern =
+  /\b(?:kilde(?:r|bevis)?|source)\s*:|https?:\/\/|\bfolketælling|\bkontraministerialbog|\bKB \d{4}|\blink-lives\b/i;
+
+const isDefined = <T>(value: T | undefined): value is T => value !== undefined;
+
+const referencedIds = (record: GedcomRecord, tag: string): readonly string[] =>
+  childrenWithTag(record, tag).map(({ value }) => referencedId(value));
+
+const noteTags = ['NOTE', 'SNOTE'];
+
+const readNotes = (record: GedcomRecord, index: RecordIndex): readonly Note[] =>
+  record.children
+    .map(({ tag, value }, position) => ({
+      index: position,
+      text: noteTags.includes(tag)
+        ? toPlainText(index.get(referencedId(value))?.value ?? value)
+        : '',
+    }))
+    .filter(({ text }) => text);
+
+const readCitation = (record: GedcomRecord, position: number, index: RecordIndex): Citation => {
+  const source = index.get(referencedId(record.value));
+  const data = childWithTag(record, 'DATA');
+  const text = valueOf(data, 'TEXT') || valueOf(record, 'TEXT');
+  const origin = `${valueOf(record, 'EVEN')} ${valueOf(source, '_TYPE')} ${text}`;
+  return {
+    index: position,
+    title: toPlainText(source ? valueOf(source, 'TITL') || 'Untitled source' : record.value),
+    publisher: [valueOf(source, 'AUTH'), valueOf(source, 'PUBL')]
+      .map(toPlainText)
+      .filter(Boolean)
+      .join(', '),
+    page: toPlainText(valueOf(record, 'PAGE')),
+    text: toPlainText(text),
+    isCopiedFromTree: treeCopyPattern.test(origin),
+  };
+};
+
+const readCitations = (record: GedcomRecord, index: RecordIndex): readonly Citation[] =>
+  record.children.flatMap((child, position) =>
+    child.tag === 'SOUR' ? [readCitation(child, position, index)] : [],
+  );
+
+const readAddress = (record: GedcomRecord): string => {
+  const address = childWithTag(record, 'ADDR');
+  const parts = [
+    address?.value ?? '',
+    ...['ADR1', 'ADR2', 'POST', 'CITY', 'CTRY'].map((tag) => valueOf(address, tag)),
+  ];
+  return toPlainText(parts.filter(Boolean).join(', '));
+};
+
+const readEvent = (
+  record: GedcomRecord,
+  ownerId: string,
+  position: number,
+  index: RecordIndex,
+): LifeEvent => {
+  const type = valueOf(record, 'TYPE');
+  return {
+    key: `${ownerId}-${position}`,
+    ownerId,
+    index: position,
+    tag: record.tag,
+    label: (eventLabels[type] ?? type) || eventLabels[record.tag],
+    detail: record.value === 'Y' ? '' : toPlainText(record.value),
+    date: parseDate(valueOf(record, 'DATE')),
+    place: toPlainText(valueOf(record, 'PLAC')),
+    address: readAddress(record),
+    age: valueOf(record, 'AGE'),
+    cause: toPlainText(valueOf(record, 'CAUS')),
+    notes: readNotes(record, index),
+    citations: readCitations(record, index),
+    partnerId: undefined,
+  };
+};
+
+const readEvents = (record: GedcomRecord, index: RecordIndex): readonly LifeEvent[] =>
+  record.children.flatMap((child, position) =>
+    child.tag in eventLabels ? [readEvent(child, record.id ?? '', position, index)] : [],
+  );
+
+const naturalOrder = ({ tag }: LifeEvent): number => {
+  if (birthTags.includes(tag)) return birthTags.indexOf(tag) - tagsBeforeLife;
+  return deathTags.indexOf(tag) + 1;
+};
+
+const compareEvents = (a: LifeEvent, b: LifeEvent): number => {
+  const [first, second] = [naturalOrder(a), naturalOrder(b)];
+  const isUndatedPair = !a.date?.year || !b.date?.year;
+  if (isUndatedPair) return first - second;
+  return (a.date?.sortValue ?? 0) - (b.date?.sortValue ?? 0) || first - second;
+};
+
+const sortEvents = (events: readonly LifeEvent[]): readonly LifeEvent[] => {
+  const dated = events.filter(({ date }) => date?.year !== undefined).sort(compareEvents);
+  const undatedEvents = events.filter(({ date }) => date?.year === undefined);
+  const start = undatedEvents.filter((event) => naturalOrder(event) < 0).sort(compareEvents);
+  const end = undatedEvents.filter((event) => naturalOrder(event) >= 0).sort(compareEvents);
+  return [...start, ...dated, ...end];
+};
+
+const findVitalEvent = (
+  events: readonly LifeEvent[],
+  tags: readonly string[],
+): LifeEvent | undefined => {
+  const candidates = tags.flatMap((tag) => events.filter((event) => event.tag === tag));
+  return candidates.find(({ date }) => date?.year !== undefined) ?? candidates[0];
+};
+
+const describeBirth = (birth: LifeEvent | undefined): string => {
+  if (!birth?.date) return '';
+  return birth.tag === 'BIRT' ? birth.date.shortText : `bap. ${birth.date.shortText}`;
+};
+
+const describeDeath = (death: LifeEvent | undefined): string => {
+  if (!death?.date) return '';
+  return death.tag === 'DEAT' ? death.date.shortText : `bur. ${death.date.shortText}`;
+};
+
+const describeLifespan = (
+  birth: LifeEvent | undefined,
+  death: LifeEvent | undefined,
+  isDeceased: boolean,
+): string => {
+  const [born, died] = [describeBirth(birth), describeDeath(death)];
+  if (!born && !died) return isDeceased ? 'Dates unknown' : '';
+  if (!isDeceased) return birth?.tag === 'BIRT' ? `b. ${born}` : born;
+  return `${born || '?'} – ${died || '?'}`;
+};
+
+const assessEvidence = (citations: readonly Citation[], notes: readonly Note[]): Evidence => {
+  if (citations.some(({ isCopiedFromTree }) => !isCopiedFromTree)) return 'cited';
+  if (notes.some(({ text }) => sourceNotePattern.test(text))) return 'noted';
+  return citations.length > 0 ? 'copied' : 'none';
+};
+
+const readSex = (record: GedcomRecord): Sex => {
+  const sexes: Readonly<Record<string, Sex>> = { M: 'male', F: 'female' };
+  return sexes[valueOf(record, 'SEX')] ?? 'unknown';
+};
+
+const readMedia = (record: GedcomRecord, index: RecordIndex): readonly MediaLink[] =>
+  childrenWithTag(record, 'OBJE')
+    .map((link) => index.get(referencedId(link.value)) ?? link)
+    .map((media, position) => ({
+      title:
+        valueOf(media, 'TITL') ||
+        valueOf(childWithTag(media, 'FILE'), 'TITL') ||
+        `Media ${position + 1}`,
+      url: valueOf(media, 'FILE'),
+    }))
+    .filter(({ url }) => /^https?:\/\//.test(url));
+
+export const partnerIdIn = (family: Family, personId: string): string | undefined =>
+  family.fatherId === personId ? family.motherId : family.fatherId;
+
+interface FamilyLinks {
+  readonly families: ReadonlyMap<string, Family>;
+  readonly parentFamilyIds: ReadonlyMap<string, readonly string[]>;
+  readonly partnerFamilyIds: ReadonlyMap<string, readonly string[]>;
+}
+
+const groupFamilies = (
+  families: Iterable<Family>,
+  membersOf: (family: Family) => readonly (string | undefined)[],
+): ReadonlyMap<string, readonly string[]> => {
+  const groups = new Map<string, string[]>();
+  for (const family of families) {
+    for (const member of membersOf(family)) {
+      if (member) groups.set(member, [...(groups.get(member) ?? []), family.id]);
+    }
+  }
+  return groups;
+};
+
+const orderFamilies = (
+  linked: readonly string[] = [],
+  preferredOrder: readonly string[],
+): readonly string[] => [
+  ...new Set([...preferredOrder.filter((id) => linked.includes(id)), ...linked]),
+];
+
+const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks): Person => {
+  const id = record.id ?? '';
+  const [nameRecord, ...otherNameRecords] = childrenWithTag(record, 'NAME');
+  const formatName = (value: string) => value.replaceAll('/', '').replace(/\s+/g, ' ').trim();
+  const surname =
+    /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
+  const name = formatName(nameRecord?.value ?? '') || 'Name unknown';
+  const partnerFamilyIds = orderFamilies(
+    links.partnerFamilyIds.get(id),
+    referencedIds(record, 'FAMS'),
+  );
+
+  const ownEvents = readEvents(record, index);
+  const partnerFamilies = partnerFamilyIds
+    .map((family) => links.families.get(family))
+    .filter(isDefined);
+  const sharedEvents = partnerFamilies.flatMap((family) =>
+    family.events.map((event) => ({ ...event, partnerId: partnerIdIn(family, id) })),
+  );
+  const events = sortEvents([...ownEvents, ...sharedEvents]);
+
+  const birth = findVitalEvent(ownEvents, birthTags);
+  const death = findVitalEvent(ownEvents, deathTags);
+  const bornTooLongAgo =
+    birth?.date?.year !== undefined &&
+    birth.date.year + longestLikelyLifeYears < new Date().getFullYear();
+  const isDeceased = death !== undefined || bornTooLongAgo;
+  const lifespan = describeLifespan(birth, death, isDeceased);
+
+  const notes = readNotes(record, index);
+  const citations = readCitations(record, index);
+  const marriedName = valueOf(nameRecord, '_MARNM');
+  const otherNames = [
+    ...otherNameRecords.map(({ value }) => formatName(value)),
+    ...(marriedName ? [`${marriedName} (married name)`] : []),
+    ...['NICK', '_AKA'].map((tag) => valueOf(nameRecord, tag)).filter(Boolean),
+  ];
+
+  return {
+    id,
+    externalId: valueOf(record, 'RIN'),
+    name,
+    givenName: surname ? formatName((nameRecord?.value ?? '').replace(/\/[^/]*\//, '')) : name,
+    surname,
+    otherNames,
+    sex: readSex(record),
+    events,
+    birth,
+    death,
+    isDeceased,
+    lifespan,
+    occupation: ownEvents.find(({ tag, detail }) => tag === 'OCCU' && detail)?.detail ?? '',
+    notes,
+    citations,
+    media: readMedia(record, index),
+    parentFamilyIds: orderFamilies(links.parentFamilyIds.get(id), referencedIds(record, 'FAMC')),
+    partnerFamilyIds,
+    evidence: assessEvidence(
+      [...citations, ...events.flatMap((event) => event.citations)],
+      [...notes, ...events.flatMap((event) => event.notes)],
+    ),
+    searchText: normaliseForSearch([name, ...otherNames, lifespan].join(' ')),
+  };
+};
+
+const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
+  id: record.id ?? '',
+  fatherId: referencedIds(record, 'HUSB').find((id) => index.has(id)),
+  motherId: referencedIds(record, 'WIFE').find((id) => index.has(id)),
+  childIds: referencedIds(record, 'CHIL').filter((id) => index.has(id)),
+  events: readEvents(record, index),
+  notes: readNotes(record, index),
+  citations: readCitations(record, index),
+});
+
+export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
+  const index = new Map(records.flatMap((record) => (record.id ? [[record.id, record]] : [])));
+  const families = new Map(
+    records
+      .filter(({ tag }) => tag === 'FAM')
+      .map((record) => readFamily(record, index))
+      .map((family) => [family.id, family]),
+  );
+  const links: FamilyLinks = {
+    families,
+    parentFamilyIds: groupFamilies(families.values(), ({ childIds }) => childIds),
+    partnerFamilyIds: groupFamilies(families.values(), ({ fatherId, motherId }) => [
+      fatherId,
+      motherId,
+    ]),
+  };
+  const people = new Map(
+    records
+      .filter(({ tag }) => tag === 'INDI')
+      .map((record) => readPerson(record, index, links))
+      .map((person) => [person.id, person]),
+  );
+  return { people, families };
+};
+
+export const readFamilyTree = (data: ArrayBuffer): FamilyTree => buildFamilyTree(readGedcom(data));
+
+export const peopleWithIds = (
+  tree: FamilyTree,
+  ids: readonly (string | undefined)[],
+): readonly Person[] => ids.map((id) => tree.people.get(id ?? '')).filter(isDefined);
+
+export const parentsOf = (
+  tree: FamilyTree,
+  person: Person,
+): { readonly father: Person | undefined; readonly mother: Person | undefined } => {
+  const family = tree.families.get(person.parentFamilyIds[0]);
+  return {
+    father: tree.people.get(family?.fatherId ?? ''),
+    mother: tree.people.get(family?.motherId ?? ''),
+  };
+};
+
+export const partnersOf = (tree: FamilyTree, person: Person): readonly Person[] =>
+  peopleWithIds(
+    tree,
+    person.partnerFamilyIds.map((id) => {
+      const family = tree.families.get(id);
+      return family && partnerIdIn(family, person.id);
+    }),
+  );
+
+const birthOrder = (person: Person): number =>
+  person.birth?.date?.sortValue ?? Number.POSITIVE_INFINITY;
+
+export const sortByBirth = (people: readonly Person[]): readonly Person[] =>
+  [...people].sort((a, b) => (birthOrder(a) === birthOrder(b) ? 0 : birthOrder(a) - birthOrder(b)));
+
+export const partnershipsOf = (tree: FamilyTree, person: Person): readonly Partnership[] =>
+  person.partnerFamilyIds
+    .map((id) => tree.families.get(id))
+    .filter(isDefined)
+    .map((family) => ({
+      family,
+      partner: tree.people.get(partnerIdIn(family, person.id) ?? ''),
+      children: sortByBirth(peopleWithIds(tree, family.childIds)),
+    }));
+
+export const siblingsOf = (tree: FamilyTree, person: Person): readonly Person[] =>
+  sortByBirth(
+    peopleWithIds(
+      tree,
+      (tree.families.get(person.parentFamilyIds[0])?.childIds ?? []).filter(
+        (id) => id !== person.id,
+      ),
+    ),
+  );

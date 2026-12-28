@@ -1,0 +1,7 @@
+@use '../visually-hidden' as *;
+
+@media (max-width: 760px) {
+  a:not(.is-active) span {
+    @include visually-hidden;
+  }
+}

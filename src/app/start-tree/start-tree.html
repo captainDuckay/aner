@@ -1,0 +1,39 @@
+<main>
+  <a class="back" routerLink="/"><msr-arrow-back-icon aria-hidden="true" /> Back</a>
+  <h1>Start with yourself</h1>
+  <p>
+    Write what you know. You can fill in the rest as you go, and there is always an empty place in
+    the tree waiting for the next person.
+  </p>
+  <form novalidate (submit)="start($event)">
+    <div class="pair">
+      <label class="field">
+        Your first names
+        <input type="text" autocomplete="off" autofocus [formField]="fields.givenName" />
+      </label>
+      <label class="field">
+        Your surname at birth
+        <input type="text" autocomplete="off" [formField]="fields.surname" />
+      </label>
+      <app-date-field label="When were you born?" [formField]="fields.birthDate" />
+      <label class="field">
+        Where?
+        <input
+          type="text"
+          autocomplete="off"
+          placeholder="Town, county, country"
+          [formField]="fields.birthPlace"
+        />
+      </label>
+      <label class="field">
+        Your mother’s full name
+        <input type="text" autocomplete="off" [formField]="fields.mother" />
+      </label>
+      <label class="field">
+        Your father’s full name
+        <input type="text" autocomplete="off" [formField]="fields.father" />
+      </label>
+    </div>
+    <button type="submit" class="button is-primary" [disabled]="isBlank()">Show my tree</button>
+  </form>
+</main>

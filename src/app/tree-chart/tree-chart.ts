@@ -1,0 +1,125 @@
+import { Component, computed, inject, input, linkedSignal, viewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { MsrSwapHorizIconComponent } from '@captains-chest/material-symbols-rounded-icons/swap-horiz';
+import { MsrSwapVertIconComponent } from '@captains-chest/material-symbols-rounded-icons/swap-vert';
+import { ChartCard } from '../chart-card/chart-card';
+import { ChartSettings } from '../chart-settings/chart-settings';
+import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
+import { Editor } from '../editor/editor';
+import { Person } from '../family-tree/models';
+import { LineLegend } from '../line-legend/line-legend';
+import { NumberStepper } from '../number-stepper/number-stepper';
+import { Point } from '../pan-zoom/models';
+import { PanZoom } from '../pan-zoom/pan-zoom';
+import { cardSizes } from '../tree-layout/constants';
+import { drawChart, revealAncestor } from '../tree-layout/functions';
+import { MissingParent } from '../tree-layout/models';
+import { ChartKind } from '../tree-layout/types';
+import { TreeStore } from '../tree-store/tree-store';
+import { chartAnchors, maxGenerations } from './constants';
+
+const noKeys: ReadonlySet<string> = new Set();
+
+@Component({
+  selector: 'app-tree-chart',
+  imports: [
+    ChartCard,
+    ChartToolbar,
+    LineLegend,
+    MsrSwapHorizIconComponent,
+    MsrSwapVertIconComponent,
+    NumberStepper,
+    PanZoom,
+  ],
+  templateUrl: './tree-chart.html',
+  styleUrl: './tree-chart.scss',
+})
+export class TreeChart {
+  readonly kind = input.required<ChartKind>();
+
+  protected readonly store = inject(TreeStore);
+  protected readonly settings = inject(ChartSettings);
+  protected readonly editor = inject(Editor);
+  protected readonly maxGenerations = maxGenerations;
+
+  protected readonly generations = computed(() => this.settings.generations()[this.kind()]);
+  protected readonly orientation = computed(() => this.settings.orientations()[this.kind()]);
+  protected readonly cardSize = computed(() => cardSizes[this.orientation()]);
+  protected readonly anchor = computed(() => chartAnchors[this.kind()][this.orientation()]);
+  protected readonly viewKey = computed(() =>
+    [this.kind(), this.store.focus()?.id, this.generations(), this.orientation()].join('|'),
+  );
+
+  readonly #toggledKeys = linkedSignal<
+    { viewKey: string; selectedId: string | undefined },
+    ReadonlySet<string>
+  >({
+    source: () => ({ viewKey: this.viewKey(), selectedId: this.store.selected()?.id }),
+    computation: ({ viewKey, selectedId }, previous) => {
+      const [tree, focus] = [this.store.tree(), this.store.focus()];
+      const toggledKeys = previous?.source.viewKey === viewKey ? previous.value : noKeys;
+      if (!tree || !focus || this.kind() === 'descendants') return toggledKeys;
+      return revealAncestor(tree, focus, selectedId, {
+        generations: this.generations(),
+        toggledKeys,
+      });
+    },
+  });
+
+  protected readonly chart = computed(() => {
+    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    return tree && focus
+      ? drawChart(this.kind(), tree, focus, {
+          orientation: this.orientation(),
+          generations: this.generations(),
+          toggledKeys: this.#toggledKeys(),
+        })
+      : undefined;
+  });
+  protected readonly personOutsideChart = computed(() => {
+    const selected = this.store.selected();
+    const isShown = this.chart()?.cards.some(({ person }) => person?.id === selected?.id);
+    return isShown ? undefined : selected;
+  });
+
+  protected readonly selectedPoint = computed(() => {
+    const selectedId = this.store.selected()?.id;
+    const card = this.chart()?.cards.find(({ person }) => person && person.id === selectedId);
+    return card && this.#centreOf(card);
+  });
+
+  readonly #router = inject(Router);
+  protected readonly panZoom = viewChild(PanZoom);
+
+  protected centreOn(person: Person): void {
+    void this.#router.navigate([...this.store.linkTo(this.kind(), person)], {
+      queryParamsHandling: 'preserve',
+    });
+  }
+
+  protected fill({ childId, relation }: MissingParent): void {
+    this.editor.open({ kind: 'relative', personId: childId, relation });
+  }
+
+  protected toggle(key: string): void {
+    const before = this.#positionOf(key);
+    this.#toggledKeys.update((keys) => {
+      const next = new Set(keys);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+    this.panZoom()?.holdStill(before, this.#positionOf(key));
+  }
+
+  #positionOf(toggleKey: string): Point {
+    const card = this.chart()?.cards.find(({ toggles }) =>
+      toggles.some(({ key }) => key === toggleKey),
+    );
+    return card ? this.#centreOf(card) : { x: 0, y: 0 };
+  }
+
+  #centreOf({ x, y }: Point): Point {
+    const { width, height } = this.cardSize();
+    return { x: x + width / 2, y: y + height / 2 };
+  }
+}

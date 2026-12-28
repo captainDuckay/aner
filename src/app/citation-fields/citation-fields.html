@@ -1,0 +1,22 @@
+<label class="field">
+  Source
+  <input
+    type="text"
+    autocomplete="off"
+    placeholder="Church book, census, a letter, a person"
+    [attr.list]="'sources-' + position()"
+    [formField]="fields().title"
+  />
+</label>
+<datalist [id]="'sources-' + position()">
+  @for (source of sources(); track source) {
+    <option [value]="source"></option>
+  }
+</datalist>
+<label class="field">
+  Page, entry or link
+  <input type="text" autocomplete="off" [formField]="fields().page" />
+</label>
+<button type="button" aria-label="Remove this source" title="Remove" (click)="remove.emit()">
+  <msr-close-icon />
+</button>

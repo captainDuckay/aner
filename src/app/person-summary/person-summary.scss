@@ -1,0 +1,93 @@
+:host {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 20px;
+  width: 340px;
+  padding: 20px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+
+header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -4px -6px 0 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-size: 20px;
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+}
+
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+app-evidence-mark {
+  justify-self: start;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+dd {
+  margin: 0;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  :host {
+    position: absolute;
+    z-index: 10;
+    inset: 0 0 0 auto;
+    box-shadow: var(--shadow);
+  }
+}
+
+@media (max-width: 760px) {
+  :host {
+    width: auto;
+    max-height: 58%;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--shadow);
+  }
+}

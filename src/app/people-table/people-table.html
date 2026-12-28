@@ -1,0 +1,58 @@
+<h1>People</h1>
+<form (submit)="$event.preventDefault()">
+  <input
+    type="text"
+    aria-label="Filter by name, year or birthplace"
+    placeholder="Filter by name, year or birthplace"
+    [formField]="filter.text"
+  />
+  <select aria-label="Evidence" [formField]="filter.evidence">
+    <option value="">Any evidence</option>
+    @for (option of evidenceOptions; track option.level) {
+      <option [value]="option.level">{{ option.label }}</option>
+    }
+  </select>
+  <label><input type="checkbox" [formField]="filter.onlyAncestors" /> Direct ancestors only</label>
+  <output>{{ count() }}</output>
+</form>
+
+<div class="scroller" #scroller (scroll)="onScroll(scroller)">
+  <table>
+    <thead>
+      <tr>
+        @for (column of columns; track column.column) {
+          <th
+            scope="col"
+            [attr.data-column]="column.column"
+            [attr.aria-sort]="sortState(column.column)"
+          >
+            <button type="button" (click)="sortBy(column.column)">
+              {{ column.label }}
+              @switch (sortState(column.column)) {
+                @case ('ascending') {
+                  <msr-arrow-upward-icon />
+                }
+                @case ('descending') {
+                  <msr-arrow-downward-icon />
+                }
+              }
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of shownRows(); track row.person.id) {
+        <tr
+          app-people-row
+          [row]="row"
+          [isSelected]="row.person.id === store.selected()?.id"
+          (click)="store.select(row.person)"
+        ></tr>
+      }
+    </tbody>
+  </table>
+  @if (rows().length === 0) {
+    <p>No one matches. Try fewer words, or change the evidence filter.</p>
+  }
+</div>

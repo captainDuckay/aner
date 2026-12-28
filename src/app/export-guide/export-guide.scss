@@ -1,0 +1,50 @@
+:host {
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  &[open] .msr-icon {
+    rotate: 180deg;
+  }
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  font-size: 17px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  .msr-icon {
+    color: var(--muted);
+    transition: rotate 160ms ease-out;
+  }
+}
+
+ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 4px 16px 24px;
+}
+
+p {
+  margin: 0;
+  padding: 0 4px 18px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msr-icon {
+    transition: none;
+  }
+}

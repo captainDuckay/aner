@@ -1,0 +1,6 @@
+<p>
+  Another program changed {{ export.linkedFileName() }}, and you have changes here too. Which
+  version do you want to keep?
+</p>
+<button type="button" class="button" (click)="export.useNewerFile()">The one in the file</button>
+<button type="button" class="button is-primary" (click)="export.keepMine()">The one here</button>

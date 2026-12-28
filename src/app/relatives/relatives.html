@@ -1,0 +1,26 @@
+@for (group of groups(); track group.key) {
+  <section>
+    <h3>{{ group.title }}</h3>
+    @for (relative of group.people; track relative.person.id) {
+      <div class="relative">
+        <app-person-link
+          [person]="relative.person"
+          [role]="relative.role"
+          [opensProfile]="opensProfile()"
+        />
+        @if (canDisconnect()) {
+          <button
+            type="button"
+            [attr.aria-label]="'Disconnect ' + relative.person.name"
+            title="Not family? Disconnect, without removing them from the tree"
+            (click)="disconnect(relative)"
+          >
+            <msr-link-off-icon />
+          </button>
+        }
+      </div>
+    }
+  </section>
+} @empty {
+  <p>No relatives are recorded yet.</p>
+}

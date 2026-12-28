@@ -1,0 +1,52 @@
+import { EventDraft, PersonDraft } from './models';
+
+export const emptyPerson: PersonDraft = {
+  givenName: '',
+  surname: '',
+  sex: 'unknown',
+  birthDate: '',
+  birthPlace: '',
+  isDeceased: false,
+  deathDate: '',
+  deathPlace: '',
+};
+
+export const emptyEvent: EventDraft = {
+  tag: 'RESI',
+  customLabel: '',
+  detail: '',
+  date: '',
+  place: '',
+  note: '',
+  citations: [],
+};
+
+export const customEventTag = 'EVEN';
+
+export const personEventTags: readonly string[] = [
+  'BIRT',
+  'CHR',
+  'CONF',
+  'RESI',
+  'CENS',
+  'OCCU',
+  'EDUC',
+  'GRAD',
+  'EMIG',
+  'IMMI',
+  'NATU',
+  'RELI',
+  'RETI',
+  'WILL',
+  'DEAT',
+  'BURI',
+  'CREM',
+  'PROB',
+  customEventTag,
+];
+
+export const coupleEventTags: readonly string[] = ['ENGA', 'MARB', 'MARR', 'DIV', customEventTag];
+
+export const newNoteIndex = -1;
+export const newCitationIndex = -1;
+export const dismissedTag = '_ANERSKIP';

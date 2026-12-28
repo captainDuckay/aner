@@ -1,0 +1,11 @@
+@for (item of items(); track item.label) {
+  <a
+    [routerLink]="item.link"
+    queryParamsHandling="preserve"
+    [class.is-active]="item.isActive"
+    [attr.aria-current]="item.isActive ? 'page' : null"
+  >
+    <ng-container [ngComponentOutlet]="item.icon" />
+    {{ item.label }}
+  </a>
+}

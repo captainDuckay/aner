@@ -1,0 +1,82 @@
+import { GedcomDate } from '../dates/models';
+import { Evidence, Sex } from './types';
+
+export interface Note {
+  readonly index: number;
+  readonly text: string;
+}
+
+export interface Citation {
+  readonly index: number;
+  readonly title: string;
+  readonly publisher: string;
+  readonly page: string;
+  readonly text: string;
+  readonly isCopiedFromTree: boolean;
+}
+
+export interface LifeEvent {
+  readonly key: string;
+  readonly ownerId: string;
+  readonly index: number;
+  readonly tag: string;
+  readonly label: string;
+  readonly detail: string;
+  readonly date: GedcomDate | undefined;
+  readonly place: string;
+  readonly address: string;
+  readonly age: string;
+  readonly cause: string;
+  readonly notes: readonly Note[];
+  readonly citations: readonly Citation[];
+  readonly partnerId: string | undefined;
+}
+
+export interface MediaLink {
+  readonly title: string;
+  readonly url: string;
+}
+
+export interface Family {
+  readonly id: string;
+  readonly fatherId: string | undefined;
+  readonly motherId: string | undefined;
+  readonly childIds: readonly string[];
+  readonly events: readonly LifeEvent[];
+  readonly notes: readonly Note[];
+  readonly citations: readonly Citation[];
+}
+
+export interface Person {
+  readonly id: string;
+  readonly externalId: string;
+  readonly name: string;
+  readonly givenName: string;
+  readonly surname: string;
+  readonly otherNames: readonly string[];
+  readonly sex: Sex;
+  readonly events: readonly LifeEvent[];
+  readonly birth: LifeEvent | undefined;
+  readonly death: LifeEvent | undefined;
+  readonly isDeceased: boolean;
+  readonly lifespan: string;
+  readonly occupation: string;
+  readonly notes: readonly Note[];
+  readonly citations: readonly Citation[];
+  readonly media: readonly MediaLink[];
+  readonly parentFamilyIds: readonly string[];
+  readonly partnerFamilyIds: readonly string[];
+  readonly evidence: Evidence;
+  readonly searchText: string;
+}
+
+export interface FamilyTree {
+  readonly people: ReadonlyMap<string, Person>;
+  readonly families: ReadonlyMap<string, Family>;
+}
+
+export interface Partnership {
+  readonly family: Family;
+  readonly partner: Person | undefined;
+  readonly children: readonly Person[];
+}

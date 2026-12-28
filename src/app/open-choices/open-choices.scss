@@ -1,0 +1,12 @@
+:host {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

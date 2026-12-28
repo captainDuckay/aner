@@ -1,0 +1,11 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.button {
+  padding: 0 11px 0 7px;
+  border-style: dashed;
+  border-color: var(--connector);
+}

@@ -1,0 +1,17 @@
+<label class="field">
+  {{ label() }}
+  <input
+    #input
+    type="text"
+    autocomplete="off"
+    placeholder="Parish, county, country"
+    [value]="value()"
+    [attr.list]="listId"
+    (input)="value.set(input.value)"
+  />
+</label>
+<datalist [id]="listId">
+  @for (place of places(); track place) {
+    <option [value]="place"></option>
+  }
+</datalist>

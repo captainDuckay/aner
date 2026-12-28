@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  text-align: left;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--hover);
+  }
+
+  .msr-icon {
+    flex: none;
+    color: var(--muted);
+    font-size: 18px;
+  }
+}
+
+.names {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+
+  strong {
+    max-width: 26ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+}
+
+.menu {
+  display: grid;
+  min-width: 270px;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink);
+    font-size: 15px;
+    text-align: left;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      background: var(--hover);
+    }
+  }
+
+  .msr-icon {
+    color: var(--muted);
+    font-size: 20px;
+  }
+
+  hr {
+    width: calc(100% - 24px);
+    margin: 6px 12px;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}

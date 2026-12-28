@@ -1,0 +1,103 @@
+:host {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--connector);
+  border-radius: 10px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 550;
+
+  &:hover {
+    border-style: solid;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .msr-icon {
+    font-size: 19px;
+  }
+}
+
+.toggle {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px 0 4px;
+  border: 1px solid var(--connector);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  .msr-icon {
+    font-size: 15px;
+  }
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  &.is-quiet {
+    padding: 0;
+    opacity: 0;
+  }
+
+  &.is-quiet:focus-visible,
+  :host(:hover) &.is-quiet {
+    opacity: 1;
+  }
+
+  &[data-edge='right'] {
+    top: 50%;
+    left: 100%;
+    translate: -4px -50%;
+  }
+
+  &[data-edge='left'] {
+    top: 50%;
+    right: 100%;
+    translate: 4px -50%;
+  }
+
+  &[data-edge='top'] {
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 4px;
+  }
+
+  &[data-edge='bottom'] {
+    top: 100%;
+    left: 50%;
+    translate: -50% -4px;
+  }
+}
+
+@media (hover: none) {
+  .toggle.is-quiet {
+    opacity: 0.75;
+  }
+}
+
+@media print {
+  .missing {
+    background: none;
+    color: transparent;
+  }
+}

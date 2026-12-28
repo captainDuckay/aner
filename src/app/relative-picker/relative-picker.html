@@ -1,0 +1,11 @@
+<label class="field">
+  Find the person
+  <input type="search" autocomplete="off" placeholder="Name or year" [formField]="search.query" />
+</label>
+<ul>
+  @for (person of results(); track person.id) {
+    <li><button app-start-choice [person]="person" (click)="pick.emit(person)"></button></li>
+  } @empty {
+    <li class="none">No one by that name can be connected here.</li>
+  }
+</ul>

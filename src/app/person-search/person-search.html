@@ -1,0 +1,48 @@
+<msr-search-icon />
+<input
+  #input
+  ngCombobox
+  #combobox="ngCombobox"
+  type="text"
+  autocomplete="off"
+  aria-label="Find a person"
+  placeholder="Find a person"
+  [formField]="search.query"
+  [(expanded)]="isOpen"
+/>
+<kbd aria-hidden="true">/</kbd>
+
+<ng-template ngComboboxPopup [combobox]="combobox">
+  <div class="popup">
+    <ul
+      ngComboboxWidget
+      ngListbox
+      #listbox="ngListbox"
+      aria-label="People"
+      focusMode="activedescendant"
+      selectionMode="explicit"
+      [value]="chosenIds()"
+      (valueChange)="choose($event)"
+      [activeDescendant]="listbox.activeDescendant()"
+    >
+      @for (result of results(); track result.person.id) {
+        <li ngOption [value]="result.person.id" [label]="result.person.name">
+          <span class="name">{{ result.person.name }}</span>
+          <span class="facts">
+            {{ result.person.lifespan }}
+            @if (result.relation) {
+              <span>{{ result.relation }}</span>
+            }
+          </span>
+        </li>
+      }
+    </ul>
+    @if (results().length === 0) {
+      <p>
+        {{
+          search.query().value() ? 'No one by that name in this tree.' : 'Type a name or a year.'
+        }}
+      </p>
+    }
+  </div>
+</ng-template>

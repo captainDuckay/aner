@@ -1,0 +1,44 @@
+import { Component, computed, input, output } from '@angular/core';
+import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
+import { MsrPersonAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/person-add';
+import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
+import { Person } from '../family-tree/models';
+import { PersonCard } from '../person-card/person-card';
+import {
+  CardSize,
+  CardToggle,
+  ChartCard as ChartCardModel,
+  MissingParent,
+} from '../tree-layout/models';
+
+const describeToggle = ({ isOpen, addsParents, hiddenCount }: CardToggle): string => {
+  if (addsParents) return isOpen ? 'Hide the empty places' : 'Add parents';
+  return isOpen ? 'Hide this branch' : `Show ${hiddenCount} more`;
+};
+
+@Component({
+  selector: 'app-chart-card',
+  imports: [MsrAddIconComponent, MsrPersonAddIconComponent, MsrRemoveIconComponent, PersonCard],
+  templateUrl: './chart-card.html',
+  styleUrl: './chart-card.scss',
+  host: {
+    '[style.translate]': 'position()',
+    '[style.width.px]': 'size().width',
+    '[style.height.px]': 'size().height',
+    '[attr.data-line]': 'card().line',
+  },
+})
+export class ChartCard {
+  readonly card = input.required<ChartCardModel>();
+  readonly size = input.required<CardSize>();
+  readonly isSelected = input(false);
+  readonly choose = output<Person>();
+  readonly centre = output<Person>();
+  readonly toggle = output<string>();
+  readonly fill = output<MissingParent>();
+
+  protected readonly position = computed(() => `${this.card().x}px ${this.card().y}px`);
+  protected readonly toggles = computed(() =>
+    this.card().toggles.map((toggle) => ({ ...toggle, label: describeToggle(toggle) })),
+  );
+}

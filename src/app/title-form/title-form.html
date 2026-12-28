@@ -1,0 +1,6 @@
+<h2>Rename the tree</h2>
+<label class="field">
+  Name
+  <input type="text" autocomplete="off" autofocus [formField]="fields.title" />
+</label>
+<footer app-editor-actions [isBlank]="!fields.title().value().trim()"></footer>

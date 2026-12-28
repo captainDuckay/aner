@@ -1,0 +1,155 @@
+import {
+  Injectable,
+  computed,
+  effect,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
+  untracked,
+} from '@angular/core';
+import { buildFamilyTree } from '../family-tree/functions';
+import { areSameRecords, parseRecords, writeGedcom } from '../gedcom/functions';
+import { GedcomRecords } from '../gedcom/types';
+import { Notices } from '../notices/notices';
+import { hasUnkeptChanges } from '../tree-archive/functions';
+import { LinkedFile, OpenedTree, SavedTree } from '../tree-archive/models';
+import { TreeArchive } from '../tree-archive/tree-archive';
+import { RecordChange } from '../tree-editing/types';
+import { TreeRoute } from '../tree-route/tree-route';
+import { advance, startHistory, stepBack, stepForward } from './functions';
+import { History } from './models';
+
+@Injectable({ providedIn: 'root' })
+export class TreeDocument {
+  readonly #archive = inject(TreeArchive);
+  readonly #notices = inject(Notices);
+  readonly #route = inject(TreeRoute);
+
+  readonly #opened = resource({
+    params: () => this.#route.treeId(),
+    loader: ({ params }) => this.#archive.read(params),
+  });
+  readonly #loaded = computed<OpenedTree | undefined>(() =>
+    this.#opened.hasValue() ? this.#opened.value() : undefined,
+  );
+  readonly #history = linkedSignal<History | undefined>(() => {
+    const opened = this.#loaded();
+    return opened && startHistory(parseRecords(opened.gedcom));
+  });
+  readonly #entry = linkedSignal<SavedTree | undefined>(() => this.#loaded()?.entry);
+  readonly #hasSaveFailed = signal(false);
+  #keptVersions = new WeakSet<GedcomRecords>();
+  #saving: Promise<void> = Promise.resolve();
+  #isSaveQueued = false;
+
+  readonly entry = this.#entry.asReadonly();
+  readonly records = computed(() => this.#history()?.present ?? []);
+  readonly tree = computed(() => {
+    const history = this.#history();
+    return history && buildFamilyTree(history.present);
+  });
+  readonly isMissing = computed(() => {
+    const status = this.#opened.status();
+    return status === 'error' || (status === 'resolved' && !this.#loaded());
+  });
+  readonly hasSaveFailed = this.#hasSaveFailed.asReadonly();
+  readonly hasUnkeptChanges = computed(() => {
+    const entry = this.#entry();
+    return entry !== undefined && hasUnkeptChanges(entry);
+  });
+  readonly canUndo = computed(() => (this.#history()?.past.length ?? 0) > 0);
+  readonly canRedo = computed(() => (this.#history()?.future.length ?? 0) > 0);
+
+  constructor() {
+    effect(() => {
+      const opened = this.#loaded();
+      this.#keptVersions = new WeakSet(
+        opened && !hasUnkeptChanges(opened.entry) ? [untracked(this.records)] : [],
+      );
+    });
+    effect(() => {
+      const change = this.#archive.lastChange();
+      if (change && change.treeId === untracked(this.#route.treeId)) this.#opened.reload();
+    });
+  }
+
+  edit(description: string, change: RecordChange): void {
+    const history = this.#history();
+    if (!history) return;
+    const next = change(history.present);
+    if (areSameRecords(next, history.present)) return;
+    this.#move(advance(history, next));
+    this.#notices.show(description, 'Undo', () => this.undo());
+  }
+
+  prefer(description: string, change: RecordChange): void {
+    const present = this.records();
+    this.edit(description, (records) => {
+      const next = change(records);
+      if (this.#keptVersions.has(present)) this.#keptVersions.add(next);
+      return next;
+    });
+  }
+
+  undo(): void {
+    const history = this.#history();
+    if (!history || !this.canUndo()) return;
+    this.#move(stepBack(history));
+    this.#notices.show('Undone', 'Redo', () => this.redo());
+  }
+
+  redo(): void {
+    const history = this.#history();
+    if (!history || !this.canRedo()) return;
+    this.#move(stepForward(history));
+    this.#notices.close();
+  }
+
+  rename(title: string): void {
+    this.#updateEntry({ title });
+  }
+
+  markKept(file?: LinkedFile): void {
+    this.#keptVersions = new WeakSet([this.records()]);
+    this.#updateEntry({ keptAt: Date.now(), ...(file && { file, fileName: file.handle.name }) });
+  }
+
+  replaceWith(records: GedcomRecords, file: LinkedFile): void {
+    const history = this.#history();
+    if (!history) return;
+    this.#keptVersions = new WeakSet([records]);
+    this.#history.set(advance(history, records));
+    this.#updateEntry({ file, changedAt: Date.now(), keptAt: Date.now() });
+  }
+
+  #move(history: History): void {
+    this.#history.set(history);
+    const keptAt = this.#entry()?.keptAt ?? 0;
+    const isKept = this.#keptVersions.has(history.present);
+    this.#updateEntry({ changedAt: isKept ? keptAt : Date.now() });
+  }
+
+  #updateEntry(change: Partial<SavedTree>): void {
+    const entry = this.#entry();
+    if (!entry) return;
+    this.#entry.set({ ...entry, ...change, peopleCount: this.tree()?.people.size ?? 0 });
+    this.#queueSave();
+  }
+
+  #queueSave(): void {
+    if (this.#isSaveQueued) return;
+    this.#isSaveQueued = true;
+    this.#saving = this.#saving.then(async () => {
+      this.#isSaveQueued = false;
+      const entry = this.#entry();
+      if (!entry) return;
+      try {
+        await this.#archive.save(entry, writeGedcom(this.records()));
+        this.#hasSaveFailed.set(false);
+      } catch {
+        this.#hasSaveFailed.set(true);
+      }
+    });
+  }
+}

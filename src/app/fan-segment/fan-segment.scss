@@ -1,0 +1,69 @@
+:host {
+  --tint: var(--family, var(--connector));
+
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+
+    .shape {
+      stroke: var(--link);
+      stroke-width: 3;
+    }
+  }
+
+  &[data-evidence='cited'] {
+    --tint: var(--evidence-cited);
+  }
+
+  &[data-evidence='noted'] {
+    --tint: var(--evidence-noted);
+  }
+
+  &[data-evidence='copied'] {
+    --tint: var(--evidence-copied);
+  }
+
+  &[data-evidence='none'] {
+    --tint: var(--evidence-none);
+  }
+
+  &[data-evidence] {
+    --strength: 38% !important;
+  }
+
+  &.is-missing {
+    cursor: grab;
+
+    .shape {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+  }
+
+  &:hover:not(.is-missing) .shape {
+    fill: color-mix(in oklab, var(--tint) 60%, var(--surface));
+  }
+}
+
+.shape {
+  fill: color-mix(in oklab, var(--tint) var(--strength), var(--surface));
+  stroke: var(--canvas);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.arc {
+  fill: none;
+}
+
+text {
+  fill: var(--ink);
+  text-anchor: middle;
+  pointer-events: none;
+
+  &.is-strong {
+    font-weight: 620;
+  }
+}

@@ -1,0 +1,15 @@
+<summary>
+  <msr-chevron-right-icon />
+  <span class="title">{{ citation().title }}</span>
+  @if (origin()) {
+    <span class="origin">{{ origin() }}</span>
+  }
+</summary>
+<div class="body">
+  @if (citation().page) {
+    <p><app-rich-text [text]="citation().page" /></p>
+  }
+  @if (citation().text) {
+    <p><app-rich-text [text]="citation().text" /></p>
+  }
+</div>

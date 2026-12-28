@@ -1,0 +1,105 @@
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
+import { CitationFields } from '../citation-fields/citation-fields';
+import { DateField } from '../date-field/date-field';
+import { EditorActions } from '../editor-actions/editor-actions';
+import { Editor } from '../editor/editor';
+import { eventLabels } from '../family-tree/constants';
+import { PlaceField } from '../place-field/place-field';
+import { TreeDocument } from '../tree-document/tree-document';
+import { customEventTag, emptyEvent, newCitationIndex } from '../tree-editing/constants';
+import { readEventDraft, removeChildAt, saveEvent } from '../tree-editing/functions';
+import { CitationDraft, EventDraft } from '../tree-editing/models';
+import { detailLabelOf, joinChoice, listEventChoices, splitChoice } from './functions';
+
+const blankCitation: CitationDraft = { index: newCitationIndex, title: '', page: '' };
+const untitledSource = 'Untitled source';
+
+const nameSource = (citation: CitationDraft): CitationDraft =>
+  !citation.title.trim() && citation.page.trim()
+    ? { ...citation, title: untitledSource }
+    : citation;
+
+@Component({
+  selector: 'form[app-event-form]',
+  imports: [CitationFields, DateField, EditorActions, FormField, MsrAddIconComponent, PlaceField],
+  templateUrl: './event-form.html',
+  styleUrl: './event-form.scss',
+  host: { class: 'editor-form', novalidate: '', '(submit)': 'save($event)' },
+})
+export class EventForm {
+  readonly personId = input.required<string>();
+  readonly ownerId = input.required<string>();
+  readonly index = input.required<number | undefined>();
+  readonly tag = input<string>();
+
+  readonly #document = inject(TreeDocument);
+  readonly #editor = inject(Editor);
+
+  protected readonly isNew = computed(() => this.index() === undefined);
+  readonly #original = computed<EventDraft>(() => {
+    const index = this.index();
+    const stored =
+      index === undefined
+        ? undefined
+        : readEventDraft(this.#document.records(), this.ownerId(), index);
+    return (
+      stored ?? {
+        ...emptyEvent,
+        tag: this.tag() ?? emptyEvent.tag,
+        citations: [blankCitation],
+      }
+    );
+  });
+  readonly #draft = linkedSignal(() => {
+    const { tag, citations, ...facts } = this.#original();
+    return { ...facts, choice: joinChoice(this.ownerId(), tag), citations: [...citations] };
+  });
+  protected readonly fields = form(this.#draft);
+
+  protected readonly choices = computed(() => {
+    const tree = this.#document.tree();
+    const person = tree?.people.get(this.personId());
+    if (!tree || !person) return [];
+    const currentTag = this.isNew() ? undefined : this.#original().tag;
+    return listEventChoices(tree, person, this.ownerId(), currentTag);
+  });
+  readonly #chosenTag = computed(() => splitChoice(this.#draft().choice).tag);
+  protected readonly isCustom = computed(() => this.#chosenTag() === customEventTag);
+  protected readonly detailLabel = computed(() =>
+    detailLabelOf(this.#chosenTag(), this.#original().detail),
+  );
+
+  protected addCitation(): void {
+    this.fields.citations().value.update((citations) => [...citations, blankCitation]);
+  }
+
+  protected removeCitation(position: number): void {
+    this.fields
+      .citations()
+      .value.update((citations) => citations.filter((_, index) => index !== position));
+  }
+
+  protected save(event: Event): void {
+    event.preventDefault();
+    const { choice, citations, ...facts } = this.#draft();
+    const { ownerId, tag } = splitChoice(choice);
+    const draft: EventDraft = { ...facts, tag, citations: citations.map(nameSource) };
+    const label = facts.customLabel.trim() || eventLabels[tag];
+    this.#document.edit(`Saved the ${label.toLowerCase()}`, (records) =>
+      saveEvent(records, ownerId, this.index(), draft),
+    );
+    this.#editor.close();
+  }
+
+  protected remove(): void {
+    const index = this.index();
+    if (index === undefined) return;
+    const label = eventLabels[this.#original().tag] ?? 'event';
+    this.#document.edit(`Removed the ${label.toLowerCase()}`, (records) =>
+      removeChildAt(records, this.ownerId(), index),
+    );
+    this.#editor.close();
+  }
+}

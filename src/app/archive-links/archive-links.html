@@ -1,0 +1,15 @@
+@for (archive of archives(); track archive.name) {
+  <a
+    [href]="archive.url"
+    target="_blank"
+    rel="noopener noreferrer"
+    [title]="isCompact() ? archive.holds : ''"
+  >
+    <span class="name">
+      {{ archive.name }} <msr-open-in-new-icon ariaLabel="opens in a new tab" />
+    </span>
+    @if (!isCompact()) {
+      <span class="holds">{{ archive.holds }}</span>
+    }
+  </a>
+}

@@ -1,0 +1,29 @@
+<button type="button" class="trigger" [cdkMenuTriggerFor]="menu">
+  <span class="names">
+    <strong>{{ document.entry()?.title }}</strong>
+    <small>{{ people() }}</small>
+  </span>
+  <msr-unfold-more-icon aria-hidden="true" />
+</button>
+
+<ng-template #menu>
+  <div class="menu" cdkMenu>
+    <a cdkMenuItem routerLink="/"><msr-folder-open-icon /> All your trees</a>
+    <button type="button" cdkMenuItem (cdkMenuItemTriggered)="editor.open({ kind: 'title' })">
+      <msr-edit-icon /> Rename
+    </button>
+    <a cdkMenuItem [routerLink]="welcomeLink()"><msr-flag-icon /> Choose who it starts from</a>
+    <hr />
+    @if (export.canChooseFile) {
+      <button type="button" cdkMenuItem (cdkMenuItemTriggered)="export.saveAs()">
+        <msr-save-icon /> Save as a file on this computer
+      </button>
+    }
+    <button type="button" cdkMenuItem (cdkMenuItemTriggered)="export.download()">
+      <msr-download-icon /> Download the whole tree
+    </button>
+    <button type="button" cdkMenuItem (cdkMenuItemTriggered)="export.downloadWithoutLiving()">
+      <msr-shield-person-icon /> Download without living people
+    </button>
+  </div>
+</ng-template>

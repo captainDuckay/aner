@@ -1,0 +1,11 @@
+<h2>{{ isNew() ? 'Write a note' : 'Edit the note' }}</h2>
+<label class="field">
+  What do you want to remember?
+  <textarea rows="8" autofocus [formField]="fields.text"></textarea>
+</label>
+<footer
+  app-editor-actions
+  [removeLabel]="isNew() ? '' : 'Remove note'"
+  [isBlank]="isNew() && !fields.text().value().trim()"
+  (remove)="remove()"
+></footer>

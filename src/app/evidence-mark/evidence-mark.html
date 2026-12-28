@@ -1,0 +1,17 @@
+@switch (evidence()) {
+  @case ('cited') {
+    <msr-verified-icon [ariaLabel]="label()" />
+  }
+  @case ('noted') {
+    <msr-description-icon [ariaLabel]="label()" />
+  }
+  @case ('copied') {
+    <msr-group-icon [ariaLabel]="label()" />
+  }
+  @case ('none') {
+    <msr-help-icon [ariaLabel]="label()" />
+  }
+}
+@if (isLabelled()) {
+  <span aria-hidden="true">{{ label() }}</span>
+}

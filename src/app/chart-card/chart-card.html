@@ -1,0 +1,37 @@
+@if (card().person; as person) {
+  <button
+    app-person-card
+    [person]="person"
+    [isFocus]="card().role === 'focus'"
+    [isPartner]="card().role === 'partner'"
+    [isSelected]="isSelected()"
+    [isRepeated]="card().isRepeated"
+    (click)="choose.emit(person)"
+    (dblclick)="centre.emit(person)"
+  ></button>
+} @else if (card().missing; as missing) {
+  <button type="button" class="missing" (click)="fill.emit(missing)">
+    <msr-person-add-icon aria-hidden="true" /> Add {{ missing.relation }}
+  </button>
+}
+
+@for (toggle of toggles(); track toggle.key) {
+  <button
+    type="button"
+    class="toggle no-print"
+    [attr.data-edge]="toggle.edge"
+    [attr.aria-expanded]="toggle.isOpen"
+    [attr.aria-label]="toggle.label"
+    [title]="toggle.label"
+    [class.is-quiet]="toggle.isOpen || toggle.addsParents"
+    (click)="this.toggle.emit(toggle.key)"
+  >
+    @if (toggle.isOpen) {
+      <msr-remove-icon />
+    } @else if (toggle.addsParents) {
+      <msr-person-add-icon />
+    } @else {
+      <msr-add-icon />{{ toggle.hiddenCount }}
+    }
+  </button>
+}

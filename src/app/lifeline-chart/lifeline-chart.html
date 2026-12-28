@@ -1,0 +1,62 @@
+<app-chart-toolbar view="timeline" [hasSwitch]="false">
+  <app-line-legend />
+</app-chart-toolbar>
+
+@if (chart(); as chart) {
+  <div
+    class="scroller"
+    (pointermove)="followPointer($event, plot)"
+    (pointerleave)="forgetPointer()"
+  >
+    <div class="axis">
+      <span class="hint">
+        @if (cursor(); as cursor) {
+          <strong>{{ cursor.year }}</strong> {{ cursor.aliveIds.size }} alive
+        } @else {
+          Point at a year to see who was alive
+        }
+      </span>
+      <div class="plot" #plot>
+        @for (mark of chart.marks; track mark.year) {
+          <span class="year" [style.left.%]="mark.left">{{ mark.year }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="grid" aria-hidden="true">
+        @for (mark of chart.marks; track mark.year) {
+          <span [style.left.%]="mark.left"></span>
+        }
+        @if (cursor(); as cursor) {
+          <span class="cursor" [style.left.%]="cursor.left"></span>
+        }
+      </div>
+      @for (group of chart.groups; track group.generation) {
+        <section>
+          <h2>{{ group.label }}</h2>
+          @for (lifeline of group.lifelines; track lifeline.person.id) {
+            <button
+              app-lifeline-row
+              [lifeline]="lifeline"
+              [isSelected]="lifeline.person.id === store.selected()?.id"
+              [isDimmed]="cursor() !== undefined && !cursor()?.aliveIds?.has(lifeline.person.id)"
+              (click)="store.select(lifeline.person)"
+            ></button>
+          }
+        </section>
+      }
+    </div>
+
+    @if (chart.undated.length > 0) {
+      <section class="undated">
+        <h2>No dates known</h2>
+        <div>
+          @for (person of chart.undated; track person.id) {
+            <app-person-link [person]="person" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

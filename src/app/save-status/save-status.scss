@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+
+  &.is-alarming {
+    color: var(--danger);
+    font-weight: 650;
+  }
+}
+
+@media (max-width: 1240px) {
+  button + .state,
+  .state:has(+ button):not(.is-alarming) {
+    display: none;
+  }
+}

@@ -1,0 +1,38 @@
+@if (store.tree()) {
+  <header app-tree-header class="no-print"></header>
+  @if (export.hasNewerFile()) {
+    <app-newer-file class="no-print" />
+  }
+  <main>
+    @if (store.focus() || isWelcome()) {
+      <router-outlet />
+      @if (store.selected(); as person) {
+        <aside
+          app-person-summary
+          class="no-print"
+          [person]="person"
+          animate.enter="panel-enter"
+          animate.leave="panel-leave"
+        ></aside>
+      }
+    } @else {
+      <div class="message">
+        <h2>This person is not in the tree</h2>
+        <p>They may have been removed, or got another number in a newer file.</p>
+        <a class="button is-primary" [routerLink]="startLink()">Go to the start person</a>
+      </div>
+    }
+  </main>
+  <nav app-main-nav class="bottom-nav no-print" aria-label="Views"></nav>
+  <dialog app-editor-dialog></dialog>
+} @else if (store.hasFailed()) {
+  <div class="message">
+    <h1>This tree is not in this browser</h1>
+    <p>
+      Trees are only kept on the device where you opened them. If you have the file, open it again.
+    </p>
+    <a class="button is-primary" routerLink="/">Go to the front page</a>
+  </div>
+} @else {
+  <p class="message" role="status">Opening the tree…</p>
+}

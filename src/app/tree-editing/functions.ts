@@ -1,0 +1,629 @@
+import { interpretDate, parseDate } from '../dates/functions';
+import { deathTags } from '../family-tree/constants';
+import { FamilyTree, Person } from '../family-tree/models';
+import { Sex } from '../family-tree/types';
+import {
+  childWithTag,
+  childrenWithTag,
+  createRecord,
+  pointerTo,
+  referencedId,
+  toPlainText,
+  valueOf,
+} from '../gedcom/functions';
+import { GedcomRecord } from '../gedcom/models';
+import { GedcomRecords } from '../gedcom/types';
+import { ancestorsOf } from '../kinship/functions';
+import { dismissedTag, emptyPerson } from './constants';
+import { CitationDraft, EventDraft, PersonDraft, RelativeLink } from './models';
+import { Relation } from './types';
+
+const programName = 'ANER';
+const noteTags = ['NOTE', 'SNOTE'];
+const sexCodes: Readonly<Record<Sex, string>> = { male: 'M', female: 'F', unknown: 'U' };
+const monthCodes = [
+  'JAN',
+  'FEB',
+  'MAR',
+  'APR',
+  'MAY',
+  'JUN',
+  'JUL',
+  'AUG',
+  'SEP',
+  'OCT',
+  'NOV',
+  'DEC',
+];
+
+const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
+  ...record,
+  children,
+});
+
+const addChild = (record: GedcomRecord, child: GedcomRecord): GedcomRecord =>
+  withChildren(record, [...record.children, child]);
+
+const replaceChildAt = (
+  record: GedcomRecord,
+  index: number,
+  child: GedcomRecord | undefined,
+): GedcomRecord =>
+  withChildren(
+    record,
+    record.children.flatMap((current, position) => {
+      if (position !== index) return [current];
+      return child ? [child] : [];
+    }),
+  );
+
+const setChildValue = (record: GedcomRecord, tag: string, value: string): GedcomRecord => {
+  const index = record.children.findIndex((child) => child.tag === tag);
+  if (index < 0) return value ? addChild(record, createRecord(tag, value)) : record;
+  const current = record.children[index];
+  const isLeftEmpty = !value && current.children.length === 0;
+  return replaceChildAt(record, index, isLeftEmpty ? undefined : { ...current, value });
+};
+
+const changeRecord = (
+  records: GedcomRecords,
+  id: string,
+  change: (record: GedcomRecord) => GedcomRecord,
+): GedcomRecords => records.map((record) => (record.id === id ? change(record) : record));
+
+const addRecord = (records: GedcomRecords, record: GedcomRecord): GedcomRecords => {
+  const end = records.findLastIndex(({ tag }) => tag !== 'TRLR') + 1;
+  return [...records.slice(0, end), record, ...records.slice(end)];
+};
+
+const nextId = (records: GedcomRecords, prefix: string): string => {
+  const highest = records.reduce((top, { id }) => {
+    const number = id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : Number.NaN;
+    return Number.isInteger(number) ? Math.max(top, number) : top;
+  }, 0);
+  return `${prefix}${highest + 1}`;
+};
+
+export const findRecord = (records: GedcomRecords, id: string): GedcomRecord | undefined =>
+  records.find((record) => record.id === id);
+
+const changeHead = (
+  records: GedcomRecords,
+  change: (head: GedcomRecord) => GedcomRecord,
+): GedcomRecords => {
+  const head = records.find(({ tag }) => tag === 'HEAD');
+  return head
+    ? records.map((record) => (record === head ? change(head) : record))
+    : [change(createRecord('HEAD')), ...records];
+};
+
+const describeStoredDate = (value: string): string => parseDate(value)?.text ?? '';
+
+const setDate = (event: GedcomRecord, typed: string): GedcomRecord =>
+  typed.trim() === describeStoredDate(valueOf(event, 'DATE'))
+    ? event
+    : setChildValue(event, 'DATE', interpretDate(typed).value);
+
+const setPlace = (event: GedcomRecord, typed: string): GedcomRecord =>
+  typed.trim() === toPlainText(valueOf(event, 'PLAC'))
+    ? event
+    : setChildValue(event, 'PLAC', typed.trim());
+
+const splitName = (value: string) => {
+  const [, given = '', surname = '', suffix = ''] =
+    /^([^/]*)(?:\/([^/]*)\/?)?(.*)$/s.exec(value) ?? [];
+  return { given: given.trim(), surname: surname.trim(), suffix: suffix.trim() };
+};
+
+export const readPersonDraft = (record: GedcomRecord): PersonDraft => {
+  const name = childWithTag(record, 'NAME');
+  const { given, surname } = splitName(name?.value ?? '');
+  const [birth, death] = ['BIRT', 'DEAT'].map((tag) => childWithTag(record, tag));
+  const sex = (Object.keys(sexCodes) as Sex[]).find(
+    (candidate) => sexCodes[candidate] === valueOf(record, 'SEX'),
+  );
+  return {
+    givenName: given,
+    surname: surname || valueOf(name, 'SURN'),
+    sex: sex ?? 'unknown',
+    birthDate: describeStoredDate(valueOf(birth, 'DATE')),
+    birthPlace: toPlainText(valueOf(birth, 'PLAC')),
+    isDeceased: deathTags.some((tag) => childWithTag(record, tag)),
+    deathDate: describeStoredDate(valueOf(death, 'DATE')),
+    deathPlace: toPlainText(valueOf(death, 'PLAC')),
+  };
+};
+
+const writeName = (record: GedcomRecord, givenName: string, surname: string): GedcomRecord => {
+  const index = record.children.findIndex(({ tag }) => tag === 'NAME');
+  const current = record.children[index] ?? createRecord('NAME');
+  const value = [givenName, surname && `/${surname}/`, splitName(current.value).suffix]
+    .filter(Boolean)
+    .join(' ');
+  const name = setChildValue(
+    setChildValue({ ...current, value }, 'GIVN', givenName),
+    'SURN',
+    surname,
+  );
+  if (index >= 0) return replaceChildAt(record, index, name);
+  return withChildren(record, [name, ...record.children]);
+};
+
+const writeVitalEvent = (
+  record: GedcomRecord,
+  tag: string,
+  { date, place, hasHappened }: { date: string; place: string; hasHappened: boolean },
+): GedcomRecord => {
+  const index = record.children.findIndex((child) => child.tag === tag);
+  const current = record.children[index];
+  const event = setPlace(setDate(current ?? createRecord(tag), date), place.trim());
+  const isBlank = event.children.length === 0;
+  const written = { ...event, value: isBlank && hasHappened ? 'Y' : '' };
+  if (!current) return isBlank && !hasHappened ? record : addChild(record, written);
+  return replaceChildAt(record, index, isBlank && !hasHappened ? undefined : written);
+};
+
+const removeChildren = (record: GedcomRecord, tag: string): GedcomRecord =>
+  withChildren(
+    record,
+    record.children.filter((child) => child.tag !== tag),
+  );
+
+const applyPersonDraft = (record: GedcomRecord, draft: PersonDraft): GedcomRecord => {
+  const before = readPersonDraft(record);
+  const has = (...keys: (keyof PersonDraft)[]) => keys.some((key) => before[key] !== draft[key]);
+  const steps: readonly [boolean, (current: GedcomRecord) => GedcomRecord][] = [
+    [
+      has('givenName', 'surname'),
+      (current) => writeName(current, draft.givenName.trim(), draft.surname.trim()),
+    ],
+    [has('sex'), (current) => setChildValue(current, 'SEX', sexCodes[draft.sex])],
+    [
+      has('birthDate', 'birthPlace'),
+      (current) =>
+        writeVitalEvent(current, 'BIRT', {
+          date: draft.birthDate,
+          place: draft.birthPlace,
+          hasHappened: false,
+        }),
+    ],
+    [
+      has('isDeceased', 'deathDate', 'deathPlace') && draft.isDeceased,
+      (current) =>
+        writeVitalEvent(current, 'DEAT', {
+          date: draft.deathDate,
+          place: draft.deathPlace,
+          hasHappened: true,
+        }),
+    ],
+    [has('isDeceased') && !draft.isDeceased, (current) => removeChildren(current, 'DEAT')],
+  ];
+  return steps.reduce(
+    (current, [isNeeded, apply]) => (isNeeded ? apply(current) : current),
+    record,
+  );
+};
+
+export const updatePerson = (
+  records: GedcomRecords,
+  id: string,
+  draft: PersonDraft,
+): GedcomRecords => changeRecord(records, id, (record) => applyPersonDraft(record, draft));
+
+const parentSlots: Readonly<Partial<Record<Relation, string>>> = { father: 'HUSB', mother: 'WIFE' };
+
+const linkChild = (records: GedcomRecords, familyId: string, childId: string): GedcomRecords =>
+  changeRecord(
+    changeRecord(records, familyId, (family) =>
+      addChild(family, createRecord('CHIL', pointerTo(childId))),
+    ),
+    childId,
+    (child) => addChild(child, createRecord('FAMC', pointerTo(familyId))),
+  );
+
+const linkPartner = (
+  records: GedcomRecords,
+  familyId: string,
+  partnerId: string,
+  slot: string,
+): GedcomRecords =>
+  changeRecord(
+    changeRecord(records, familyId, (family) =>
+      withChildren(family, [createRecord(slot, pointerTo(partnerId)), ...family.children]),
+    ),
+    partnerId,
+    (partner) => addChild(partner, createRecord('FAMS', pointerTo(familyId))),
+  );
+
+const addFamily = (
+  records: GedcomRecords,
+): { readonly records: GedcomRecords; readonly familyId: string } => {
+  const familyId = nextId(records, 'F');
+  return { records: addRecord(records, createRecord('FAM', '', [], familyId)), familyId };
+};
+
+const familyOfChild = (records: GedcomRecords, childId: string): string | undefined =>
+  records.find(
+    (record) =>
+      record.tag === 'FAM' &&
+      childrenWithTag(record, 'CHIL').some(({ value }) => referencedId(value) === childId),
+  )?.id;
+
+const ensureParentFamily = (
+  records: GedcomRecords,
+  childId: string,
+  knownFamilyId: string | undefined,
+): { readonly records: GedcomRecords; readonly familyId: string } => {
+  const familyId = knownFamilyId ?? familyOfChild(records, childId);
+  if (familyId) return { records, familyId };
+  const added = addFamily(records);
+  return { records: linkChild(added.records, added.familyId, childId), familyId: added.familyId };
+};
+
+const slotOf = (record: GedcomRecord | undefined): string =>
+  valueOf(record, 'SEX') === 'F' ? 'WIFE' : 'HUSB';
+
+const otherSlot = (slot: string): string => (slot === 'HUSB' ? 'WIFE' : 'HUSB');
+
+const freeSlotIn = (family: GedcomRecord | undefined): string =>
+  childWithTag(family, 'HUSB') ? 'WIFE' : 'HUSB';
+
+const ensurePartnerFamily = (
+  records: GedcomRecords,
+  personId: string,
+  familyId: string | undefined,
+): { readonly records: GedcomRecords; readonly familyId: string } => {
+  if (familyId) return { records, familyId };
+  const added = addFamily(records);
+  const slot = slotOf(findRecord(records, personId));
+  return {
+    records: linkPartner(added.records, added.familyId, personId, slot),
+    familyId: added.familyId,
+  };
+};
+
+export const linkRelative = (
+  records: GedcomRecords,
+  { personId, relation, familyId }: RelativeLink,
+  relativeId: string,
+): GedcomRecords => {
+  const slot = parentSlots[relation];
+  if (slot) {
+    const family = ensureParentFamily(records, personId, familyId);
+    return linkPartner(family.records, family.familyId, relativeId, slot);
+  }
+  if (relation === 'sibling') {
+    const family = ensureParentFamily(records, personId, familyId);
+    return linkChild(family.records, family.familyId, relativeId);
+  }
+  const family = ensurePartnerFamily(records, personId, familyId);
+  if (relation === 'child') return linkChild(family.records, family.familyId, relativeId);
+  const partnerSlot = familyId
+    ? freeSlotIn(findRecord(family.records, family.familyId))
+    : otherSlot(slotOf(findRecord(records, personId)));
+  return linkPartner(family.records, family.familyId, relativeId, partnerSlot);
+};
+
+export const newPersonId = (records: GedcomRecords): string => nextId(records, 'I');
+
+const addPerson = (records: GedcomRecords, id: string, draft: PersonDraft): GedcomRecords =>
+  addRecord(records, applyPersonDraft(createRecord('INDI', '', [], id), draft));
+
+export const addRelative = (
+  records: GedcomRecords,
+  link: RelativeLink,
+  draft: PersonDraft,
+): GedcomRecords => {
+  const id = newPersonId(records);
+  return linkRelative(addPerson(records, id, draft), link, id);
+};
+
+const pointsTo = ({ value }: GedcomRecord, id: string): boolean => value === pointerTo(id);
+
+const removePointers = (record: GedcomRecord, id: string): GedcomRecord =>
+  record.children.some((child) => pointsTo(child, id))
+    ? withChildren(
+        record,
+        record.children.filter((child) => !pointsTo(child, id)),
+      )
+    : record;
+
+const familyMemberTags = ['HUSB', 'WIFE', 'CHIL'];
+
+const isLoneFamily = (record: GedcomRecord): boolean =>
+  record.tag === 'FAM' &&
+  record.children.filter(({ tag }) => familyMemberTags.includes(tag)).length < 2;
+
+const removeLoneFamilies = (
+  records: GedcomRecords,
+  touchedFamilyIds: readonly string[],
+): GedcomRecords => {
+  const lone = records.filter(
+    (record) => record.id && touchedFamilyIds.includes(record.id) && isLoneFamily(record),
+  );
+  return lone.reduce<GedcomRecords>(
+    (current, { id = '' }) =>
+      current.filter((record) => record.id !== id).map((record) => removePointers(record, id)),
+    records,
+  );
+};
+
+export const removePerson = (records: GedcomRecords, id: string): GedcomRecords => {
+  const familyIds = records.flatMap((record) =>
+    record.tag === 'FAM' && record.id && record.children.some((child) => pointsTo(child, id))
+      ? [record.id]
+      : [],
+  );
+  const remaining = records
+    .filter((record) => record.id !== id)
+    .map((record) => removePointers(record, id));
+  return removeLoneFamilies(remaining, familyIds);
+};
+
+export const unlinkRelative = (
+  records: GedcomRecords,
+  familyId: string,
+  personId: string,
+): GedcomRecords =>
+  removeLoneFamilies(
+    changeRecord(
+      changeRecord(records, familyId, (family) => removePointers(family, personId)),
+      personId,
+      (person) => removePointers(person, familyId),
+    ),
+    [familyId],
+  );
+
+const readNoteText = (records: GedcomRecords, note: GedcomRecord): string =>
+  toPlainText(findRecord(records, referencedId(note.value))?.value ?? note.value);
+
+const setNoteAt = (
+  records: GedcomRecords,
+  owner: GedcomRecord,
+  index: number,
+  text: string,
+): GedcomRecord => {
+  const current = owner.children[index];
+  const next = text.trim();
+  if (!current) return next ? addChild(owner, createRecord('NOTE', next)) : owner;
+  if (next === readNoteText(records, current)) return owner;
+  return replaceChildAt(owner, index, next ? { ...current, tag: 'NOTE', value: next } : undefined);
+};
+
+export const saveNote = (
+  records: GedcomRecords,
+  ownerId: string,
+  index: number,
+  text: string,
+): GedcomRecords =>
+  changeRecord(records, ownerId, (owner) => setNoteAt(records, owner, index, text));
+
+const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string => {
+  const source = findRecord(records, referencedId(citation.value));
+  return toPlainText(source ? valueOf(source, 'TITL') || 'Untitled source' : citation.value);
+};
+
+export const readEventDraft = (
+  records: GedcomRecords,
+  ownerId: string,
+  index: number,
+): EventDraft | undefined => {
+  const event = findRecord(records, ownerId)?.children[index];
+  if (!event) return undefined;
+  const note = event.children.find(({ tag }) => noteTags.includes(tag));
+  return {
+    tag: event.tag,
+    customLabel: valueOf(event, 'TYPE'),
+    detail: event.value === 'Y' ? '' : toPlainText(event.value),
+    date: describeStoredDate(valueOf(event, 'DATE')),
+    place: toPlainText(valueOf(event, 'PLAC')),
+    note: note ? readNoteText(records, note) : '',
+    citations: event.children.flatMap((child, position) =>
+      child.tag === 'SOUR'
+        ? [
+            {
+              index: position,
+              title: sourceTitle(records, child),
+              page: toPlainText(valueOf(child, 'PAGE')),
+            },
+          ]
+        : [],
+    ),
+  };
+};
+
+const findSourceId = (records: GedcomRecords, title: string): string | undefined =>
+  records.find(
+    (record) =>
+      record.tag === 'SOUR' &&
+      toPlainText(valueOf(record, 'TITL')).toLowerCase() === title.toLowerCase(),
+  )?.id;
+
+const ensureSources = (
+  records: GedcomRecords,
+  citations: readonly CitationDraft[],
+): GedcomRecords =>
+  citations.reduce((current, { title }) => {
+    const name = title.trim();
+    if (!name || findSourceId(current, name)) return current;
+    const source = createRecord('SOUR', '', [createRecord('TITL', name)], nextId(current, 'S'));
+    return addRecord(current, source);
+  }, records);
+
+const writeCitation = (
+  records: GedcomRecords,
+  { title, page }: CitationDraft,
+  current: GedcomRecord | undefined,
+): GedcomRecord | undefined => {
+  const name = title.trim();
+  if (!name) return undefined;
+  const isSameSource = current && sourceTitle(records, current) === name;
+  const citation = isSameSource
+    ? current
+    : createRecord('SOUR', pointerTo(findSourceId(records, name) ?? ''));
+  return page.trim() === toPlainText(valueOf(citation, 'PAGE'))
+    ? citation
+    : setChildValue(citation, 'PAGE', page.trim());
+};
+
+const writeCitations = (
+  records: GedcomRecords,
+  event: GedcomRecord,
+  drafts: readonly CitationDraft[],
+): GedcomRecord => {
+  const kept = event.children.flatMap((child, position) => {
+    if (child.tag !== 'SOUR') return [child];
+    const draft = drafts.find(({ index }) => index === position);
+    return (draft && writeCitation(records, draft, child)) ?? [];
+  });
+  const added = drafts
+    .filter(({ index }) => index < 0)
+    .flatMap((draft) => writeCitation(records, draft, undefined) ?? []);
+  return withChildren(event, [...kept, ...added]);
+};
+
+const writeEvent = (
+  records: GedcomRecords,
+  current: GedcomRecord | undefined,
+  draft: EventDraft,
+): GedcomRecord => {
+  const base = current ?? createRecord(draft.tag);
+  const cited = writeCitations(records, base, draft.citations);
+  const noteIndex = cited.children.findIndex(({ tag }) => noteTags.includes(tag));
+  const noted = setNoteAt(records, cited, noteIndex, draft.note);
+  const dated = setPlace(setDate(noted, draft.date), draft.place);
+  const label = draft.customLabel.trim();
+  const typed = label === valueOf(dated, 'TYPE') ? dated : setChildValue(dated, 'TYPE', label);
+  const detail = draft.detail.trim();
+  const isDetailKept = toPlainText(base.value === 'Y' ? '' : base.value) === detail;
+  const value = isDetailKept ? base.value : detail;
+  const isBlank = !value && typed.children.length === 0;
+  const isLeftBlank = isBlank && current?.children.length === 0;
+  return { ...typed, tag: draft.tag, value: isBlank && !isLeftBlank ? 'Y' : value };
+};
+
+export const saveEvent = (
+  records: GedcomRecords,
+  ownerId: string,
+  index: number | undefined,
+  draft: EventDraft,
+): GedcomRecords => {
+  const prepared = ensureSources(records, draft.citations);
+  return changeRecord(prepared, ownerId, (owner) => {
+    const current = index === undefined ? undefined : owner.children[index];
+    const event = writeEvent(prepared, current, draft);
+    return index === undefined ? addChild(owner, event) : replaceChildAt(owner, index, event);
+  });
+};
+
+export const removeChildAt = (
+  records: GedcomRecords,
+  ownerId: string,
+  index: number,
+): GedcomRecords =>
+  changeRecord(records, ownerId, (owner) => replaceChildAt(owner, index, undefined));
+
+export const dismissStep = (records: GedcomRecords, personId: string, step: string) =>
+  changeRecord(records, personId, (person) => addChild(person, createRecord(dismissedTag, step)));
+
+export const restoreSteps = (records: GedcomRecords): GedcomRecords =>
+  records.map((record) =>
+    childWithTag(record, dismissedTag) ? removeChildren(record, dismissedTag) : record,
+  );
+
+export const readStartPersonId = (records: GedcomRecords): string | undefined => {
+  const id = referencedId(
+    valueOf(
+      records.find(({ tag }) => tag === 'HEAD'),
+      '_ROOT',
+    ),
+  );
+  return id || undefined;
+};
+
+export const setStartPerson = (records: GedcomRecords, id: string): GedcomRecords =>
+  changeHead(records, (head) => setChildValue(head, '_ROOT', pointerTo(id)));
+
+export const keepStartPerson = (records: GedcomRecords, previous: GedcomRecords): GedcomRecords => {
+  const id = readStartPersonId(previous);
+  const isStillThere = records.some((record) => record.tag === 'INDI' && record.id === id);
+  return id && isStillThere ? setStartPerson(records, id) : records;
+};
+
+const formatHeaderDate = (date: Date): string =>
+  `${date.getDate()} ${monthCodes[date.getMonth()]} ${date.getFullYear()}`;
+
+export const stampHeader = (records: GedcomRecords, now: Date): GedcomRecords =>
+  changeHead(records, (head) => {
+    const isModern = valueOf(childWithTag(head, 'GEDC'), 'VERS').startsWith('7');
+    const stamped = setChildValue(head, 'DATE', formatHeaderDate(now));
+    return isModern ? stamped : setChildValue(stamped, 'CHAR', 'UTF-8');
+  });
+
+const submitterId = 'SUBM1';
+
+export const createHead = (now: Date, version?: GedcomRecord): GedcomRecord =>
+  createRecord('HEAD', '', [
+    createRecord('SOUR', programName, [createRecord('NAME', 'Aner')]),
+    createRecord('DATE', formatHeaderDate(now)),
+    createRecord('SUBM', pointerTo(submitterId)),
+    version ??
+      createRecord('GEDC', '', [
+        createRecord('VERS', '5.5.1'),
+        createRecord('FORM', 'LINEAGE-LINKED'),
+      ]),
+    ...(version && valueOf(version, 'VERS').startsWith('7') ? [] : [createRecord('CHAR', 'UTF-8')]),
+  ]);
+
+export const createSubmitter = (): GedcomRecord =>
+  createRecord('SUBM', '', [createRecord('NAME', 'Aner')], submitterId);
+
+export const createTree = (person: Partial<PersonDraft>, now: Date): GedcomRecords => {
+  const blank: GedcomRecords = [createHead(now), createSubmitter(), createRecord('TRLR')];
+  const id = newPersonId(blank);
+  return setStartPerson(addPerson(blank, id, { ...emptyPerson, ...person }), id);
+};
+
+const childIdsOf = (tree: FamilyTree, id: string): readonly string[] =>
+  (tree.people.get(id)?.partnerFamilyIds ?? []).flatMap(
+    (familyId) => tree.families.get(familyId)?.childIds ?? [],
+  );
+
+const descendantIds = (tree: FamilyTree, person: Person): ReadonlySet<string> => {
+  const found = new Set([person.id]);
+  for (const id of found) childIdsOf(tree, id).forEach((childId) => found.add(childId));
+  return found;
+};
+
+const relativesWithin = (tree: FamilyTree, person: Person): ReadonlySet<string> => {
+  const families = [...person.parentFamilyIds, ...person.partnerFamilyIds];
+  return new Set(
+    families.flatMap((id) => {
+      const family = tree.families.get(id);
+      return family
+        ? [family.fatherId, family.motherId, ...family.childIds].filter(
+            (member) => member !== undefined,
+          )
+        : [];
+    }),
+  );
+};
+
+// Someone who already has parents cannot be added as a child, and nobody can become
+// their own ancestor.
+export const canBeRelative = (
+  tree: FamilyTree,
+  person: Person,
+  relation: Relation,
+): ((candidate: Person) => boolean) => {
+  const close = relativesWithin(tree, person);
+  const isStranger = ({ id }: Person) => id !== person.id && !close.has(id);
+  if (relation === 'partner') return isStranger;
+  if (relation === 'father' || relation === 'mother') {
+    const descendants = descendantIds(tree, person);
+    return (candidate) => isStranger(candidate) && !descendants.has(candidate.id);
+  }
+  const ancestors = new Set(ancestorsOf(tree, person).map((ancestor) => ancestor.person.id));
+  return (candidate) =>
+    isStranger(candidate) && candidate.parentFamilyIds.length === 0 && !ancestors.has(candidate.id);
+};

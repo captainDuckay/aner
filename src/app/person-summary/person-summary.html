@@ -1,0 +1,43 @@
+<header>
+  <h2>{{ person().name }}</h2>
+  <button type="button" title="Close (Esc)" aria-label="Close" (click)="store.select(undefined)">
+    <msr-close-icon />
+  </button>
+  <p>
+    @if (relation()) {
+      <span>{{ relation() }}</span>
+    }
+    <span>{{ person().lifespan }}</span>
+  </p>
+  <app-evidence-mark [evidence]="person().evidence" [isLabelled]="true" />
+</header>
+
+<div class="actions">
+  <a class="button is-primary" [routerLink]="profileLink()">
+    <msr-person-icon aria-hidden="true" /> Life story
+  </a>
+  <button
+    type="button"
+    class="button"
+    (click)="editor.open({ kind: 'person', personId: person().id })"
+  >
+    <msr-edit-icon aria-hidden="true" /> Edit
+  </button>
+  <a class="button" [routerLink]="centreLink()" queryParamsHandling="preserve">
+    <msr-center-focus-strong-icon aria-hidden="true" /> Centre
+  </a>
+</div>
+
+@if (facts().length > 0) {
+  <dl>
+    @for (fact of facts(); track fact.label) {
+      <div>
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+    }
+  </dl>
+}
+
+<app-relatives [person]="person()" />
+<app-add-relatives [person]="person()" />

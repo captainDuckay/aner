@@ -1,0 +1,55 @@
+<h2>{{ isNew() ? 'Add something that happened' : 'Edit the event' }}</h2>
+<label class="field">
+  What
+  <select [formField]="fields.choice">
+    @for (choice of choices(); track choice.value) {
+      <option [value]="choice.value">{{ choice.label }}</option>
+    }
+  </select>
+</label>
+@if (isCustom()) {
+  <label class="field">
+    Call it
+    <input
+      type="text"
+      autocomplete="off"
+      placeholder="Moved to the city"
+      [formField]="fields.customLabel"
+    />
+  </label>
+}
+@if (detailLabel()) {
+  <label class="field">
+    {{ detailLabel() }}
+    <input type="text" autocomplete="off" [formField]="fields.detail" />
+  </label>
+}
+<div class="pair">
+  <app-date-field label="When" [formField]="fields.date" />
+  <app-place-field label="Where" [formField]="fields.place" />
+</div>
+<label class="field">
+  Note
+  <textarea rows="3" [formField]="fields.note"></textarea>
+</label>
+<section>
+  <h3>How do you know?</h3>
+  <ul>
+    @for (citation of fields.citations; track $index) {
+      <li
+        app-citation-fields
+        [fields]="citation"
+        [position]="$index"
+        (remove)="removeCitation($index)"
+      ></li>
+    }
+  </ul>
+  <button type="button" class="button" (click)="addCitation()">
+    <msr-add-icon /> Add a source
+  </button>
+</section>
+<footer
+  app-editor-actions
+  [removeLabel]="isNew() ? '' : 'Remove event'"
+  (remove)="remove()"
+></footer>

@@ -1,0 +1,26 @@
+<article>
+  <h1>Who is this tree about?</h1>
+  <p>
+    {{ summary() }} Choose the person everything should start from, usually yourself or your child.
+    You can change it later.
+  </p>
+  <label class="field">
+    Find someone else
+    <input type="search" autocomplete="off" placeholder="Name or year" [formField]="search.query" />
+  </label>
+  <ul>
+    @for (choice of choices(); track choice.person.id) {
+      <li>
+        <button
+          app-start-choice
+          [person]="choice.person"
+          [remark]="choice.remark"
+          [isCurrent]="choice.person.id === currentId()"
+          (click)="choose(choice.person)"
+        ></button>
+      </li>
+    } @empty {
+      <li class="none">No one by that name in this tree.</li>
+    }
+  </ul>
+</article>

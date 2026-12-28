@@ -1,0 +1,168 @@
+import { normaliseForSearch } from '../text/functions';
+import { monthLabels, monthNames, qualifierWords } from './constants';
+import { GedcomDate, WrittenDate } from './models';
+
+interface SingleDate {
+  readonly text: string;
+  readonly year: number;
+  readonly sortValue: number;
+}
+
+const daysPerMonthSlot = 32;
+const shortestMonthName = 3;
+const undated: Omit<GedcomDate, 'text' | 'shortText'> = {
+  year: undefined,
+  sortValue: Number.POSITIVE_INFINITY,
+};
+
+const parseSingleDate = (value: string): SingleDate | undefined => {
+  const match = /^(?:(\d{1,2}) )?(?:([A-Z]{3}) )?(\d{3,4})(?:\/\d{2,4})?$/i.exec(value.trim());
+  if (!match) return undefined;
+  const [, day, monthName, yearText] = match;
+  const month = monthName
+    ? monthLabels.findIndex((label) => label.toLowerCase() === monthName.toLowerCase())
+    : 0;
+  if (month < 0 || (day && !monthName)) return undefined;
+  const year = Number(yearText);
+  return {
+    text: [day && String(Number(day)), monthName && monthLabels[month], yearText]
+      .filter(Boolean)
+      .join(' '),
+    year,
+    sortValue: year + (month + Number(day ?? 0) / daysPerMonthSlot) / monthLabels.length,
+  };
+};
+
+const datePrefixes: Readonly<Record<string, { long: string; short: string }>> = {
+  ABT: { long: 'about ', short: 'c. ' },
+  CAL: { long: 'about ', short: 'c. ' },
+  EST: { long: 'about ', short: 'c. ' },
+  INT: { long: 'about ', short: 'c. ' },
+  BEF: { long: 'before ', short: 'before ' },
+  AFT: { long: 'after ', short: 'after ' },
+  FROM: { long: 'from ', short: 'from ' },
+  TO: { long: 'until ', short: 'until ' },
+};
+
+const parseCalendarDate = (raw: string): GedcomDate => {
+  const exact = parseSingleDate(raw);
+  if (exact) return { ...exact, shortText: String(exact.year) };
+
+  const [, start = '', ...ends] = /^(BET|FROM) (.+?) (?:AND|TO) (.+)$/i.exec(raw) ?? [];
+  const [from, to] = ends.map(parseSingleDate);
+  if (from && to) {
+    return {
+      ...from,
+      text:
+        start.toUpperCase() === 'FROM'
+          ? `from ${from.text} to ${to.text}`
+          : `${from.text} – ${to.text}`,
+      shortText: from.year === to.year ? String(from.year) : `${from.year}–${to.year}`,
+    };
+  }
+
+  const [, keyword = '', rest = ''] = /^([A-Z]+)\.? (.+?)(?: \(.*\))?$/i.exec(raw) ?? [];
+  const prefix = datePrefixes[keyword.toUpperCase()];
+  const qualified = prefix && parseSingleDate(rest);
+  if (qualified) {
+    return {
+      ...qualified,
+      text: prefix.long + qualified.text,
+      shortText: prefix.short + qualified.year,
+    };
+  }
+
+  const text = raw.replace(/^\((.*)\)$/s, '$1');
+  const year = /(?<!\d)\d{4}(?!\d)/.exec(text)?.[0];
+  return year
+    ? { text, shortText: `c. ${year}`, year: Number(year), sortValue: Number(year) }
+    : { ...undated, text, shortText: text };
+};
+
+const calendarPattern = /@#D([A-Z ]+)@ ?|\b(GREGORIAN|JULIAN) (?=[A-Z0-9])/gi;
+
+export const parseDate = (value: string): GedcomDate | undefined => {
+  const raw = value.trim();
+  if (!raw) return undefined;
+  const date = parseCalendarDate(raw.replace(calendarPattern, '').trim());
+  return /JULIAN/i.test(raw) ? { ...date, text: `${date.text} (Julian)` } : date;
+};
+
+const findMonth = (word: string): number =>
+  word.length < shortestMonthName
+    ? -1
+    : monthNames.findIndex((names) => names.some((name) => name.startsWith(word)));
+
+const daysInMonth = (year: number, month: number): number =>
+  new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+
+const writeParts = (year: string, month?: number, day?: string): string | undefined => {
+  if (month === undefined) return year;
+  if (month < 0 || month >= monthLabels.length) return undefined;
+  const label = monthLabels[month].toUpperCase();
+  if (day === undefined) return `${label} ${year}`;
+  const isRealDay = Number(day) >= 1 && Number(day) <= daysInMonth(Number(year), month);
+  return isRealDay ? `${Number(day)} ${label} ${year}` : undefined;
+};
+
+const writeNumericDate = (first: string, second: string, year: string): string | undefined =>
+  writeParts(year, Number(second) - 1, first) ?? writeParts(year, Number(first) - 1, second);
+
+type DateReader = (...parts: string[]) => string | undefined;
+
+const dateReaders: readonly (readonly [RegExp, DateReader])[] = [
+  [/^(\d{3,4})$/, (year) => writeParts(year)],
+  [/^(\d{4})-(\d{1,2})-(\d{1,2})$/, (year, month, day) => writeParts(year, Number(month) - 1, day)],
+  [/^(\d{1,2})[./ -]+(\d{1,2})[./ -]+(\d{4})$/, writeNumericDate],
+  [/^(\d{1,2})[./-](\d{4})$/, (month, year) => writeParts(year, Number(month) - 1)],
+  [
+    /^(\d{1,2})[ -]?([a-z]+)[ -]?(\d{3,4})$/,
+    (day, month, year) => writeParts(year, findMonth(month), day),
+  ],
+  [/^([a-z]+) (\d{1,2}) (\d{3,4})$/, (month, day, year) => writeParts(year, findMonth(month), day)],
+  [/^([a-z]+) (\d{3,4})$/, (month, year) => writeParts(year, findMonth(month))],
+];
+
+const writeSingleDate = (text: string): string | undefined => {
+  const tidy = text
+    .replace(/(\d)(?:st|nd|rd|th)\b/g, '$1')
+    .replace(/(\d)\.(?= ?[a-z])/g, '$1 ')
+    .replace(/([a-z])\./g, '$1')
+    .replaceAll(',', ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  for (const [pattern, read] of dateReaders) {
+    const match = pattern.exec(tidy);
+    if (match) return read(...match.slice(1));
+  }
+  return undefined;
+};
+
+const writeRange = (text: string): string | undefined => {
+  const years = /^(\d{3,4}) ?[-–] ?(\d{3,4})$/.exec(text);
+  const period = /^(?:from|fra|von|fran) (.+?) (?:to|til|bis|till) (.+)$/.exec(text);
+  const between =
+    /^(?:between|bet|mellem|mellom|mellan|zwischen) (.+?) (?:and|og|och|und|to) (.+)$/.exec(text) ??
+    /^(.+?) [-–] (.+)$/.exec(text);
+  const [, from = '', to = ''] = years ?? period ?? between ?? [];
+  const [start, end] = [writeSingleDate(from), writeSingleDate(to)];
+  if (!start || !end) return undefined;
+  return period ? `FROM ${start} TO ${end}` : `BET ${start} AND ${end}`;
+};
+
+const writeQualified = (text: string): string | undefined => {
+  const [, word = '', rest = ''] = /^([a-z]+)\.? ?(.+)$/.exec(text) ?? [];
+  const qualifier = Object.keys(qualifierWords).find((key) => qualifierWords[key].includes(word));
+  const date = qualifier && writeSingleDate(rest);
+  return date ? `${qualifier} ${date}` : undefined;
+};
+
+export const interpretDate = (input: string): WrittenDate => {
+  const typed = input.trim().replace(/\s+/g, ' ');
+  if (!typed) return { value: '', text: '', isUnderstood: true };
+  const text = normaliseForSearch(typed);
+  const value = writeSingleDate(text) ?? writeRange(text) ?? writeQualified(text);
+  return value
+    ? { value, text: parseDate(value)?.text ?? '', isUnderstood: true }
+    : { value: `(${typed.replace(/^\((.*)\)$/, '$1')})`, text: typed, isUnderstood: false };
+};

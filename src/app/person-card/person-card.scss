@@ -1,0 +1,75 @@
+:host {
+  --tint: var(--family, var(--connector));
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 7px 10px 6px;
+  border: 1px solid color-mix(in oklab, var(--tint) 55%, var(--surface));
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--tint) 9%, var(--surface));
+  color: var(--ink);
+  line-height: 1.18;
+  text-align: left;
+
+  &:hover {
+    background: color-mix(in oklab, var(--tint) 20%, var(--surface));
+  }
+
+  &.is-partner {
+    border-style: dashed;
+    background: var(--surface);
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
+  &.is-focus {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+
+    .facts,
+    app-evidence-mark {
+      --evidence: currentcolor;
+      color: inherit;
+    }
+  }
+
+  &.is-selected {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.years {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+app-evidence-mark {
+  font-size: 14px;
+}

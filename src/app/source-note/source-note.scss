@@ -1,0 +1,74 @@
+:host {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 6px;
+  align-items: center;
+  padding: 7px 10px 7px 7px;
+  border-radius: 9px;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--hover);
+  }
+}
+
+msr-chevron-right-icon {
+  font-size: 18px;
+  color: var(--muted);
+  transition: rotate 150ms ease-out;
+}
+
+:host([open]) msr-chevron-right-icon {
+  rotate: 90deg;
+}
+
+.title {
+  font-weight: 550;
+}
+
+.origin {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.body {
+  padding: 2px 14px 12px 31px;
+}
+
+p {
+  margin: 6px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  msr-chevron-right-icon {
+    transition-duration: 1ms;
+  }
+}
+
+@media print {
+  :host {
+    break-inside: avoid;
+  }
+
+  :host::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+
+  msr-chevron-right-icon {
+    visibility: hidden;
+  }
+}

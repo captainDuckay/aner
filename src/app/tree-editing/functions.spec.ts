@@ -1,0 +1,216 @@
+import { describe, expect, it } from 'vitest';
+import { buildFamilyTree, parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
+import { parseRecords, writeGedcom } from '../gedcom/functions';
+import { GedcomRecords } from '../gedcom/types';
+import { emptyEvent, emptyPerson, newCitationIndex, newNoteIndex } from './constants';
+import {
+  addRelative,
+  canBeRelative,
+  createTree,
+  findRecord,
+  keepStartPerson,
+  linkRelative,
+  readEventDraft,
+  readPersonDraft,
+  readStartPersonId,
+  removePerson,
+  saveEvent,
+  saveNote,
+  unlinkRelative,
+  updatePerson,
+} from './functions';
+import { Relation } from './types';
+
+const named = (givenName: string) => ({ ...emptyPerson, givenName });
+
+const link = (personId: string, relation: Relation, familyId?: string) => ({
+  personId,
+  relation,
+  familyId,
+});
+
+const personIn = (records: GedcomRecords, id: string) => {
+  const person = buildFamilyTree(records).people.get(id);
+  if (!person) throw new Error(`No person ${id}`);
+  return person;
+};
+
+const start = createTree({ givenName: 'Anna', surname: 'Holm', sex: 'female' }, new Date());
+
+describe('createTree', () => {
+  it('makes a file that starts with one person', () => {
+    expect(readStartPersonId(start)).toBe('I1');
+    expect(personIn(start, 'I1')).toMatchObject({ name: 'Anna Holm', surname: 'Holm' });
+    expect(writeGedcom(start)).toMatch(/^0 HEAD\n[^]*\n0 TRLR\n$/);
+  });
+});
+
+describe('addRelative', () => {
+  it('puts both parents and a sibling in one family', () => {
+    const steps: readonly Relation[] = ['mother', 'father', 'sibling'];
+    const records = steps.reduce(
+      (current, relation) => addRelative(current, link('I1', relation), named(relation)),
+      start,
+    );
+    const tree = buildFamilyTree(records);
+    const anna = personIn(records, 'I1');
+    expect(parentsOf(tree, anna)).toMatchObject({
+      father: { name: 'father' },
+      mother: { name: 'mother' },
+    });
+    expect(siblingsOf(tree, anna).map(({ name }) => name)).toEqual(['sibling']);
+    expect(tree.families.size).toBe(1);
+  });
+
+  it('keeps children of two partners apart, and can add a missing partner later', () => {
+    const withChild = addRelative(start, link('I1', 'child'), named('Bo'));
+    const withFather = addRelative(withChild, link('I1', 'partner', 'F1'), named('Carl'));
+    const withSecond = addRelative(withFather, link('I1', 'partner'), named('Dan'));
+    const records = addRelative(withSecond, link('I1', 'child', 'F2'), named('Eva'));
+    const partnerships = partnershipsOf(buildFamilyTree(records), personIn(records, 'I1'));
+    expect(
+      partnerships.map(({ partner, children }) => [
+        partner?.name,
+        children.map(({ name }) => name),
+      ]),
+    ).toEqual([
+      ['Carl', ['Bo']],
+      ['Dan', ['Eva']],
+    ]);
+  });
+
+  it('links someone who is already in the tree, but never as their own ancestor', () => {
+    const withMother = addRelative(start, link('I1', 'mother'), named('Mother'));
+    const withLoose = addRelative(withMother, link('I2', 'partner'), named('Loose'));
+    const tree = buildFamilyTree(withLoose);
+    const people = [...tree.people.values()];
+    const possible = (id: string, relation: Relation) =>
+      people.filter(canBeRelative(tree, personIn(withLoose, id), relation)).map(({ name }) => name);
+    expect(possible('I2', 'father')).toEqual(['Loose'].filter(() => false));
+    expect(possible('I1', 'child')).toEqual(['Loose']);
+    const linked = linkRelative(withLoose, link('I1', 'child'), 'I3');
+    expect(personIn(linked, 'I3').parentFamilyIds).toHaveLength(1);
+  });
+});
+
+describe('updatePerson', () => {
+  const file = parseRecords(
+    [
+      '0 @I1@ INDI',
+      '1 NAME Jens /Holm/ jr.',
+      '2 GIVN Jens',
+      '2 SURN Holm',
+      '2 _MARNM Lund',
+      '1 SEX M',
+      '1 BIRT',
+      '2 _UID 77',
+      '2 DATE ABT 1820',
+      '2 PLAC <b>Ribe</b>',
+      '2 SOUR @S1@',
+      '1 _OWN keep me',
+    ].join('\n'),
+  );
+
+  it('changes nothing when the form is saved as it was', () => {
+    const draft = readPersonDraft(file[0]);
+    expect(updatePerson(file, 'I1', draft)).toEqual(file);
+  });
+
+  it('changes only what was edited and keeps everything else in the file', () => {
+    const draft = { ...readPersonDraft(file[0]), surname: 'Lund', birthDate: '3 may 1821' };
+    const written = writeGedcom(updatePerson(file, 'I1', draft));
+    expect(written).toBe(
+      writeGedcom(file)
+        .replace('Jens /Holm/ jr.', 'Jens /Lund/ jr.')
+        .replace('SURN Holm', 'SURN Lund')
+        .replace('ABT 1820', '3 MAY 1821'),
+    );
+  });
+
+  it('records a death without a date, and can take it back', () => {
+    const draft = readPersonDraft(file[0]);
+    const dead = updatePerson(file, 'I1', { ...draft, isDeceased: true });
+    expect(writeGedcom(dead)).toContain('\n1 DEAT Y\n');
+    expect(updatePerson(dead, 'I1', draft)).toEqual(file);
+  });
+});
+
+describe('saveEvent', () => {
+  const event = {
+    ...emptyEvent,
+    tag: 'CENS',
+    date: '1845',
+    place: 'Ribe',
+    note: 'Aged 12',
+    citations: [{ index: newCitationIndex, title: 'Census 1845', page: 'Page 4' }],
+  };
+  const position = (records: GedcomRecords) =>
+    findRecord(records, 'I1')?.children.findIndex(({ tag }) => tag === 'CENS') ?? -1;
+  const saved = saveEvent(start, 'I1', undefined, event);
+
+  it('stores the source once and reads the same event back', () => {
+    const twice = saveEvent(saved, 'I1', undefined, { ...event, date: '1850' });
+    expect(twice.filter(({ tag }) => tag === 'SOUR')).toHaveLength(1);
+    expect(personIn(twice, 'I1').evidence).toBe('cited');
+    expect(readEventDraft(saved, 'I1', position(saved))).toMatchObject({
+      date: '1845',
+      place: 'Ribe',
+      note: 'Aged 12',
+      citations: [{ title: 'Census 1845', page: 'Page 4' }],
+    });
+  });
+
+  it('changes nothing when the form is saved as it was', () => {
+    const index = position(saved);
+    const draft = readEventDraft(saved, 'I1', index);
+    expect(draft && saveEvent(saved, 'I1', index, draft)).toEqual(saved);
+  });
+
+  it('removes a source and a note that were cleared', () => {
+    const index = position(saved);
+    const cleared = saveEvent(saved, 'I1', index, { ...event, note: '', citations: [] });
+    expect(personIn(cleared, 'I1').events[0]).toMatchObject({ notes: [], citations: [] });
+  });
+});
+
+describe('removing', () => {
+  const withMother = addRelative(start, link('I1', 'mother'), named('Mother'));
+  const family = addRelative(withMother, link('I1', 'sibling', 'F1'), named('Bo'));
+
+  it('leaves no trace of a removed person', () => {
+    expect(writeGedcom(removePerson(family, 'I3'))).toBe(writeGedcom(withMother));
+    expect(writeGedcom(removePerson(withMother, 'I2'))).toBe(writeGedcom(start));
+  });
+
+  it('keeps the people when only the connection is wrong', () => {
+    const records = unlinkRelative(family, 'F1', 'I3');
+    expect(personIn(records, 'I3').parentFamilyIds).toEqual([]);
+    expect(personIn(records, 'I1').parentFamilyIds).toEqual(['F1']);
+  });
+
+  it('adds, changes and removes a note', () => {
+    const noted = saveNote(start, 'I1', newNoteIndex, 'Kept bees');
+    const index = personIn(noted, 'I1').notes[0].index;
+    expect(personIn(saveNote(noted, 'I1', index, 'Kept hens'), 'I1').notes[0].text).toBe(
+      'Kept hens',
+    );
+    expect(saveNote(noted, 'I1', index, ' ')).toEqual(start);
+  });
+});
+
+describe('keepStartPerson', () => {
+  const withoutStart = start.map((record) =>
+    record.tag === 'HEAD'
+      ? { ...record, children: record.children.filter(({ tag }) => tag !== '_ROOT') }
+      : record,
+  );
+
+  it('carries the choice over to a newer version of the file', () => {
+    expect(readStartPersonId(keepStartPerson(withoutStart, start))).toBe(readStartPersonId(start));
+  });
+
+  it('forgets the choice when the person is no longer in the file', () => {
+    const others = withoutStart.filter(({ tag }) => tag !== 'INDI');
+    expect(keepStartPerson(others, start)).toBe(others);
+  });
+});

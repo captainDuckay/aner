@@ -1,0 +1,130 @@
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { EditorActions } from '../editor-actions/editor-actions';
+import { Editor } from '../editor/editor';
+import { partnershipsOf } from '../family-tree/functions';
+import { Person } from '../family-tree/models';
+import { PersonFields } from '../person-fields/person-fields';
+import { RelativePicker } from '../relative-picker/relative-picker';
+import { TreeDocument } from '../tree-document/tree-document';
+import { emptyPerson } from '../tree-editing/constants';
+import { addRelative, canBeRelative, linkRelative, newPersonId } from '../tree-editing/functions';
+import { RelativeLink } from '../tree-editing/models';
+import { Relation } from '../tree-editing/types';
+import { TreeStore } from '../tree-store/tree-store';
+import { familiesWithoutPartner, namesOfChildren, suggestDraft, titleFor } from './functions';
+
+const newFamily = 'new';
+
+@Component({
+  selector: 'form[app-relative-form]',
+  imports: [EditorActions, FormField, PersonFields, RelativePicker],
+  templateUrl: './relative-form.html',
+  styleUrl: './relative-form.scss',
+  host: { class: 'editor-form', novalidate: '', '(submit)': 'save($event)' },
+})
+export class RelativeForm {
+  readonly personId = input.required<string>();
+  readonly relation = input.required<Relation>();
+  readonly familyId = input<string>();
+
+  readonly #document = inject(TreeDocument);
+  readonly #editor = inject(Editor);
+  readonly #store = inject(TreeStore);
+
+  readonly #person = computed(() => this.#document.tree()?.people.get(this.personId()));
+
+  protected readonly title = computed(() => {
+    const person = this.#person();
+    return person ? titleFor(person, this.relation()) : '';
+  });
+  protected readonly families = computed(() => {
+    const [tree, person] = [this.#document.tree(), this.#person()];
+    if (!tree || !person || this.relation() !== 'child') return [];
+    return [
+      ...partnershipsOf(tree, person).map(({ family, partner }) => ({
+        id: family.id,
+        label: partner?.name ?? 'Not known',
+      })),
+      { id: newFamily, label: 'Someone else' },
+    ];
+  });
+  protected readonly loneChildren = computed(() => {
+    const [tree, person] = [this.#document.tree(), this.#person()];
+    if (!tree || !person || this.relation() !== 'partner') return '';
+    return namesOfChildren(tree, familiesWithoutPartner(tree, person)[0]);
+  });
+
+  readonly #link = linkedSignal(() => ({
+    familyId: this.familyId() ?? this.#person()?.partnerFamilyIds[0] ?? newFamily,
+    isParentToo: true,
+  }));
+  protected readonly link = form(this.#link);
+
+  readonly #draft = linkedSignal(() => {
+    const [tree, person] = [this.#document.tree(), this.#person()];
+    return tree && person
+      ? suggestDraft(tree, person, this.relation(), this.#link().familyId)
+      : emptyPerson;
+  });
+  protected readonly fields = form(this.#draft);
+
+  protected readonly picksExisting = signal(false);
+  protected readonly candidates = computed(() => {
+    const [tree, person] = [this.#document.tree(), this.#person()];
+    if (!tree || !person) return [];
+    return [...tree.people.values()].filter(canBeRelative(tree, person, this.relation()));
+  });
+  protected readonly canRepeat = computed(() => ['child', 'sibling'].includes(this.relation()));
+  protected readonly isBlank = computed(() => {
+    const { givenName, surname, birthDate, birthPlace } = this.#draft();
+    return ![givenName, surname, birthDate, birthPlace].some((value) => value.trim());
+  });
+
+  protected save(event: Event): void {
+    event.preventDefault();
+    if (this.picksExisting() || this.isBlank()) return;
+    const id = this.#add();
+    this.#editor.close();
+    this.#store.show(id);
+  }
+
+  protected saveAndRepeat(): void {
+    const { surname, birthPlace } = this.#draft();
+    const id = this.#add();
+    const familyId = this.#document.tree()?.people.get(id)?.parentFamilyIds[0] ?? newFamily;
+    this.#link.update((link) => ({ ...link, familyId }));
+    this.fields().value.set({ ...emptyPerson, surname, birthPlace });
+  }
+
+  protected pick(relative: Person): void {
+    this.#document.edit(`${relative.name} is now connected`, (records) =>
+      linkRelative(records, this.#describeLink(), relative.id),
+    );
+    this.#editor.close();
+    this.#store.show(relative.id);
+  }
+
+  #add(): string {
+    const [draft, link] = [this.#draft(), this.#describeLink()];
+    const id = newPersonId(this.#document.records());
+    this.#document.edit(`Added ${draft.givenName.trim() || 'a person'}`, (records) =>
+      addRelative(records, link, draft),
+    );
+    return id;
+  }
+
+  #describeLink(): RelativeLink {
+    const { familyId, isParentToo } = this.#link();
+    const [tree, person, relation] = [this.#document.tree(), this.#person(), this.relation()];
+    const families: Readonly<Record<Relation, string | undefined>> = {
+      father: person?.parentFamilyIds[0],
+      mother: person?.parentFamilyIds[0],
+      sibling: person?.parentFamilyIds[0],
+      child: familyId === newFamily ? undefined : familyId,
+      partner:
+        tree && person && isParentToo ? familiesWithoutPartner(tree, person)[0]?.id : undefined,
+    };
+    return { personId: this.personId(), relation, familyId: families[relation] };
+  }
+}

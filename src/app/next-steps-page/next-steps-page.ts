@@ -1,0 +1,95 @@
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { ArchiveLinks } from '../archive-links/archive-links';
+import { mostCommonCountry } from '../archives/functions';
+import { GenerationProgress } from '../generation-progress/generation-progress';
+import { ancestorsOf } from '../kinship/functions';
+import { stepKindExplanations, stepKindLabels, stepKinds } from '../next-steps/constants';
+import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
+import { StepKind } from '../next-steps/types';
+import { StepEntry } from '../step-entry/step-entry';
+import { countOf } from '../text/functions';
+import { TreeDocument } from '../tree-document/tree-document';
+import { restoreSteps } from '../tree-editing/functions';
+import { TreeStore } from '../tree-store/tree-store';
+
+const stepsPerPage = 12;
+
+@Component({
+  selector: 'app-next-steps',
+  imports: [ArchiveLinks, GenerationProgress, StepEntry],
+  templateUrl: './next-steps-page.html',
+  styleUrl: './next-steps-page.scss',
+})
+export class NextSteps {
+  protected readonly store = inject(TreeStore);
+  readonly #document = inject(TreeDocument);
+
+  readonly #ancestors = computed(() => {
+    const [tree, start] = [this.store.tree(), this.store.startPerson()];
+    return tree && start ? ancestorsOf(tree, start) : [];
+  });
+  protected readonly progress = computed(() => measureProgress(this.#ancestors()));
+  protected readonly reach = computed(() => {
+    const known = this.#ancestors().slice(1);
+    const oldest = known
+      .filter(({ person }) => person.birth?.date?.year !== undefined)
+      .sort((a, b) => (a.person.birth?.date?.year ?? 0) - (b.person.birth?.date?.year ?? 0))[0];
+    const count = `You know ${countOf(known.length, 'ancestor')}`;
+    return oldest
+      ? `${count}. The earliest is ${oldest.person.name}, born ${oldest.person.birth?.date?.text}.`
+      : `${count}.`;
+  });
+
+  readonly #dismissed = computed(() => readDismissedSteps(this.#document.records()));
+  protected readonly dismissedCount = computed(() => this.#dismissed().size);
+  readonly #steps = computed(() => {
+    const [tree, start] = [this.store.tree(), this.store.startPerson()];
+    return tree && start ? findNextSteps(tree, start, this.#dismissed()) : [];
+  });
+  protected readonly kinds = computed(() =>
+    stepKinds
+      .map((kind) => ({
+        kind,
+        label: stepKindLabels[kind],
+        count: this.#steps().filter((step) => step.kind === kind).length,
+      }))
+      .filter(({ count }) => count > 0),
+  );
+
+  readonly #wantedKind = signal<StepKind | undefined>(undefined);
+  protected readonly kind = computed(() => {
+    const kinds = this.kinds().map(({ kind }) => kind);
+    const wanted = this.#wantedKind();
+    if (wanted && kinds.includes(wanted)) return wanted;
+    return kinds.includes('parents') ? 'parents' : kinds[0];
+  });
+  protected readonly explanation = computed(() => {
+    const kind = this.kind();
+    return kind ? stepKindExplanations[kind] : '';
+  });
+
+  protected readonly limit = linkedSignal({
+    source: this.kind,
+    computation: () => stepsPerPage,
+  });
+  readonly #stepsOfKind = computed(() => this.#steps().filter(({ kind }) => kind === this.kind()));
+  protected readonly steps = computed(() => this.#stepsOfKind().slice(0, this.limit()));
+  protected readonly hiddenCount = computed(() => this.#stepsOfKind().length - this.steps().length);
+
+  protected readonly country = computed(() => {
+    const tree = this.store.tree();
+    return tree && mostCommonCountry(tree);
+  });
+
+  protected show(kind: StepKind): void {
+    this.#wantedKind.set(kind);
+  }
+
+  protected showMore(): void {
+    this.limit.update((limit) => limit + stepsPerPage);
+  }
+
+  protected restore(): void {
+    this.#document.edit('All hidden steps are back', restoreSteps);
+  }
+}

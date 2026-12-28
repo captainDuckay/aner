@@ -1,0 +1,31 @@
+<div class="pair is-even">
+  <label class="field">
+    First names
+    <input type="text" autocomplete="off" autofocus [formField]="fields().givenName" />
+  </label>
+  <label class="field">
+    Surname at birth
+    <input type="text" autocomplete="off" [formField]="fields().surname" />
+  </label>
+</div>
+<div class="switch" role="radiogroup" aria-label="Sex">
+  @for (option of sexOptions; track option.value) {
+    <label>
+      <input type="radio" [value]="option.value" [formField]="fields().sex" />
+      {{ option.label }}
+    </label>
+  }
+</div>
+<div class="pair">
+  <app-date-field label="Born" [formField]="fields().birthDate" />
+  <app-place-field label="Birthplace" [formField]="fields().birthPlace" />
+</div>
+<label class="check">
+  <input type="checkbox" [formField]="fields().isDeceased" /> This person has died
+</label>
+@if (fields().isDeceased().value()) {
+  <div class="pair">
+    <app-date-field label="Died" [formField]="fields().deathDate" />
+    <app-place-field label="Place of death" [formField]="fields().deathPlace" />
+  </div>
+}

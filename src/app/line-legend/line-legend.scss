@@ -1,0 +1,54 @@
+@use '../visually-hidden' as *;
+
+:host {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  max-width: calc(100% - 220px);
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--family);
+}
+
+@media (max-width: 760px) {
+  :host {
+    bottom: 10px;
+    left: 10px;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2px 12px;
+    max-width: calc(100% - 232px);
+  }
+
+  .label {
+    @include visually-hidden;
+  }
+}

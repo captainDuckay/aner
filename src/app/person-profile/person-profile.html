@@ -1,0 +1,171 @@
+@if (person(); as person) {
+  <article>
+    <header>
+      <h1>{{ person.name }}</h1>
+      <p class="facts">
+        <span>{{ person.lifespan }}</span>
+        @if (relation()) {
+          <span>{{ relation() }}</span>
+        }
+        <app-evidence-mark [evidence]="person.evidence" [isLabelled]="true" />
+      </p>
+      @if (story()) {
+        <p class="story">{{ story() }}</p>
+      }
+      <div class="actions no-print">
+        <button
+          type="button"
+          class="button is-primary"
+          (click)="editor.open({ kind: 'person', personId: person.id })"
+        >
+          <msr-edit-icon aria-hidden="true" /> Edit
+        </button>
+        <a class="button" [routerLink]="links().ancestors">
+          <msr-account-tree-icon aria-hidden="true" /> Ancestors
+        </a>
+        <a class="button" [routerLink]="links().fan"> <msr-hub-icon aria-hidden="true" /> Fan </a>
+        <a class="button" [routerLink]="links().hourglass">
+          <msr-family-history-icon aria-hidden="true" /> Both ways
+        </a>
+      </div>
+    </header>
+
+    @if (descent().length > 1) {
+      <nav aria-label="Line of descent">
+        <h2>How they are related</h2>
+        <ol>
+          @for (step of descent(); track step.person.id) {
+            <li>
+              @if ($last) {
+                <strong>{{ step.person.name }}</strong>
+              } @else {
+                <a [routerLink]="step.link">{{ step.person.name }}</a>
+                <msr-chevron-right-icon aria-hidden="true" />
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+
+    <div class="columns">
+      <section class="life">
+        <div class="heading">
+          <h2>Life</h2>
+          @if (hasFamilyMoments()) {
+            <label class="no-print">
+              <input
+                type="checkbox"
+                [checked]="showsFamily()"
+                (change)="showsFamily.set(!showsFamily())"
+              />
+              Show what happened in the family
+            </label>
+          }
+        </div>
+        <ol>
+          @for (moment of moments(); track moment.key) {
+            @if (moment.relative) {
+              <li app-life-moment [moment]="moment"></li>
+            } @else {
+              <li
+                app-event-entry
+                [event]="moment.event"
+                [personId]="person.id"
+                [age]="moment.age"
+              ></li>
+            }
+          } @empty {
+            <li class="none">Nothing is recorded yet. Start with where they were born.</li>
+          }
+        </ol>
+        <button type="button" class="button no-print" (click)="addEvent(person.id)">
+          <msr-add-icon aria-hidden="true" /> Add something that happened
+        </button>
+      </section>
+
+      <div class="side">
+        <section>
+          <div class="heading">
+            <h2>Family</h2>
+            <button
+              type="button"
+              class="quiet no-print"
+              [attr.aria-pressed]="isConnecting()"
+              (click)="isConnecting.set(!isConnecting())"
+            >
+              {{ isConnecting() ? 'Done' : 'Fix connections' }}
+            </button>
+          </div>
+          <app-relatives [person]="person" [opensProfile]="true" [canDisconnect]="isConnecting()" />
+          <app-add-relatives class="no-print" [person]="person" />
+        </section>
+        <section [class.no-print]="person.notes.length === 0">
+          <div class="heading">
+            <h2>Notes</h2>
+            <button
+              type="button"
+              class="quiet no-print"
+              (click)="editor.open({ kind: 'note', ownerId: person.id, index: newNoteIndex })"
+            >
+              Write a note
+            </button>
+          </div>
+          @for (note of person.notes; track note.index) {
+            <p class="note">
+              <app-rich-text [text]="note.text" />
+              <button
+                type="button"
+                class="quiet no-print"
+                (click)="editor.open({ kind: 'note', ownerId: person.id, index: note.index })"
+              >
+                Edit
+              </button>
+            </p>
+          } @empty {
+            <p class="none">What did they look like? What do people remember about them?</p>
+          }
+        </section>
+        @for (couple of couples(); track couple.family.id) {
+          <section>
+            <h2>{{ couple.title }}</h2>
+            @for (note of couple.family.notes; track note.index) {
+              <p class="note"><app-rich-text [text]="note.text" /></p>
+            }
+            @for (citation of couple.family.citations; track citation.index) {
+              <details app-source-note [citation]="citation"></details>
+            }
+          </section>
+        }
+        @if (person.citations.length > 0) {
+          <section>
+            <h2>Sources about the person</h2>
+            @for (citation of person.citations; track citation.index) {
+              <details app-source-note [citation]="citation"></details>
+            }
+          </section>
+        }
+        @if (person.otherNames.length > 0) {
+          <section>
+            <h2>Other names</h2>
+            @for (name of person.otherNames; track $index) {
+              <p>{{ name }}</p>
+            }
+          </section>
+        }
+        @if (person.media.length > 0) {
+          <section>
+            <h2>Photos and documents</h2>
+            @for (media of person.media; track $index) {
+              <p>
+                <a [href]="media.url" target="_blank" rel="noopener noreferrer">{{
+                  media.title
+                }}</a>
+              </p>
+            }
+          </section>
+        }
+      </div>
+    </div>
+  </article>
+}

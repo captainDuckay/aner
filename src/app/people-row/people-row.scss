@@ -1,0 +1,56 @@
+:host {
+  cursor: pointer;
+
+  &:hover,
+  &.is-selected {
+    background: var(--hover);
+  }
+}
+
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+
+  &:first-child {
+    padding-left: 24px;
+  }
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+}
+
+.place {
+  max-width: 34ch;
+}
+
+app-evidence-mark {
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  td {
+    padding: 11px 8px;
+
+    &:first-child {
+      padding-left: 14px;
+    }
+  }
+
+  .born {
+    white-space: nowrap;
+  }
+
+  .place,
+  .died,
+  .evidence {
+    display: none;
+  }
+}

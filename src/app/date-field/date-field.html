@@ -1,0 +1,13 @@
+<label class="field">
+  {{ label() }}
+  <input
+    #input
+    type="text"
+    autocomplete="off"
+    placeholder="12 March 1845, or about 1845"
+    [value]="value()"
+    [attr.aria-describedby]="hintId"
+    (input)="value.set(input.value)"
+  />
+</label>
+<p [id]="hintId" aria-live="polite">{{ hint() }}</p>

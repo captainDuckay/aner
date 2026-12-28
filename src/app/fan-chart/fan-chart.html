@@ -1,0 +1,77 @@
+<app-chart-toolbar class="no-print" view="fan">
+  <div class="switch" role="group" aria-label="Colour by">
+    <button
+      type="button"
+      [attr.aria-pressed]="!showsEvidence()"
+      (click)="settings.fanColouring.set('line')"
+    >
+      Family lines
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="showsEvidence()"
+      (click)="settings.fanColouring.set('evidence')"
+    >
+      Sources
+    </button>
+  </div>
+  <app-number-stepper
+    label="Generations"
+    [max]="maxGenerations"
+    [value]="generations()"
+    (valueChange)="settings.setGenerations('fan', $event)"
+  />
+</app-chart-toolbar>
+
+@if (fan(); as fan) {
+  <div class="area">
+    <app-pan-zoom
+      [bounds]="fan.bounds"
+      [anchor]="anchor"
+      [viewKey]="viewKey()"
+      [target]="selectedSegment()?.centre"
+      [targetKey]="store.selected()?.id"
+      [smallestStartScale]="smallestScale"
+    >
+      <svg width="1" height="1">
+        @for (segment of fan.segments; track segment.key) {
+          <g
+            app-fan-segment
+            [segment]="segment"
+            [showsEvidence]="showsEvidence()"
+            [isSelected]="
+              segment.person !== undefined && segment.person.id === store.selected()?.id
+            "
+            (click)="choose($event, segment.person)"
+            (dblclick)="centreOn(segment.person)"
+            (keydown.enter)="choose($event, segment.person)"
+            (keydown.space)="choose($event, segment.person)"
+          />
+        }
+        @if (selectedSegment(); as segment) {
+          <path class="selection" [attr.d]="segment.shape" />
+        }
+      </svg>
+      @if (store.focus(); as focus) {
+        <button
+          type="button"
+          class="centre"
+          [style.--radius.px]="centreRadius"
+          [class.is-selected]="focus.id === store.selected()?.id"
+          (click)="store.select(focus)"
+        >
+          <strong>{{ focus.name }}</strong>
+          <span>{{ focus.lifespan }}</span>
+        </button>
+      }
+    </app-pan-zoom>
+    @if (showsEvidence()) {
+      <app-evidence-legend />
+    } @else {
+      <app-line-legend />
+    }
+    @if (fan.segments.length === 0) {
+      <p class="empty">No parents are recorded for this person. Select them to add one.</p>
+    }
+  </div>
+}

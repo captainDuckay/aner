@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { buildFamilyTree } from '../family-tree/functions';
+import { parseRecords } from '../gedcom/functions';
+import { listMoments, tellLife } from './functions';
+
+const tree = buildFamilyTree(
+  parseRecords(
+    [
+      '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 12 MAR 1845\n2 PLAC Ribe, Denmark\n1 DEAT\n2 DATE 1 MAR 1912\n1 FAMC @F1@\n1 FAMS @F2@',
+      '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 DEAT\n2 DATE 1850\n1 FAMS @F1@',
+      '0 @I3@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 BIRT\n2 DATE 1841\n1 FAMC @F1@',
+      '0 @I4@ INDI\n1 NAME Carl /Lund/\n1 SEX M\n1 FAMS @F2@',
+      '0 @I5@ INDI\n1 NAME Eva /Lund/\n1 SEX F\n1 BIRT\n2 DATE 1872\n1 FAMC @F2@',
+      '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I3@\n1 CHIL @I1@',
+      '0 @F2@ FAM\n1 HUSB @I4@\n1 WIFE @I1@\n1 CHIL @I5@\n1 MARR\n2 DATE 1870',
+    ].join('\n'),
+  ),
+);
+
+const personAt = (id: string) => {
+  const person = tree.people.get(id);
+  if (!person) throw new Error(`No person ${id}`);
+  return person;
+};
+
+describe('tellLife', () => {
+  it('turns the facts into a short text', () => {
+    expect(tellLife(tree, personAt('I1'))).toBe(
+      'Anna was born on 12 Mar 1845 in Ribe, the child of Hans Holm. ' +
+        'She was the second of 2 known children. ' +
+        'She married Carl Lund in 1870, aged 25. They had 1 child. ' +
+        'She died on 1 Mar 1912, at the age of 66.',
+    );
+  });
+
+  it('says nothing about what is not known', () => {
+    expect(tellLife(tree, personAt('I2'))).toBe('He had 2 children. He died in 1850.');
+  });
+});
+
+describe('listMoments', () => {
+  it('weaves family events into the life, with the age at each', () => {
+    expect(listMoments(tree, personAt('I1')).map(({ title, age }) => [title, age])).toEqual([
+      ['Birth', ''],
+      ['Father died', 'about 5'],
+      ['Marriage', 'about 25'],
+      ['Daughter born', 'about 27'],
+      ['Death', '66'],
+    ]);
+  });
+});

@@ -1,0 +1,42 @@
+<h2>{{ title() }}</h2>
+
+@if (candidates().length > 0) {
+  <div class="switch" role="group" aria-label="New or already in the tree">
+    <button type="button" [attr.aria-pressed]="!picksExisting()" (click)="picksExisting.set(false)">
+      New person
+    </button>
+    <button type="button" [attr.aria-pressed]="picksExisting()" (click)="picksExisting.set(true)">
+      Already in the tree
+    </button>
+  </div>
+}
+
+@if (families().length > 1) {
+  <label class="field">
+    The other parent
+    <select [formField]="link.familyId">
+      @for (family of families(); track family.id) {
+        <option [value]="family.id">{{ family.label }}</option>
+      }
+    </select>
+  </label>
+}
+@if (loneChildren()) {
+  <label class="check">
+    <input type="checkbox" [formField]="link.isParentToo" /> Also a parent of {{ loneChildren() }}
+  </label>
+}
+
+@if (picksExisting()) {
+  <app-relative-picker [people]="candidates()" (pick)="pick($event)" />
+  <footer app-editor-actions [isBlank]="true" saveLabel="Choose someone above"></footer>
+} @else {
+  <app-person-fields [fields]="fields" />
+  <footer app-editor-actions saveLabel="Add" [isBlank]="isBlank()">
+    @if (canRepeat()) {
+      <button type="button" class="button" [disabled]="isBlank()" (click)="saveAndRepeat()">
+        Add, then one more
+      </button>
+    }
+  </footer>
+}

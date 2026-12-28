@@ -1,0 +1,32 @@
+<div class="date">{{ event().date?.text ?? 'No date' }}</div>
+<div class="content">
+  <h3>
+    {{ event().label }}
+    @if (partner(); as partner) {
+      <span class="partner">
+        with <a [routerLink]="partner.link">{{ partner.name }}</a>
+      </span>
+    }
+    <button
+      type="button"
+      class="edit no-print"
+      [attr.aria-label]="'Edit ' + event().label.toLowerCase()"
+      title="Edit"
+      (click)="edit()"
+    >
+      <msr-edit-icon />
+    </button>
+  </h3>
+  @if (event().detail) {
+    <p><app-rich-text [text]="event().detail" /></p>
+  }
+  @for (fact of facts(); track fact) {
+    <p class="fact">{{ fact }}</p>
+  }
+  @for (note of event().notes; track note.index) {
+    <p class="note"><app-rich-text [text]="note.text" /></p>
+  }
+  @for (citation of event().citations; track $index) {
+    <details app-source-note [citation]="citation"></details>
+  }
+</div>

@@ -1,0 +1,28 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--evidence);
+
+  &[data-evidence='cited'] {
+    --evidence: var(--evidence-cited);
+  }
+
+  &[data-evidence='noted'] {
+    --evidence: var(--evidence-noted);
+  }
+
+  &[data-evidence='copied'] {
+    --evidence: var(--evidence-copied);
+  }
+
+  &[data-evidence='none'] {
+    --evidence: var(--evidence-none);
+  }
+}
+
+.msr-icon {
+  font-size: 16px;
+}

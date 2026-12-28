@@ -1,0 +1,25 @@
+<div class="stage" [class.is-gliding]="isGliding()" [style.transform]="transform()">
+  <ng-content />
+</div>
+
+<div class="controls no-print" (pointerdown)="$event.stopPropagation()">
+  <button type="button" title="Zoom out (−)" aria-label="Zoom out" (click)="zoomBy(-1)">
+    <msr-remove-icon />
+  </button>
+  <span class="percent">{{ zoomPercent() }}</span>
+  <button type="button" title="Zoom in (+)" aria-label="Zoom in" (click)="zoomBy(1)">
+    <msr-add-icon />
+  </button>
+  <button type="button" title="Show everything (0)" aria-label="Show everything" (click)="fit()">
+    <msr-fit-screen-icon />
+  </button>
+  <button
+    type="button"
+    class="print"
+    title="Print, or save as PDF"
+    aria-label="Print, or save as PDF"
+    (click)="print()"
+  >
+    <msr-print-icon />
+  </button>
+</div>

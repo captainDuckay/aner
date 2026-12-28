@@ -1,0 +1,12 @@
+<router-outlet />
+
+<div class="notice" role="status">
+  @if (notice(); as notice) {
+    <p animate.enter="notice-enter" animate.leave="notice-leave">
+      {{ notice.text }}
+      @if (notice.actionLabel) {
+        <button type="button" (click)="act()">{{ notice.actionLabel }}</button>
+      }
+    </p>
+  }
+</div>

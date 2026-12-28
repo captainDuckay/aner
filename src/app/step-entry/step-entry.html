@@ -1,0 +1,28 @@
+<div class="text">
+  <h3>
+    <a [routerLink]="profileLink()">{{ step().title }}</a>
+  </h3>
+  @if (relation()) {
+    <p class="relation">{{ relation() }}</p>
+  }
+  <p>{{ step().reason }}</p>
+  @if (country() && step().kind !== 'conflict') {
+    <app-archive-links [country]="country()" [isCompact]="true" />
+  }
+</div>
+<div class="actions">
+  @if (hasAction()) {
+    <button type="button" class="button" (click)="act()">{{ actionLabel() }}</button>
+  } @else {
+    <a class="button" [routerLink]="profileLink()">Look at it</a>
+  }
+  <button
+    type="button"
+    class="hide"
+    aria-label="Hide this step"
+    title="Hide this step"
+    (click)="dismiss()"
+  >
+    <msr-visibility-off-icon />
+  </button>
+</div>

@@ -1,0 +1,21 @@
+<svg:title>{{ description() }}</svg:title>
+<svg:path class="shape" [attr.d]="segment().shape" />
+@for (label of labels(); track $index) {
+  @if (label.arc) {
+    <svg:path class="arc" [attr.id]="label.arcId" [attr.d]="label.arc" />
+    <svg:text [class.is-strong]="label.isStrong" [style.font-size.px]="label.fontSize">
+      <svg:textPath [attr.href]="'#' + label.arcId" startOffset="50%">
+        {{ label.text }}
+      </svg:textPath>
+    </svg:text>
+  } @else {
+    <svg:text
+      dominant-baseline="central"
+      [class.is-strong]="label.isStrong"
+      [style.font-size.px]="label.fontSize"
+      [attr.transform]="label.transform"
+    >
+      {{ label.text }}
+    </svg:text>
+  }
+}

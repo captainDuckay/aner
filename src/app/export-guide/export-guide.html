@@ -1,0 +1,9 @@
+<summary>{{ guide().service }} <msr-expand-more-icon aria-hidden="true" /></summary>
+<ol>
+  @for (step of guide().steps; track step) {
+    <li>{{ step }}</li>
+  }
+</ol>
+@if (guide().remark) {
+  <p>{{ guide().remark }}</p>
+}

@@ -1,0 +1,128 @@
+@use '../visually-hidden' as *;
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+h1 {
+  @include visually-hidden;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 52px;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+input[type='text'],
+select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+
+input[type='text'] {
+  width: 290px;
+
+  &::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+output {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.scroller {
+  flex: 1;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+  text-align: left;
+
+  &:first-child button {
+    padding-left: 24px;
+  }
+}
+
+th button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
+p {
+  padding: 24px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  form {
+    padding: 8px 12px;
+  }
+
+  input[type='text'] {
+    flex: 1 1 100%;
+    width: auto;
+    font-size: 16px;
+  }
+
+  th[data-column='birthPlace'],
+  th[data-column='died'],
+  th[data-column='evidence'] {
+    display: none;
+  }
+
+  th button {
+    padding: 9px 8px;
+  }
+
+  th:first-child button {
+    padding-left: 14px;
+  }
+}

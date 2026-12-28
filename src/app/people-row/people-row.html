@@ -1,0 +1,10 @@
+<td class="name">
+  <button type="button">{{ row().person.name }}</button>
+</td>
+<td class="born">{{ row().born }}</td>
+<td class="place">{{ row().birthPlace }}</td>
+<td class="died">{{ row().died }}</td>
+<td>{{ row().relation }}</td>
+<td class="evidence">
+  <app-evidence-mark [evidence]="row().person.evidence" [isLabelled]="true" />
+</td>

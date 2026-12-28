@@ -1,0 +1,32 @@
+:host {
+  display: grid;
+  gap: 14px;
+
+  &.is-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    font-size: 14px;
+  }
+}
+
+a {
+  display: grid;
+  text-decoration: none;
+}
+
+.name {
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.holds {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.msr-icon {
+  font-size: 15px;
+}

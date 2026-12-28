@@ -1,0 +1,11 @@
+export const minScale = 0.08;
+export const maxScale = 6;
+export const smallestReadableScale = 0.8;
+export const largestFitScale = 1.15;
+export const legendHeightPx = 56;
+export const zoomStep = 1.3;
+export const wheelZoomRate = 0.01;
+export const keyboardPanPx = 80;
+export const dragThresholdPx = 4;
+export const revealMarginPx = 130;
+export const anchorMarginPx = 110;

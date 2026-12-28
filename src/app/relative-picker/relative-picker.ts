@@ -1,0 +1,26 @@
+import { Component, computed, input, output, signal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
+import { Person } from '../family-tree/models';
+import { StartChoice } from '../start-choice/start-choice';
+import { normaliseForSearch } from '../text/functions';
+
+const mostResults = 6;
+
+@Component({
+  selector: 'app-relative-picker',
+  imports: [FormField, StartChoice],
+  templateUrl: './relative-picker.html',
+  styleUrl: './relative-picker.scss',
+})
+export class RelativePicker {
+  readonly people = input.required<readonly Person[]>();
+  readonly pick = output<Person>();
+
+  protected readonly search = form(signal({ query: '' }));
+  protected readonly results = computed(() => {
+    const words = normaliseForSearch(this.search.query().value()).split(/\s+/).filter(Boolean);
+    return this.people()
+      .filter(({ searchText }) => words.every((word) => searchText.includes(word)))
+      .slice(0, mostResults);
+  });
+}
