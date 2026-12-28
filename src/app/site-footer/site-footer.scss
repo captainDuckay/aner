@@ -1,0 +1,28 @@
+:host {
+  display: grid;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+
+  a {
+    padding: 6px 0;
+    color: inherit;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+p {
+  margin: 0;
+}

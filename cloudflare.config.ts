@@ -5,5 +5,6 @@ export default {
     domains: ['aner.app'],
     workersDev: false,
     previewUrls: false,
+    assets: { htmlHandling: 'force-trailing-slash', notFoundHandling: '404-page' },
   },
 };

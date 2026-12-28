@@ -1,0 +1,6 @@
+<nav aria-label="More to read">
+  @for (page of pages; track page.address) {
+    <a [href]="page.address">{{ page.title }}</a>
+  }
+</nav>
+<p>Aner is <a [href]="sourceUrl">open source</a> under the MIT licence.</p>

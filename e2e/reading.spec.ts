@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+const phone = { width: 360, height: 740 };
+
+const readSitemap = (text: string): string[] =>
+  [...text.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(([, path = '']) => path);
+
+test('every page in the sitemap can be read, linked to and followed', async ({ page, request }) => {
+  const paths = readSitemap(await (await request.get('/sitemap.xml')).text());
+  expect(paths).toContain('/gedcom-viewer/');
+  await page.setViewportSize(phone);
+
+  const titles = new Set<string>();
+  const links = new Set<string>();
+  for (const path of paths) {
+    await page.goto(path);
+    titles.add(await page.title());
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+      'href',
+      new RegExp(`${path}$`),
+    );
+    await expect(page.locator('meta[name=description]')).toHaveCount(1);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, path).toBe(phone.width);
+    const own = await page
+      .locator('a')
+      .evaluateAll((all) =>
+        (all as HTMLAnchorElement[])
+          .filter(({ origin }) => origin === location.origin)
+          .map(({ pathname }) => pathname),
+      );
+    own.forEach((link) => links.add(link));
+  }
+
+  expect(titles.size).toBe(paths.length);
+  expect([...links].filter((link) => !paths.includes(link))).toEqual([]);
+});
+
+test('the pages to read contain no code', async ({ request }) => {
+  const html = await (await request.get('/move-your-tree/')).text();
+  expect(html).not.toContain('<script');
+  expect(html).toContain("script-src 'none'");
+});
+
+test('an unknown address says so, and leads back', async ({ page }) => {
+  const response = await page.goto('/does/not/exist');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page does not exist');
+  await page.getByRole('link', { name: 'Go to the front page' }).click();
+  await expect(page.getByRole('button', { name: 'Open a GEDCOM file' })).toBeVisible();
+});

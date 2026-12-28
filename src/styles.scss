@@ -1,3 +1,21 @@
+@font-face {
+  font-family: 'Familjen Grotesk Arial';
+  src: local('Arial');
+  size-adjust: 93.6%;
+  ascent-override: 109%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk Roboto';
+  src: local('Roboto');
+  size-adjust: 102.6%;
+  ascent-override: 99.4%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -51,6 +69,8 @@ body {
   color: var(--ink);
   font:
     400 15px/1.45 'Familjen Grotesk Variable',
+    'Familjen Grotesk Arial',
+    'Familjen Grotesk Roboto',
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;

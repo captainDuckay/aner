@@ -1,31 +1,73 @@
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
 const site = join(import.meta.dirname, '../dist/aner/browser');
+const frontPage = 'index.html';
+const notFoundPage = '404.html';
 
-const hashOf = (script: string): string =>
-  `'sha256-${createHash('sha256').update(script).digest('base64')}'`;
+const [mainFont] = globSync('media/familjen-grotesk-latin-wght-normal-*.woff2', { cwd: site });
 
 const inlineStyles = (html: string): string =>
   html.replace(
     /<link rel="stylesheet" href="([^"]+)">/g,
-    (_, file: string) => `<style>${readFileSync(join(site, file), 'utf8').trim()}</style>`,
+    (_, file: string) =>
+      `<link rel="preload" href="${mainFont}" as="font" type="font/woff2" crossorigin>` +
+      `<style>${readFileSync(join(site, file), 'utf8').trim()}</style>`,
   );
 
+const hashOf = (script: string): string =>
+  `'sha256-${createHash('sha256').update(script).digest('base64')}'`;
+
 const allowInlineScripts = (html: string): string => {
-  const scripts = [...html.matchAll(/<script(?: type="text\/javascript"[^>]*)?>(.*?)<\/script>/gs)];
-  const hashes = scripts.map(([, script = '']) => hashOf(script));
+  const scripts = html.matchAll(/<script(?: type="text\/javascript"[^>]*)?>(.*?)<\/script>/gs);
+  const hashes = [...scripts].map(([, script = '']) => hashOf(script));
   return html.replace("script-src 'self'", ["script-src 'self'", ...hashes].join(' '));
 };
 
-const makeMovable = (html: string, page: string): string => {
+const removeScripts = (html: string): string =>
+  html
+    .replace(/\s*<script.*?<\/script>/gs, '')
+    .replace(/<link rel="modulepreload"[^>]*>/g, '')
+    .replace(/ (?:ngh|jsaction|ng-version|ng-server-context)="[^"]*"/g, '')
+    .replace("script-src 'self'", "script-src 'none'");
+
+const linkFrom = (page: string, html: string): string => {
   const root = relative(dirname(page), '.') || '.';
   return html.replace('<base href="/">', `<base href="${root}/">`);
 };
 
-for (const page of globSync('**/*.html', { cwd: site })) {
+const finish = (page: string, html: string): string => {
+  const styled = inlineStyles(html);
+  if (page === frontPage) return linkFrom(page, allowInlineScripts(styled));
+  if (page === notFoundPage) return removeScripts(styled);
+  return linkFrom(page, removeScripts(styled));
+};
+
+renameSync(join(site, '404/index.html'), join(site, notFoundPage));
+rmSync(join(site, '404'), { recursive: true });
+rmSync(join(site, 'index.csr.html'));
+
+const pages = globSync('**/*.html', { cwd: site });
+for (const page of pages) {
   const file = join(site, page);
-  const html = readFileSync(file, 'utf8');
-  writeFileSync(file, makeMovable(allowInlineScripts(inlineStyles(html)), page));
+  writeFileSync(file, finish(page, readFileSync(file, 'utf8')));
 }
+
+const addresses = pages
+  .map((page) =>
+    /<link rel="canonical" href="([^"]+)">/.exec(readFileSync(join(site, page), 'utf8')),
+  )
+  .flatMap((match) => match?.[1] ?? [])
+  .sort();
+
+writeFileSync(
+  join(site, 'sitemap.xml'),
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...addresses.map((address) => `  <url><loc>${address}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n'),
+);

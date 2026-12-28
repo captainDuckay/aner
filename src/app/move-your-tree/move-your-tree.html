@@ -1,0 +1,62 @@
+<app-reading
+  heading="Take your family tree with you"
+  introduction="Most services let you save your tree as a GEDCOM file, which other programs can open. Here is where to find it, and what does not come along."
+>
+  <ul class="services">
+    @for (guide of guides; track guide.anchor) {
+      <li>
+        <a [href]="'move-your-tree/#' + guide.anchor">{{ guide.service }}</a>
+      </li>
+    }
+    <li><a href="move-your-tree/#familysearch">FamilySearch</a></li>
+  </ul>
+
+  @for (guide of guides; track guide.anchor) {
+    <h2 [id]="guide.anchor">{{ guide.service }}</h2>
+    <ol>
+      @for (step of guide.steps; track step) {
+        <li>{{ step }}</li>
+      }
+    </ol>
+    @if (guide.remark) {
+      <p class="remark">{{ guide.remark }}</p>
+    }
+  }
+
+  <h2 id="familysearch">FamilySearch</h2>
+  <p>
+    Family Tree on FamilySearch is one tree that everybody shares, and it no longer has a GEDCOM
+    download of its own. A program on your computer can copy your part of it and save that as a
+    file:
+  </p>
+  <ol>
+    <li>Get a program that works with FamilySearch, such as RootsMagic or Ancestral Quest.</li>
+    <li>In the program, sign in to FamilySearch and choose how many generations to copy.</li>
+    <li>Look in the File menu for Export, and choose GEDCOM.</li>
+  </ol>
+  <p class="remark">
+    Sources may be left behind, so compare a few people before you rely on the copy.
+  </p>
+
+  <h2>Before you close an account</h2>
+  <ol>
+    <li>
+      <a href="./">Open the file in Aner</a> and look at the number of people beside the name of the
+      tree. Is it the number you expect?
+    </li>
+    <li>Look up three or four people you know well. Are dates, places and notes there?</li>
+    <li>Download your photos and scanned documents. A GEDCOM file does not contain them.</li>
+    <li>
+      Save records you found on the site. The file may name the record, but the page can be closed
+      to you when the subscription ends.
+    </li>
+    <li>Keep the file in two places, such as your computer and a USB stick.</li>
+  </ol>
+
+  <h2>Afterwards</h2>
+  <p>
+    The file is yours. You can keep working on it in Aner, in a program on your computer, or upload
+    it somewhere else later. If living relatives are in it, share the copy without details about
+    living people, which you find in the menu beside the name of the tree.
+  </p>
+</app-reading>

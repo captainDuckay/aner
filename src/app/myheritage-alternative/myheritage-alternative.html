@@ -1,0 +1,57 @@
+<app-reading
+  heading="A free alternative to MyHeritage, for the tree itself"
+  introduction="MyHeritage is a tree, a search engine and a DNA test in one subscription. Aner is only the tree, and it is free."
+>
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col">Aner</th>
+        <th scope="col">MyHeritage</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of comparison; track row.subject) {
+        <tr>
+          <th scope="row">{{ row.subject }}</th>
+          <td>{{ row.aner }}</td>
+          <td>{{ row.myheritage }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="remark">
+    Checked in December 2026 against
+    <a
+      href="https://www.myheritage.com/help/en/articles/12852458-what-is-the-myheritage-basic-subscription"
+      >MyHeritage's description of its free plan</a
+    >. MyHeritage is a trademark of its owner, and has nothing to do with Aner.
+  </p>
+
+  <h2>When Aner is the better choice</h2>
+  <ul>
+    <li>Your tree is larger than the free plan, and you do not want to pay to add a cousin.</li>
+    <li>You want to find things out yourself, and not be handed matches from strangers' trees.</li>
+    <li>You do not want your family, and least of all the living, on somebody else's server.</li>
+    <li>You already have a GEDCOM file and only want to look at it.</li>
+  </ul>
+
+  <h2>When MyHeritage is the better choice</h2>
+  <ul>
+    <li>You want to search billions of records in one place, and not one archive at a time.</li>
+    <li>You have taken a DNA test and want to see who you match.</li>
+    <li>Several people must work on the same tree at the same time.</li>
+    <li>You want your photos kept together with the tree. Aner cannot do that yet.</li>
+  </ul>
+  <p>
+    You can also use both. Keep the tree itself in a file of your own, and pay for a month of record
+    search when you have a list of things to look up.
+  </p>
+
+  <h2>How to move</h2>
+  <p>
+    MyHeritage lets you save your tree as a file, also from the free plan. Follow
+    <a href="move-your-tree/#myheritage">these steps</a>, and then
+    <a href="./">open the file here</a>. Nothing on MyHeritage changes, so you can try it first.
+  </p>
+</app-reading>
