@@ -1,14 +1,29 @@
-import { expect, test } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
 import { card, openExample } from './journeys';
+
+const savingTakesAtMostMs = 30_000;
+
+const listSiteFiles = (page: Page): Promise<string[]> =>
+  page.evaluate(async () => {
+    const manifest = await (await fetch('ngsw.json')).json();
+    return Object.keys(manifest.hashTable);
+  });
+
+const countUnsaved = (page: Page, files: readonly string[]): Promise<number> =>
+  page.evaluate(async (paths) => {
+    const saved = await Promise.all(paths.map((path) => caches.match(path)));
+    return saved.filter((response) => !response).length;
+  }, files);
+
+test.setTimeout(savingTakesAtMostMs * 2);
 
 test('nothing leaves the site, and it works without a connection', async ({ page, context }) => {
   const requests: URL[] = [];
   context.on('request', (request) => requests.push(new URL(request.url())));
 
   await openExample(page);
-  await page.evaluate(() => navigator.serviceWorker.ready);
-  await page.reload();
-  await expect(card(page, 'Clara Linden')).toBeVisible();
+  const files = await listSiteFiles(page);
+  await expect.poll(() => countUnsaved(page, files), { timeout: savingTakesAtMostMs }).toBe(0);
 
   await context.setOffline(true);
   await page.reload();
