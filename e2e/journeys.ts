@@ -1,0 +1,70 @@
+import { readFile } from 'node:fs/promises';
+import { Download, Page, expect } from '@playwright/test';
+
+export interface GedcomFile {
+  readonly name: string;
+  readonly text: string;
+}
+
+export const smallFile: GedcomFile = {
+  name: '2026-01-31-berg-family.ged',
+  text: [
+    '0 HEAD',
+    '1 SOUR OTHERPROGRAM',
+    '1 GEDC',
+    '2 VERS 5.5.1',
+    '1 CHAR UTF-8',
+    '0 @I1@ INDI',
+    '1 NAME Nora /Berg/',
+    '1 SEX F',
+    '1 BIRT',
+    '2 DATE 4 JUN 1988',
+    '1 _COLOUR green',
+    '1 FAMC @F1@',
+    '0 @I2@ INDI',
+    '1 NAME Emil /Berg/',
+    '1 SEX M',
+    '1 BIRT',
+    '2 DATE ABT 1902',
+    '1 DEAT Y',
+    '1 FAMS @F1@',
+    '0 @F1@ FAM',
+    '1 HUSB @I2@',
+    '1 CHIL @I1@',
+    '0 TRLR',
+    '',
+  ].join('\n'),
+};
+
+export const withoutFilePickers = (page: Page): Promise<unknown> =>
+  page.addInitScript(() => {
+    Reflect.deleteProperty(window, 'showOpenFilePicker');
+    Reflect.deleteProperty(window, 'showSaveFilePicker');
+  });
+
+export const openFile = async (page: Page, { name, text }: GedcomFile): Promise<void> => {
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Open a GEDCOM file' }).click();
+  await (
+    await chooser
+  ).setFiles({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
+};
+
+export const openExample = async (page: Page): Promise<void> => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await expect(card(page, 'Clara Linden')).toBeVisible();
+};
+
+export const card = (page: Page, name: string) =>
+  page.locator('app-chart-card').getByRole('button', { name });
+
+export const download = async (page: Page, item: string): Promise<string> => {
+  const started = page.waitForEvent('download');
+  await page.getByRole('button', { name: /people?$|person$/ }).click();
+  await page.getByRole('menuitem', { name: item }).click();
+  return readDownload(await started);
+};
+
+export const readDownload = async (file: Download): Promise<string> =>
+  readFile(await file.path(), 'utf8');

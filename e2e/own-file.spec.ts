@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+import { card, download, openFile, smallFile, withoutFilePickers } from './journeys';
+
+test.beforeEach(async ({ page }) => {
+  await withoutFilePickers(page);
+  await page.goto('/');
+});
+
+test('opens a file, asks who it is about, and gives everything back', async ({ page }) => {
+  await openFile(page, smallFile);
+  await expect(page.getByRole('heading', { name: 'Who is this tree about?' })).toBeVisible();
+  await page.getByRole('button', { name: /Nora Berg/ }).click();
+  await expect(card(page, 'Emil Berg')).toBeVisible();
+
+  const text = await download(page, 'Download the whole tree');
+  expect(text).toContain('1 _COLOUR green');
+  expect(text).toContain('2 DATE ABT 1902');
+});
+
+test('explains what is wrong with a file it cannot read', async ({ page }) => {
+  await openFile(page, { name: 'holiday.ged', text: 'Dear diary' });
+  await expect(page.getByRole('alert')).toContainText('holiday.ged is not a GEDCOM file');
+});
+
+test('an event with a source can be changed, undone and redone', async ({ page }) => {
+  await openFile(page, smallFile);
+  await page.getByRole('button', { name: /Nora Berg/ }).click();
+  await card(page, 'Emil Berg').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await page.getByRole('button', { name: 'Edit birth' }).click();
+
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Edit birth' }).click();
+  await dialog.getByLabel('When').fill('2. marts 1902');
+  await dialog.getByLabel('Where').fill('Odense, Denmark');
+  await dialog.getByRole('button', { name: 'Add a source' }).click();
+  await dialog.getByLabel('Source', { exact: true }).fill('Parish register');
+  await dialog.getByLabel('Page, entry or link').fill('Page 14');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+
+  const story = page.locator('.story');
+  await expect(story).toContainText('2 Mar 1902 in Odense');
+  await expect(page.getByText('Parish register')).toBeVisible();
+  await expect(page.getByText('Only in this browser')).toBeVisible();
+
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(story).toContainText('1902');
+  await expect(story).not.toContainText('Odense');
+  await page.keyboard.press('ControlOrMeta+Shift+z');
+  await expect(story).toContainText('Odense');
+
+  const text = await download(page, 'Download the whole tree');
+  expect(text).toContain('2 DATE 2 MAR 1902');
+  expect(text).toMatch(/2 SOUR @\w+@\r?\n3 PAGE Page 14/);
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+});
+
+test('a copy without living people keeps the shape and drops the details', async ({ page }) => {
+  await openFile(page, smallFile);
+  await page.getByRole('button', { name: /Nora Berg/ }).click();
+  const text = await download(page, 'Download without living people');
+  expect(text).not.toContain('Nora');
+  expect(text).not.toContain('1988');
+  expect(text).toContain('Emil /Berg/');
+  expect(text).toContain('1 CHIL @I1@');
+});
