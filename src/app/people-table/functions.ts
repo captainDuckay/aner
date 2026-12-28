@@ -71,3 +71,8 @@ export const sortRows = (
     return compareKeys(first, second, order) * (isDescending ? -1 : 1);
   });
 };
+
+export const splitIntoParts = <T>(items: readonly T[], size: number): readonly (readonly T[])[] =>
+  Array.from({ length: Math.ceil(items.length / size) }, (_, index) =>
+    items.slice(index * size, (index + 1) * size),
+  );

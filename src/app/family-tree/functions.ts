@@ -25,11 +25,44 @@ import { Evidence, Sex } from './types';
 
 type RecordIndex = ReadonlyMap<string, GedcomRecord>;
 
+interface Reading<T> {
+  readonly basis: readonly unknown[];
+  readonly result: T;
+}
+
 const tagsBeforeLife = birthTags.length;
 
 const treeCopyPattern = /smart match|discovery/i;
 const sourceNotePattern =
   /\b(?:kilde(?:r|bevis)?|source)\s*:|https?:\/\/|\bfolketælling|\bkontraministerialbog|\bKB \d{4}|\blink-lives\b/i;
+
+const familyReadings = new WeakMap<GedcomRecord, Reading<Family>>();
+const personReadings = new WeakMap<GedcomRecord, Reading<Person>>();
+let latestSharedRecords: GedcomRecords = [];
+
+const haveSameItems = (first: readonly unknown[], second: readonly unknown[]): boolean =>
+  first.length === second.length && first.every((item, index) => item === second[index]);
+
+// An edit replaces only the records it changes. Everyone else can keep what was read before,
+// which is what keeps editing quick in trees with thousands of people.
+const readOnce = <T>(
+  readings: WeakMap<GedcomRecord, Reading<T>>,
+  record: GedcomRecord,
+  basis: readonly unknown[],
+  read: () => T,
+): T => {
+  const known = readings.get(record);
+  if (known && haveSameItems(known.basis, basis)) return known.result;
+  const result = read();
+  readings.set(record, { basis, result });
+  return result;
+};
+
+const findSharedRecords = (records: GedcomRecords): GedcomRecords => {
+  const shared = records.filter(({ tag }) => tag !== 'INDI' && tag !== 'FAM');
+  if (!haveSameItems(shared, latestSharedRecords)) latestSharedRecords = shared;
+  return latestSharedRecords;
+};
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;
 
@@ -288,10 +321,16 @@ const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
 
 export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
   const index = new Map(records.flatMap((record) => (record.id ? [[record.id, record]] : [])));
+  const shared = findSharedRecords(records);
   const families = new Map(
     records
       .filter(({ tag }) => tag === 'FAM')
-      .map((record) => readFamily(record, index))
+      .map((record) => {
+        const members = record.children.map(({ value }) => index.has(referencedId(value)));
+        return readOnce(familyReadings, record, [shared, ...members], () =>
+          readFamily(record, index),
+        );
+      })
       .map((family) => [family.id, family]),
   );
   const links: FamilyLinks = {
@@ -305,7 +344,16 @@ export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
   const people = new Map(
     records
       .filter(({ tag }) => tag === 'INDI')
-      .map((record) => readPerson(record, index, links))
+      .map((record) => {
+        const id = record.id ?? '';
+        const partnerFamilyIds = links.partnerFamilyIds.get(id) ?? [];
+        const basis = [
+          shared,
+          ...(links.parentFamilyIds.get(id) ?? []),
+          ...partnerFamilyIds.map((family) => families.get(family)),
+        ];
+        return readOnce(personReadings, record, basis, () => readPerson(record, index, links));
+      })
       .map((person) => [person.id, person]),
   );
   return { people, families };

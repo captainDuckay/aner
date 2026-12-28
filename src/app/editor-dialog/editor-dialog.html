@@ -1,31 +1,3 @@
-@let request = editor.request();
-@if (request) {
-  @switch (request.kind) {
-    @case ('title') {
-      <form app-title-form></form>
-    }
-    @case ('person') {
-      <form app-person-form [personId]="request.personId"></form>
-    }
-    @case ('relative') {
-      <form
-        app-relative-form
-        [personId]="request.personId"
-        [relation]="request.relation"
-        [familyId]="request.familyId"
-      ></form>
-    }
-    @case ('event') {
-      <form
-        app-event-form
-        [personId]="request.personId"
-        [ownerId]="request.ownerId"
-        [index]="request.index"
-        [tag]="request.tag"
-      ></form>
-    }
-    @case ('note') {
-      <form app-note-form [ownerId]="request.ownerId" [index]="request.index"></form>
-    }
-  }
+@defer (when editor.request(); prefetch on idle) {
+  <app-editor-forms #forms />
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords } from '../gedcom/functions';
 import { createRelationFinder } from '../kinship/functions';
-import { buildRows, filterRows, sortRows } from './functions';
+import { buildRows, filterRows, sortRows, splitIntoParts } from './functions';
 
 const tree = buildFamilyTree(
   parseRecords(
@@ -42,5 +42,10 @@ describe('people table', () => {
   it('finds people by birthplace', () => {
     const filter = { text: 'koge', evidence: '', onlyAncestors: false };
     expect(names(filterRows(rows, filter, new Set()))).toEqual(['Åse']);
+  });
+
+  it('splits a long list into parts and keeps the rest', () => {
+    expect(splitIntoParts([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(splitIntoParts([], 2)).toEqual([]);
   });
 });

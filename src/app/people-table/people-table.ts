@@ -1,4 +1,4 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { MsrArrowDownwardIconComponent } from '@captains-chest/material-symbols-rounded-icons/arrow-downward';
 import { MsrArrowUpwardIconComponent } from '@captains-chest/material-symbols-rounded-icons/arrow-upward';
@@ -7,12 +7,12 @@ import { ancestorsOf } from '../kinship/functions';
 import { PeopleRow } from '../people-row/people-row';
 import { TreeStore } from '../tree-store/tree-store';
 import { peopleColumns } from './constants';
-import { buildRows, filterRows, sortRows } from './functions';
+import { buildRows, filterRows, sortRows, splitIntoParts } from './functions';
 import { PeopleFilter, Sorting } from './models';
 import { SortColumn } from './types';
 
-const rowsPerStep = 150;
-const loadAheadPx = 1200;
+const rowsPerPart = 100;
+const typicalRowHeightPx = 40;
 
 @Component({
   selector: 'app-people-table',
@@ -44,19 +44,16 @@ export class PeopleTable {
   protected readonly rows = computed(() =>
     sortRows(filterRows(this.#rows(), this.filter().value(), this.#ancestorIds()), this.sorting()),
   );
-  readonly #limit = linkedSignal({ source: this.rows, computation: () => rowsPerStep });
-  protected readonly shownRows = computed(() => this.rows().slice(0, this.#limit()));
+  protected readonly parts = computed(() =>
+    splitIntoParts(this.rows(), rowsPerPart).map((rows) => ({
+      rows,
+      height: rows.length * typicalRowHeightPx,
+    })),
+  );
   protected readonly count = computed(() => {
     const [shown, total] = [this.rows().length, this.#rows().length];
     return shown === total ? `${total} people` : `${shown} of ${total} people`;
   });
-
-  protected onScroll({ scrollTop, clientHeight, scrollHeight }: HTMLElement): void {
-    const isNearEnd = scrollTop + clientHeight + loadAheadPx > scrollHeight;
-    if (isNearEnd && this.#limit() < this.rows().length) {
-      this.#limit.update((limit) => limit + rowsPerStep);
-    }
-  }
 
   protected sortBy(column: SortColumn): void {
     this.sorting.update((current) => ({

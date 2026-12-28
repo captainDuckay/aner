@@ -38,7 +38,6 @@ import { Bounds, Gesture, Point, Size, View } from './models';
     tabindex: '0',
     role: 'group',
     'aria-label': 'Chart. Drag to move, pinch or press plus and minus to zoom, 0 to fit.',
-    '[class.is-dragging]': 'isDragging()',
     '(wheel)': 'onWheel($event)',
     '(pointerdown)': 'onPointerDown($event)',
     '(pointermove)': 'onPointerMove($event)',
@@ -61,7 +60,6 @@ export class PanZoom {
   readonly targetKey = input<string>();
   readonly smallestStartScale = input(smallestReadableScale);
 
-  protected readonly isDragging = signal(false);
   protected readonly isGliding = signal(false);
   protected readonly transform = computed(() => {
     const { x, y, scale } = this.#view();
@@ -75,6 +73,7 @@ export class PanZoom {
   readonly #isMeasured = computed(() => this.#viewport() !== undefined);
   readonly #paper = document.createElement('style');
   readonly #pointers = new Map<number, Point>();
+  #isDragging = false;
   #dragStart: { readonly pointer: Point; readonly view: View } | undefined;
 
   constructor() {
@@ -149,7 +148,7 @@ export class PanZoom {
     if (!this.#dragStart) return;
     const { pointer, view } = this.#dragStart;
     const [deltaX, deltaY] = [event.clientX - pointer.x, event.clientY - pointer.y];
-    if (!this.isDragging()) {
+    if (!this.#isDragging) {
       if (Math.hypot(deltaX, deltaY) < dragThresholdPx) return;
       this.#capture(event.pointerId);
     }
@@ -161,7 +160,7 @@ export class PanZoom {
     if (this.#pointers.size > 0) this.#startDrag();
     else {
       this.#dragStart = undefined;
-      this.isDragging.set(false);
+      this.#isDragging = false;
     }
   }
 
@@ -203,7 +202,7 @@ export class PanZoom {
   }
 
   #capture(pointerId: number): void {
-    this.isDragging.set(true);
+    this.#isDragging = true;
     this.#element.setPointerCapture(pointerId);
   }
 

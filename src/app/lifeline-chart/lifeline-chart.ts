@@ -20,25 +20,28 @@ export class LifelineChart {
     return tree && focus ? drawLifelines(tree, focus) : undefined;
   });
 
-  readonly #pointerShare = signal<number | undefined>(undefined);
+  readonly #pointedYear = signal<number | undefined>(undefined);
   protected readonly cursor = computed(() => {
-    const [chart, share] = [this.chart(), this.#pointerShare()];
-    if (!chart || share === undefined) return undefined;
-    const year = Math.round(chart.firstYear + share * (chart.lastYear - chart.firstYear));
+    const [chart, year] = [this.chart(), this.#pointedYear()];
+    if (!chart || year === undefined) return undefined;
+    const left = (100 * (year - chart.firstYear)) / (chart.lastYear - chart.firstYear);
     const aliveIds = chart.groups
       .flatMap(({ lifelines }) => lifelines)
       .filter((lifeline) => isAliveIn(lifeline, year))
       .map(({ person }) => person.id);
-    return { year, left: share * 100, aliveIds: new Set(aliveIds) };
+    return { year, left, aliveIds: new Set(aliveIds) };
   });
 
   protected followPointer(event: PointerEvent, plot: HTMLElement): void {
+    const chart = this.chart();
+    if (!chart) return;
     const { left, width } = plot.getBoundingClientRect();
     const share = (event.clientX - left) / width;
-    this.#pointerShare.set(share >= 0 && share <= 1 ? share : undefined);
+    const year = Math.round(chart.firstYear + share * (chart.lastYear - chart.firstYear));
+    this.#pointedYear.set(share >= 0 && share <= 1 ? year : undefined);
   }
 
   protected forgetPointer(): void {
-    this.#pointerShare.set(undefined);
+    this.#pointedYear.set(undefined);
   }
 }

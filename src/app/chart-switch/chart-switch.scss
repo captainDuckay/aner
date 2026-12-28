@@ -1,7 +1,7 @@
 @use '../visually-hidden' as *;
 
 @media (max-width: 760px) {
-  a:not(.is-active) span {
+  a:not([aria-current='page']) span {
     @include visually-hidden;
   }
 }

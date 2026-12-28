@@ -62,7 +62,7 @@ export const card = (page: Page, name: string) =>
 export const download = async (page: Page, item: string): Promise<string> => {
   const started = page.waitForEvent('download');
   await page.getByRole('button', { name: /people?$|person$/ }).click();
-  await page.getByRole('menuitem', { name: item }).click();
+  await page.locator('#tree-menu').getByRole('button', { name: item }).click();
   return readDownload(await started);
 };
 

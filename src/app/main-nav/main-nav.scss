@@ -21,7 +21,7 @@ a {
     color: var(--ink);
   }
 
-  &.is-active {
+  &[aria-current='page'] {
     background: var(--hover);
     color: var(--ink);
     font-weight: 650;

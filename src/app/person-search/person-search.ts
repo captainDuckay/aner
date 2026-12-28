@@ -1,5 +1,4 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
 import { MsrSearchIconComponent } from '@captains-chest/material-symbols-rounded-icons/search';
@@ -10,15 +9,7 @@ const maxResults = 10;
 
 @Component({
   selector: 'app-person-search',
-  imports: [
-    Combobox,
-    ComboboxPopup,
-    ComboboxWidget,
-    FormField,
-    Listbox,
-    MsrSearchIconComponent,
-    Option,
-  ],
+  imports: [Combobox, ComboboxPopup, ComboboxWidget, Listbox, MsrSearchIconComponent, Option],
   templateUrl: './person-search.html',
   styleUrl: './person-search.scss',
   host: {
@@ -28,11 +19,11 @@ const maxResults = 10;
 })
 export class PersonSearch {
   protected readonly store = inject(TreeStore);
-  protected readonly search = form(signal({ query: '' }));
+  protected readonly query = signal('');
   protected readonly isOpen = signal(false);
   protected readonly chosenIds = signal<string[]>([]);
   protected readonly results = computed(() => {
-    const words = normaliseForSearch(this.search.query().value()).split(/\s+/).filter(Boolean);
+    const words = normaliseForSearch(this.query()).split(/\s+/).filter(Boolean);
     if (words.length === 0) return [];
     return [...(this.store.tree()?.people.values() ?? [])]
       .filter(({ searchText }) => words.every((word) => searchText.includes(word)))
@@ -53,7 +44,7 @@ export class PersonSearch {
     this.store.select(person);
     this.chosenIds.set([]);
     this.isOpen.set(false);
-    this.search.query().value.set('');
+    this.query.set('');
     this.input().nativeElement.blur();
   }
 

@@ -54,6 +54,12 @@
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 html,
 body {
   height: 100%;
@@ -196,6 +202,8 @@ h3 {
 
   textarea {
     min-height: 88px;
+    max-height: 50dvh;
+    field-sizing: content;
     resize: vertical;
   }
 }
@@ -231,7 +239,7 @@ h3 {
     }
 
     &[aria-pressed='true'],
-    &.is-active,
+    &[aria-current='page'],
     &:has(input:checked) {
       background: var(--hover);
       color: var(--ink);

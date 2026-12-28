@@ -16,7 +16,7 @@
   <output>{{ count() }}</output>
 </form>
 
-<div class="scroller" #scroller (scroll)="onScroll(scroller)">
+<div class="scroller">
   <table>
     <thead>
       <tr>
@@ -41,16 +41,24 @@
         }
       </tr>
     </thead>
-    <tbody>
-      @for (row of shownRows(); track row.person.id) {
-        <tr
-          app-people-row
-          [row]="row"
-          [isSelected]="row.person.id === store.selected()?.id"
-          (click)="store.select(row.person)"
-        ></tr>
+    @for (part of parts(); track $index) {
+      @defer (when $first; on viewport({ scrollMargin: '900px' })) {
+        <tbody>
+          @for (row of part.rows; track row.person.id) {
+            <tr
+              app-people-row
+              [row]="row"
+              [isSelected]="row.person.id === store.selected()?.id"
+              (click)="store.select(row.person)"
+            ></tr>
+          }
+        </tbody>
+      } @placeholder {
+        <tbody>
+          <tr [style.height.px]="part.height"></tr>
+        </tbody>
       }
-    </tbody>
+    }
   </table>
   @if (rows().length === 0) {
     <p>No one matches. Try fewer words, or change the evidence filter.</p>

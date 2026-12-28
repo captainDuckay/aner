@@ -1,4 +1,3 @@
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
@@ -17,9 +16,6 @@ import { TreeRoute } from '../tree-route/tree-route';
 @Component({
   selector: 'app-tree-menu',
   imports: [
-    CdkMenu,
-    CdkMenuItem,
-    CdkMenuTrigger,
     MsrDownloadIconComponent,
     MsrEditIconComponent,
     MsrFlagIconComponent,

@@ -16,6 +16,8 @@ const isTyping = ({ target }: Event): boolean =>
   target instanceof HTMLTextAreaElement ||
   target instanceof HTMLSelectElement;
 
+const hasOpenPopover = (): boolean => document.querySelector(':popover-open') !== null;
+
 @Component({
   selector: 'app-workspace',
   imports: [EditorDialog, MainNav, NewerFile, PersonSummary, RouterLink, RouterOutlet, TreeHeader],
@@ -36,7 +38,7 @@ export class Workspace {
   protected onShortcut(event: KeyboardEvent): void {
     if (this.#editor.request()) return;
     if (event.key === 'Escape') {
-      if (this.store.selected()) this.store.select(undefined);
+      if (this.store.selected() && !hasOpenPopover()) this.store.select(undefined);
       return;
     }
     if (!event.metaKey && !event.ctrlKey) return;

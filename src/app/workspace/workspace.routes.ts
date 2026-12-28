@@ -1,11 +1,5 @@
 import { Routes } from '@angular/router';
-import { FanChart } from '../fan-chart/fan-chart';
-import { LifelineChart } from '../lifeline-chart/lifeline-chart';
-import { NextSteps } from '../next-steps-page/next-steps-page';
-import { PeopleTable } from '../people-table/people-table';
-import { PersonProfile } from '../person-profile/person-profile';
 import { TreeChart } from '../tree-chart/tree-chart';
-import { Welcome } from '../welcome/welcome';
 import { Workspace } from './workspace';
 
 export const workspaceRoutes: Routes = [
@@ -14,7 +8,11 @@ export const workspaceRoutes: Routes = [
     component: Workspace,
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'ancestors/start' },
-      { path: 'welcome', component: Welcome, title: 'Who is this tree about?' },
+      {
+        path: 'welcome',
+        loadComponent: () => import('../welcome/welcome').then(({ Welcome }) => Welcome),
+        title: 'Who is this tree about?',
+      },
       { path: 'ancestors/:id', component: TreeChart, data: { kind: 'ancestors' }, title: 'Tree' },
       {
         path: 'hourglass/:id',
@@ -28,11 +26,35 @@ export const workspaceRoutes: Routes = [
         data: { kind: 'descendants' },
         title: 'Descendants',
       },
-      { path: 'fan/:id', component: FanChart, title: 'Fan' },
-      { path: 'timeline/:id', component: LifelineChart, title: 'Timeline' },
-      { path: 'people/:id', component: PeopleTable, title: 'People' },
-      { path: 'next/:id', component: NextSteps, title: 'Next steps' },
-      { path: 'person/:id', component: PersonProfile, title: 'Life' },
+      {
+        path: 'fan/:id',
+        loadComponent: () => import('../fan-chart/fan-chart').then(({ FanChart }) => FanChart),
+        title: 'Fan',
+      },
+      {
+        path: 'timeline/:id',
+        loadComponent: () =>
+          import('../lifeline-chart/lifeline-chart').then(({ LifelineChart }) => LifelineChart),
+        title: 'Timeline',
+      },
+      {
+        path: 'people/:id',
+        loadComponent: () =>
+          import('../people-table/people-table').then(({ PeopleTable }) => PeopleTable),
+        title: 'People',
+      },
+      {
+        path: 'next/:id',
+        loadComponent: () =>
+          import('../next-steps-page/next-steps-page').then(({ NextSteps }) => NextSteps),
+        title: 'Next steps',
+      },
+      {
+        path: 'person/:id',
+        loadComponent: () =>
+          import('../person-profile/person-profile').then(({ PersonProfile }) => PersonProfile),
+        title: 'Life',
+      },
     ],
   },
 ];

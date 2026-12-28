@@ -1,25 +1,22 @@
-import { Component, ElementRef, afterRenderEffect, inject } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, inject, viewChild } from '@angular/core';
 import { Editor } from '../editor/editor';
-import { EventForm } from '../event-form/event-form';
-import { NoteForm } from '../note-form/note-form';
-import { PersonForm } from '../person-form/person-form';
-import { RelativeForm } from '../relative-form/relative-form';
-import { TitleForm } from '../title-form/title-form';
+import { EditorForms } from '../editor-forms/editor-forms';
 
 @Component({
   selector: 'dialog[app-editor-dialog]',
-  imports: [EventForm, NoteForm, PersonForm, RelativeForm, TitleForm],
+  imports: [EditorForms],
   templateUrl: './editor-dialog.html',
   styleUrl: './editor-dialog.scss',
   host: { '(close)': 'editor.close()' },
 })
 export class EditorDialog {
   protected readonly editor = inject(Editor);
+  protected readonly forms = viewChild('forms');
 
   constructor() {
     const dialog = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
     afterRenderEffect(() => {
-      if (this.editor.request()) {
+      if (this.editor.request() && this.forms()) {
         if (!dialog.open) dialog.showModal();
       } else if (dialog.open) {
         dialog.close();

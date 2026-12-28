@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { parseRecords } from '../gedcom/functions';
+import { parseRecords, writeGedcom } from '../gedcom/functions';
 import { buildFamilyTree, siblingsOf } from './functions';
 
 const readPerson = (lines: string) => {
@@ -69,5 +69,45 @@ describe('family links', () => {
     );
     expect(tree.people.get('I1')?.parentFamilyIds).toEqual(['F1']);
     expect(tree.people.get('I2')?.partnerFamilyIds).toEqual(['F1']);
+  });
+});
+
+describe('rebuilding after an edit', () => {
+  const records = parseRecords(
+    [
+      '0 @S1@ SOUR\n1 TITL Church book',
+      '0 @I1@ INDI\n1 NAME Karen /Holm/\n1 BIRT\n2 SOUR @S1@\n1 FAMS @F1@',
+      '0 @I2@ INDI\n1 NAME Niels /Holm/\n1 FAMS @F1@',
+      '0 @I3@ INDI\n1 NAME Ane /Holm/\n1 FAMC @F1@',
+      '0 @I4@ INDI\n1 NAME Stranger',
+      '0 @F1@ FAM\n1 WIFE @I1@\n1 HUSB @I2@\n1 CHIL @I3@\n1 MARR\n2 DATE 1880',
+    ].join('\n'),
+  );
+  const replace = (id: string, lines: string) =>
+    records.flatMap((record) => (record.id === id ? parseRecords(lines) : [record]));
+  const peopleKept = (edited: typeof records) => {
+    const before = buildFamilyTree(records);
+    const after = buildFamilyTree(edited);
+    return [...after.people.values()].filter((person) => before.people.get(person.id) === person);
+  };
+
+  it.each([
+    ['a name', replace('I4', '0 @I4@ INDI\n1 NAME Friend')],
+    ['a source', replace('S1', '0 @S1@ SOUR\n1 TITL Parish register')],
+    ['a wedding', replace('F1', '0 @F1@ FAM\n1 WIFE @I1@\n1 CHIL @I3@\n1 MARR\n2 DATE 1890')],
+    ['a removed partner', replace('I2', '')],
+  ])('gives the same tree as reading everything again: %s', (_, edited) => {
+    buildFamilyTree(records);
+    const reread = parseRecords(writeGedcom(edited));
+    expect(buildFamilyTree(edited)).toEqual(buildFamilyTree(reread));
+  });
+
+  it('only reads the people an edit touches', () => {
+    const names = (people: ReturnType<typeof peopleKept>) => people.map(({ id }) => id);
+    expect(names(peopleKept(replace('I4', '0 @I4@ INDI\n1 NAME Friend')))).toEqual([
+      'I1',
+      'I2',
+      'I3',
+    ]);
   });
 });
