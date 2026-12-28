@@ -1,3 +1,5 @@
+export const sourceUrl = 'https://github.com/captainDuckay/aner';
+
 export const principles: readonly { readonly title: string; readonly text: string }[] = [
   {
     title: 'Your file stays yours',
