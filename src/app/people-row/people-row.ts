@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
+import { keepInView } from '../keep-in-view/functions';
 import { PersonRow } from '../people-table/models';
 
 @Component({
@@ -12,4 +13,8 @@ import { PersonRow } from '../people-table/models';
 export class PeopleRow {
   readonly row = input.required<PersonRow>();
   readonly isSelected = input(false);
+
+  constructor() {
+    keepInView(this.isSelected);
+  }
 }

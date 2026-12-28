@@ -1,10 +1,12 @@
 <app-chart-toolbar view="timeline" [hasSwitch]="false">
+  <p class="how">Slide sideways to see who was alive</p>
   <app-line-legend />
 </app-chart-toolbar>
 
 @if (chart(); as chart) {
   <div
     class="scroller"
+    (pointerdown)="holdPointer($event)"
     (pointermove)="followPointer($event, plot)"
     (pointerleave)="forgetPointer()"
   >

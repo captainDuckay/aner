@@ -66,6 +66,10 @@ body {
   margin: 0;
 }
 
+html:has(app-workspace) {
+  overscroll-behavior: none;
+}
+
 .is-opening app-home {
   display: none;
 }

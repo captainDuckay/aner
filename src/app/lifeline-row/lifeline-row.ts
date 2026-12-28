@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { keepInView } from '../keep-in-view/functions';
 import { Lifeline } from '../lifelines/models';
 
 @Component({
@@ -24,4 +25,8 @@ export class LifelineRow {
     if (!isEndKnown) return `${start}, last seen ${endYear}`;
     return this.lifeline().person.isDeceased ? `${start}, died ${endYear}` : start;
   });
+
+  constructor() {
+    keepInView(this.isSelected);
+  }
 }

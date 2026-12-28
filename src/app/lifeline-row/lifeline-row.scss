@@ -8,10 +8,7 @@
   border: 0;
   background: none;
   text-align: left;
-
-  &:hover {
-    background: color-mix(in oklab, var(--ink) 7%, transparent);
-  }
+  scroll-margin-top: 48px;
 
   &.is-selected {
     background: color-mix(in oklab, var(--ink) 7%, transparent);
@@ -22,6 +19,12 @@
   &.is-dimmed .bar,
   &.is-dimmed .who {
     opacity: 0.35;
+  }
+}
+
+@media (hover: hover) {
+  :host(:hover) {
+    background: color-mix(in oklab, var(--ink) 7%, transparent);
   }
 }
 

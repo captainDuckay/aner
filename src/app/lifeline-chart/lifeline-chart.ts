@@ -3,8 +3,11 @@ import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
 import { LifelineRow } from '../lifeline-row/lifeline-row';
 import { drawLifelines, isAliveIn } from '../lifelines/functions';
 import { LineLegend } from '../line-legend/line-legend';
+import { Point } from '../pan-zoom/models';
 import { PersonLink } from '../person-link/person-link';
 import { TreeStore } from '../tree-store/tree-store';
+
+const shortestSlidePx = 8;
 
 @Component({
   selector: 'app-lifeline-chart',
@@ -21,6 +24,7 @@ export class LifelineChart {
   });
 
   readonly #pointedYear = signal<number | undefined>(undefined);
+  #touchStart: Point | undefined;
   protected readonly cursor = computed(() => {
     const [chart, year] = [this.chart(), this.#pointedYear()];
     if (!chart || year === undefined) return undefined;
@@ -32,9 +36,13 @@ export class LifelineChart {
     return { year, left, aliveIds: new Set(aliveIds) };
   });
 
+  protected holdPointer({ pointerType, clientX, clientY }: PointerEvent): void {
+    this.#touchStart = pointerType === 'touch' ? { x: clientX, y: clientY } : undefined;
+  }
+
   protected followPointer(event: PointerEvent, plot: HTMLElement): void {
     const chart = this.chart();
-    if (!chart) return;
+    if (!chart || this.#isScrolling(event)) return;
     const { left, width } = plot.getBoundingClientRect();
     const share = (event.clientX - left) / width;
     const year = Math.round(chart.firstYear + share * (chart.lastYear - chart.firstYear));
@@ -42,6 +50,14 @@ export class LifelineChart {
   }
 
   protected forgetPointer(): void {
+    this.#touchStart = undefined;
     this.#pointedYear.set(undefined);
+  }
+
+  #isScrolling({ clientX, clientY }: PointerEvent): boolean {
+    if (!this.#touchStart || this.#pointedYear() !== undefined) return false;
+    const { x, y } = this.#touchStart;
+    const sideways = Math.abs(clientX - x);
+    return sideways < shortestSlidePx || sideways < Math.abs(clientY - y);
   }
 }

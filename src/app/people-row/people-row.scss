@@ -1,8 +1,14 @@
 :host {
+  scroll-margin-top: 48px;
   cursor: pointer;
 
-  &:hover,
   &.is-selected {
+    background: var(--hover);
+  }
+}
+
+@media (hover: hover) {
+  :host(:hover) {
     background: var(--hover);
   }
 }

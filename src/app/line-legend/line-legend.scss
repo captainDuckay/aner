@@ -51,4 +51,8 @@
   .label {
     @include visually-hidden;
   }
+
+  :host-context(main:has(> aside)) {
+    display: none;
+  }
 }
