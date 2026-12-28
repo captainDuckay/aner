@@ -40,6 +40,18 @@ These rules keep it that way:
 - Browser tests cover whole journeys. Everything smaller is a unit test.
 - Icons come from `@captains-chest/material-symbols-rounded-icons`.
 
+## The pages
+
+`pnpm build` makes finished HTML for every address outside the tree, so the text is there before any code runs.
+
+- **The front page** (`home/`) is built ahead of time and becomes interactive when the code arrives. Parts that never change are marked `hydrate never` and need no code at all.
+- **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no scripts. Write them as components, but with plain links, because nothing in them will run. Add the address to `readingPages` in `site-footer/constants.ts` as well.
+- **The tree** lives behind `#` in the address. The part after `#` is never sent to the host.
+
+`scripts/finish-site.ts` runs after the build. It puts the styles into the pages, allows exactly the inline scripts that are there in the content security policy, removes the code from the pages to read, and writes `sitemap.xml`.
+
+Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
+
 ## Publishing aner.app
 
 Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. The [Publish workflow](.github/workflows/publish.yml) does the rest:
