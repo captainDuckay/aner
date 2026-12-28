@@ -1,5 +1,5 @@
 @if (fan(); as fan) {
-  <button type="button" animate.enter="fan-enter" (click)="choose.emit()">
+  <a routerLink="/example">
     <svg [attr.viewBox]="fan.viewBox" aria-hidden="true">
       @for (segment of fan.segments; track segment.key) {
         <g app-fan-segment [segment]="segment" [isDecorative]="true" />
@@ -9,5 +9,5 @@
       <text dy="1.1em">{{ fan.person.surname }}</text>
     </svg>
     <span>The invented Linden family. Open it to look around</span>
-  </button>
+  </a>
 }

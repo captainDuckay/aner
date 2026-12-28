@@ -20,6 +20,10 @@ p {
   font-size: 18px;
 }
 
+.fan {
+  aspect-ratio: 1.12;
+}
+
 @media (max-width: 860px) {
   :host {
     grid-template-columns: minmax(0, 1fr);

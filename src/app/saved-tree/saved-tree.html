@@ -14,7 +14,7 @@
 } @else {
   <a [routerLink]="['/tree', tree().id]">
     <strong>{{ tree().title }}</strong>
-    <span>{{ people() }}, changed {{ tree().changedAt | date: 'd MMM y' }}</span>
+    <span>{{ people() }}, changed {{ changedOn() }}</span>
     @if (isOnlyHere()) {
       <span class="warning">Changes only in this browser</span>
     }

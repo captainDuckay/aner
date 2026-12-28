@@ -1,20 +1,16 @@
-import { Component, inject } from '@angular/core';
-import { ExportGuide } from '../export-guide/export-guide';
-import { exportGuides } from '../export-guide/constants';
+import { Component, computed, inject } from '@angular/core';
+import { About } from '../about/about';
 import { Introduction } from '../introduction/introduction';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { YourTrees } from '../your-trees/your-trees';
-import { principles, sourceUrl } from './constants';
 
 @Component({
   selector: 'app-home',
-  imports: [ExportGuide, Introduction, YourTrees],
+  imports: [About, Introduction, YourTrees],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
-  protected readonly archive = inject(TreeArchive);
-  protected readonly guides = exportGuides;
-  protected readonly principles = principles;
-  protected readonly sourceUrl = sourceUrl;
+  readonly #archive = inject(TreeArchive);
+  protected readonly trees = computed(() => this.#archive.savedTrees() ?? []);
 }

@@ -33,7 +33,8 @@
               "node_modules/@fontsource-variable/familjen-grotesk/index.css",
               "src/styles.scss"
             ],
-            "baseHref": "./"
+            "server": "src/main.server.ts",
+            "outputMode": "static"
           },
           "configurations": {
             "production": {

@@ -42,6 +42,10 @@ body {
   margin: 0;
 }
 
+.is-opening app-home {
+  display: none;
+}
+
 body {
   background: var(--canvas);
   color: var(--ink);

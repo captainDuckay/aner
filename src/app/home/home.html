@@ -1,43 +1,13 @@
 <header>Aner</header>
 
 <main>
-  @if (archive.savedTrees(); as trees) {
-    @if (trees.length > 0) {
-      <section app-your-trees [trees]="trees"></section>
-    } @else {
-      <section app-introduction></section>
-    }
+  @if (trees().length > 0) {
+    <section app-your-trees [trees]="trees()"></section>
+  } @else {
+    <section app-introduction></section>
   }
-
-  <section class="principles">
-    @for (principle of principles; track principle.title) {
-      <div>
-        <h2>{{ principle.title }}</h2>
-        <p>{{ principle.text }}</p>
-      </div>
-    }
-  </section>
-
-  <section class="guides">
-    <div>
-      <h2>Bring your tree from another service</h2>
-      <p>
-        They all let you take your tree with you, as a file that ends in <code>.ged</code>. Menus
-        move around now and then, so look for the word GEDCOM.
-      </p>
-    </div>
-    <div>
-      @for (guide of guides; track guide.service) {
-        <details app-export-guide [guide]="guide"></details>
-      }
-    </div>
-  </section>
 </main>
 
-<footer>
-  <p>
-    Aner is
-    <a [href]="sourceUrl" target="_blank" rel="noopener noreferrer">open source</a>
-    under the MIT licence.
-  </p>
-</footer>
+@defer (on immediate; hydrate never) {
+  <app-about />
+}

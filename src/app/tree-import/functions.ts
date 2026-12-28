@@ -1,9 +1,11 @@
+import { readGedcom, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
-import { ImportProblem } from './models';
+import { readStartPersonId } from '../tree-editing/functions';
+import { ImportProblem, ReadTree } from './models';
 
 const zipSignature = 'PK';
 
-export const findImportProblem = (
+const findImportProblem = (
   fileName: string,
   data: ArrayBuffer,
   records: GedcomRecords,
@@ -25,4 +27,15 @@ export const findImportProblem = (
         title: `${fileName} is not a GEDCOM file`,
         advice: 'Family tree programs can export one. Look for “Export to GEDCOM”.',
       };
+};
+
+export const describeTree = (records: GedcomRecords): ReadTree => ({
+  gedcom: writeGedcom(records),
+  peopleCount: records.filter(({ tag }) => tag === 'INDI').length,
+  hasStartPerson: readStartPersonId(records) !== undefined,
+});
+
+export const readTree = (fileName: string, data: ArrayBuffer): ReadTree | ImportProblem => {
+  const records = readGedcom(data);
+  return findImportProblem(fileName, data, records) ?? describeTree(records);
 };

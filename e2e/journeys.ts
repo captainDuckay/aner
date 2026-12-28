@@ -52,7 +52,7 @@ export const openFile = async (page: Page, { name, text }: GedcomFile): Promise<
 
 export const openExample = async (page: Page): Promise<void> => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Try an example' }).click();
+  await page.getByRole('link', { name: 'Try an example' }).click();
   await expect(card(page, 'Clara Linden')).toBeVisible();
 };
 

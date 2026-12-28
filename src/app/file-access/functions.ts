@@ -1,7 +1,7 @@
 import { FilePickerWindow, PermissionRequest, PermittedHandle } from './models';
 
 export const findFilePickers = (): FilePickerWindow | undefined =>
-  'showOpenFilePicker' in window ? (window as unknown as FilePickerWindow) : undefined;
+  'showOpenFilePicker' in globalThis ? (globalThis as unknown as FilePickerWindow) : undefined;
 
 export const isCancelled = (error: unknown): boolean =>
   error instanceof DOMException && error.name === 'AbortError';

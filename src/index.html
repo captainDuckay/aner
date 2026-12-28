@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Aner</title>
-    <base href="./" />
+    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
@@ -16,6 +16,13 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)" />
+    <script>
+      try {
+        if (location.hash.length > 2 || localStorage.getItem('aner-returning')) {
+          document.documentElement.className = 'is-opening';
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
   </head>

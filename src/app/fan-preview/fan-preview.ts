@@ -1,5 +1,5 @@
-import { httpResource } from '@angular/common/http';
-import { Component, computed, output } from '@angular/core';
+import { Component, computed, resource } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { buildFamilyTree } from '../family-tree/functions';
 import { drawFan } from '../fan-layout/functions';
 import { FanSegment } from '../fan-segment/fan-segment';
@@ -12,14 +12,14 @@ const previewGenerations = 4;
 
 @Component({
   selector: 'app-fan-preview',
-  imports: [FanSegment],
+  imports: [FanSegment, RouterLink],
   templateUrl: './fan-preview.html',
   styleUrl: './fan-preview.scss',
 })
 export class FanPreview {
-  readonly choose = output();
-
-  readonly #example = httpResource.text(() => exampleFile);
+  readonly #example = resource({
+    loader: async () => (await fetch(exampleFile)).text(),
+  });
 
   protected readonly fan = computed(() => {
     if (!this.#example.hasValue()) return undefined;

@@ -2,15 +2,13 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { gedcomFileTypes } from '../file-access/constants';
 import { findFilePickers, isCancelled } from '../file-access/functions';
-import { readGedcom, writeGedcom } from '../gedcom/functions';
-import { GedcomRecords } from '../gedcom/types';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
-import { readStartPersonId } from '../tree-editing/functions';
 import { exampleFile, exampleTitle } from './constants';
-import { findImportProblem } from './functions';
-import { ImportProblem } from './models';
+import { ImportProblem, ReadTree } from './models';
+
+const loadReader = () => import('./functions');
 
 @Injectable({ providedIn: 'root' })
 export class TreeImport {
@@ -43,18 +41,18 @@ export class TreeImport {
         await this.#router.navigateByUrl(`/tree/${opened.id}`);
         return;
       }
-      const data = await file.arrayBuffer();
-      const records = readGedcom(data);
-      const problem = findImportProblem(file.name, data, records);
-      if (problem) {
-        this.#problem.set(problem);
+      const [{ readTree }, data] = await Promise.all([loadReader(), file.arrayBuffer()]);
+      const read = readTree(file.name, data);
+      if ('advice' in read) {
+        this.#problem.set(read);
         return;
       }
-      await this.#keep(records, {
+      const address = await this.#keep(read, {
         title: titleFromFileName(file.name),
         fileName: file.name,
         file: handle && { handle, modifiedAt: file.lastModified },
       });
+      await this.#router.navigateByUrl(address);
     } catch {
       this.#problem.set({
         title: `${file.name} could not be opened`,
@@ -65,14 +63,16 @@ export class TreeImport {
     }
   }
 
-  async openExample(): Promise<void> {
-    const response = await fetch(exampleFile);
-    const records = readGedcom(await response.arrayBuffer());
-    await this.#keep(records, { title: exampleTitle, fileName: '', file: undefined });
+  async openExample(): Promise<string> {
+    const [{ readTree }, response] = await Promise.all([loadReader(), fetch(exampleFile)]);
+    const read = readTree(exampleFile, await response.arrayBuffer());
+    if ('advice' in read) throw new Error(read.title);
+    return this.#keep(read, { title: exampleTitle, fileName: '', file: undefined });
   }
 
-  async start(title: string, records: GedcomRecords): Promise<void> {
-    await this.#keep(records, { title, fileName: '', file: undefined }, false);
+  async start(title: string, tree: ReadTree): Promise<void> {
+    const source = { title, fileName: '', file: undefined };
+    await this.#router.navigateByUrl(await this.#keep(tree, source, false));
   }
 
   async #findOpened(handle: FileSystemFileHandle): Promise<SavedTree | undefined> {
@@ -84,22 +84,22 @@ export class TreeImport {
   }
 
   async #keep(
-    records: GedcomRecords,
+    { gedcom, peopleCount, hasStartPerson }: ReadTree,
     source: Pick<SavedTree, 'title' | 'fileName' | 'file'>,
     isKeptElsewhere = true,
-  ): Promise<void> {
+  ): Promise<string> {
     const now = Date.now();
+    const id = crypto.randomUUID().slice(0, 8);
     const entry: SavedTree = {
       ...source,
-      id: crypto.randomUUID().slice(0, 8),
-      peopleCount: records.filter(({ tag }) => tag === 'INDI').length,
+      id,
+      peopleCount,
       createdAt: now,
       changedAt: now,
       keptAt: isKeptElsewhere ? now : 0,
     };
-    await this.#archive.save(entry, writeGedcom(records));
+    await this.#archive.save(entry, gedcom);
     void navigator.storage?.persist?.();
-    const page = readStartPersonId(records) ? 'ancestors/start' : 'welcome';
-    await this.#router.navigateByUrl(`/tree/${entry.id}/${page}`);
+    return `/tree/${id}/${hasStartPerson ? 'ancestors/start' : 'welcome'}`;
   }
 }

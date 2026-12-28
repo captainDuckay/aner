@@ -1,7 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { FanPreview } from '../fan-preview/fan-preview';
 import { OpenChoices } from '../open-choices/open-choices';
-import { TreeImport } from '../tree-import/tree-import';
 
 @Component({
   selector: 'section[app-introduction]',
@@ -9,6 +8,4 @@ import { TreeImport } from '../tree-import/tree-import';
   templateUrl: './introduction.html',
   styleUrl: './introduction.scss',
 })
-export class Introduction {
-  protected readonly import = inject(TreeImport);
-}
+export class Introduction {}

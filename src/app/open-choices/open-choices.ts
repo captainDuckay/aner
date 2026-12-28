@@ -1,7 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OpenFile } from '../open-file/open-file';
-import { TreeImport } from '../tree-import/tree-import';
 
 @Component({
   selector: 'app-open-choices',
@@ -9,6 +8,4 @@ import { TreeImport } from '../tree-import/tree-import';
   templateUrl: './open-choices.html',
   styleUrl: './open-choices.scss',
 })
-export class OpenChoices {
-  protected readonly import = inject(TreeImport);
-}
+export class OpenChoices {}

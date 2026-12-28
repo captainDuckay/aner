@@ -5,6 +5,7 @@ import { MsrArrowBackIconComponent } from '@captains-chest/material-symbols-roun
 import { DateField } from '../date-field/date-field';
 import { emptyPerson } from '../tree-editing/constants';
 import { addRelative, createTree } from '../tree-editing/functions';
+import { describeTree } from '../tree-import/functions';
 import { TreeImport } from '../tree-import/tree-import';
 
 @Component({
@@ -52,6 +53,6 @@ export class StartTree {
         : current;
     }, own);
     const family = person.surname.trim() || person.givenName.trim();
-    await this.#import.start(`The ${family} family`, records);
+    await this.#import.start(`The ${family} family`, describeTree(records));
   }
 }

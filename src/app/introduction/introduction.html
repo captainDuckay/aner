@@ -6,4 +6,8 @@
   </p>
   <app-open-choices />
 </div>
-<app-fan-preview (choose)="import.openExample()" />
+<div class="fan">
+  @defer (on immediate; hydrate never) {
+    <app-fan-preview />
+  }
+</div>

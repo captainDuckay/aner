@@ -5,6 +5,7 @@ import {
   databaseName,
   databaseVersion,
   entryStore,
+  returningKey,
 } from './constants';
 import { ArchiveChange, OpenedTree, SavedTree } from './models';
 
@@ -80,6 +81,8 @@ export class TreeArchive {
   async #list(): Promise<readonly SavedTree[]> {
     const transaction = await this.#begin('readonly');
     const trees = await settle<SavedTree[]>(transaction.objectStore(entryStore).getAll());
+    if (trees.length > 0) localStorage.setItem(returningKey, 'yes');
+    else localStorage.removeItem(returningKey);
     return trees.sort((a, b) => b.changedAt - a.changedAt);
   }
 
