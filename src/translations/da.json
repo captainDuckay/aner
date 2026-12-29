@@ -142,6 +142,14 @@
     "diedYoung": {
       "one": "{count} af dem døde, før de fyldte fem.",
       "other": "{count} af dem døde, før de fyldte fem."
+    },
+    "months": {
+      "one": "{count} måned",
+      "other": "{count} måneder"
+    },
+    "days": {
+      "one": "{count} dag",
+      "other": "{count} dage"
     }
   },
   "about": {
@@ -621,15 +629,19 @@
     "birth": "{name} blev {bornOrBaptised}{whenAndWhere}{childOf}.",
     "placeAmongSiblings": "{subject} {was} det {place} af {count} kendte børn.",
     "hadChildren": "{subject} fik {count}.",
-    "aged": ", {age} år gammel",
+    "aged": ", {age} gammel",
     "theyHad": " De fik {count}.",
     "marriage": "{subject} blev gift med {partner}{when}{aged}.{family}",
     "hadChildrenWith": "{subject} fik {count} med {partner}.",
     "died": "døde",
     "wasBuried": "blev begravet",
-    "atAgeOf": ", {age} år gammel",
+    "atAgeOf": ", {age} gammel",
     "occupation": "{possessive} erhverv er angivet som {occupation}.",
-    "inPlace": " i {place}"
+    "inPlace": " i {place}",
+    "ageInYears": "{age} år",
+    "lessThanDay": "under et døgn",
+    "lessThanYear": "under et år",
+    "old": ", {age} gammel"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Skub til siden for at se, hvem der levede",
@@ -876,8 +888,6 @@
     "fileMentionsKeptInFolder": "Filen nævner {missing}, som ligger i en mappe på en computer."
   },
   "personProfile": {
-    "lineOfDescent": "Slægtslinje",
-    "howTheyAreRelated": "Sådan er de i familie",
     "showWhatHappenedInFamily": "Vis, hvad der skete i familien",
     "nothingIsRecordedYetStart": "Her er ikke noget endnu. Begynd med fødestedet.",
     "family": "Familie",
@@ -959,6 +969,9 @@
     "sixStepsForBeginners": "Seks skridt fra det, familien husker, til de kirkebøger og folketællinger, der nævner dine aner: hvad du skal spørge om, hvad kilderne fortæller, og hvad du gør, når du går i stå.",
     "cousinChart": "Hvad er en grandfætter? Slægtskabsskema og beregner",
     "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler."
+  },
+  "relationPath": {
+    "howTheyAreRelated": "Sådan er de i familie"
   },
   "relativeForm": {
     "newOrAlreadyInTree": "Ny eller allerede i træet",

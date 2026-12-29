@@ -40,6 +40,36 @@ describe('tellLife', () => {
   });
 });
 
+describe('the age of small children', () => {
+  const tellDeathOf = (born: string, died: string, language: 'en' | 'da' = 'en'): string => {
+    showTranslations(language, language === 'da' ? danish : english);
+    const small = buildFamilyTree(
+      parseRecords(
+        `0 @I1@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 BIRT\n2 DATE ${born}\n1 DEAT\n2 DATE ${died}`,
+      ),
+    );
+    const child = small.people.get('I1');
+    return (child ? tellLife(small, child) : '').split('. ').at(-1) ?? '';
+  };
+  afterEach(() => showTranslations('en', english));
+
+  it.each([
+    ['7 MAR 1928', '7 MAR 1928', 'He died on 7 Mar 1928, less than a day old.'],
+    ['28 FEB 1928', '1 MAR 1928', 'He died on 1 Mar 1928, 2 days old.'],
+    ['20 DEC 1928', '21 JAN 1929', 'He died on 21 Jan 1929, 1 month old.'],
+    ['7 MAR 1928', '6 MAR 1929', 'He died on 6 Mar 1929, 11 months old.'],
+    ['7 MAR 1928', '7 MAR 1929', 'He died on 7 Mar 1929, at the age of 1.'],
+    ['1928', '1928', 'He died in 1928, less than a year old.'],
+  ])('is told in months or days: %s to %s', (born, died, expected) => {
+    expect(tellDeathOf(born, died)).toBe(expected);
+  });
+
+  it('is told in Danish too', () => {
+    expect(tellDeathOf('7 MAR 1928', '20 MAR 1928', 'da')).toContain(', 13 dage gammel.');
+    expect(tellDeathOf('7 MAR 1928', '7 MAR 1928', 'da')).toContain(', under et døgn gammel.');
+  });
+});
+
 describe('tellLife in Danish', () => {
   afterEach(() => showTranslations('en', english));
 

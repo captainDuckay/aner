@@ -142,6 +142,14 @@
     "diedYoung": {
       "one": "{count} of them died before the age of five.",
       "other": "{count} of them died before the age of five."
+    },
+    "months": {
+      "one": "{count} month",
+      "other": "{count} months"
+    },
+    "days": {
+      "one": "{count} day",
+      "other": "{count} days"
     }
   },
   "about": {
@@ -629,7 +637,11 @@
     "wasBuried": "{was} buried",
     "atAgeOf": ", at the age of {age}",
     "occupation": "{possessive} occupation is recorded as {occupation}.",
-    "inPlace": " in {place}"
+    "inPlace": " in {place}",
+    "ageInYears": "{age}",
+    "lessThanDay": "less than a day",
+    "lessThanYear": "less than a year",
+    "old": ", {age} old"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Slide sideways to see who was alive",
@@ -876,8 +888,6 @@
     "fileMentionsKeptInFolder": "The file mentions {missing}, kept in a folder on a computer."
   },
   "personProfile": {
-    "lineOfDescent": "Line of descent",
-    "howTheyAreRelated": "How they are related",
     "showWhatHappenedInFamily": "Show what happened in the family",
     "nothingIsRecordedYetStart": "Nothing is recorded yet. Start with where they were born.",
     "family": "Family",
@@ -959,6 +969,9 @@
     "sixStepsForBeginners": "Six steps from what the family remembers to the records that name your ancestors: what to ask, which record tells what, and what to do when you get stuck.",
     "cousinChart": "Cousin chart and calculator: what is a second cousin once removed?",
     "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share."
+  },
+  "relationPath": {
+    "howTheyAreRelated": "How they are related"
   },
   "relativeForm": {
     "newOrAlreadyInTree": "New or already in the tree",

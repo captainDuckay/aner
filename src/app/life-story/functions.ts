@@ -1,3 +1,5 @@
+import { readDay } from '../dates/functions';
+import { GedcomDate } from '../dates/models';
 import { DateForm } from '../dates/types';
 import { parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
@@ -6,6 +8,9 @@ import { bySex } from '../kinship-words/functions';
 import { joinInWords, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
 import { LifeMoment } from './models';
+
+const monthsPerYear = 12;
+const msPerDay = 86_400_000;
 
 const pronouns: Readonly<
   Record<Sex, { subject: TranslationKey; possessive: TranslationKey; was: TranslationKey }>
@@ -45,6 +50,31 @@ export const ageAt = (person: Person, event: LifeEvent | undefined): number | un
   const isPrecise = isExact(person.birth) && isExact(event);
   const age = isPrecise ? Math.floor(date.sortValue - birth.sortValue) : date.year - birth.year;
   return age >= 0 ? age : undefined;
+};
+
+const daysBetween = (first: GedcomDate, last: GedcomDate): number => {
+  const [start, end] = [first, last].map((date) => {
+    const { month, day } = readDay(date) ?? { month: 0, day: 1 };
+    return Date.UTC(date.year ?? 0, month, day);
+  });
+  return Math.round((end - start) / msPerDay);
+};
+
+const tellAgeInFirstYear = (birth: GedcomDate, date: GedcomDate): string => {
+  const months = Math.floor((date.sortValue - birth.sortValue) * monthsPerYear);
+  if (months > 0) return translate('counts.months', { count: months });
+  const days = daysBetween(birth, date);
+  return days > 0 ? translate('counts.days', { count: days }) : translate('lifeStory.lessThanDay');
+};
+
+const tellAge = (person: Person, event: LifeEvent | undefined): string => {
+  const age = ageAt(person, event);
+  const [birth, date] = [person.birth?.date, event?.date];
+  if (age === undefined || !birth || !date) return '';
+  if (age > 0) return translate('lifeStory.ageInYears', { age });
+  return isExact(person.birth) && isExact(event)
+    ? tellAgeInFirstYear(birth, date)
+    : translate('lifeStory.lessThanYear');
 };
 
 const describeAge = (person: Person, event: LifeEvent): string => {
@@ -206,12 +236,12 @@ const tellSiblings = (tree: FamilyTree, person: Person): string => {
 const tellPartnership = (person: Person, { family, partner, children }: Partnership): string => {
   const { subject } = pronounsFor(person);
   const marriage = family.events.find(({ tag }) => tag === 'MARR');
-  const age = marriage && ageAt(person, marriage);
+  const age = tellAge(person, marriage);
   const count = translate('counts.children', { count: children.length });
   if (!partner)
     return children.length > 0 ? translate('lifeStory.hadChildren', { subject, count }) : '';
   if (marriage) {
-    const aged = age === undefined ? '' : translate('lifeStory.aged', { age });
+    const aged = age && translate('lifeStory.aged', { age });
     const family = children.length > 0 ? translate('lifeStory.theyHad', { count }) : '';
     return translate('lifeStory.marriage', {
       subject,
@@ -230,10 +260,11 @@ const tellDeath = (person: Person): string => {
   const { subject, was } = pronounsFor(person);
   const { death } = person;
   if (!death || (!death.date && !death.place)) return '';
-  const age = ageAt(person, death);
+  const age = tellAge(person, death);
   const verb =
     death.tag === 'DEAT' ? translate('lifeStory.died') : translate('lifeStory.wasBuried', { was });
-  const aged = age === undefined ? '' : translate('lifeStory.atAgeOf', { age });
+  const isSmall = ageAt(person, death) === 0;
+  const aged = age && translate(isSmall ? 'lifeStory.old' : 'lifeStory.atAgeOf', { age });
   return `${subject} ${verb}${describeWhen(death)}${describeWhere(death)}${aged}.`;
 };
 
