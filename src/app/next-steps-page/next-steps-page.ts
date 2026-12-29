@@ -1,4 +1,5 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ArchiveLinks } from '../archive-links/archive-links';
 import { mostCommonCountry } from '../archives/functions';
 import { GenerationProgress } from '../generation-progress/generation-progress';
@@ -8,6 +9,9 @@ import { Translate } from '../language/translate';
 import { stepKindExplanations, stepKindLabels, stepKinds } from '../next-steps/constants';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
 import { StepKind } from '../next-steps/types';
+import { SearchEntry } from '../search-entry/search-entry';
+import { latestSearchesShown } from '../searches/constants';
+import { findLatestSearches } from '../searches/functions';
 import { StepEntry } from '../step-entry/step-entry';
 import { TreeDocument } from '../tree-document/tree-document';
 import { restoreSteps } from '../tree-editing/functions';
@@ -17,7 +21,7 @@ const stepsPerPage = 12;
 
 @Component({
   selector: 'app-next-steps',
-  imports: [ArchiveLinks, GenerationProgress, StepEntry, Translate],
+  imports: [ArchiveLinks, GenerationProgress, RouterLink, SearchEntry, StepEntry, Translate],
   templateUrl: './next-steps-page.html',
   styleUrl: './next-steps-page.scss',
 })
@@ -85,6 +89,11 @@ export class NextSteps {
   protected readonly country = computed(() => {
     const tree = this.store.tree();
     return tree && mostCommonCountry(tree);
+  });
+
+  protected readonly latestSearches = computed(() => {
+    const tree = this.store.tree();
+    return tree ? findLatestSearches(tree, latestSearchesShown) : [];
   });
 
   protected show(kind: StepKind): void {

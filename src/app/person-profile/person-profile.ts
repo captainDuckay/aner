@@ -21,8 +21,9 @@ import { Photo } from '../photo/photo';
 import { Photos } from '../photos/photos';
 import { Relatives } from '../relatives/relatives';
 import { RichText } from '../rich-text/rich-text';
+import { SearchEntry } from '../search-entry/search-entry';
 import { SourceNote } from '../source-note/source-note';
-import { newNoteIndex } from '../tree-editing/constants';
+import { newNoteIndex, newSearchIndex } from '../tree-editing/constants';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
@@ -43,6 +44,7 @@ import { TreeStore } from '../tree-store/tree-store';
     Relatives,
     RichText,
     RouterLink,
+    SearchEntry,
     SourceNote,
     Translate,
   ],
@@ -53,6 +55,7 @@ export class PersonProfile {
   protected readonly store = inject(TreeStore);
   protected readonly editor = inject(Editor);
   protected readonly newNoteIndex = newNoteIndex;
+  protected readonly newSearchIndex = newSearchIndex;
   protected readonly person = this.store.focus;
   readonly #personId = computed(() => this.person()?.id);
   protected readonly openPhotoKey = linkedSignal<string | undefined, string | undefined>({

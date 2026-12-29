@@ -5,11 +5,12 @@ import { MergeForm } from '../merge-form/merge-form';
 import { NoteForm } from '../note-form/note-form';
 import { PersonForm } from '../person-form/person-form';
 import { RelativeForm } from '../relative-form/relative-form';
+import { SearchForm } from '../search-form/search-form';
 import { TitleForm } from '../title-form/title-form';
 
 @Component({
   selector: 'app-editor-forms',
-  imports: [EventForm, MergeForm, NoteForm, PersonForm, RelativeForm, TitleForm],
+  imports: [EventForm, MergeForm, NoteForm, PersonForm, RelativeForm, SearchForm, TitleForm],
   templateUrl: './editor-forms.html',
 })
 export class EditorForms {

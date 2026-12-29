@@ -8,13 +8,15 @@ import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { nameOfStep } from '../next-steps/functions';
 import { NextStep } from '../next-steps/models';
+import { SearchEntry } from '../search-entry/search-entry';
 import { TreeDocument } from '../tree-document/tree-document';
+import { newSearchIndex } from '../tree-editing/constants';
 import { dismissStep } from '../tree-editing/functions';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'li[app-step-entry]',
-  imports: [ArchiveLinks, MsrVisibilityOffIconComponent, RouterLink, Translate],
+  imports: [ArchiveLinks, MsrVisibilityOffIconComponent, RouterLink, SearchEntry, Translate],
   templateUrl: './step-entry.html',
   styleUrl: './step-entry.scss',
 })
@@ -58,6 +60,11 @@ export class StepEntry {
         tag: 'BIRT',
       });
     }
+  }
+
+  protected noteSearch(): void {
+    const { person } = this.step();
+    this.#editor.open({ kind: 'search', personId: person.id, index: newSearchIndex });
   }
 
   protected dismiss(): void {

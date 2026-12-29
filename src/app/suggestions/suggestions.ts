@@ -14,6 +14,13 @@ export class Suggestions {
       ),
     ),
   );
+  readonly searchedPlaces = computed(() =>
+    byFrequency(
+      [...(this.#document.tree()?.people.values() ?? [])].flatMap(({ searches }) =>
+        searches.map(({ place }) => place),
+      ),
+    ),
+  );
   readonly sources = computed(() =>
     byFrequency(
       this.#document

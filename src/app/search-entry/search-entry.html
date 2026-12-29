@@ -1,0 +1,16 @@
+<p>
+  <span class="place">{{ search().place }}</span>
+  <app-rich-text [text]="search().result" />
+  @if (search().date; as date) {
+    <span class="date">{{ date.text }}</span>
+  }
+</p>
+<button
+  type="button"
+  class="no-print"
+  [attr.aria-label]="'searchEntry.editSearchIn' | translate: { place: search().place }"
+  [title]="'common.edit' | translate"
+  (click)="editor.open({ kind: 'search', personId: personId(), index: search().index })"
+>
+  <msr-edit-icon />
+</button>

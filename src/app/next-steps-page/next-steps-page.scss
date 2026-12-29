@@ -86,6 +86,23 @@ ol {
 
 aside h2 {
   margin-bottom: 14px;
+
+  &:not(:first-child) {
+    margin-top: 40px;
+  }
+}
+
+aside ul {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+aside li {
+  display: grid;
+  gap: 4px;
 }
 
 @media (max-width: 900px) {

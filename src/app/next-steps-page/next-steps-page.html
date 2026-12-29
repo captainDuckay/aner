@@ -51,6 +51,17 @@
     <aside>
       <h2>{{ 'nextStepsPage.freePlacesToLook' | translate }}</h2>
       <app-archive-links [country]="country()" [hasWorldwide]="true" />
+      @if (latestSearches().length > 0) {
+        <h2>{{ 'nextStepsPage.whereYouLookedLast' | translate }}</h2>
+        <ul>
+          @for (latest of latestSearches(); track latest.person.id + latest.search.index) {
+            <li>
+              <a [routerLink]="store.linkTo('person', latest.person)">{{ latest.person.name }}</a>
+              <app-search-entry [search]="latest.search" [personId]="latest.person.id" />
+            </li>
+          }
+        </ul>
+      }
     </aside>
   </div>
 </article>

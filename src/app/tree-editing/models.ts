@@ -28,6 +28,12 @@ export interface EventDraft {
   readonly citations: readonly CitationDraft[];
 }
 
+export interface SearchDraft {
+  readonly place: string;
+  readonly result: string;
+  readonly date: string;
+}
+
 export interface RelativeLink {
   readonly personId: string;
   readonly relation: Relation;

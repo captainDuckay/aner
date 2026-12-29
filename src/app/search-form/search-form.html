@@ -1,0 +1,34 @@
+@if (isNew()) {
+  <h2>{{ 'searchForm.whereDidYouLook' | translate }}</h2>
+} @else {
+  <h2>{{ 'searchForm.editSearch' | translate }}</h2>
+}
+<p class="person">{{ name() }}</p>
+<label class="field">
+  {{ 'searchForm.whatDidYouLookIn' | translate }}
+  <input
+    type="text"
+    autocomplete="off"
+    autofocus
+    list="searched-places"
+    [placeholder]="'searchForm.churchBookForExample' | translate"
+    [formField]="fields.place"
+  />
+</label>
+<datalist id="searched-places">
+  @for (place of places(); track place) {
+    <option [value]="place"></option>
+  }
+</datalist>
+<label class="field">
+  {{ 'searchForm.whatDidYouFind' | translate }}
+  <textarea rows="4" aria-describedby="search-hint" [formField]="fields.result"></textarea>
+</label>
+<p id="search-hint" class="hint">{{ 'searchForm.leaveEmptyIfNothing' | translate }}</p>
+<app-date-field [label]="'searchForm.when' | translate" [formField]="fields.date" />
+<footer
+  app-editor-actions
+  [removeLabel]="removeLabel()"
+  [isBlank]="!fields.place().value().trim()"
+  (remove)="remove()"
+></footer>

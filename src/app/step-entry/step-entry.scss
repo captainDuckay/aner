@@ -36,6 +36,21 @@ app-archive-links {
   margin-top: 8px;
 }
 
+app-search-entry {
+  margin-top: 8px;
+}
+
+.looked {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .actions {
   display: flex;
   gap: 4px;

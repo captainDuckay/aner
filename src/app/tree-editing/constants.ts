@@ -49,4 +49,5 @@ export const coupleEventTags: readonly string[] = ['ENGA', 'MARB', 'MARR', 'DIV'
 
 export const newNoteIndex = -1;
 export const newCitationIndex = -1;
+export const newSearchIndex = -1;
 export const dismissedTag = '_ANERSKIP';

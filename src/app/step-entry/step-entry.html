@@ -9,6 +9,14 @@
   @if (country() && needsArchive()) {
     <app-archive-links [country]="country()" [isCompact]="true" />
   }
+  @if (needsArchive()) {
+    @for (search of step().person.searches; track search.index) {
+      <app-search-entry [search]="search" [personId]="step().person.id" />
+    }
+    <button type="button" class="looked" (click)="noteSearch()">
+      {{ 'searchEntry.writeDownWhereYouLooked' | translate }}
+    </button>
+  }
 </div>
 <div class="actions">
   @if (hasAction()) {

@@ -152,6 +152,23 @@
             <p class="none">{{ 'personProfile.whatDidTheyLookLike' | translate }}</p>
           }
         </section>
+        <section [class.no-print]="person.searches.length === 0">
+          <div class="heading">
+            <h2>{{ 'personProfile.whereYouHaveLooked' | translate }}</h2>
+            <button
+              type="button"
+              class="quiet no-print"
+              (click)="editor.open({ kind: 'search', personId: person.id, index: newSearchIndex })"
+            >
+              {{ 'personProfile.writeItDown' | translate }}
+            </button>
+          </div>
+          @for (search of person.searches; track search.index) {
+            <app-search-entry [search]="search" [personId]="person.id" />
+          } @empty {
+            <p class="none">{{ 'personProfile.lookedAndFoundNothing' | translate }}</p>
+          }
+        </section>
         @for (couple of couples(); track couple.family.id) {
           <section>
             <h2>{{ couple.title }}</h2>

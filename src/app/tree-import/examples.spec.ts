@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
 import { exampleNames } from './constants';
 
-const translatedTags = ['PLAC', 'PAGE', 'OCCU', 'NOTE', 'TITL', 'EDUC'];
+const translatedTags = ['PLAC', 'PAGE', 'OCCU', 'NOTE', 'CONT', 'TITL', 'EDUC'];
 
 const readShape = (name: string): readonly string[] =>
   readFileSync(`public/examples/${name}`, 'utf8')

@@ -27,6 +27,9 @@
     @case ('merge') {
       <form app-merge-form [personId]="request.personId" [otherId]="request.otherId"></form>
     }
+    @case ('search') {
+      <form app-search-form [personId]="request.personId" [index]="request.index"></form>
+    }
     @case ('note') {
       <form app-note-form [ownerId]="request.ownerId" [index]="request.index"></form>
     }

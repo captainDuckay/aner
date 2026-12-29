@@ -217,7 +217,7 @@
     "manyHaveTheSameName": "Det samme navn i det samme sogn er ikke nok, for der kan være ti, der hedder Jens Hansen. Dato, sted og familien omkring dem skal passe, og find helst én kilde mere, der siger det samme.",
     "otherPeoplesTrees": "Andres stamtræer kan give dig en idé om, hvor du skal lede. De skriver også hinandens fejl af, så find selv kilden, før du tilføjer nogen.",
     "writeWhereYouFoundIt": "6. Skriv, hvor du fandt det",
-    "placeBookYearPage": "Skriv sogn, kirkebog, årstal, side og nummer hver gang. Så kan du, eller den, der overtager efter dig, finde det igen. I Aner er der plads til en kilde ved hver begivenhed, og listen over personer viser, hvem der har en.",
+    "placeBookYearPage": "Skriv sogn, kirkebog, årstal, side og nummer hver gang. Så kan du, eller den, der overtager efter dig, finde det igen. Skriv også ned, hvor du har ledt uden at finde noget, så du ikke går den samme bog igennem to gange. I Aner er der plads til en kilde ved hver begivenhed, og hver person har plads til søgningerne.",
     "whenYouGetStuck": "Når du går i stå",
     "surnamesChange": "Efternavne skifter. Langt op i 1800-tallet kunne et barn af Jens hedde Jensen eller Jensdatter, og nogle fik navn efter gården. Søg hellere på fornavn, sogn og dato.",
     "tryOtherSpellings": "Prøv andre stavemåder. Kirsten kan stå som Kirstine eller Christine, og Kristen som Christen.",
@@ -718,7 +718,8 @@
     "earliestIsBorn": "{count}. Den ældste er {person}, født {birth}.",
     "allHiddenStepsAreBack": "Alle skjulte skridt er tilbage",
     "youHaveHidden": "Du har skjult {count}.",
-    "showThemAgain": "Vis dem igen"
+    "showThemAgain": "Vis dem igen",
+    "whereYouLookedLast": "Her ledte du sidst"
   },
   "notFound": {
     "addressMayBeMistypedOr": "Adressen er måske skrevet forkert, eller siden er flyttet. De træer, du har åbnet, er stadig i din browser."
@@ -811,7 +812,10 @@
     "otherNames": "Andre navne",
     "aboutAnd": "Om {person} og {partner}",
     "aboutFamily": "Om familien",
-    "mergeWithSomeone": "Saml med en anden i træet"
+    "mergeWithSomeone": "Saml med en anden i træet",
+    "whereYouHaveLooked": "Her har du ledt",
+    "writeItDown": "Skriv det ned",
+    "lookedAndFoundNothing": "Har du kigget en kirkebog igennem uden at finde noget? Skriv det ned, så du ikke leder der igen."
   },
   "personSearch": {
     "findPerson": "Find en person",
@@ -917,6 +921,23 @@
     "changed": "{people}, ændret {changedOn}",
     "changesOnlyInThisBrowser": "Ændringer kun i denne browser",
     "remove": "Fjern {tree}"
+  },
+  "searchEntry": {
+    "writeDownWhereYouLooked": "Skriv ned, hvor du har ledt",
+    "editSearchIn": "Ret søgningen i {place}"
+  },
+  "searchForm": {
+    "whereDidYouLook": "Hvor har du ledt?",
+    "editSearch": "Ret søgningen",
+    "whatDidYouLookIn": "Hvad har du kigget i?",
+    "churchBookForExample": "Kirkebog for Sønderho, fødte 1845–1850",
+    "whatDidYouFind": "Hvad fandt du?",
+    "leaveEmptyIfNothing": "Lad feltet stå tomt, hvis du ikke fandt noget. Det er også værd at vide.",
+    "when": "Hvornår?",
+    "foundNothing": "Fandt ikke noget.",
+    "savedSearch": "Det er skrevet ned, hvor du har ledt",
+    "removeSearch": "Fjern",
+    "removedSearch": "Søgningen er fjernet"
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",

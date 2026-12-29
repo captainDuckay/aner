@@ -10,6 +10,7 @@ import {
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { currentLanguage, translate } from '../language/functions';
+import { isSearch, readSearches } from '../searches/functions';
 import { normaliseForSearch } from '../text/functions';
 import { birthTags, deathTags, eventLabels, longestLikelyLifeYears } from './constants';
 import {
@@ -78,11 +79,12 @@ const noteTags = ['NOTE', 'SNOTE'];
 
 const readNotes = (record: GedcomRecord, index: RecordIndex): readonly Note[] =>
   record.children
-    .map(({ tag, value }, position) => ({
+    .map((child, position) => ({
       index: position,
-      text: noteTags.includes(tag)
-        ? toPlainText(index.get(referencedId(value))?.value ?? value)
-        : '',
+      text:
+        noteTags.includes(child.tag) && !isSearch(child)
+          ? toPlainText(index.get(referencedId(child.value))?.value ?? child.value)
+          : '',
     }))
     .filter(({ text }) => text);
 
@@ -342,6 +344,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
     lifespan,
     occupation: ownEvents.find(({ tag, detail }) => tag === 'OCCU' && detail)?.detail ?? '',
     notes,
+    searches: readSearches(record),
     citations,
     media: [
       ...readMedia(record, index),

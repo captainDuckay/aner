@@ -217,7 +217,7 @@
     "manyHaveTheSameName": "The same name in the same parish is not enough, because half of them could be called the same. Let the date, the place and the family around them agree, and find one more record that says so.",
     "otherPeoplesTrees": "Other people’s trees can give you an idea of where to look. They also copy each other’s mistakes, so find the record before you add anyone.",
     "writeWhereYouFoundIt": "6. Write where you found it",
-    "placeBookYearPage": "Note the place, the book, the year and the page every time. Then you, or whoever takes over from you, can find it again. In Aner every event has room for its source, and the list of people shows who has one.",
+    "placeBookYearPage": "Note the place, the book, the year and the page every time. Then you, or whoever takes over from you, can find it again. Write down where you looked and found nothing too, so you do not go through the same book twice. In Aner every event has room for its source, and each person has a place for the searches.",
     "whenYouGetStuck": "When you get stuck",
     "surnamesChange": "Surnames change. In many places a child was named after its father’s first name, or after the farm. Search for the first name, the place and the date instead.",
     "tryOtherSpellings": "Try other spellings. The clerk wrote down what they heard.",
@@ -718,7 +718,8 @@
     "earliestIsBorn": "{count}. The earliest is {person}, born {birth}.",
     "allHiddenStepsAreBack": "All hidden steps are back",
     "youHaveHidden": "You have hidden {count}.",
-    "showThemAgain": "Show them again"
+    "showThemAgain": "Show them again",
+    "whereYouLookedLast": "Where you looked last"
   },
   "notFound": {
     "addressMayBeMistypedOr": "The address may be mistyped, or the page may have moved. Trees you have opened are still in your browser."
@@ -811,7 +812,10 @@
     "otherNames": "Other names",
     "aboutAnd": "About {person} and {partner}",
     "aboutFamily": "About the family",
-    "mergeWithSomeone": "Merge with someone else in the tree"
+    "mergeWithSomeone": "Merge with someone else in the tree",
+    "whereYouHaveLooked": "Where you have looked",
+    "writeItDown": "Write it down",
+    "lookedAndFoundNothing": "Looked through a church book and found nothing? Write it down, so you do not look there twice."
   },
   "personSearch": {
     "findPerson": "Find a person",
@@ -917,6 +921,23 @@
     "changed": "{people}, changed {changedOn}",
     "changesOnlyInThisBrowser": "Changes only in this browser",
     "remove": "Remove {tree}"
+  },
+  "searchEntry": {
+    "writeDownWhereYouLooked": "Write down where you looked",
+    "editSearchIn": "Edit the search in {place}"
+  },
+  "searchForm": {
+    "whereDidYouLook": "Where did you look?",
+    "editSearch": "Edit search",
+    "whatDidYouLookIn": "What did you look in?",
+    "churchBookForExample": "Church book for Voss, births 1900–1910",
+    "whatDidYouFind": "What did you find?",
+    "leaveEmptyIfNothing": "Leave it empty if you found nothing. That is worth knowing too.",
+    "when": "When?",
+    "foundNothing": "Found nothing.",
+    "savedSearch": "Saved where you looked",
+    "removeSearch": "Remove",
+    "removedSearch": "Removed the search"
   },
   "siteFooter": {
     "moreToRead": "More to read",

@@ -6,6 +6,13 @@ export interface Note {
   readonly text: string;
 }
 
+export interface Search {
+  readonly index: number;
+  readonly place: string;
+  readonly result: string;
+  readonly date: GedcomDate | undefined;
+}
+
 export interface Citation {
   readonly index: number;
   readonly title: string;
@@ -76,6 +83,7 @@ export interface Person {
   readonly lifespan: string;
   readonly occupation: string;
   readonly notes: readonly Note[];
+  readonly searches: readonly Search[];
   readonly citations: readonly Citation[];
   readonly media: readonly Media[];
   readonly parentFamilyIds: readonly string[];

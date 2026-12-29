@@ -16,8 +16,9 @@ import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
+import { searchedTag } from '../searches/constants';
 import { dismissedTag, emptyPerson } from './constants';
-import { CitationDraft, EventDraft, PersonDraft, RelativeLink } from './models';
+import { CitationDraft, EventDraft, PersonDraft, RelativeLink, SearchDraft } from './models';
 import { Relation } from './types';
 
 const programName = 'ANER';
@@ -398,6 +399,27 @@ export const saveNote = (
   text: string,
 ): GedcomRecords =>
   changeRecord(records, ownerId, (owner) => setNoteAt(records, owner, index, text));
+
+export const saveSearch = (
+  records: GedcomRecords,
+  personId: string,
+  index: number,
+  { place, result, date }: SearchDraft,
+): GedcomRecords =>
+  changeRecord(records, personId, (person) => {
+    const current = person.children[index] ?? createRecord('NOTE');
+    const stored = valueOf(current, searchedTag);
+    const day = date.trim() === describeStoredDate(stored) ? stored : interpretDate(date).value;
+    const search = {
+      ...current,
+      value: [place.trim(), result.trim() || translate('searchForm.foundNothing')].join('\n'),
+      children: [
+        ...current.children.filter(({ tag }) => tag !== searchedTag),
+        createRecord(searchedTag, day),
+      ],
+    };
+    return index < 0 ? addChild(person, search) : replaceChildAt(person, index, search);
+  });
 
 const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string => {
   const source = findRecord(records, referencedId(citation.value));
