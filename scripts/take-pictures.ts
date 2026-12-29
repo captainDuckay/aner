@@ -1,6 +1,7 @@
-import { type Browser, type Page, chromium } from '@playwright/test';
+import { type Browser, chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { toWebp } from './webp.ts';
 
 const site = 'http://127.0.0.1:4173/';
 const root = join(import.meta.dirname, '..');
@@ -29,20 +30,6 @@ const previewStyles = `
 
 type Language = keyof typeof languages;
 
-const toWebp = async (page: Page, picture: Buffer): Promise<Buffer> => {
-  const encoded = await page.evaluate(async (data) => {
-    const image = Object.assign(new Image(), { src: `data:image/png;base64,${data}` });
-    await image.decode();
-    const canvas = Object.assign(document.createElement('canvas'), {
-      width: image.naturalWidth,
-      height: image.naturalHeight,
-    });
-    canvas.getContext('2d')?.drawImage(image, 0, 0);
-    return canvas.toDataURL('image/webp', 0.82).split(',')[1] ?? '';
-  }, picture.toString('base64'));
-  return Buffer.from(encoded, 'base64');
-};
-
 const takeViews = async (browser: Browser, language: Language): Promise<void> => {
   const context = await browser.newContext({
     viewport: { width: 1200, height: 750 },
@@ -62,6 +49,7 @@ const takeViews = async (browser: Browser, language: Language): Promise<void> =>
     await page.waitForLoadState('networkidle');
     const picture = await page.screenshot();
     writeFileSync(join(folder, `${name}.webp`), await toWebp(page, picture));
+    writeFileSync(join(folder, `${name}-small.webp`), await toWebp(page, picture, 900));
     if (language === 'en') writeFileSync(join(root, 'docs', `${name}.png`), picture);
   }
   await context.close();

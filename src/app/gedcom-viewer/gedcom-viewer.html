@@ -6,13 +6,7 @@
     'gedcomViewer.chooseYourFile' | translate
   }}</a>
 
-  <img
-    [src]="'tree.webp' | picturePath"
-    width="1200"
-    height="750"
-    fetchpriority="high"
-    [alt]="'gedcomViewer.familyTreeWithPersonIn' | translate"
-  />
+  <img appScreenshot="tree" isFirst [alt]="'gedcomViewer.familyTreeWithPersonIn' | translate" />
 
   <h2>{{ 'gedcomViewer.whatGedcomFileIs' | translate }}</h2>
   <p app-phrase="gedcomViewer.gedcomIsFormatFamilyTree"></p>
@@ -29,13 +23,7 @@
     <li>{{ 'gedcomViewer.photosOfEachPersonSaved' | translate }}</li>
     <li>{{ 'gedcomViewer.copyWithoutDetailsAboutLiving' | translate }}</li>
   </ul>
-  <img
-    [src]="'fan.webp' | picturePath"
-    width="1200"
-    height="750"
-    loading="lazy"
-    [alt]="'gedcomViewer.fanChartWhereEachRing' | translate"
-  />
+  <img appScreenshot="fan" [alt]="'gedcomViewer.fanChartWhereEachRing' | translate" />
 
   <h2>{{ 'gedcomViewer.howToCheckThatNothing' | translate }}</h2>
   <p
