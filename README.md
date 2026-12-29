@@ -40,6 +40,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **English and Danish:** switch in the menu of the tree, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.
 - **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.
+- **For everyone:** works with the keyboard alone, at 400% zoom and in high contrast, and every part has a name a screen reader can read. Every change is checked with [axe](https://github.com/dequelabs/axe-core).
 - **Quick:** the front page is finished HTML, and a file with 30,000 people opens in about a second on a laptop. One with 200,000 takes six.
 - **Files from any program:** tried on 154 public files, from Family Tree Maker and PAF in the 1990s to Gramps and MyHeritage today, with every fact still there after saving. Old letters, dates from the French Revolution and the Hebrew calendar are read too.
 
