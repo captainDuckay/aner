@@ -379,6 +379,10 @@
     "fromTo": "fra {start} til {end}",
     "julian": "{date} (juliansk)"
   },
+  "editor": {
+    "closedWithoutSaving": "Lukket uden at gemme.",
+    "openAgain": "Åbn igen"
+  },
   "editorActions": {
     "cancel": "Annuller",
     "save": "Gem"

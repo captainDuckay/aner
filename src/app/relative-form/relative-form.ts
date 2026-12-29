@@ -97,6 +97,7 @@ export class RelativeForm {
     const familyId = this.#document.tree()?.people.get(id)?.parentFamilyIds[0] ?? newFamily;
     this.#link.update((link) => ({ ...link, familyId }));
     this.fields().value.set({ ...emptyPerson, surname, birthPlace });
+    this.#editor.trackTyping(false);
   }
 
   protected pick(relative: Person): void {

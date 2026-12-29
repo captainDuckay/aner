@@ -46,7 +46,7 @@ export class Workspace {
   readonly #route = inject(TreeRoute);
 
   protected onShortcut(event: KeyboardEvent): void {
-    if (this.#editor.request()) return;
+    if (this.#editor.isOpen()) return;
     if (event.key === 'Escape') {
       if (this.store.selected() && !hasOpenPopover()) this.store.select(undefined);
       return;

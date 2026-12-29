@@ -379,6 +379,10 @@
     "fromTo": "from {start} to {end}",
     "julian": "{date} (Julian)"
   },
+  "editor": {
+    "closedWithoutSaving": "Closed without saving.",
+    "openAgain": "Open again"
+  },
   "editorActions": {
     "cancel": "Cancel",
     "save": "Save"

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { closeDialogFirst } from '../open-dialog/functions';
 import { TreeChart } from '../tree-chart/tree-chart';
 import { Workspace } from './workspace';
 
@@ -6,6 +7,8 @@ export const workspaceRoutes: Routes = [
   {
     path: '',
     component: Workspace,
+    canActivateChild: [closeDialogFirst],
+    canDeactivate: [closeDialogFirst],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'ancestors/start' },
       {

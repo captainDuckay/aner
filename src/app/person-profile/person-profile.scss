@@ -137,6 +137,10 @@ app-add-relatives {
 .note {
   font-size: 14px;
 
+  > button {
+    margin-left: 6px;
+  }
+
   & + & {
     margin-top: 12px;
   }

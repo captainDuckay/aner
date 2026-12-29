@@ -7,7 +7,12 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
-import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  TitleStrategy,
+  provideRouter,
+  withComponentInputBinding,
+  withRouterConfig,
+} from '@angular/router';
 import { routes } from './app.routes';
 import { FailedDownloads } from './failed-downloads/failed-downloads';
 import { PageTitle } from './page-title/page-title';
@@ -19,7 +24,11 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideClientHydration(),
     provideAppInitializer(() => inject(Translator).start()),
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
+    ),
     { provide: ErrorHandler, useClass: FailedDownloads },
     { provide: LocationStrategy, useClass: SiteLocation },
     { provide: TitleStrategy, useClass: PageTitle },
