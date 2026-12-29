@@ -1,9 +1,16 @@
 :host {
-  position: relative;
+  --peek: 156px;
+  --reading-line: 25%;
+
   flex: 1;
   min-width: 0;
   overflow: auto;
   container-type: size;
+  scroll-padding-bottom: var(--peek);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-snap-type: y mandatory;
+  }
 }
 
 article {
@@ -36,20 +43,76 @@ h1 {
 }
 
 section {
-  color: var(--ink);
-  transition: color 200ms ease-out;
+  position: relative;
+  min-height: 30cqb;
+  align-content: start;
+  scroll-snap-align: start;
+
+  &:first-of-type {
+    scroll-margin-top: 100vmax;
+  }
+
+  &:last-of-type {
+    scroll-margin-bottom: 100vmax;
+  }
 
   &:last-of-type:not(:first-of-type) {
-    align-content: start;
     min-height: 100cqb;
   }
 }
 
+// Safari and Firefox do not rest at the end of a chapter taller than the view on the way up
+// (https://bugs.webkit.org/show_bug.cgi?id=253196), so the last screenful is a place to snap to.
+// Chrome does, and would not scroll freely over it. Remove this when the test passes without it.
+@supports not (container-type: scroll-state) {
+  section:not(:last-of-type)::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: min(100%, 100cqb - var(--peek));
+    scroll-snap-align: start;
+    pointer-events: none;
+    content: '';
+  }
+
+  section:first-of-type::after {
+    height: calc(100cqb - var(--peek));
+  }
+}
+
 @media screen {
-  .is-away:not(:focus-within) {
-    --ink: var(--muted);
-    --link: var(--muted);
-    --surface: var(--canvas);
+  @supports (animation-timeline: view()) {
+    section {
+      color: var(--ink);
+      animation: read linear;
+      animation-timeline: view(var(--reading-line) calc(100% - var(--reading-line)));
+
+      &:not(:focus-within) {
+        --ink: var(--muted);
+        --link: var(--muted);
+        --surface: var(--canvas);
+      }
+
+      &:first-of-type {
+        animation-fill-mode: backwards;
+      }
+
+      &:last-of-type {
+        animation-fill-mode: forwards;
+      }
+
+      &:only-of-type {
+        animation-fill-mode: both;
+      }
+    }
+  }
+}
+
+@keyframes read {
+  from,
+  to {
+    --ink: inherit;
+    --link: inherit;
+    --surface: inherit;
   }
 }
 
@@ -77,6 +140,7 @@ footer {
     container-type: normal;
   }
 
+  section,
   section:last-of-type:not(:first-of-type) {
     min-height: 0;
   }
@@ -89,11 +153,5 @@ footer {
 
   article > * + * {
     margin-top: 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  section {
-    transition-duration: 1ms;
   }
 }

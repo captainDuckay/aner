@@ -40,37 +40,40 @@ test('a life is told through its places, from the page about a person', async ({
   ).toBeVisible();
 });
 
-test('one chapter is read at a time, and the next takes over a bit past the edge', async ({
-  page,
-}) => {
+test('one chapter is read at a time, and the page snaps from one to the next', async ({ page }) => {
   await openExample(page);
   await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/I8'));
   const view = page.locator('app-time-and-place');
   const varde = page.locator('section').filter({ hasText: '1898–1921' });
   const ribe = page.locator('section').filter({ hasText: '1921–1969' });
-  await expect(ribe).toHaveClass(/is-away/);
-  await expect(varde).not.toHaveClass(/is-away/);
-
+  const isGrey = (chapter: typeof ribe): Promise<boolean> =>
+    chapter.evaluate(
+      (section) =>
+        getComputedStyle(section).color !==
+        getComputedStyle(section.parentElement ?? section).color,
+    );
   const distanceTo = (chapter: typeof ribe): Promise<number> =>
     chapter.evaluate((section) => {
       const scroller = section.closest('app-time-and-place');
       return section.getBoundingClientRect().top - (scroller?.getBoundingClientRect().top ?? 0);
     });
+  await expect.poll(() => isGrey(ribe)).toBe(true);
+  expect(await isGrey(varde)).toBe(false);
+
   const { height = 0 } = (await view.boundingBox()) ?? {};
   await view.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => view.evaluate(({ scrollTop }) => scrollTop)).toBe(200);
 
-  await page.mouse.wheel(0, (await distanceTo(ribe)) - height + 180);
-  await expect.poll(() => distanceTo(ribe)).toBeCloseTo(height - 180, -1);
-  await expect(ribe).toHaveClass(/is-away/);
-
-  await page.mouse.wheel(0, 120);
+  await page.mouse.wheel(0, (await distanceTo(ribe)) - height / 4);
   await expect.poll(() => distanceTo(ribe)).toBeCloseTo(0, 0);
-  await expect(ribe).not.toHaveClass(/is-away/);
-  await expect(varde).toHaveClass(/is-away/);
+  await expect.poll(() => isGrey(ribe)).toBe(false);
+  expect(await isGrey(varde)).toBe(true);
 
-  await page.mouse.wheel(0, -120);
-  await expect(varde).not.toHaveClass(/is-away/);
+  await page.mouse.wheel(0, -height * 0.6);
   await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(height / 2);
+  await expect.poll(() => isGrey(varde)).toBe(false);
+  await expect.poll(() => distanceTo(ribe)).toBeLessThan(height);
 });
 
 test('the story of the places asks nobody else, and works without a connection', async ({
