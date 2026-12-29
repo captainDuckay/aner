@@ -14,6 +14,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 
 - **Your file stays yours.** Everything happens in your browser. The site makes no requests to other servers, and its content security policy forbids them.
 - **The host never sees your tree.** aner.app is served by Cloudflare, which can see that you visited, as any web host can. Your family is not part of what is sent.
+- **Only an AI agent you ask can pass it on.** If you use an agent in your browser, what it reads goes to the company behind it. Aner tells you when that happens, and agents can be turned off under Settings.
 - **Nobody is matched with anybody.** There are no accounts, no shared database and no tracking. You can compare your tree with a file you have been given, and that happens in your browser too.
 - **You can always leave.** The GEDCOM file is the tree. Details that Aner does not show are kept and written back.
 - **Free, for good.** MIT licensed, with no paid version.
@@ -37,6 +38,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **The family in numbers:** how long people lived, the longest marriage, the most common names. Birthdays and round anniversaries in the coming month are shown next to your next steps, and the birthdays of the living can be put in your own calendar.
 - **Sources:** every source in one list, with everything it tells about the family. Correct a name once, merge copies and remove the ones nothing uses.
 - **Sharing:** download the whole tree, or a copy without details about living people. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
+- **AI agents:** in browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent can work in your tree with you: find people, explain how they are related, look for what is missing, and write down facts with their sources. You see everything it changes, and can undo it.
 - **English and Danish:** Aner follows the language of your browser. Change it under Settings, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.
 - **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.

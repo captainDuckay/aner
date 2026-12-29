@@ -1,6 +1,6 @@
 import { TranslationKey } from '../language/types';
 
-export interface AppearanceOption {
-  readonly value: '' | 'light' | 'dark';
+export interface SettingOption {
+  readonly value: string;
   readonly name: TranslationKey;
 }

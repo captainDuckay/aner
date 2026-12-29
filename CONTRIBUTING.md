@@ -60,7 +60,19 @@ Prefer what the browser already does over code: a native `popover`, `<dialog>`, 
 
 The settings are one dialog (`settings/`), opened from the front page, the pages to read and the menu of a tree. The small script in `src/index.html` remembers what is chosen in `localStorage`, and shows it before anything is drawn. It is on every page, so keep it small.
 
-To add a setting, add a `fieldset` with inputs named `aner-…` to `settings.html`, and what it does to `change` and `showCurrent` in that script.
+To add a setting, add a `fieldset` with inputs named `aner-…` to `settings.html`, and its name to `readSettings` in that script.
+
+## AI agents
+
+In browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent can use Aner through the tools in `agent-tools/`. `agents/` loads them only when the browser has WebMCP and the person has not turned agents off.
+
+- What the tools answer is made in `agent-answers/`, and what they change is planned in `agent-changes/`. Both are plain functions on the same records as the rest of the app.
+- Keep descriptions under 500 characters and answers small. The agent reads all of it, every time.
+- When something is wrong, throw an `AgentProblem` that says what to do instead. The agent only ever sees that text.
+- Every change goes through `AgentLog`, so the person can see it and undo it.
+- Do not add a tool that sends anything anywhere. The agent already passes on what it reads.
+
+`e2e/agents.spec.ts` uses the tools the way an agent does. To try them yourself, start Chrome with `--enable-features=WebMCP`.
 
 ## The map
 

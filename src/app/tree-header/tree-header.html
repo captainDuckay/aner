@@ -23,4 +23,7 @@
     </button>
   </div>
 }
+@defer (when agentLog.hasUsedTree()) {
+  <app-agent-status />
+}
 <app-save-status />

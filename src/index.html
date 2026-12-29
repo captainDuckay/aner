@@ -78,17 +78,21 @@
       const pageIsReady =
         translatedPage && !isInApp() ? translatePage(translatedPage) : (root.lang = language);
 
+      const readSettings = () => ({
+        'aner-language': root.lang,
+        'aner-appearance': root.dataset.appearance,
+        'aner-agents': recall('aner-agents'),
+      });
       const showCurrent = ({ target }) => {
         if (target.id !== 'settings') return;
-        const { lang, dataset } = root;
-        const current = { 'aner-language': lang, 'aner-appearance': dataset.appearance };
+        const current = readSettings();
         for (const input of target.querySelectorAll('input')) {
           input.checked = input.value === current[input.name];
         }
       };
       const change = ({ target: { name, value } }) => {
+        if (!Object.hasOwn(readSettings(), name)) return;
         if (name === 'aner-appearance') showAppearance(value);
-        else if (name !== 'aner-language') return;
         remember(name, value);
         if (name === 'aner-language' && !isInApp()) location.reload();
       };

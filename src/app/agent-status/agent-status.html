@@ -1,0 +1,55 @@
+<button
+  type="button"
+  class="button"
+  popovertarget="agent-status"
+  [title]="'agentStatus.agent' | translate"
+>
+  <msr-robot-2-icon aria-hidden="true" />
+  <span class="name">{{ 'agentStatus.agent' | translate }}</span>
+  @if (changes().length; as count) {
+    <span class="count">{{ count }}</span>
+  }
+</button>
+
+<div
+  #details
+  id="agent-status"
+  popover
+  role="region"
+  [attr.aria-label]="'agentStatus.agent' | translate"
+>
+  <p>{{ 'agentStatus.whatItReads' | translate }}</p>
+  @if (changes().length) {
+    <h2>{{ 'agentStatus.itsChanges' | translate }}</h2>
+    <ol>
+      @for (change of changes(); track $index) {
+        <li>
+          @if (change.link) {
+            <a [routerLink]="change.link" (click)="details.hidePopover()">{{
+              change.description
+            }}</a>
+          } @else {
+            {{ change.description }}
+          }
+        </li>
+      }
+    </ol>
+    @if (!log.canUndo()) {
+      <p class="hint">{{ 'agentStatus.youChangedSomethingSince' | translate }}</p>
+    }
+  } @else {
+    <p class="hint">{{ 'agentStatus.hasOnlyRead' | translate }}</p>
+  }
+  <div class="actions">
+    @if (log.canUndo()) {
+      <button type="button" class="button" (click)="log.undoAll()">
+        {{ 'agentStatus.undoItsChanges' | translate }}
+      </button>
+    }
+    @if (agents.isAllowed()) {
+      <button type="button" class="button" (click)="turnOff()">
+        {{ 'agentStatus.turnOffAgents' | translate }}
+      </button>
+    }
+  </div>
+</div>

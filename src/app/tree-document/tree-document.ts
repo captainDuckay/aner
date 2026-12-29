@@ -46,6 +46,10 @@ export class TreeDocument {
 
   readonly entry = this.#entry.asReadonly();
   readonly records = computed(() => this.#history()?.present ?? []);
+  readonly versions = computed(() => {
+    const history = this.#history();
+    return history ? [...history.past, history.present] : [];
+  });
   readonly tree = computed(() => {
     const history = this.#history();
     return history && buildFamilyTree(history.present);

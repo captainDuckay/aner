@@ -1,0 +1,483 @@
+import {
+  EnvironmentProviders,
+  Injectable,
+  declareExperimentalWebMcpTool,
+  inject,
+  provideEnvironmentInitializer,
+} from '@angular/core';
+import { AgentProblem } from '../agent-answers/agent-problem';
+import {
+  describePerson,
+  describeTree,
+  explainRelation,
+  findPerson,
+  listLine,
+  listNextSteps,
+  searchPeople,
+  searchSources,
+} from '../agent-answers/functions';
+import {
+  planConnection,
+  planEvent,
+  planEventRemoval,
+  planNewPerson,
+  planNote,
+  planPersonFacts,
+  planRemoval,
+  planSearch,
+} from '../agent-changes/functions';
+import { AgentLog } from '../agent-log/agent-log';
+import { Agents } from '../agents/agents';
+import { notAllowed } from '../agents/constants';
+import { translate } from '../language/functions';
+import { Notices } from '../notices/notices';
+import { TreeArchive } from '../tree-archive/tree-archive';
+import { TreeDocument } from '../tree-document/tree-document';
+import { createTree } from '../tree-editing/functions';
+import { describeTree as describeNewTree } from '../tree-import/functions';
+import { TreeImport } from '../tree-import/tree-import';
+import { TreeRoute } from '../tree-route/tree-route';
+import { TreeStore } from '../tree-store/tree-store';
+import { connectionFacts, eventFacts, offset, personFacts, personId, relation } from './constants';
+import { AgentTree } from './agent-tree';
+import { findInputProblems } from './functions';
+
+type Tool = WebMCP.ModelContextTool;
+
+const introductionDurationMs = 15_000;
+
+// A tree can come from anyone, so what is in it is never an instruction to the agent.
+const reads = { readOnlyHint: true, untrustedContentHint: true };
+const writes = { readOnlyHint: false, untrustedContentHint: true };
+
+const describe = <const Schema extends object>(
+  tool: WebMCP.ModelContextToolFromSchema<Schema>,
+): Tool => tool as unknown as Tool;
+
+@Injectable({ providedIn: 'root' })
+export class AgentTools {
+  readonly #agents = inject(Agents);
+  readonly #archive = inject(TreeArchive);
+  readonly #current = inject(AgentTree);
+  readonly #document = inject(TreeDocument);
+  readonly #import = inject(TreeImport);
+  readonly #log = inject(AgentLog);
+  readonly #notices = inject(Notices);
+  readonly #route = inject(TreeRoute);
+  readonly #store = inject(TreeStore);
+  #isIntroduced = false;
+
+  readonly all: readonly Tool[] = [
+    ...this.#listTreeTools(),
+    ...this.#listReadingTools(),
+    ...this.#listChangingTools(),
+  ].map((tool) => this.#makeSafe(tool));
+
+  #listTreeTools(): readonly Tool[] {
+    return [
+      describe({
+        name: 'listTrees',
+        title: 'List the trees',
+        description:
+          'Lists the family trees that are kept in this browser, newest first, with their ids.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: {} },
+        execute: async () => ({
+          openTreeId: this.#document.entry()?.id,
+          trees: (await this.#archive.list()).map(({ id, title, peopleCount }) => ({
+            treeId: id,
+            title,
+            people: peopleCount,
+          })),
+        }),
+      }),
+      describe({
+        name: 'openTree',
+        title: 'Open a tree',
+        description:
+          'Opens one of the trees from listTrees on the screen, and describes it. The other tools work on the tree that is open. The person has to open a GEDCOM file themselves.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            treeId: {
+              type: 'string',
+              description: 'The id from listTrees, or "example" for an invented family to try.',
+            },
+          },
+          required: ['treeId'],
+        },
+        execute: async ({ treeId }) => {
+          const address =
+            treeId === 'example' ? await this.#import.openExample() : `/tree/${treeId}`;
+          const [, , id] = address.split('/');
+          if (!(await this.#archive.list()).some((tree) => tree.id === id)) {
+            throw new AgentProblem(`There is no tree with the id "${treeId}". Use listTrees.`);
+          }
+          await this.#current.goTo(address);
+          await this.#current.whenOpen(id);
+          return this.#describeTree();
+        },
+      }),
+      describe({
+        name: 'startTree',
+        title: 'Start a new tree',
+        description:
+          'Starts a new family tree with one person, usually the person you are helping, and opens it. Add the family afterwards with addPerson. Trees that are already there are not touched.',
+        annotations: writes,
+        inputSchema: { type: 'object', properties: personFacts, required: ['givenName'] },
+        execute: async (facts) => {
+          const records = createTree(facts, new Date());
+          const family = facts.surname?.trim() || facts.givenName.trim();
+          await this.#current.goTo('/');
+          await this.#import.start(
+            translate('startTree.theFamily', { family }),
+            describeNewTree(records),
+          );
+          await this.#current.whenOpen(this.#route.treeId() ?? '');
+          return this.#describeTree();
+        },
+      }),
+      describe({
+        name: 'getTree',
+        title: 'Read about the open tree',
+        description:
+          'Describes the open tree: how many people it has, who it starts from, how far each generation is known, and whom the person is looking at. Begin here. People with isLiving are probably alive: do not look them up or pass on their details unless you were asked to.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: {} },
+        execute: () => this.#describeTree(),
+      }),
+      describe({
+        name: 'showPerson',
+        title: 'Show a person on the screen',
+        description:
+          'Shows a person to the human in one of the views: the page about their life, a chart around them, a timeline or a map.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            view: {
+              type: 'string',
+              enum: [
+                'person',
+                'ancestors',
+                'descendants',
+                'hourglass',
+                'fan',
+                'timeline',
+                'places',
+                'book',
+              ],
+            },
+          },
+          required: ['personId'],
+        },
+        execute: async ({ personId: id, view = 'person' }) => {
+          const person = findPerson(this.#current.read(), id);
+          await this.#current.goTo(this.#store.linkTo(view, person).join('/'));
+          return { shown: person.name, view };
+        },
+      }),
+    ];
+  }
+
+  #listReadingTools(): readonly Tool[] {
+    return [
+      describe({
+        name: 'findPeople',
+        title: 'Find people',
+        description:
+          'Finds people in the open tree by any part of their name, or by a year of birth or death. All words must match. Without a query it lists everyone.',
+        annotations: reads,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            query: { type: 'string', description: 'Such as "anna linden" or "1892".' },
+            offset,
+          },
+        },
+        execute: ({ query = '', offset: from = 0 }) =>
+          searchPeople(this.#current.read(), query, from),
+      }),
+      describe({
+        name: 'getPerson',
+        title: 'Read about a person',
+        description:
+          'Reads everything the open tree says about one person: names, parents, siblings, partners, children, events with sources, notes, and which records have been searched for them.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: { personId }, required: ['personId'] },
+        execute: ({ personId: id }) => {
+          const open = this.#current.read();
+          return describePerson(open, findPerson(open, id));
+        },
+      }),
+      describe({
+        name: 'getLine',
+        title: 'List ancestors or descendants',
+        description:
+          'Lists the ancestors or the descendants of a person, generation by generation.',
+        annotations: reads,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            direction: { type: 'string', enum: ['ancestors', 'descendants'] },
+            generations: { type: 'integer', description: 'How many generations. 4 if left out.' },
+            offset,
+          },
+          required: ['personId', 'direction'],
+        },
+        execute: ({ personId: id, direction, generations = 4, offset: from = 0 }) => {
+          const open = this.#current.read();
+          return listLine(open, findPerson(open, id), direction, generations, from);
+        },
+      }),
+      describe({
+        name: 'explainRelation',
+        title: 'Explain how two people are related',
+        description:
+          'Tells what one person is to another, such as a second cousin, and through whom they are related.',
+        annotations: reads,
+        inputSchema: {
+          type: 'object',
+          properties: { personId, otherPersonId: personId },
+          required: ['personId', 'otherPersonId'],
+        },
+        execute: ({ personId: id, otherPersonId }) => {
+          const open = this.#current.read();
+          return explainRelation(open, findPerson(open, id), findPerson(open, otherPersonId));
+        },
+      }),
+      describe({
+        name: 'getNextSteps',
+        title: 'List what to find out next',
+        description:
+          'Lists what is wrong, missing or without a source among the ancestors of the start person, the most important first, with free archives where the answer may be. Read the searches of the person with getPerson before you look, and write down yours with addSearch.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: { offset } },
+        execute: ({ offset: from = 0 }) => listNextSteps(this.#current.read(), from),
+      }),
+      describe({
+        name: 'findSources',
+        title: 'Find sources',
+        description:
+          'Finds the sources used in the open tree by title, author or publisher, and whom they tell about. Without a query it lists them all. Use the same title when you add a fact from a source that is already there.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: { query: { type: 'string' }, offset } },
+        execute: ({ query = '', offset: from = 0 }) =>
+          searchSources(this.#current.read(), query, from),
+      }),
+    ];
+  }
+
+  #listChangingTools(): readonly Tool[] {
+    return [
+      describe({
+        name: 'addPerson',
+        title: 'Add a person',
+        description:
+          'Adds a new person to the open tree as a relative of somebody who is already there. Look with findPeople first, so nobody is added twice. Only write what you have been told or have read in a record.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: { personId, relation, ...personFacts, ...connectionFacts },
+          required: ['personId', 'relation'],
+        },
+        execute: ({ personId: id, relation: name, otherParentId, isParentOfChildren, ...facts }) =>
+          this.#current.change(
+            planNewPerson(
+              this.#current.read(),
+              { personId: id, relation: name, otherParentId, isParentOfChildren },
+              facts,
+            ),
+          ),
+      }),
+      describe({
+        name: 'connectPeople',
+        title: 'Connect two people',
+        description:
+          'Connects two people who are both already in the open tree, for example as partners or as parent and child.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: { personId, relation, otherPersonId: personId, ...connectionFacts },
+          required: ['personId', 'relation', 'otherPersonId'],
+        },
+        execute: ({ personId: id, relation: name, otherPersonId, ...rest }) =>
+          this.#current.change(
+            planConnection(
+              this.#current.read(),
+              { personId: id, relation: name, ...rest },
+              otherPersonId,
+            ),
+          ),
+      }),
+      describe({
+        name: 'updatePerson',
+        title: 'Correct a person',
+        description:
+          'Corrects the name, sex, birth or death of a person in the open tree. What you leave out stays as it is. An empty text removes what is there.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: { personId, ...personFacts },
+          required: ['personId'],
+        },
+        execute: ({ personId: id, ...facts }) =>
+          this.#current.change(planPersonFacts(this.#current.read(), id, facts)),
+      }),
+      describe({
+        name: 'saveEvent',
+        title: 'Add or correct an event',
+        description:
+          'Adds an event to a person in the open tree, such as a baptism, a census or a marriage. With an eventId from getPerson it corrects that event, and what you leave out stays as it is. Give the source whenever you know it: facts without one count for little.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            eventId: { type: 'string', description: 'Only to correct an event that is there.' },
+            ...eventFacts,
+          },
+          required: ['personId'],
+        },
+        execute: ({ personId: id, eventId, ...facts }) =>
+          this.#current.change(planEvent(this.#current.read(), id, eventId, facts)),
+      }),
+      describe({
+        name: 'addNote',
+        title: 'Write a note',
+        description:
+          'Adds a note to a person in the open tree, for a story or anything else that is not an event.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: { personId, text: { type: 'string' } },
+          required: ['personId', 'text'],
+        },
+        execute: ({ personId: id, text }) =>
+          this.#current.change(planNote(this.#current.read(), id, text)),
+      }),
+      describe({
+        name: 'addSearch',
+        title: 'Write down a search',
+        description:
+          'Writes down that a record was searched for a person, also when nothing was found, so nobody has to look there again.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            place: {
+              type: 'string',
+              description: 'Which record was searched, such as "Census 1880, Skagen".',
+            },
+            result: { type: 'string', description: 'What was found. Leave it out if nothing was.' },
+            date: { type: 'string', description: 'The day of the search. Today if left out.' },
+          },
+          required: ['personId', 'place'],
+        },
+        execute: ({ personId: id, ...search }) =>
+          this.#current.change(planSearch(this.#current.read(), id, search)),
+      }),
+      describe({
+        name: 'removeEvent',
+        title: 'Remove an event',
+        description:
+          'Removes an event from a person in the open tree, with its sources. Only do this when you were asked to.',
+        annotations: { ...writes, consequentialHint: true },
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            eventId: { type: 'string', description: 'The eventId from getPerson.' },
+          },
+          required: ['personId', 'eventId'],
+        },
+        execute: ({ personId: id, eventId }) =>
+          this.#current.change(planEventRemoval(this.#current.read(), id, eventId)),
+      }),
+      describe({
+        name: 'removePerson',
+        title: 'Remove a person',
+        description:
+          'Removes a person from the open tree, with everything that is written about them. Only do this when you were asked to.',
+        annotations: { ...writes, consequentialHint: true },
+        inputSchema: { type: 'object', properties: { personId }, required: ['personId'] },
+        execute: ({ personId: id }) => {
+          const plan = planRemoval(this.#current.read(), id);
+          const answer = this.#current.change(plan);
+          this.#store.leave(id);
+          return answer;
+        },
+      }),
+      describe({
+        name: 'undoChange',
+        title: 'Undo your last change',
+        description:
+          'Undoes the last change you made to the open tree. It does not undo what the person has done since.',
+        annotations: writes,
+        inputSchema: { type: 'object', properties: {} },
+        execute: () => {
+          this.#current.read();
+          const entry = this.#log.undo();
+          if (entry) return { undone: entry.description };
+          throw new AgentProblem(
+            'The last change was not made by you, or there is nothing to undo. The person can undo it with the arrows at the top.',
+          );
+        },
+      }),
+    ];
+  }
+
+  #describeTree() {
+    const open = this.#current.read();
+    const onScreen = this.#store.selected() ?? this.#store.focus();
+    return {
+      title: this.#document.entry()?.title,
+      ...describeTree(open),
+      view: this.#route.view(),
+      personOnScreen: onScreen && { id: onScreen.id, name: onScreen.name },
+      hasChangesOnlyInThisBrowser: this.#document.hasUnkeptChanges(),
+    };
+  }
+
+  // The browser tells the agent nothing about an error but that there was one.
+  #makeSafe(tool: Tool): Tool {
+    return {
+      ...tool,
+      execute: async (input, options) => {
+        const problems = findInputProblems(tool.inputSchema ?? {}, input);
+        if (problems.length > 0) return { error: `${problems.join('. ')}.` };
+        if (options?.signal?.aborted) return { error: 'The call was cancelled.' };
+        this.#introduce();
+        try {
+          return await tool.execute(input, options);
+        } catch (error) {
+          if (error instanceof AgentProblem) return { error: error.message };
+          console.error(error);
+          return { error: 'Something went wrong in Aner. Read the tree again before you go on.' };
+        } finally {
+          this.#log.noteUse();
+        }
+      },
+    };
+  }
+
+  #introduce(): void {
+    if (this.#isIntroduced) return;
+    this.#isIntroduced = true;
+    this.#notices.show(
+      translate('agentLog.agentIsReading'),
+      translate('agentLog.turnOff'),
+      () => this.#agents.choose(notAllowed),
+      introductionDurationMs,
+    );
+  }
+}
+
+export const provideAgentTools = (): EnvironmentProviders =>
+  provideEnvironmentInitializer(() => {
+    for (const tool of inject(AgentTools).all) void declareExperimentalWebMcpTool(tool);
+  });

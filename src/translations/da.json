@@ -180,7 +180,7 @@
     "theyAllLetYouTake": "Alle tjenester lader dig tage dit træ med som en fil, der ender på <code>.ged</code>. Menuerne flytter sig af og til, så kig efter ordet GEDCOM.",
     "whatComesAlongAndWhat": "Hvad der følger med, og hvad der ikke gør",
     "yourFileStaysYours": "Din fil bliver ved med at være din",
-    "treeIsReadAndKept": "Træet læses og gemmes i din egen browser. Det sendes aldrig nogen steder hen, så ingen kan sammenligne det med andres eller sælge det. Gem filen, når du er færdig, for en browser kan slette det, den gemmer.",
+    "treeIsReadAndKept": "Træet læses og gemmes i din egen browser. Aner sender det aldrig nogen steder hen, så ingen kan sammenligne det med andres eller sælge det. Gem filen, når du er færdig, for en browser kan slette det, den gemmer.",
     "nothingToSignUpFor": "Ingen tilmelding",
     "thereIsNoAccountNo": "Der er ingen konto, intet abonnement og ingen grænse for, hvor mange personer du tilføjer.",
     "youCanAlwaysLeave": "Du kan altid gå igen",
@@ -191,6 +191,24 @@
   "addRelatives": {
     "addToFamily": "Tilføj til familien",
     "godparentOrWitness": "Fadder eller vidne"
+  },
+  "agentLog": {
+    "agentDid": "AI-agent: {what}",
+    "noteAbout": "Noten om {person} er skrevet",
+    "searchFor": "Søgningen efter {person} er skrevet ned",
+    "agentIsReading": "En AI-agent bruger Aner. Det, den læser, bliver sendt til firmaet bag den.",
+    "turnOff": "Slå fra",
+    "savedEvent": "Gemt for {person}: {event}",
+    "removedEvent": "Fjernet for {person}: {event}"
+  },
+  "agentStatus": {
+    "agent": "AI-agent",
+    "whatItReads": "En AI-agent har brugt dette træ. Det, den læste, blev sendt til firmaet bag den.",
+    "hasOnlyRead": "Den har ikke ændret noget.",
+    "itsChanges": "Det har den ændret",
+    "undoItsChanges": "Fortryd dens ændringer",
+    "youChangedSomethingSince": "Du har selv ændret noget siden. Brug pilene øverst til at gå tilbage trin for trin.",
+    "turnOffAgents": "Slå AI-agenter fra"
   },
   "anniversaries": {
     "turns": "fylder {age}",
@@ -1247,7 +1265,11 @@
     "sameAsDevice": "Som enheden",
     "light": "Lyst",
     "dark": "Mørkt",
-    "language": "Sprog"
+    "language": "Sprog",
+    "agents": "AI-agenter",
+    "agentsHelp": "Nogle browsere har en AI-agent, der kan læse og rette i dine træer, når du beder den om det. Det, den læser, sender den til firmaet bag den.",
+    "allowed": "Tilladt",
+    "off": "Slået fra"
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",

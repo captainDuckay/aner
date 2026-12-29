@@ -1,0 +1,62 @@
+import { eventTypes } from '../agent-answers/constants';
+
+const text = (description: string) => ({ type: 'string', description }) as const;
+
+export const personId = text('The id of a person, such as "I12". Get it from findPeople.');
+
+export const offset = {
+  type: 'integer',
+  description: 'Where to go on from: the nextOffset of the answer before.',
+} as const;
+
+const dateHelp = 'Such as "14 May 1892", "May 1892", "about 1892" or "between 1890 and 1895".';
+const placeHelp = 'From small to large, with commas, such as "Skagen, Hjørring, Denmark".';
+
+export const personFacts = {
+  givenName: text('All first and middle names.'),
+  surname: text('The surname at birth.'),
+  sex: { type: 'string', enum: ['male', 'female', 'unknown'] },
+  birthDate: text(dateHelp),
+  birthPlace: text(placeHelp),
+  isDeceased: { type: 'boolean', description: 'True also when the date of death is not known.' },
+  deathDate: text(dateHelp),
+  deathPlace: text(placeHelp),
+} as const;
+
+export const relation = {
+  type: 'string',
+  enum: ['father', 'mother', 'partner', 'child', 'sibling', 'godparent', 'witness'],
+  description: 'What the other person is to the person with personId.',
+} as const;
+
+export const connectionFacts = {
+  otherParentId: text(
+    'Only for a child, when the person has had several partners: the other parent, or "unknown".',
+  ),
+  isParentOfChildren: {
+    type: 'boolean',
+    description: 'Only for a partner: if they are the parent of the children already there.',
+  },
+} as const;
+
+export const eventFacts = {
+  type: { type: 'string', enum: Object.keys(eventTypes) as (keyof typeof eventTypes)[] },
+  partnerId: text('Who it was with, for an engagement, banns, a marriage or a divorce.'),
+  label: text('A short name for the event, when the type is "other".'),
+  date: text(dateHelp),
+  place: text(placeHelp),
+  detail: text('For an occupation, an education or a religion: which one.'),
+  note: text('Anything else the record says. Replaces the note that is there.'),
+  sources: {
+    type: 'array',
+    description: 'Where this is known from. They are added to the sources already there.',
+    items: {
+      type: 'object',
+      properties: {
+        title: text('The name of the source, such as "Church book, Skagen, 1814-1847, births".'),
+        page: text('Where in it: page, number or link.'),
+      },
+      required: ['title'],
+    },
+  },
+} as const;

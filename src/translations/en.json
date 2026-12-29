@@ -180,7 +180,7 @@
     "theyAllLetYouTake": "They all let you take your tree with you, as a file that ends in <code>.ged</code>. Menus move around now and then, so look for the word GEDCOM.",
     "whatComesAlongAndWhat": "What comes along, and what does not",
     "yourFileStaysYours": "Your file stays yours",
-    "treeIsReadAndKept": "The tree is read and kept in your own browser. It is never sent anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it keeps.",
+    "treeIsReadAndKept": "The tree is read and kept in your own browser. Aner never sends it anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it keeps.",
     "nothingToSignUpFor": "Nothing to sign up for",
     "thereIsNoAccountNo": "There is no account, no subscription and no limit on how many people you add.",
     "youCanAlwaysLeave": "You can always leave",
@@ -191,6 +191,24 @@
   "addRelatives": {
     "addToFamily": "Add to the family",
     "godparentOrWitness": "Godparent or witness"
+  },
+  "agentLog": {
+    "agentDid": "AI agent: {what}",
+    "noteAbout": "Wrote a note about {person}",
+    "searchFor": "Wrote down a search for {person}",
+    "agentIsReading": "An AI agent is using Aner. What it reads goes to the company behind it.",
+    "turnOff": "Turn off",
+    "savedEvent": "Saved the {event} of {person}",
+    "removedEvent": "Removed the {event} of {person}"
+  },
+  "agentStatus": {
+    "agent": "AI agent",
+    "whatItReads": "An AI agent has used this tree. What it read was sent to the company behind it.",
+    "hasOnlyRead": "It has not changed anything.",
+    "itsChanges": "What it has changed",
+    "undoItsChanges": "Undo its changes",
+    "youChangedSomethingSince": "You have changed something since. Use the arrows at the top to go back step by step.",
+    "turnOffAgents": "Turn off AI agents"
   },
   "anniversaries": {
     "turns": "turns {age}",
@@ -1247,7 +1265,11 @@
     "sameAsDevice": "Same as the device",
     "light": "Light",
     "dark": "Dark",
-    "language": "Language"
+    "language": "Language",
+    "agents": "AI agents",
+    "agentsHelp": "Some browsers have an AI agent that can read and edit your trees when you ask it to. What it reads, it sends to the company behind it.",
+    "allowed": "Allowed",
+    "off": "Off"
   },
   "siteFooter": {
     "moreToRead": "More to read",
