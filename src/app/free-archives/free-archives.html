@@ -11,6 +11,13 @@
     <li>{{ 'freeArchives.noteWhereYouFoundEach' | translate }}</li>
   </ol>
   <p app-phrase="freeArchives.whenYourTreeIsOpen"></p>
+  <img
+    [src]="'next-steps.webp' | picturePath"
+    width="1200"
+    height="750"
+    loading="lazy"
+    [alt]="'freeArchives.howFarEachGenerationIs' | translate"
+  />
 
   <h2>{{ 'freeArchives.allCountries' | translate }}</h2>
   <app-archive-links [hasWorldwide]="true" />

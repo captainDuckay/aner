@@ -94,7 +94,7 @@ export const countries: readonly Country[] = [
   },
   {
     name: 'archives.netherlands',
-    placeNames: ['netherlands', 'nederland', 'holland'],
+    placeNames: ['netherlands', 'nederland', 'nederlandene', 'holland'],
     archives: [
       {
         name: 'Open Archives',
@@ -110,7 +110,7 @@ export const countries: readonly Country[] = [
   },
   {
     name: 'archives.belgium',
-    placeNames: ['belgium', 'belgie', 'belgique'],
+    placeNames: ['belgium', 'belgie', 'belgique', 'belgien'],
     archives: [
       {
         name: 'State Archives of Belgium',
@@ -154,7 +154,7 @@ export const countries: readonly Country[] = [
   },
   {
     name: 'archives.englandAndWales',
-    placeNames: ['england', 'wales', 'united kingdom', 'uk', 'great britain'],
+    placeNames: ['england', 'wales', 'united kingdom', 'uk', 'great britain', 'storbritannien'],
     archives: [
       {
         name: 'FreeBMD',

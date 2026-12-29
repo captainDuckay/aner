@@ -390,7 +390,8 @@
     "whenYourTreeIsOpen": "Når dit træ er åbent i Aner, viser <strong>Næste skridt</strong>, hvem der mangler forældre, med links til arkiverne i det land, de kom fra.",
     "allCountries": "Alle lande",
     "isGoodArchiveMissing": "Mangler der et godt arkiv?",
-    "tellUsAboutItOr": "Fortæl os om det, eller tilføj det selv i <link>kildekoden</link>. Det skal være gratis at læse og drives af et arkiv eller af frivillige."
+    "tellUsAboutItOr": "Fortæl os om det, eller tilføj det selv i <link>kildekoden</link>. Det skal være gratis at læse og drives af et arkiv eller af frivillige.",
+    "howFarEachGenerationIs": "Hvor langt hver generation i et slægtstræ er nået, med de manglende forældre nedenunder og gratis arkiver ved siden af"
   },
   "gedcomViewer": {
     "openGedcomFileInYour": "Åbn en GEDCOM-fil i din browser",
@@ -555,7 +556,8 @@
     "onlyInTheirProgramFor": "Kun i deres program til computere",
     "sourceCode": "Kildekode",
     "openMitLicence": "Åben, MIT-licens",
-    "closed": "Lukket"
+    "closed": "Lukket",
+    "pageWithLifeOfPerson": "En persons side med en kort livshistorie, begivenheder med kilder i rækkefølge og familien ved siden af"
   },
   "newerFile": {
     "anotherProgramChangedAndYou": "Et andet program har ændret {linkedFileName}, og du har også ændringer her. Hvilken udgave vil du beholde?",

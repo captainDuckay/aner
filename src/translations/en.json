@@ -390,7 +390,8 @@
     "whenYourTreeIsOpen": "When your tree is open in Aner, <strong>Next steps</strong> shows who is missing parents, and links to the archives for the country they came from.",
     "allCountries": "All countries",
     "isGoodArchiveMissing": "Is a good archive missing?",
-    "tellUsAboutItOr": "Tell us about it, or add it yourself, in <link>the source code</link>. It must be free to read, and run by an archive or by volunteers."
+    "tellUsAboutItOr": "Tell us about it, or add it yourself, in <link>the source code</link>. It must be free to read, and run by an archive or by volunteers.",
+    "howFarEachGenerationIs": "How far each generation of a family tree is, with the missing parents below and free archives beside them"
   },
   "gedcomViewer": {
     "openGedcomFileInYour": "Open a GEDCOM file in your browser",
@@ -555,7 +556,8 @@
     "onlyInTheirProgramFor": "Only in their program for computers",
     "sourceCode": "Source code",
     "openMitLicence": "Open, MIT licence",
-    "closed": "Closed"
+    "closed": "Closed",
+    "pageWithLifeOfPerson": "A person's page with a short life story, a timeline of events with sources, and the family beside it"
   },
   "newerFile": {
     "anotherProgramChangedAndYou": "Another program changed {linkedFileName}, and you have changes here too. Which version do you want to keep?",

@@ -70,6 +70,8 @@ To add a language:
 1. Copy `en.json` to a file named with the language code, such as `de.json`, and translate it.
 2. Add the code to `Language` in `src/app/language/types.ts`. The compiler then points to every list that needs the language, including the words for relatives in `kinship-words/`.
 3. Add it to the list in the script in `src/index.html`, which chooses the language before anything is drawn.
+4. Translate the example family in `public/examples/`. A test checks that it is the same family.
+5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README.
 
 The pages in the new language are then built under `/de/`, linked from the others, and listed in the sitemap.
 

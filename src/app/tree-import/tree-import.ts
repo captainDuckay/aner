@@ -1,12 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { findFilePickers, isCancelled, treeFileTypes } from '../file-access/functions';
-import { translate } from '../language/functions';
+import { currentLanguage, translate } from '../language/functions';
 import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
-import { exampleFile, exampleName } from './constants';
+import { exampleNames } from './constants';
 import { ImportProblem, ReadTree } from './models';
 
 const loadReader = () => import('./functions');
@@ -67,12 +67,17 @@ export class TreeImport {
 
   async openExample(): Promise<string> {
     const exampleTitle = translate('treeImport.exampleLindenFamily');
+    const exampleName = exampleNames[currentLanguage()];
     const saved = (await this.#archive.list()).find(
-      ({ title, fileName }) => fileName === exampleName || title === exampleTitle,
+      ({ title, fileName }) =>
+        Object.values(exampleNames).includes(fileName) || title === exampleTitle,
     );
     if (saved) return `/tree/${saved.id}`;
-    const [{ readTree }, response] = await Promise.all([loadReader(), fetch(exampleFile)]);
-    const read = readTree(exampleFile, await response.arrayBuffer());
+    const [{ readTree }, response] = await Promise.all([
+      loadReader(),
+      fetch(`examples/${exampleName}`),
+    ]);
+    const read = readTree(exampleName, await response.arrayBuffer());
     if ('advice' in read) throw new Error(read.title);
     return this.#keep(read, { title: exampleTitle, fileName: exampleName, file: undefined });
   }

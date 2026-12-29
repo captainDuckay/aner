@@ -7,7 +7,7 @@
   }}</a>
 
   <img
-    src="pictures/tree.webp"
+    [src]="'tree.webp' | picturePath"
     width="1200"
     height="750"
     fetchpriority="high"
@@ -29,7 +29,7 @@
     <li>{{ 'gedcomViewer.copyWithoutDetailsAboutLiving' | translate }}</li>
   </ul>
   <img
-    src="pictures/fan.webp"
+    [src]="'fan.webp' | picturePath"
     width="1200"
     height="750"
     loading="lazy"

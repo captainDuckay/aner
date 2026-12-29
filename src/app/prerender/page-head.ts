@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
 import { languages, siteAddress } from '../language/constants';
-import { currentLocale, pageAddress, translate } from '../language/functions';
+import { currentLocale, pageAddress, picturePath, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
 import { PageTitle } from '../page-title/page-title';
 import { siteDescription } from './constants';
@@ -33,7 +33,7 @@ export class PageHead extends PageTitle {
       { property: 'og:description', content: description },
       { property: 'og:url', content: address },
       { property: 'og:locale', content: currentLocale().replace('-', '_') },
-      { property: 'og:image', content: `${siteAddress}preview.png` },
+      { property: 'og:image', content: `${siteAddress}${picturePath('preview.png')}` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
       {
@@ -75,7 +75,7 @@ export class PageHead extends PageTitle {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
       license: 'https://opensource.org/license/mit',
-      image: `${siteAddress}preview.png`,
+      image: `${siteAddress}${picturePath('preview.png')}`,
     });
     this.#document.head.appendChild(script);
   }

@@ -1,0 +1,92 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { type Browser, type Page, chromium } from '@playwright/test';
+
+const site = 'http://127.0.0.1:4173/';
+const root = join(import.meta.dirname, '..');
+const views = {
+  tree: 'hourglass/start',
+  fan: 'fan/start',
+  'life-story': 'person/I8',
+  'next-steps': 'next/start',
+};
+const languages = {
+  en: { locale: 'en-GB', promise: 'Free, with no account. Your family never leaves your device.' },
+  da: { locale: 'da-DK', promise: 'Gratis og uden konto. Din familie forlader aldrig din enhed.' },
+};
+const previewStyles = `
+  app-about, app-open-choices, app-fan-preview span { display: none !important; }
+  app-home { position: relative; height: 630px; overflow: hidden; }
+  app-home > header { position: absolute; bottom: 60px; left: 72px; padding: 0 !important; font-size: 30px !important; }
+  app-home > main { height: 630px; max-width: none !important; padding: 0 0 0 72px !important; }
+  [app-introduction] { grid-template-columns: 500px 1fr !important; gap: 20px !important; align-items: start !important; height: 630px; }
+  [app-introduction] > div:first-child { padding-top: 84px; }
+  h1 { font-size: 84px !important; }
+  [app-introduction] p { max-width: none !important; margin-top: 30px !important; font-size: 27px !important; line-height: 1.4; }
+  .fan { width: 760px; height: 700px; margin: 46px 0 0 -40px; aspect-ratio: auto !important; }
+`;
+
+type Language = keyof typeof languages;
+
+const toWebp = async (page: Page, picture: Buffer): Promise<Buffer> => {
+  const encoded = await page.evaluate(async (data) => {
+    const image = Object.assign(new Image(), { src: `data:image/png;base64,${data}` });
+    await image.decode();
+    const canvas = Object.assign(document.createElement('canvas'), {
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+    });
+    canvas.getContext('2d')?.drawImage(image, 0, 0);
+    return canvas.toDataURL('image/webp', 0.82).split(',')[1] ?? '';
+  }, picture.toString('base64'));
+  return Buffer.from(encoded, 'base64');
+};
+
+const takeViews = async (browser: Browser, language: Language): Promise<void> => {
+  const context = await browser.newContext({
+    viewport: { width: 1200, height: 750 },
+    deviceScaleFactor: 1.25,
+    locale: languages[language].locale,
+    reducedMotion: 'reduce',
+    serviceWorkers: 'block',
+  });
+  const page = await context.newPage();
+  await page.goto(`${site}#/example`);
+  await page.locator('app-chart-card').first().waitFor();
+  const tree = /tree\/[^/]+/.exec(page.url())?.[0];
+  const folder = join(root, 'public/pictures', language);
+  mkdirSync(folder, { recursive: true });
+  for (const [name, view] of Object.entries(views)) {
+    await page.goto(`${site}#/${tree}/${view}`);
+    await page.waitForLoadState('networkidle');
+    const picture = await page.screenshot();
+    writeFileSync(join(folder, `${name}.webp`), await toWebp(page, picture));
+    if (language === 'en') writeFileSync(join(root, 'docs', `${name}.png`), picture);
+  }
+  await context.close();
+};
+
+const takePreview = async (browser: Browser, language: Language): Promise<void> => {
+  const { locale, promise } = languages[language];
+  const context = await browser.newContext({ viewport: { width: 1200, height: 630 }, locale });
+  const page = await context.newPage();
+  await page.goto(site);
+  await page.waitForLoadState('networkidle');
+  await page.addStyleTag({ content: previewStyles });
+  await page.locator('app-home > header').evaluate((header) => (header.textContent = 'aner.app'));
+  await page
+    .locator('[app-introduction] p')
+    .first()
+    .evaluate((text, words) => (text.textContent = words), promise);
+  await page.screenshot({ path: join(root, 'public/pictures', language, 'preview.png') });
+  await context.close();
+};
+
+const browser = await chromium.launch();
+await Promise.all(
+  (Object.keys(languages) as Language[]).flatMap((language) => [
+    takeViews(browser, language),
+    takePreview(browser, language),
+  ]),
+);
+await browser.close();

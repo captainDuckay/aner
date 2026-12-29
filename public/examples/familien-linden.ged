@@ -1,0 +1,938 @@
+0 HEAD
+1 SOUR ANER
+2 NAME Aner
+1 DATE 1 DEC 2026
+1 SUBM @SUBM1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 _ROOT @I1@
+0 @SUBM1@ SUBM
+1 NAME Aner
+0 @I1@ INDI
+1 NAME Clara /Linden/
+2 GIVN Clara
+2 SURN Linden
+1 SEX F
+1 BIRT
+2 DATE 14 MAY 1992
+2 PLAC København, Danmark
+2 SOUR @S3@
+3 PAGE Fødselsattest
+1 EDUC Arkitektur
+2 DATE FROM 2011 TO 2016
+2 PLAC København, Danmark
+1 NOTE Familien er opfundet. Ret, hvad du har lyst til. Her kan intet gå i stykker.
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I2@ INDI
+1 NAME Jonas /Linden/
+2 GIVN Jonas
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 3 FEB 1961
+2 PLAC Ribe, Danmark
+2 SOUR @S3@
+3 PAGE Fødselsattest
+1 OCCU Lærer
+1 FAMC @F3@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Moira /Keane/
+2 GIVN Moira
+2 SURN Keane
+1 SEX F
+1 BIRT
+2 DATE 22 SEP 1964
+2 PLAC Cork, Irland
+2 SOUR @S3@
+3 PAGE Fødselsattest
+1 EMIG
+2 DATE 1988
+2 PLAC Cork, Irland
+2 NOTE Kom til København for en sommer og blev.
+1 FAMC @F4@
+1 FAMS @F1@
+0 @I4@ INDI
+1 NAME Aksel /Linden/
+2 GIVN Aksel
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 9 NOV 1930
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1930, side 41
+1 OCCU Skibstømrer
+1 RESI
+2 DATE 1952
+2 PLAC Ribe, Danmark
+2 SOUR @S2@
+3 PAGE Vejviser 1952
+1 DEAT
+2 DATE 17 JAN 2004
+2 PLAC Ribe, Danmark
+2 SOUR @S5@
+3 PAGE Nekrolog, 20. januar 2004
+1 NOTE Han byggede sin egen robåd som 16-årig og opkaldte den efter sin søster. Årerne hænger stadig i sommerhuset.
+1 FAMC @F5@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Solveig /Dahle/
+2 GIVN Solveig
+2 SURN Dahle
+1 SEX F
+1 BIRT
+2 DATE 30 JUN 1933
+2 PLAC Bergen, Norge
+2 SOUR @S1@
+3 PAGE Døbte 1933, nummer 88
+1 EMIG
+2 DATE 1955
+2 PLAC Bergen, Norge
+2 NOTE Hun tog færgen med en kuffert og en symaskine.
+2 SOUR @S4@
+3 PAGE Fortalt af Jonas
+1 DEAT
+2 DATE 2 MAR 2015
+2 PLAC Ribe, Danmark
+2 SOUR @S4@
+3 PAGE Fortalt af Jonas
+1 NOTE Skrev dagbog fra 1949, til hun blev gift. Clara har bøgerne.
+1 FAMC @F6@
+1 FAMS @F3@
+0 @I6@ INDI
+1 NAME Patrick /Keane/
+2 GIVN Patrick
+2 SURN Keane
+1 SEX M
+1 BIRT
+2 DATE 11 MAR 1931
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S3@
+3 PAGE Bind 5, side 212
+1 OCCU Postbud
+1 DEAT
+2 DATE 8 OCT 1999
+2 PLAC Cork, Irland
+2 SOUR @S3@
+3 PAGE Bind 5, side 77
+1 FAMC @F7@
+1 FAMS @F4@
+0 @I7@ INDI
+1 NAME Edith /Marlowe/
+2 GIVN Edith
+2 SURN Marlowe
+1 SEX F
+1 BIRT
+2 DATE 5 DEC 1935
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 640
+1 DEAT
+2 DATE 19 AUG 2011
+2 PLAC Cork, Irland
+1 FAMC @F8@
+1 FAMS @F4@
+0 @I8@ INDI
+1 NAME Christen /Linden/
+2 GIVN Christen
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 2 APR 1898
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1898, side 12
+1 OCCU Smed
+1 CENS
+2 DATE 1 FEB 1921
+2 PLAC Ribe, Danmark
+2 NOTE Logerer hos en enke ved havnen.
+2 SOUR @S2@
+3 PAGE 1921, husstand 14
+1 DEAT
+2 DATE 21 NOV 1969
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1969, side 7
+1 FAMC @F9@
+1 FAMS @F5@
+0 @I9@ INDI
+1 NAME Marie /Thorup/
+2 GIVN Marie
+2 SURN Thorup
+1 SEX F
+1 BIRT
+2 DATE 18 AUG 1902
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1902, side 30
+1 DEAT
+2 DATE 6 MAY 1988
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1988, side 3
+1 FAMC @F10@
+1 FAMS @F5@
+0 @I10@ INDI
+1 NAME Nils /Dahle/
+2 GIVN Nils
+2 SURN Dahle
+1 SEX M
+1 BIRT
+2 DATE 27 OCT 1899
+2 PLAC Bergen, Norge
+2 SOUR @S1@
+3 PAGE Døbte 1899, nummer 140
+1 OCCU Fisker
+1 DEAT
+2 DATE 14 FEB 1944
+2 PLAC Nordsøen
+2 SOUR @S5@
+3 PAGE Liste over de omkomne, marts 1944
+1 NOTE Gik ned med trawleren Havørn. Hans navn står på mindesmærket ved havnen.
+1 FAMC @F11@
+1 FAMS @F6@
+0 @I11@ INDI
+1 NAME Ragna /Solberg/
+2 GIVN Ragna
+2 SURN Solberg
+1 SEX F
+1 BIRT
+2 DATE 12 JAN 1905
+2 PLAC Voss, Norge
+2 SOUR @S1@
+3 PAGE Døbte 1905, nummer 4
+1 DEAT
+2 DATE 3 JUL 1990
+2 PLAC Bergen, Norge
+1 FAMC @F12@
+1 FAMS @F6@
+0 @I12@ INDI
+1 NAME Daniel /Keane/
+2 GIVN Daniel
+2 SURN Keane
+1 SEX M
+1 BIRT
+2 DATE ABT 1894
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S2@
+3 PAGE 1901, husstand 23
+1 CENS
+2 DATE 31 MAR 1901
+2 PLAC Kinsale, Cork, Irland
+2 NOTE 7 år gammel, kan læse og skrive.
+2 SOUR @S2@
+3 PAGE 1901, husstand 23
+1 DEAT
+2 DATE 1957
+2 PLAC Kinsale, Cork, Irland
+1 FAMC @F13@
+1 FAMS @F7@
+0 @I13@ INDI
+1 NAME Nora /Sheehy/
+2 GIVN Nora
+2 SURN Sheehy
+1 SEX F
+1 BIRT
+2 DATE 20 FEB 1901
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S3@
+3 PAGE Bind 5, side 180
+1 DEAT
+2 DATE 1979
+2 PLAC Cork, Irland
+1 FAMC @F14@
+1 FAMS @F7@
+0 @I14@ INDI
+1 NAME Walter /Marlowe/
+2 GIVN Walter
+2 SURN Marlowe
+1 SEX M
+1 BIRT
+2 DATE 1 JUN 1908
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 512
+1 OCCU Bogtrykker
+1 DEAT
+2 DATE 30 SEP 1971
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 2c, side 91
+1 FAMC @F15@
+1 FAMS @F8@
+0 @I15@ INDI
+1 NAME Agnes /Birch/
+2 GIVN Agnes
+2 SURN Birch
+1 SEX F
+1 BIRT
+2 DATE 24 JUL 1911
+2 PLAC York, Yorkshire, England
+2 SOUR @S3@
+3 PAGE York 9d, side 33
+1 DEAT
+2 DATE 10 APR 1994
+2 PLAC Leeds, Yorkshire, England
+1 FAMC @F16@
+1 FAMS @F8@
+0 @I16@ INDI
+1 NAME Peder /Linden/
+2 GIVN Peder
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 8 SEP 1866
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1866, side 101
+1 OCCU Gårdmand
+1 CENS
+2 DATE 1 FEB 1890
+2 PLAC Varde, Danmark
+2 SOUR @S2@
+3 PAGE 1890, husstand 6
+1 DEAT
+2 DATE 25 MAR 1931
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1931, side 55
+1 FAMC @F17@
+1 FAMS @F9@
+0 @I17@ INDI
+1 NAME Ane /Bertelsen/
+2 GIVN Ane
+2 SURN Bertelsen
+1 SEX F
+1 BIRT
+2 DATE 15 MAR 1871
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1871, side 9
+1 DEAT
+2 DATE 1949
+2 PLAC Varde, Danmark
+1 FAMC @F18@
+1 FAMS @F9@
+0 @I18@ INDI
+1 NAME Hans /Thorup/
+2 GIVN Hans
+2 SURN Thorup
+1 SEX M
+1 BIRT
+2 DATE 1870
+2 PLAC Ribe, Danmark
+1 OCCU Væver
+1 DEAT
+2 DATE 1938
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1938, side 20
+1 FAMC @F19@
+1 FAMS @F10@
+0 @I19@ INDI
+1 NAME Karen /Lund/
+2 GIVN Karen
+2 SURN Lund
+1 SEX F
+1 BIRT
+2 DATE 4 OCT 1874
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1874, side 60
+1 DEAT
+2 DATE 1 JAN 1951
+2 PLAC Ribe, Danmark
+1 FAMC @F20@
+1 FAMS @F10@
+0 @I20@ INDI
+1 NAME Ole /Dahle/
+2 GIVN Ole
+2 SURN Dahle
+1 SEX M
+1 BIRT
+2 DATE ABT 1868
+2 PLAC Bergen, Norge
+1 OCCU Fisker
+1 DEAT
+2 DATE 1929
+2 PLAC Bergen, Norge
+2 SOUR @S1@
+3 PAGE Begravede 1929, nummer 12
+1 FAMS @F11@
+0 @I21@ INDI
+1 NAME Berit /Haugen/
+2 GIVN Berit
+2 SURN Haugen
+1 SEX F
+1 FAMS @F11@
+0 @I22@ INDI
+1 NAME Lars /Solberg/
+2 GIVN Lars
+2 SURN Solberg
+1 SEX M
+1 BIRT
+2 DATE 10 MAY 1872
+2 PLAC Voss, Norge
+2 SOUR @S1@
+3 PAGE Døbte 1872, nummer 51
+1 DEAT
+2 DATE 1940
+2 PLAC Voss, Norge
+1 FAMS @F12@
+0 @I24@ INDI
+1 NAME Michael /Keane/
+2 GIVN Michael
+2 SURN Keane
+1 SEX M
+1 BIRT
+2 DATE ABT 1860
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S2@
+3 PAGE 1901, husstand 23
+1 OCCU Bødker
+1 DEAT
+2 DATE BEF 1911
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S2@
+3 PAGE 1911, husstand 19
+1 FAMC @F21@
+1 FAMS @F13@
+0 @I25@ INDI
+1 NAME Bridget /Daly/
+2 GIVN Bridget
+2 SURN Daly
+1 SEX F
+1 BIRT
+2 DATE ABT 1866
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S2@
+3 PAGE 1901, husstand 23
+1 DEAT
+2 DATE 1933
+2 PLAC Kinsale, Cork, Irland
+1 FAMS @F13@
+0 @I26@ INDI
+1 NAME Thomas /Sheehy/
+2 GIVN Thomas
+2 SURN Sheehy
+1 SEX M
+1 BIRT
+2 DATE 1862
+2 PLAC Kinsale, Cork, Irland
+1 FAMS @F14@
+0 @I28@ INDI
+1 NAME George /Marlowe/
+2 GIVN George
+2 SURN Marlowe
+1 SEX M
+1 BIRT
+2 DATE 17 FEB 1879
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 470
+1 OCCU Typograf
+1 DEAT
+2 DATE 3 JUL 1916
+2 PLAC Albert, Frankrig
+2 SOUR @S5@
+3 PAGE Mindetavle, august 1916
+1 FAMC @F22@
+1 FAMS @F15@
+0 @I29@ INDI
+1 NAME Florence /Ames/
+2 GIVN Florence
+2 SURN Ames
+1 SEX F
+1 BIRT
+2 DATE 8 NOV 1883
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 455
+1 DEAT
+2 DATE 1962
+2 PLAC Leeds, Yorkshire, England
+1 FAMS @F15@
+0 @I30@ INDI
+1 NAME Henry /Birch/
+2 GIVN Henry
+2 SURN Birch
+1 SEX M
+1 BIRT
+2 DATE 1880
+2 PLAC York, Yorkshire, England
+1 OCCU Jernbaneassistent
+1 DEAT
+2 DATE 1941
+2 PLAC York, Yorkshire, England
+1 FAMS @F16@
+0 @I32@ INDI
+1 NAME Christen /Pedersen Linden/
+2 GIVN Christen
+2 SURN Pedersen Linden
+1 SEX M
+1 BIRT
+2 DATE 21 JUL 1832
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1832, side 17
+1 OCCU Gårdmand
+1 CENS
+2 DATE 1 FEB 1845
+2 PLAC Varde, Danmark
+2 NOTE 12 år gammel, bor hos sine forældre.
+2 SOUR @S2@
+3 PAGE 1845, husstand 31
+1 DEAT
+2 DATE 11 DEC 1901
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1901, side 80
+1 FAMC @F23@
+1 FAMS @F17@
+0 @I33@ INDI
+1 NAME Maren /Jepsdatter/
+2 GIVN Maren
+2 SURN Jepsdatter
+1 SEX F
+1 BIRT
+2 DATE ABT 1838
+2 PLAC Varde, Danmark
+2 SOUR @S2@
+3 PAGE 1880, husstand 11
+1 DEAT
+2 DATE 2 FEB 1865
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1865, side 2
+1 NOTE Begravelsen er et år før Peders dåb. En af dem må handle om en anden. Undersøg, om Christen giftede sig igen.
+1 FAMS @F17@
+0 @I34@ INDI
+1 NAME Bertel /Nissen/
+2 GIVN Bertel
+2 SURN Nissen
+1 SEX M
+1 BIRT
+2 DATE 1840
+2 PLAC Varde, Danmark
+1 DEAT
+2 DATE 1899
+2 PLAC Varde, Danmark
+1 FAMS @F18@
+0 @I35@ INDI
+1 NAME Kirsten /Madsdatter/
+2 GIVN Kirsten
+2 SURN Madsdatter
+1 SEX F
+1 BIRT
+2 DATE 30 JAN 1843
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1843, side 3
+1 DEAT
+2 DATE 1920
+2 PLAC Varde, Danmark
+1 FAMS @F18@
+0 @I36@ INDI
+1 NAME Jens /Thorup/
+2 GIVN Jens
+2 SURN Thorup
+1 SEX M
+1 BIRT
+2 DATE 1841
+2 PLAC Ribe, Danmark
+1 DEAT
+2 DATE 1902
+2 PLAC Ribe, Danmark
+1 FAMS @F19@
+0 @I38@ INDI
+1 NAME Søren /Lund/
+2 GIVN Søren
+2 SURN Lund
+1 SEX M
+1 BIRT
+2 DATE ABT 1845
+2 PLAC Ribe, Danmark
+1 DEAT
+2 DATE 1911
+2 PLAC Ribe, Danmark
+1 FAMS @F20@
+0 @I39@ INDI
+1 NAME Else /Friis/
+2 GIVN Else
+2 SURN Friis
+1 SEX F
+1 BIRT
+2 DATE 6 JUN 1849
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1849, side 28
+1 DEAT
+2 DATE 1926
+2 PLAC Ribe, Danmark
+1 FAMS @F20@
+0 @I48@ INDI
+1 NAME John /Keane/
+2 GIVN John
+2 SURN Keane
+1 SEX M
+1 BIRT
+2 DATE ABT 1825
+2 PLAC Kinsale, Cork, Irland
+1 DEAT
+2 DATE 1890
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S3@
+3 PAGE Bind 5, side 130
+1 FAMS @F21@
+0 @I56@ INDI
+1 NAME Samuel /Marlowe/
+2 GIVN Samuel
+2 SURN Marlowe
+1 SEX M
+1 BIRT
+2 DATE 1851
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S2@
+3 PAGE 1881, stykke 4520
+1 OCCU Uldkæmmer
+1 DEAT
+2 DATE 1919
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 600
+1 FAMS @F22@
+0 @I57@ INDI
+1 NAME Hannah /Whitlock/
+2 GIVN Hannah
+2 SURN Whitlock
+1 SEX F
+1 BIRT
+2 DATE 1854
+2 PLAC Bradford, Yorkshire, England
+2 SOUR @S2@
+3 PAGE 1881, stykke 4520
+1 DEAT
+2 DATE 1930
+2 PLAC Leeds, Yorkshire, England
+1 FAMS @F22@
+0 @I64@ INDI
+1 NAME Peder /Christensen/
+2 GIVN Peder
+2 SURN Christensen
+1 SEX M
+1 BIRT
+2 DATE ABT 1798
+2 PLAC Varde, Danmark
+2 SOUR @S2@
+3 PAGE 1845, husstand 31
+1 OCCU Gårdmand
+1 DEAT
+2 DATE 1870
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1870, side 44
+1 FAMS @F23@
+0 @I65@ INDI
+1 NAME Anne /Pedersdatter/
+2 GIVN Anne
+2 SURN Pedersdatter
+1 SEX F
+1 BIRT
+2 DATE ABT 1804
+2 PLAC Varde, Danmark
+2 SOUR @S2@
+3 PAGE 1845, husstand 31
+1 DEAT
+2 DATE 1877
+2 PLAC Varde, Danmark
+1 FAMS @F23@
+0 @I70@ INDI
+1 NAME Emil /Linden/
+2 GIVN Emil
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 2 AUG 1995
+2 PLAC København, Danmark
+2 SOUR @S3@
+3 PAGE Fødselsattest
+1 FAMC @F1@
+0 @I71@ INDI
+1 NAME Theo /Falk/
+2 GIVN Theo
+2 SURN Falk
+1 SEX M
+1 BIRT
+2 DATE 1990
+2 PLAC Malmö, Sverige
+1 FAMS @F2@
+0 @I72@ INDI
+1 NAME Ida /Linden Falk/
+2 GIVN Ida
+2 SURN Linden Falk
+1 SEX F
+1 BIRT
+2 DATE 9 JAN 2021
+2 PLAC København, Danmark
+1 FAMC @F2@
+0 @I73@ INDI
+1 NAME Inger /Linden/
+2 GIVN Inger
+2 SURN Linden
+1 SEX F
+1 BIRT
+2 DATE 19 MAY 1957
+2 PLAC Ribe, Danmark
+1 FAMC @F3@
+0 @I74@ INDI
+1 NAME Karl /Linden/
+2 GIVN Karl
+2 SURN Linden
+1 SEX M
+1 BIRT
+2 DATE 7 MAR 1928
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1928, side 8
+1 DEAT
+2 DATE 7 MAR 1928
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Begravede 1928, side 1
+1 FAMC @F5@
+0 @I75@ INDI
+1 NAME Johanne /Linden/
+2 GIVN Johanne
+2 SURN Linden
+1 SEX F
+1 BIRT
+2 DATE 12 OCT 1900
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Døbte 1900, side 50
+1 EMIG
+2 DATE 6 APR 1923
+2 PLAC Varde, Danmark
+2 NOTE Rejste alene til en tante i Chicago.
+2 SOUR @S7@
+3 PAGE 6. april 1923, kontrakt 4410
+1 DEAT
+2 DATE 1986
+2 PLAC Chicago, Illinois, USA
+2 SOUR @S5@
+3 PAGE Dødsannonce, 1986
+1 FAMC @F9@
+0 @I76@ INDI
+1 NAME Arne /Dahle/
+2 GIVN Arne
+2 SURN Dahle
+1 SEX M
+1 BIRT
+2 DATE 4 APR 1936
+2 PLAC Bergen, Norge
+1 DEAT
+2 DATE 2009
+2 PLAC Bergen, Norge
+1 FAMC @F6@
+0 @I77@ INDI
+1 NAME Sean /Keane/
+2 GIVN Sean
+2 SURN Keane
+1 SEX M
+1 BIRT
+2 DATE ABT 1890
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S2@
+3 PAGE 1901, husstand 23
+1 DEAT
+2 DATE 9 MAY 1915
+2 PLAC Ypres, Belgien
+1 FAMC @F13@
+0 @I78@ INDI
+1 NAME Eileen /Keane/
+2 GIVN Eileen
+2 SURN Keane
+1 SEX F
+1 BIRT
+2 DATE 1967
+2 PLAC Cork, Irland
+1 FAMC @F4@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+1 CHIL @I70@
+1 MARR
+2 DATE 18 AUG 1990
+2 PLAC København, Danmark
+2 SOUR @S4@
+3 PAGE Bryllupsinvitation
+0 @F2@ FAM
+1 HUSB @I71@
+1 WIFE @I1@
+1 CHIL @I72@
+0 @F3@ FAM
+1 HUSB @I4@
+1 WIFE @I5@
+1 CHIL @I73@
+1 CHIL @I2@
+1 MARR
+2 DATE 7 JUL 1956
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Viede 1956, side 19
+0 @F4@ FAM
+1 HUSB @I6@
+1 WIFE @I7@
+1 CHIL @I3@
+1 CHIL @I78@
+1 MARR
+2 DATE 3 SEP 1960
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 2c, side 210
+1 NOTE De mødtes til et bal i Leeds, hvor Patrick arbejdede i to vintre.
+0 @F5@ FAM
+1 HUSB @I8@
+1 WIFE @I9@
+1 CHIL @I74@
+1 CHIL @I4@
+1 MARR
+2 DATE 12 NOV 1926
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Viede 1926, side 31
+0 @F6@ FAM
+1 HUSB @I10@
+1 WIFE @I11@
+1 CHIL @I5@
+1 CHIL @I76@
+1 MARR
+2 DATE 1930
+2 PLAC Bergen, Norge
+2 SOUR @S1@
+3 PAGE Viede 1930, nummer 7
+0 @F7@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I6@
+1 MARR
+2 DATE ABT 1925
+2 PLAC Kinsale, Cork, Irland
+0 @F8@ FAM
+1 HUSB @I14@
+1 WIFE @I15@
+1 CHIL @I7@
+1 MARR
+2 DATE 1933
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 700
+0 @F9@ FAM
+1 HUSB @I16@
+1 WIFE @I17@
+1 CHIL @I8@
+1 CHIL @I75@
+1 MARR
+2 DATE 5 MAY 1895
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Viede 1895, side 4
+0 @F10@ FAM
+1 HUSB @I18@
+1 WIFE @I19@
+1 CHIL @I9@
+0 @F11@ FAM
+1 HUSB @I20@
+1 WIFE @I21@
+1 CHIL @I10@
+0 @F12@ FAM
+1 HUSB @I22@
+1 CHIL @I11@
+0 @F13@ FAM
+1 HUSB @I24@
+1 WIFE @I25@
+1 CHIL @I77@
+1 CHIL @I12@
+1 MARR
+2 DATE 1888
+2 PLAC Kinsale, Cork, Irland
+2 SOUR @S3@
+3 PAGE Bind 5, side 61
+0 @F14@ FAM
+1 HUSB @I26@
+1 CHIL @I13@
+0 @F15@ FAM
+1 HUSB @I28@
+1 WIFE @I29@
+1 CHIL @I14@
+1 MARR
+2 DATE 1906
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S3@
+3 PAGE Leeds 9b, side 800
+0 @F16@ FAM
+1 HUSB @I30@
+1 CHIL @I15@
+0 @F17@ FAM
+1 HUSB @I32@
+1 WIFE @I33@
+1 CHIL @I16@
+1 MARR
+2 DATE 1859
+2 PLAC Varde, Danmark
+2 SOUR @S1@
+3 PAGE Viede 1859, side 6
+0 @F18@ FAM
+1 HUSB @I34@
+1 WIFE @I35@
+1 CHIL @I17@
+0 @F19@ FAM
+1 HUSB @I36@
+1 CHIL @I18@
+0 @F20@ FAM
+1 HUSB @I38@
+1 WIFE @I39@
+1 CHIL @I19@
+1 MARR
+2 DATE 1870
+2 PLAC Ribe, Danmark
+2 SOUR @S1@
+3 PAGE Viede 1870, side 11
+0 @F21@ FAM
+1 HUSB @I48@
+1 CHIL @I24@
+0 @F22@ FAM
+1 HUSB @I56@
+1 WIFE @I57@
+1 CHIL @I28@
+1 MARR
+2 DATE 1876
+2 PLAC Leeds, Yorkshire, England
+0 @F23@ FAM
+1 HUSB @I64@
+1 WIFE @I65@
+1 CHIL @I32@
+1 MARR
+2 DATE 1826
+2 PLAC Varde, Danmark
+0 @S1@ SOUR
+1 TITL Kirkebog
+0 @S2@ SOUR
+1 TITL Folketælling
+0 @S3@ SOUR
+1 TITL Folkeregister
+0 @S4@ SOUR
+1 TITL Fortalt i familien
+0 @S5@ SOUR
+1 TITL Avisnotits
+0 @S6@ SOUR
+1 TITL Familiebibel
+0 @S7@ SOUR
+1 TITL Udvandrerprotokol
+0 TRLR

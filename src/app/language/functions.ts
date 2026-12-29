@@ -52,5 +52,7 @@ export const frontPagePath = (): string => languagePaths[currentLanguage()] || '
 export const pagePath = (page: string, language = currentLanguage()): string =>
   `${languagePaths[language]}${page}` || `./#${language}`;
 
+export const picturePath = (picture: string): string => `pictures/${currentLanguage()}/${picture}`;
+
 export const pageAddress = (page: string, language = currentLanguage()): string =>
   `${siteAddress}${languagePaths[language]}${page}`;
