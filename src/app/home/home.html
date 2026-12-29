@@ -9,8 +9,11 @@
   } @else {
     <section app-introduction></section>
   }
+  @defer (on immediate; hydrate never) {
+    <app-about />
+  }
 </main>
 
 @defer (on immediate; hydrate never) {
-  <app-about />
+  <footer app-site-footer></footer>
 }

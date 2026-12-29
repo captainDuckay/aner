@@ -4,12 +4,11 @@ import { ExportGuide } from '../export-guide/export-guide';
 import { PagePath } from '../language/page-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
-import { SiteFooter } from '../site-footer/site-footer';
 import { principles } from './constants';
 
 @Component({
   selector: 'app-about',
-  imports: [PagePath, ExportGuide, Phrase, SiteFooter, Translate],
+  imports: [PagePath, ExportGuide, Phrase, Translate],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })
