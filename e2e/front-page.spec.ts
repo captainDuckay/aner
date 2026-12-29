@@ -46,6 +46,7 @@ test('nothing jumps while the site opens, for new and returning visitors', async
   await page.goto('about:blank');
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /^Your trees?$/ })).toBeVisible();
+  await expect(page.locator('app-fan-preview svg')).toBeVisible();
   expect(await measureShift(page)).toBeLessThan(unnoticeableShift);
   expect(problems).toEqual([]);
 });

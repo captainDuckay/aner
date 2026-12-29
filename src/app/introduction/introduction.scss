@@ -1,8 +1,5 @@
 :host {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
+  display: block;
 }
 
 h1 {
@@ -18,14 +15,4 @@ p {
   margin: 20px 0 28px;
   color: var(--muted);
   font-size: 18px;
-}
-
-.fan {
-  aspect-ratio: 1.12;
-}
-
-@media (max-width: 860px) {
-  :host {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

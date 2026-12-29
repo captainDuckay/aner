@@ -24,8 +24,8 @@ const previewStyles = `
   app-home { position: relative; height: 630px; overflow: hidden; }
   app-home > header { position: absolute; bottom: 60px; left: 72px; padding: 0 !important; font-size: 30px !important; }
   app-home > main { height: 630px; max-width: none !important; padding: 0 0 0 72px !important; }
-  [app-introduction] { grid-template-columns: 500px 1fr !important; gap: 20px !important; align-items: start !important; height: 630px; }
-  [app-introduction] > div:first-child { padding-top: 84px; }
+  .opening { grid-template-columns: 500px 1fr !important; gap: 20px !important; align-items: start !important; height: 630px; }
+  [app-introduction] { padding-top: 84px; }
   h1 { font-size: 84px !important; }
   [app-introduction] p { max-width: none !important; margin-top: 30px !important; font-size: 27px !important; line-height: 1.4; }
   .fan { width: 760px; height: 700px; margin: 46px 0 0 -40px; aspect-ratio: auto !important; }

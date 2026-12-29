@@ -4,11 +4,18 @@
 </header>
 
 <main>
-  @if (trees().length > 0) {
-    <section app-your-trees [trees]="trees()"></section>
-  } @else {
-    <section app-introduction></section>
-  }
+  <div class="opening">
+    @if (trees().length > 0) {
+      <section app-your-trees [trees]="trees()"></section>
+    } @else {
+      <section app-introduction></section>
+    }
+    <div class="fan">
+      @defer (on immediate; hydrate never) {
+        <app-fan-preview />
+      }
+    </div>
+  </div>
   @defer (on immediate; hydrate never) {
     <app-about />
   }
