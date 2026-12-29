@@ -346,7 +346,8 @@
     "dnaIsAnAverage": "The numbers are averages. Siblings share about a half and first cousins about an eighth. The further out you go, the more chance decides, and distant cousins can be related without sharing anything a test can find.",
     "halfRelations": "They assume that you share a couple. If you share only one ancestor, as half-siblings and their descendants do, it is half as much.",
     "letTheTreeWorkItOut": "Let the tree work it out",
-    "everyPersonShowsIt": "<link>Open your family tree in Aner</link>, and every person shows what they are to you, however far out they are. It is free, there is no account, and the file stays on your device."
+    "everyPersonShowsIt": "<link>Open your family tree in Aner</link>, and every person shows what they are to you, however far out they are. It is free, there is no account, and the file stays on your device.",
+    "printTheChart": "The chart on one sheet:"
   },
   "dateField": {
     "12March1845OrAbout": "12 March 1845, or about 1845",

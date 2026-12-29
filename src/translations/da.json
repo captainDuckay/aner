@@ -346,7 +346,8 @@
     "dnaIsAnAverage": "Tallene er gennemsnit. Søskende deler omkring halvdelen, og fætre og kusiner omkring en ottendedel. Jo længere ud I kommer, jo mere bestemmer tilfældet, og fjerne slægtninge kan være i familie uden at dele noget, en test kan finde.",
     "halfRelations": "De gælder, når I har et par til fælles. Har I kun én ane til fælles, som halvsøskende og deres efterkommere har, er det halvt så meget.",
     "letTheTreeWorkItOut": "Lad træet regne det ud",
-    "everyPersonShowsIt": "<link>Åbn dit slægtstræ i Aner</link>, så står der ved hver person, hvad de er for dig, uanset hvor langt ude de er. Det er gratis, der er ingen konto, og filen bliver på din enhed."
+    "everyPersonShowsIt": "<link>Åbn dit slægtstræ i Aner</link>, så står der ved hver person, hvad de er for dig, uanset hvor langt ude de er. Det er gratis, der er ingen konto, og filen bliver på din enhed.",
+    "printTheChart": "Skemaet på ét ark:"
   },
   "dateField": {
     "12March1845OrAbout": "12. marts 1845, eller ca. 1845",

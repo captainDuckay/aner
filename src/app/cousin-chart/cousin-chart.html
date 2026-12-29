@@ -3,7 +3,7 @@
   [introduction]="'cousinChart.countBackToTheAncestor' | translate"
 >
   <div class="calculator">
-    <div class="choices">
+    <div class="choices no-print">
       <label class="field">
         {{ 'cousinChart.toYouTheAncestorIs' | translate }}
         <select class="mine">
@@ -25,7 +25,7 @@
         </select>
       </label>
     </div>
-    <div class="answers" role="status">
+    <div class="answers no-print" role="status">
       @for (relation of relations(); track relation.key) {
         <dl [attr.data-mine]="relation.mine" [attr.data-theirs]="relation.theirs">
           <div class="other">
@@ -75,21 +75,31 @@
     </div>
   </div>
 
-  <h2>{{ 'cousinChart.howToCount' | translate }}</h2>
-  <ol>
-    <li>{{ 'cousinChart.findTheNearestAncestor' | translate }}</li>
-    <li>{{ 'cousinChart.countTheGenerations' | translate }}</li>
-    <li>{{ 'cousinChart.theSmallerNumber' | translate }}</li>
-    <li>{{ 'cousinChart.theDifference' | translate }}</li>
-  </ol>
+  <div class="no-print">
+    <p class="files">
+      {{ 'cousinChart.printTheChart' | translate }}
+      <a [href]="printed() + '.pdf'">{{ 'familyTreeTemplate.pdfA4' | translate }}</a>
+      @if (hasLetter()) {
+        <a [href]="printed() + '-letter.pdf'">{{ 'familyTreeTemplate.pdfLetter' | translate }}</a>
+      }
+    </p>
 
-  <h2>{{ 'cousinChart.theDifficultWord' | translate }}</h2>
-  <p app-phrase="cousinChart.theDifficultWordExplained" [links]="{ link: dictionary() }"></p>
+    <h2>{{ 'cousinChart.howToCount' | translate }}</h2>
+    <ol>
+      <li>{{ 'cousinChart.findTheNearestAncestor' | translate }}</li>
+      <li>{{ 'cousinChart.countTheGenerations' | translate }}</li>
+      <li>{{ 'cousinChart.theSmallerNumber' | translate }}</li>
+      <li>{{ 'cousinChart.theDifference' | translate }}</li>
+    </ol>
 
-  <h2>{{ 'cousinChart.howMuchDna' | translate }}</h2>
-  <p>{{ 'cousinChart.dnaIsAnAverage' | translate }}</p>
-  <p>{{ 'cousinChart.halfRelations' | translate }}</p>
+    <h2>{{ 'cousinChart.theDifficultWord' | translate }}</h2>
+    <p app-phrase="cousinChart.theDifficultWordExplained" [links]="{ link: dictionary() }"></p>
 
-  <h2>{{ 'cousinChart.letTheTreeWorkItOut' | translate }}</h2>
-  <p app-phrase="cousinChart.everyPersonShowsIt" [links]="{ link: '' | pagePath }"></p>
+    <h2>{{ 'cousinChart.howMuchDna' | translate }}</h2>
+    <p>{{ 'cousinChart.dnaIsAnAverage' | translate }}</p>
+    <p>{{ 'cousinChart.halfRelations' | translate }}</p>
+
+    <h2>{{ 'cousinChart.letTheTreeWorkItOut' | translate }}</h2>
+    <p app-phrase="cousinChart.everyPersonShowsIt" [links]="{ link: '' | pagePath }"></p>
+  </div>
 </app-reading>

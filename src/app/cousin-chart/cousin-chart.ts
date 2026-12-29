@@ -4,7 +4,7 @@ import { PagePath } from '../language/page-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
 import { Reading } from '../reading/reading';
-import { dictionaries, generationToStartWith } from './constants';
+import { dictionaries, generationToStartWith, printedCharts } from './constants';
 import { listAncestors, listRelations } from './functions';
 
 @Component({
@@ -16,6 +16,8 @@ import { listAncestors, listRelations } from './functions';
 export class CousinChart {
   protected readonly start = generationToStartWith;
   protected readonly dictionary = computed(() => dictionaries[currentLanguage()]);
+  protected readonly printed = computed(() => `templates/${printedCharts[currentLanguage()]}`);
+  protected readonly hasLetter = computed(() => currentLanguage() === 'en');
   protected readonly ancestors = computed(listAncestors);
   protected readonly rows = computed(() =>
     listRelations().map((relations, index) => ({

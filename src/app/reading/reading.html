@@ -1,6 +1,6 @@
 <header>
   <a [href]="'' | pagePath">Aner</a>
-  <nav app-language-links [page]="page"></nav>
+  <nav class="no-print" app-language-links [page]="page"></nav>
 </header>
 
 <main>
@@ -9,4 +9,4 @@
   <ng-content />
 </main>
 
-<footer app-site-footer></footer>
+<footer class="no-print" app-site-footer></footer>

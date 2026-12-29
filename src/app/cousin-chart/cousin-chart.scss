@@ -65,7 +65,7 @@ dd {
 table {
   width: 100%;
   min-width: 860px;
-  border-collapse: collapse;
+  border-spacing: 0;
 }
 
 th,
@@ -105,5 +105,37 @@ tbody th {
     --display: none;
     --fill: transparent;
     --text: currentcolor;
+  }
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+@page {
+  size: landscape;
+  margin: 12mm;
+}
+
+@media print {
+  .calculator {
+    margin-top: 0;
+  }
+
+  .chart {
+    margin: 12px 0 0;
+    overflow: visible;
+    font-size: 12px;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  td[data-mine] {
+    background: none;
+    color: inherit;
   }
 }

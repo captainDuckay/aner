@@ -36,13 +36,18 @@ test('every page in the sitemap can be read, linked to and followed', async ({ p
   expect([...links].filter((link) => !paths.includes(link))).toEqual([]);
 });
 
-test('every blank chart can be downloaded', async ({ page, request }) => {
-  for (const path of ['/family-tree-template/', '/da/family-tree-template/']) {
+test('every chart to print can be downloaded', async ({ page, request }) => {
+  for (const [path, atLeast] of [
+    ['/family-tree-template/', 8],
+    ['/da/family-tree-template/', 4],
+    ['/cousin-chart/', 2],
+    ['/da/cousin-chart/', 1],
+  ] as const) {
     await page.goto(path);
     const files = await page
       .locator('.files a')
       .evaluateAll((all) => (all as HTMLAnchorElement[]).map(({ href }) => href));
-    expect(files.length).toBeGreaterThanOrEqual(4);
+    expect(files.length).toBeGreaterThanOrEqual(atLeast);
     for (const file of files) {
       expect((await (await request.get(file)).body()).toString('latin1', 0, 5)).toBe('%PDF-');
     }

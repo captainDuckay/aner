@@ -1,6 +1,7 @@
 import { type Browser, chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { printedCharts } from '../src/app/cousin-chart/constants.ts';
 import { toWebp } from './webp.ts';
 
 const site = 'http://127.0.0.1:4173/';
@@ -72,11 +73,24 @@ const takePreview = async (browser: Browser, language: Language): Promise<void> 
   await context.close();
 };
 
+const printCousinChart = async (browser: Browser, language: Language): Promise<void> => {
+  const page = await browser.newPage();
+  await page.goto(`${site}${language === 'en' ? '' : `${language}/`}cousin-chart/`);
+  const file = join(root, 'public/templates', printedCharts[language]);
+  const margin = { top: '12mm', right: '12mm', bottom: '12mm', left: '12mm' };
+  await page.pdf({ path: `${file}.pdf`, format: 'A4', landscape: true, margin });
+  if (language === 'en') {
+    await page.pdf({ path: `${file}-letter.pdf`, format: 'Letter', landscape: true, margin });
+  }
+  await page.close();
+};
+
 const browser = await chromium.launch();
 await Promise.all(
   (Object.keys(languages) as Language[]).flatMap((language) => [
     takeViews(browser, language),
     takePreview(browser, language),
+    printCousinChart(browser, language),
   ]),
 );
 await browser.close();
