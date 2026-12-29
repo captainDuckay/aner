@@ -1,0 +1,45 @@
+<article>
+  <h1>{{ 'common.sources' | translate }}</h1>
+  @if (hasSources()) {
+    <p class="lead">{{ lead() }}</p>
+    @if (repeated()) {
+      <div class="tidy">
+        <p>{{ repeated() }}</p>
+        <button type="button" class="button" (click)="joinRepeated()">
+          {{ 'sourcesPage.mergeRepeated' | translate }}
+        </button>
+      </div>
+    }
+    @if (unused()) {
+      <div class="tidy">
+        <p>{{ unused() }}</p>
+        <button type="button" class="button" (click)="removeUnused()">
+          {{ 'sourcesPage.removeUnused' | translate }}
+        </button>
+      </div>
+    }
+    @if (isLong()) {
+      <input
+        type="search"
+        autocomplete="off"
+        [attr.aria-label]="'sourcesPage.findSource' | translate"
+        [placeholder]="'sourcesPage.findSource' | translate"
+        [formField]="search.text"
+      />
+    }
+    <ul>
+      @for (entry of sources(); track entry.key) {
+        <li app-source-entry [source]="entry" [isWanted]="entry.key === source()"></li>
+      } @empty {
+        <li class="none">{{ 'sourcesPage.noSourceMatches' | translate }}</li>
+      }
+    </ul>
+    @if (hiddenCount() > 0) {
+      <button type="button" class="button more" (click)="showMore()">
+        {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+      </button>
+    }
+  } @else {
+    <p class="lead">{{ 'sourcesPage.noSourcesYet' | translate }}</p>
+  }
+</article>

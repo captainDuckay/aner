@@ -66,7 +66,9 @@
     "religion": "Religion",
     "title": "Title",
     "added": "Added {what}",
-    "places": "Places"
+    "places": "Places",
+    "sources": "Sources",
+    "aboutFamily": "About the family"
   },
   "counts": {
     "people": {
@@ -116,6 +118,22 @@
     "photos": {
       "one": "{count} photo",
       "other": "{count} photos"
+    },
+    "facts": {
+      "one": "{count} fact",
+      "other": "{count} facts"
+    },
+    "sources": {
+      "one": "{count} source",
+      "other": "{count} sources"
+    },
+    "repeatedSources": {
+      "one": "{count} source is here once more, with exactly the same details.",
+      "other": "{count} extra copies of sources with exactly the same details."
+    },
+    "unusedSources": {
+      "one": "{count} source is not used anywhere.",
+      "other": "{count} sources are not used anywhere."
     }
   },
   "about": {
@@ -365,7 +383,6 @@
     "ancestorsOf": "The ancestors of {person}",
     "extent": "{people} in {generations}, {date}",
     "howNumbersWork": "Everyone has a number. A father has twice the number of his child, and a mother has one more than that.",
-    "sources": "Sources",
     "leaveOutLiving": "Leave out living people",
     "children": "Children",
     "notFoundYet": "Not found yet",
@@ -449,7 +466,6 @@
   "fanChart": {
     "colourBy": "Colour by",
     "familyLines": "Family lines",
-    "sources": "Sources",
     "noParentsAreRecordedFor": "No parents are recorded for this person. Select them to add one."
   },
   "fanPreview": {
@@ -582,7 +598,6 @@
     "parents": "Parents",
     "partners": "Partners",
     "children": "Children",
-    "sources": "Sources",
     "nothingIsLost": "Everything known about both is kept. Where they disagree, the one you choose comes first, and the other is shown further down on the life page.",
     "whoIsTheSamePerson": "Who is the same person as {person}?",
     "merge": "Merge",
@@ -814,7 +829,6 @@
     "sourcesAboutPerson": "Sources about the person",
     "otherNames": "Other names",
     "aboutAnd": "About {person} and {partner}",
-    "aboutFamily": "About the family",
     "mergeWithSomeone": "Merge with someone else in the tree",
     "whereYouHaveLooked": "Where you have looked",
     "writeItDown": "Write it down",
@@ -965,8 +979,37 @@
     "blankChartsToPrint": "Blank charts to print",
     "howToBegin": "How to begin"
   },
+  "sourceEntry": {
+    "notUsed": "Not used",
+    "factsAbout": "{facts} about {people}",
+    "editSource": "Edit {source}"
+  },
+  "sourceForm": {
+    "editSource": "Edit source",
+    "appliesEverywhere": "The change shows everywhere the source is used.",
+    "author": "Author",
+    "publisher": "Publisher or archive",
+    "becomesOne": "There is already a source with this name. When you save, they become one.",
+    "merged": "Merged the sources",
+    "saved": "Saved the source",
+    "removed": "Removed the source"
+  },
   "sourceNote": {
-    "anotherFamilyTreeNotRecord": "Another family tree, not a record"
+    "anotherFamilyTreeNotRecord": "Another family tree, not a record",
+    "everythingFromSource": "Everything from this source"
+  },
+  "sources": {
+    "aboutThePerson": "About the person"
+  },
+  "sourcesPage": {
+    "lead": "The tree builds on {sources}. Open one to see everything it tells about the family. Correct a name here, and it is right everywhere.",
+    "mergeRepeated": "Merge copies",
+    "removeUnused": "Remove unused",
+    "findSource": "Find a source",
+    "noSourceMatches": "No source matches.",
+    "noSourcesYet": "There are no sources yet. When you add something that happened, write where you know it from. Then the source shows up here with everything it tells about the family.",
+    "mergedRepeated": "Merged the copies",
+    "removedUnused": "Removed the unused sources"
   },
   "startChoice": {
     "startsHereNow": "Starts here now"

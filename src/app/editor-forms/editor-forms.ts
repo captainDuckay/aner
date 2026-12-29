@@ -6,11 +6,21 @@ import { NoteForm } from '../note-form/note-form';
 import { PersonForm } from '../person-form/person-form';
 import { RelativeForm } from '../relative-form/relative-form';
 import { SearchForm } from '../search-form/search-form';
+import { SourceForm } from '../source-form/source-form';
 import { TitleForm } from '../title-form/title-form';
 
 @Component({
   selector: 'app-editor-forms',
-  imports: [EventForm, MergeForm, NoteForm, PersonForm, RelativeForm, SearchForm, TitleForm],
+  imports: [
+    EventForm,
+    MergeForm,
+    NoteForm,
+    PersonForm,
+    RelativeForm,
+    SearchForm,
+    SourceForm,
+    TitleForm,
+  ],
   templateUrl: './editor-forms.html',
 })
 export class EditorForms {

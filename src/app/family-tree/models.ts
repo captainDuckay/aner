@@ -15,6 +15,7 @@ export interface Search {
 
 export interface Citation {
   readonly index: number;
+  readonly sourceId: string | undefined;
   readonly title: string;
   readonly publisher: string;
   readonly page: string;

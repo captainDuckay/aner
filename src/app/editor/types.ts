@@ -18,4 +18,5 @@ export type EditorRequest =
     }
   | { readonly kind: 'merge'; readonly personId: string; readonly otherId?: string }
   | { readonly kind: 'search'; readonly personId: string; readonly index: number }
+  | { readonly kind: 'source'; readonly sourceId: string }
   | { readonly kind: 'note'; readonly ownerId: string; readonly index: number };

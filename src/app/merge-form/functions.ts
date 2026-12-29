@@ -26,7 +26,7 @@ const describe = (tree: FamilyTree, person: Person): ReadonlyMap<string, string>
         partnerships.flatMap(({ children }) => children.map(({ givenName }) => givenName)),
       ),
     ],
-    [translate('mergeForm.sources'), sources > 0 ? String(sources) : ''],
+    [translate('common.sources'), sources > 0 ? String(sources) : ''],
   ]);
 };
 

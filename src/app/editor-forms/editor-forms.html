@@ -30,6 +30,9 @@
     @case ('search') {
       <form app-search-form [personId]="request.personId" [index]="request.index"></form>
     }
+    @case ('source') {
+      <form app-source-form [sourceId]="request.sourceId"></form>
+    }
     @case ('note') {
       <form app-note-form [ownerId]="request.ownerId" [index]="request.index"></form>
     }

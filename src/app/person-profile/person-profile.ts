@@ -112,7 +112,7 @@ export class PersonProfile {
               person: person.givenName,
               partner: partner.givenName,
             })
-          : translate('personProfile.aboutFamily'),
+          : translate('common.aboutFamily'),
       }));
   });
   protected readonly links = computed(() => ({

@@ -52,6 +52,11 @@ p {
   margin: 6px 0 0;
 }
 
+a {
+  display: inline-block;
+  margin-top: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   msr-chevron-right-icon {
     transition-duration: 1ms;

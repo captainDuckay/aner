@@ -66,7 +66,9 @@
     "religion": "Religion",
     "title": "Titel",
     "added": "Tilføjet: {what}",
-    "places": "Steder"
+    "places": "Steder",
+    "sources": "Kilder",
+    "aboutFamily": "Om familien"
   },
   "counts": {
     "people": {
@@ -116,6 +118,22 @@
     "photos": {
       "one": "{count} billede",
       "other": "{count} billeder"
+    },
+    "facts": {
+      "one": "{count} oplysning",
+      "other": "{count} oplysninger"
+    },
+    "sources": {
+      "one": "{count} kilde",
+      "other": "{count} kilder"
+    },
+    "repeatedSources": {
+      "one": "{count} kilde findes en gang til med præcis de samme oplysninger.",
+      "other": "{count} ekstra kopier af kilder med præcis de samme oplysninger."
+    },
+    "unusedSources": {
+      "one": "{count} kilde bliver ikke brugt.",
+      "other": "{count} kilder bliver ikke brugt."
     }
   },
   "about": {
@@ -365,7 +383,6 @@
     "ancestorsOf": "Aner til {person}",
     "extent": "{people} i {generations}, {date}",
     "howNumbersWork": "Alle har et nummer. En far har det dobbelte af sit barns nummer, og en mor har ét mere end det.",
-    "sources": "Kilder",
     "leaveOutLiving": "Udelad nulevende",
     "children": "Børn",
     "notFoundYet": "Ikke fundet endnu",
@@ -449,7 +466,6 @@
   "fanChart": {
     "colourBy": "Farvelæg efter",
     "familyLines": "Slægtslinjer",
-    "sources": "Kilder",
     "noParentsAreRecordedFor": "Der er ingen forældre til denne person endnu. Vælg personen for at tilføje en."
   },
   "fanPreview": {
@@ -582,7 +598,6 @@
     "parents": "Forældre",
     "partners": "Partnere",
     "children": "Børn",
-    "sources": "Kilder",
     "nothingIsLost": "Alt, hvad der er kendt om dem begge, bliver bevaret. Hvor de ikke er enige, kommer den, du vælger, først, og den anden vises længere nede på livssiden.",
     "whoIsTheSamePerson": "Hvem er den samme person som {person}?",
     "merge": "Saml",
@@ -814,7 +829,6 @@
     "sourcesAboutPerson": "Kilder om personen",
     "otherNames": "Andre navne",
     "aboutAnd": "Om {person} og {partner}",
-    "aboutFamily": "Om familien",
     "mergeWithSomeone": "Saml med en anden i træet",
     "whereYouHaveLooked": "Her har du ledt",
     "writeItDown": "Skriv det ned",
@@ -965,8 +979,37 @@
     "blankChartsToPrint": "Tomme anetavler til print",
     "howToBegin": "Kom i gang"
   },
+  "sourceEntry": {
+    "notUsed": "Bruges ikke",
+    "factsAbout": "{facts} om {people}",
+    "editSource": "Ret {source}"
+  },
+  "sourceForm": {
+    "editSource": "Ret kilden",
+    "appliesEverywhere": "Ændringen slår igennem alle steder, hvor kilden bruges.",
+    "author": "Forfatter",
+    "publisher": "Udgiver eller arkiv",
+    "becomesOne": "Der er allerede en kilde med dette navn. Når du gemmer, bliver de til én.",
+    "merged": "Kilderne er samlet",
+    "saved": "Kilden er gemt",
+    "removed": "Kilden er fjernet"
+  },
   "sourceNote": {
-    "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde"
+    "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde",
+    "everythingFromSource": "Alt fra denne kilde"
+  },
+  "sources": {
+    "aboutThePerson": "Om personen"
+  },
+  "sourcesPage": {
+    "lead": "Træet bygger på {sources}. Åbn en af dem for at se alt, hvad den fortæller om familien. Ret et navn her, så er det rigtigt overalt.",
+    "mergeRepeated": "Saml kopierne",
+    "removeUnused": "Fjern ubrugte",
+    "findSource": "Find en kilde",
+    "noSourceMatches": "Ingen kilder passer.",
+    "noSourcesYet": "Her er ingen kilder endnu. Når du tilføjer noget, der skete, så skriv, hvor du ved det fra. Så står kilden her med alt, hvad den fortæller om familien.",
+    "mergedRepeated": "Kopierne er samlet",
+    "removedUnused": "De ubrugte kilder er fjernet"
   },
   "startChoice": {
     "startsHereNow": "Begynder her nu"

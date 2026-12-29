@@ -1,0 +1,45 @@
+<details [open]="isOpen()" (toggle)="isOpen.set($event.newState === 'open')">
+  <summary>
+    <msr-chevron-right-icon />
+    <span class="title">{{ source().title }}</span>
+    <span class="extent">{{ extent() }}</span>
+    @if (origin()) {
+      <span class="origin">{{ origin() }}</span>
+    }
+  </summary>
+  @if (isOpen()) {
+    <ul>
+      @for (use of uses(); track use.person.id) {
+        <li>
+          <app-person-link [person]="use.person" [opensProfile]="true" />
+          <dl>
+            @for (fact of use.facts; track fact.key) {
+              <div>
+                <dt>{{ fact.label }}</dt>
+                @if (fact.page) {
+                  <dd><app-rich-text [text]="fact.page" /></dd>
+                }
+              </div>
+            }
+          </dl>
+        </li>
+      }
+    </ul>
+    @if (hiddenCount() > 0) {
+      <button type="button" class="button" (click)="showMore()">
+        {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+      </button>
+    }
+  }
+</details>
+@if (source().id; as id) {
+  <button
+    type="button"
+    class="edit"
+    [attr.aria-label]="'sourceEntry.editSource' | translate: { source: source().title }"
+    [title]="'common.edit' | translate"
+    (click)="editor.open({ kind: 'source', sourceId: id })"
+  >
+    <msr-edit-icon />
+  </button>
+}

@@ -12,4 +12,9 @@
   @if (citation().text) {
     <p><app-rich-text [text]="citation().text" /></p>
   }
+  @if (citation().sourceId; as id) {
+    <a class="no-print" [routerLink]="sourcesLink()" [queryParams]="{ source: id }">{{
+      'sourceNote.everythingFromSource' | translate
+    }}</a>
+  }
 </div>

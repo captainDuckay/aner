@@ -96,6 +96,7 @@ const readCitation = (record: GedcomRecord, position: number, index: RecordIndex
   const origin = `${valueOf(record, 'EVEN')} ${valueOf(source, '_TYPE')} ${text}`;
   return {
     index: position,
+    sourceId: source?.id,
     title: toPlainText(
       source ? valueOf(source, 'TITL') || translate('common.untitledSource') : record.value,
     ),

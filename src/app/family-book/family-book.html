@@ -8,7 +8,7 @@
     />
     <label>
       <input type="checkbox" [checked]="hasSources()" (change)="hasSources.set(!hasSources())" />
-      {{ 'familyBook.sources' | translate }}
+      {{ 'common.sources' | translate }}
     </label>
     <label>
       <input type="checkbox" [checked]="hasPhotos()" (change)="hasPhotos.set(!hasPhotos())" />
@@ -92,7 +92,7 @@
 
     @if (hasSources() && book.sources.length > 0) {
       <div class="chapter">
-        <h2>{{ 'familyBook.sources' | translate }}</h2>
+        <h2>{{ 'common.sources' | translate }}</h2>
         <ol class="sources">
           @for (source of book.sources; track source.key) {
             <li>

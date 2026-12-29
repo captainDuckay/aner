@@ -1,0 +1,31 @@
+<h2>{{ 'sourceForm.editSource' | translate }}</h2>
+<p class="hint">{{ 'sourceForm.appliesEverywhere' | translate }}</p>
+<label class="field">
+  {{ 'common.name' | translate }}
+  <input
+    type="text"
+    autocomplete="off"
+    autofocus
+    aria-describedby="source-joins"
+    [formField]="fields.title"
+  />
+</label>
+<label class="field">
+  {{ 'sourceForm.author' | translate }}
+  <input type="text" autocomplete="off" [formField]="fields.author" />
+</label>
+<label class="field">
+  {{ 'sourceForm.publisher' | translate }}
+  <input type="text" autocomplete="off" [formField]="fields.publisher" />
+</label>
+<p id="source-joins" class="joins" role="status">
+  @if (joinsAnother()) {
+    {{ 'sourceForm.becomesOne' | translate }}
+  }
+</p>
+<footer
+  app-editor-actions
+  [removeLabel]="removeLabel()"
+  [isBlank]="!fields.title().value().trim()"
+  (remove)="remove()"
+></footer>
