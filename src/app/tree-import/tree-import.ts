@@ -6,11 +6,14 @@ import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
+import { defaultView, startPersonAlias } from '../tree-route/constants';
 import { examples } from './constants';
 import { ImportProblem, ReadTree } from './models';
 import { ExampleName } from './types';
 
 const loadReader = () => import('./functions');
+
+const firstChart = `${defaultView}/${startPersonAlias}`;
 
 @Injectable({ providedIn: 'root' })
 export class TreeImport {
@@ -67,15 +70,16 @@ export class TreeImport {
   }
 
   async openExample(name: ExampleName = 'linden'): Promise<string> {
-    const { fileNames, title, view, isMadeHere } = examples[name];
+    const { fileNames, title, hasSeveralFamilies, isMadeHere } = examples[name];
     const [exampleTitle, fileName] = [translate(title), fileNames[currentLanguage()]];
     const saved = (await this.#archive.list()).find(
       (tree) => Object.values(fileNames).includes(tree.fileName) || tree.title === exampleTitle,
     );
-    if (saved) return `/tree/${saved.id}/${view}/start`;
+    const view = hasSeveralFamilies ? 'welcome' : firstChart;
+    if (saved) return `/tree/${saved.id}/${view}`;
     const read = await (isMadeHere ? this.#makeExample() : this.#fetchExample(fileName));
     const address = await this.#keep(read, { title: exampleTitle, fileName, file: undefined });
-    return address.replace('ancestors', view);
+    return address.replace(firstChart, view);
   }
 
   async start(title: string, tree: ReadTree): Promise<void> {
@@ -127,6 +131,6 @@ export class TreeImport {
     if (photos.length > 0) await this.#photos.save(id, photos);
     await this.#archive.save(entry, content);
     void navigator.storage?.persist?.();
-    return `/tree/${id}/${hasStartPerson ? 'ancestors/start' : 'welcome'}`;
+    return `/tree/${id}/${hasStartPerson ? firstChart : 'welcome'}`;
   }
 }

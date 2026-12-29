@@ -74,6 +74,10 @@
     "backTo": "Back to {person}"
   },
   "counts": {
+    "descendants": {
+      "one": "{count} descendant",
+      "other": "{count} descendants"
+    },
     "people": {
       "one": "{count} person",
       "other": "{count} people"
@@ -1567,6 +1571,8 @@
     "downloadWithoutLivingPeople": "Download without living people"
   },
   "welcome": {
+    "chooseAmongFamilies": "{summary} There are several families that are not connected. Choose the person everything should start from. You can change it later in the menu under the name of the tree.",
+    "alone": "Without a family in the file",
     "choosePersonEverythingShouldStart": "{summary} Choose the person everything should start from, usually yourself or your child. You can change it later.",
     "findSomeoneElse": "Find someone else",
     "noAncestorsInFile": "No ancestors in the file",

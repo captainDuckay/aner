@@ -55,6 +55,7 @@ test('the way to a relative goes over the ancestors they share', async ({ page }
 
 test('the tree follows the keyboard to a card that is out of sight', async ({ page }) => {
   await openExample(page);
+  await page.getByRole('link', { name: 'Ancestors' }).click();
   const isCovered = () =>
     page.evaluate(() => {
       const focused = document.activeElement;

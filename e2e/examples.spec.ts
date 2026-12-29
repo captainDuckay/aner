@@ -21,6 +21,24 @@ test('a family of 30,000, where cousins married, is quick to look around in', as
 test('a family from a story has its own years, and is not on the map', async ({ page }) => {
   await page.goto('/');
   await chooseExample(page, 'Skywalker');
+  await expect(page.getByText('born from 896 BBY to 15 ABY')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    /Skywalker 18 people/,
+    /Palpatine 4 people/,
+    /Fett 4 people/,
+    /Chewbacca 3 people/,
+    /Djarin 2 people/,
+    /Without a family/,
+  ]);
+
+  await page.getByRole('button', { name: /Rey Skywalker/ }).click();
+  await expect(card(page, 'Miramir')).toBeVisible();
+  await page.getByRole('button', { name: '36 people' }).click();
+  await page.getByRole('link', { name: 'Choose who it starts from' }).click();
+
+  await page.getByRole('button', { name: /Anakin Skywalker/ }).click();
+  await expect(card(page, 'Luke Skywalker')).toBeVisible();
+  await expect(card(page, 'Shmi Skywalker')).toBeVisible();
   await expect(card(page, 'Anakin Skywalker')).toContainText('41 BBY – 4 ABY');
 
   await page.getByRole('link', { name: 'Places' }).click();

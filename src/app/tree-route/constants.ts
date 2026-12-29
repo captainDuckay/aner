@@ -1,6 +1,6 @@
 export const startPersonAlias = 'start';
 
-export const defaultView = 'ancestors';
+export const defaultView = 'hourglass';
 
 export const chartViews: readonly string[] = ['ancestors', 'hourglass', 'descendants', 'fan'];
 

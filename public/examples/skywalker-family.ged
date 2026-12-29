@@ -39,6 +39,31 @@
 2 DATE (19 BBY)
 2 PLAC Mustafar
 2 SOUR @S3@
+1 EVEN
+2 TYPE Lost his right arm
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE In a duel with Count Dooku. The new one was made of metal.
+2 SOUR @S2@
+1 EVEN
+2 TYPE Got a castle of his own
+2 DATE (ABT 12 BBY)
+2 PLAC Mustafar
+2 NOTE Above the lava, on the planet where he was burned. It was drawn nine times before it was right.
+2 SOUR @S22@
+1 EVEN
+2 TYPE Moved to the Death Star
+2 DATE (1 BBY)
+2 PLAC Death Star I, Alderaan
+2 NOTE He was not impressed. The Force was stronger, he said, and choked the officer who disagreed.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Told Luke that he was his father
+2 DATE (3 ABY)
+2 PLAC Cloud City, Bespin
+2 NOTE Just after he had cut off his hand.
+2 SOUR @S5@
+1 DSCR 1.88 metres tall, and 2.03 in armour
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Death Star II, Endor
@@ -61,6 +86,17 @@
 1 SEX F
 1 BIRT
 2 DATE (BEF 66 BBY)
+1 EVEN
+2 TYPE Captured by pirates, and sold as a slave
+2 DATE (66 BBY)
+2 NOTE She was only a girl.
+2 SOUR @S26@
+1 EVEN
+2 TYPE Set free
+2 DATE (ABT 27 BBY)
+2 PLAC Tatooine
+2 NOTE Cliegg talked Watto into a game of chance, and Watto lost.
+2 SOUR @S26@
 1 DEAT
 2 DATE (22 BBY)
 2 PLAC Tatooine
@@ -73,6 +109,12 @@
 1 NAME Cliegg /Lars/
 1 SEX M
 1 OCCU Moisture farmer
+1 EVEN
+2 TYPE Lost a leg
+2 DATE (22 BBY)
+2 PLAC Tatooine
+2 NOTE Thirty farmers rode out to find Shmi. Four came back.
+2 SOUR @S2@
 1 DEAT
 2 DATE (AFT 22 BBY)
 2 PLAC Tatooine
@@ -92,6 +134,18 @@
 1 NAME Owen /Lars/
 1 SEX M
 1 OCCU Moisture farmer
+1 EVEN
+2 TYPE Was handed a baby to look after
+2 DATE (19 BBY)
+2 PLAC Tatooine
+2 NOTE Obi-Wan came by at sunset with Luke.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Bought two droids from the Jawas
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 NOTE The red one broke down at once, so he took the blue one instead. That turned out to matter.
+2 SOUR @S4@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Tatooine
@@ -110,7 +164,9 @@
 2 PLAC Tatooine
 2 CAUS Killed by stormtroopers
 2 SOUR @S4@
+1 NOTE Her teacher said that her blue cheese was the best he had ever tasted. She dreamt of opening a café in Anchorhead.
 1 SOUR @S2@
+1 SOUR @S25@
 1 FAMS @F5@
 0 @I7@ INDI
 1 NAME Padmé /Amidala/
@@ -121,6 +177,24 @@
 2 PLAC Naboo
 2 SOUR @S1@
 1 OCCU Queen, later a senator
+1 EVEN
+2 TYPE Queen at fourteen
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 NOTE When it got dangerous, a handmaiden wore the crown, and she was the handmaiden.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Became a senator
+2 DATE (28 BBY)
+2 PLAC Coruscant
+2 NOTE Some wanted to change the law so that she could stay queen. She said no.
+2 SOUR @S27@
+1 EVEN
+2 TYPE Sentenced to death in an arena
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE She picked the lock herself, and was on top of the pillar before anybody came to save her.
+2 SOUR @S2@
 1 DEAT
 2 DATE (19 BBY)
 2 PLAC Polis Massa
@@ -137,6 +211,45 @@
 2 PLAC Polis Massa
 2 SOUR @S3@
 1 OCCU Farm boy, pilot and Jedi master
+1 RESI
+2 DATE (FROM 19 BBY TO 1 BBY)
+2 PLAC Tatooine
+2 NOTE On the moisture farm of Owen and Beru.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Rescued a princess
+2 DATE (1 BBY)
+2 PLAC Death Star I, Alderaan
+2 NOTE Neither of them knew that she was his twin.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Blew up the Death Star
+2 DATE (0 ABY)
+2 PLAC Yavin
+2 NOTE All years are counted from this day.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Was taught by Yoda
+2 DATE (3 ABY)
+2 PLAC Dagobah
+2 NOTE He left before he was done.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Lost his right hand, and found his father
+2 DATE (3 ABY)
+2 PLAC Cloud City, Bespin
+2 SOUR @S5@
+1 EVEN
+2 TYPE Opened a school for Jedi
+2 DATE (ABT 15 ABY)
+2 PLAC Ossus
+2 NOTE His nephew Ben was among the first.
+2 SOUR @S26@
+1 RESI
+2 DATE (FROM 28 ABY TO 34 ABY)
+2 PLAC Ahch-To
+2 NOTE Alone on an island at the end of the galaxy, after his school had burned. He lived on fish and green milk.
+2 SOUR @S8@
 1 DEAT
 2 DATE (34 ABY)
 2 PLAC Ahch-To
@@ -159,6 +272,35 @@
 2 PLAC Polis Massa
 2 SOUR @S3@
 1 OCCU Princess, senator and general
+1 EVEN
+2 TYPE Ran away from home
+2 DATE (10 BBY)
+2 PLAC Alderaan
+2 NOTE She lived in the woods for a week, because she thought her parents were going to marry her off.
+2 SOUR @S19@
+1 EVEN
+2 TYPE Was kidnapped
+2 DATE (9 BBY)
+2 PLAC Alderaan
+2 NOTE Obi-Wan left his cave to bring her home.
+2 SOUR @S16@
+1 EVEN
+2 TYPE Held prisoner by her own father
+2 DATE (1 BBY)
+2 PLAC Death Star I, Alderaan
+2 NOTE Neither of them knew it. She saw her home planet being blown up.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Strangled Jabba the Hutt
+2 DATE (4 ABY)
+2 PLAC Tatooine
+2 NOTE With the chain he had put on her.
+2 SOUR @S6@
+1 EVEN
+2 TYPE Everybody learned who her father was
+2 DATE (28 ABY)
+2 NOTE It was told in the middle of the Senate, and ended her career there.
+2 SOUR @S20@
 1 DEAT
 2 DATE (35 ABY)
 2 PLAC Ajan Kloss
@@ -177,6 +319,41 @@
 2 DATE (32 BBY)
 2 PLAC Corellia
 1 OCCU Smuggler, later a general
+1 EVEN
+2 TYPE Joined a gang of thieves
+2 DATE (ABT 24 BBY)
+2 PLAC Corellia
+2 NOTE That was where he met Qi’ra.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Was given the name Solo
+2 DATE (13 BBY)
+2 PLAC Corellia
+2 NOTE He had no surname and no family, so the recruitment officer made one up on the spot.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Flew the Kessel Run
+2 DATE (10 BBY)
+2 PLAC Kessel
+2 NOTE In twelve parsecs, if you round down.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Won the Millennium Falcon at cards
+2 DATE (10 BBY)
+2 PLAC Numidian Prime
+2 NOTE From Lando Calrissian, once the cards in his sleeve were gone.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Frozen in carbonite
+2 DATE (3 ABY)
+2 PLAC Cloud City, Bespin
+2 NOTE Leia said that she loved him. He said that he knew.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Found the Millennium Falcon again
+2 DATE (34 ABY)
+2 NOTE It had been stolen years before. Rey was on board.
+2 SOUR @S7@
 1 DEAT
 2 DATE (34 ABY)
 2 PLAC Starkiller Base
@@ -194,6 +371,25 @@
 2 DATE (5 ABY)
 2 PLAC Chandrila
 1 OCCU Pupil of the Jedi, later Supreme Leader
+1 EVEN
+2 TYPE Began his training with uncle Luke
+2 DATE (15 ABY)
+2 SOUR @S26@
+1 EVEN
+2 TYPE Joined the Knights of Ren
+2 DATE (28 ABY)
+2 NOTE The night the school burned.
+2 SOUR @S29@
+1 EVEN
+2 TYPE Killed his father
+2 DATE (34 ABY)
+2 PLAC Starkiller Base
+2 SOUR @S7@
+1 EVEN
+2 TYPE Made himself Supreme Leader
+2 DATE (34 ABY)
+2 NOTE By cutting the old one in half.
+2 SOUR @S8@
 1 DEAT
 2 DATE (35 ABY)
 2 PLAC Exegol
@@ -209,6 +405,7 @@
 0 @I12@ INDI
 1 NAME Ruwee /Naberrie/
 1 SEX M
+1 OCCU Teacher, builder and relief worker
 1 SOUR @S2@
 1 FAMS @F6@
 0 @I13@ INDI
@@ -219,7 +416,9 @@
 0 @I14@ INDI
 1 NAME Sola /Naberrie/
 1 SEX F
+1 NOTE Wanted children, but not a partner. That is nothing unusual on Naboo.
 1 SOUR @S2@
+1 SOUR @S27@
 1 FAMC @F6@
 1 FAMS @F9@
 0 @I15@ INDI
@@ -239,6 +438,12 @@
 1 NAME Bail /Organa/
 1 SEX M
 1 OCCU Senator
+1 EVEN
+2 TYPE Saw the Jedi Temple burn
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE He flew there to help, and was nearly shot. Then he set out to find the Jedi who were left.
+2 SOUR @S3@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Alderaan
@@ -255,7 +460,9 @@
 2 PLAC Alderaan
 2 CAUS The destruction of Alderaan
 2 SOUR @S4@
+1 NOTE After an accident she got a heart and lungs of metal, and let them glow through her skin. Little Leia thought they were flowers.
 1 SOUR @S3@
+1 SOUR @S19@
 1 FAMS @F7@
 0 @I20@ INDI
 1 NAME Sheev /Palpatine/
@@ -265,6 +472,29 @@
 2 DATE (84 BBY)
 2 PLAC Naboo
 1 OCCU Senator, chancellor and Emperor
+1 EVEN
+2 TYPE Elected senator for Naboo
+2 DATE (52 BBY)
+2 PLAC Coruscant
+2 SOUR @S26@
+1 EVEN
+2 TYPE Elected chancellor
+2 DATE (32 BBY)
+2 PLAC Coruscant
+2 NOTE Everybody felt sorry for his planet, which had just been invaded. He had arranged that himself.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Made himself Emperor
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE The Senate clapped.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Moved to the second Death Star
+2 DATE (4 ABY)
+2 PLAC Death Star II, Endor
+2 NOTE It looked unfinished. That was the trap.
+2 SOUR @S6@
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Death Star II, Endor
@@ -283,6 +513,12 @@
 1 BIRT
 2 DATE (12 BBY)
 2 PLAC Exegol
+1 EVEN
+2 TYPE Ran away, and took a name
+2 DATE (ABT 3 ABY)
+2 PLAC Exegol
+2 NOTE He had never had one. He took it after the only friend he had ever had.
+2 SOUR @S24@
 1 DEAT
 2 DATE (21 ABY)
 2 PLAC Jakku
@@ -311,6 +547,29 @@
 2 DATE (15 ABY)
 2 PLAC Hyperkarn
 1 OCCU Scavenger, later a Jedi
+1 EVEN
+2 TYPE Left with a junk dealer
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 NOTE Her parents hid her there to save her life. She thought for years that they had sold her.
+2 SOUR @S9@
+1 RESI
+2 DATE (FROM 21 ABY TO 34 ABY)
+2 PLAC Jakku
+2 NOTE In a toppled war machine in the desert. She scratched a mark on the wall for every day.
+2 SOUR @S28@
+1 EVEN
+2 TYPE Stole the Millennium Falcon
+2 DATE (34 ABY)
+2 PLAC Jakku
+2 NOTE She called it garbage, but the good ship had just been blown up.
+2 SOUR @S7@
+1 EVEN
+2 TYPE Buried the lightsabers of Luke and Leia
+2 DATE (35 ABY)
+2 PLAC Tatooine
+2 NOTE At the old farm. When somebody asked who she was, she said Rey Skywalker.
+2 SOUR @S9@
 1 NOTE Born a Palpatine. She chose the name Skywalker herself, so a name does not always tell who the parents were.
 1 SOUR @S7@
 1 ASSO @I8@
@@ -324,12 +583,19 @@
 1 BIRT
 2 DATE (66 BBY)
 1 OCCU Bounty hunter
+1 EVEN
+2 TYPE Let himself be copied
+2 DATE (ABT 32 BBY)
+2 PLAC Kamino
+2 NOTE For twenty million credits, and one copy to bring up as his own son.
+2 SOUR @S2@
 1 DEAT
 2 DATE (22 BBY)
 2 PLAC Geonosis
 2 CAUS Killed by Mace Windu
 2 SOUR @S2@
 1 NOTE Millions of soldiers were made from him. Only a few of them are in this tree.
+1 NOTE The Mandalorians took him in when his parents were murdered.
 1 SOUR @S2@
 1 FAMS @F12@
 0 @I25@ INDI
@@ -340,6 +606,30 @@
 2 PLAC Kamino
 1 OCCU Bounty hunter
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Saw his father die
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE He took the helmet with him.
+2 SOUR @S2@
+1 EVEN
+2 TYPE Took Han Solo away, frozen
+2 DATE (3 ABY)
+2 PLAC Cloud City, Bespin
+2 NOTE To Jabba, who hung him on the wall.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Swallowed by a sarlacc
+2 DATE (4 ABY)
+2 PLAC Tatooine
+2 NOTE It takes a thousand years to digest a person. He climbed out.
+2 SOUR @S6@
+1 EVEN
+2 TYPE Took over the palace of Jabba
+2 DATE (9 ABY)
+2 PLAC Tatooine
+2 NOTE And with it the town of Mos Espa. He slept in a tank of bacta.
+2 SOUR @S17@
 1 NOTE A copy of Jango that was left unchanged, and raised as his son.
 1 SOUR @S2@
 1 FAMC @F12@
@@ -352,6 +642,21 @@
 2 PLAC Kamino
 1 OCCU Captain of the clones
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Had a chip taken out of his head
+2 DATE (19 BBY)
+2 NOTE It made the clones turn on the Jedi. Ahsoka got it out just in time.
+2 SOUR @S10@
+1 RESI
+2 DATE (BEF 4 BBY)
+2 PLAC Seelos
+2 NOTE In an old walker in the desert, with two other clones.
+2 SOUR @S15@
+1 EVEN
+2 TYPE Fought in the Battle of Endor
+2 DATE (4 ABY)
+2 PLAC Endor
+2 SOUR @S15@
 1 NOTE A copy of Jango, so there is no mother to look for.
 1 SOUR @S10@
 1 ASSO @I34@
@@ -362,6 +667,12 @@
 1 SEX F
 1 OCCU Medical assistant, later a pilot
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Found a home on an island
+2 DATE (ABT 18 BBY)
+2 PLAC Pabu
+2 NOTE With brothers who looked twice her age, but were made after her.
+2 SOUR @S12@
 1 NOTE A copy of Jango, so there is no mother to look for.
 1 SOUR @S12@
 1 FAMC @F12@
@@ -373,6 +684,33 @@
 2 DATE (57 BBY)
 2 PLAC Stewjon
 1 OCCU Master of the Jedi Order
+1 EVEN
+2 TYPE Guarded a duchess for a year
+2 DATE (BET 41 BBY AND 40 BBY)
+2 PLAC Mandalore
+2 NOTE Her name was Satine. If she had asked, he would have left the Jedi for her.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Defeated Darth Maul
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 NOTE And promised his dying master to train Anakin.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Duel with Anakin
+2 DATE (19 BBY)
+2 PLAC Mustafar
+2 NOTE He won, and took no joy in it.
+2 SOUR @S3@
+1 RESI
+2 DATE (FROM 19 BBY TO 1 BBY)
+2 PLAC Tatooine
+2 NOTE As the hermit Ben, close enough to keep an eye on Luke.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Rescued Leia, aged ten
+2 DATE (9 BBY)
+2 SOUR @S16@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Death Star I, Alderaan
@@ -388,6 +726,18 @@
 2 DATE (ABT 80 BBY)
 2 PLAC Coruscant
 1 OCCU Master of the Jedi Order
+1 EVEN
+2 TYPE Became the pupil of Dooku
+2 DATE (ABT 68 BBY)
+2 PLAC Coruscant
+2 NOTE He was twelve.
+2 SOUR @S23@
+1 EVEN
+2 TYPE Bet everything on a boy of nine
+2 DATE (32 BBY)
+2 PLAC Tatooine
+2 NOTE In a podrace. The boy won.
+2 SOUR @S1@
 1 DEAT
 2 DATE (32 BBY)
 2 PLAC Theed, Naboo
@@ -403,6 +753,18 @@
 2 DATE (896 BBY)
 1 OCCU Grand master of the Jedi Order
 1 _ANERSKIP very-old
+1 RESI
+2 DATE (FROM 19 BBY TO 4 ABY)
+2 PLAC Dagobah
+2 NOTE In a hut in a swamp.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Taught Luke
+2 DATE (3 ABY)
+2 PLAC Dagobah
+2 NOTE First he pretended to be somebody else, and ate his food.
+2 SOUR @S5@
+1 DSCR 66 centimetres tall
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Dagobah
@@ -418,6 +780,21 @@
 2 DATE (102 BBY)
 2 PLAC Serenno
 1 OCCU Count, and once a Jedi
+1 EVEN
+2 TYPE Left the Jedi
+2 DATE (ABT 42 BBY)
+2 PLAC Coruscant
+2 NOTE He was sixty. They put up a bust of him.
+2 SOUR @S23@
+1 EVEN
+2 TYPE Called on the planets to leave the Republic
+2 DATE (24 BBY)
+2 PLAC Raxus
+1 EVEN
+2 TYPE Cut off the arm of Anakin
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 SOUR @S2@
 1 DEAT
 2 DATE (19 BBY)
 2 PLAC Coruscant
@@ -435,6 +812,36 @@
 2 DATE (36 BBY)
 2 PLAC Shili
 1 OCCU Pupil of the Jedi
+1 EVEN
+2 TYPE Became the pupil of Anakin
+2 DATE (22 BBY)
+2 PLAC Christophsis
+2 NOTE He had not asked for one.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Left the Jedi
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE They had thrown her out for something she had not done, and wanted her back.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Hid under the name Ashla
+2 DATE (18 BBY)
+2 PLAC Raada
+2 NOTE She repaired farm machines.
+2 SOUR @S21@
+1 EVEN
+2 TYPE Fought Darth Vader
+2 DATE (3 BBY)
+2 PLAC Malachor
+2 NOTE And saw her old teacher behind the broken mask.
+2 SOUR @S15@
+1 EVEN
+2 TYPE Travelled to another galaxy
+2 DATE (9 ABY)
+2 PLAC Peridea
+2 NOTE In the mouth of a space whale.
+2 SOUR @S18@
 1 SOUR @S10@
 1 ASSO @I1@
 2 RELA Jedi master
@@ -445,6 +852,22 @@
 1 BIRT
 2 DATE (BEF 19 BBY)
 1 OCCU Bounty hunter
+1 EVEN
+2 TYPE Saved by Mandalorians
+2 DATE (BEF 19 BBY)
+2 PLAC Aq Vetina
+2 NOTE His parents hid him from the battle droids, and died.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Was sent to fetch a child, and kept him
+2 DATE (9 ABY)
+2 PLAC Arvala-7
+2 SOUR @S11@
+1 RESI
+2 DATE (AFT 9 ABY)
+2 PLAC Nevarro
+2 NOTE In a house with a pond, which is good for the frogs, until Grogu eats them.
+2 SOUR @S11@
 1 SOUR @S11@
 1 FAMS @F13@
 0 @I36@ INDI
@@ -454,6 +877,24 @@
 1 BIRT
 2 DATE (ABT 41 BBY)
 1 OCCU Pupil of the Mandalorians
+1 EVEN
+2 TYPE Smuggled out of the Jedi Temple
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE The Jedi Kelleran Beq got him away while the others were being killed.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Ate the eggs of a passenger
+2 DATE (9 ABY)
+2 NOTE They were the last of her family. He was told to stop.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Chose a shirt over a lightsaber
+2 DATE (9 ABY)
+2 PLAC Ossus
+2 NOTE Luke let him choose. The shirt of chain mail was from Din, so he went home to him.
+2 SOUR @S17@
+1 DSCR 34 centimetres tall
 1 NOTE Fifty years old, and still a small child.
 1 SOUR @S11@
 1 ASSO @I8@
@@ -468,6 +909,30 @@
 2 DATE (200 BBY)
 2 PLAC Kashyyyk
 1 OCCU First mate on the Millennium Falcon
+1 EVEN
+2 TYPE Fought beside Yoda
+2 DATE (19 BBY)
+2 PLAC Kashyyyk
+2 NOTE And helped him get away.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Kept in a pit as a beast
+2 DATE (10 BBY)
+2 PLAC Mimban
+2 NOTE Han was thrown down to him as food. They have been friends ever since.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Did not get a medal
+2 DATE (0 ABY)
+2 PLAC Yavin
+2 NOTE Luke and Han got one each. He howled.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Found his wife and son again
+2 DATE (5 ABY)
+2 PLAC Kashyyyk
+2 NOTE They had been slaves of the Empire.
+1 DSCR 2.28 metres tall
 1 SOUR @S4@
 1 FAMS @F14@
 0 @I41@ INDI
@@ -480,7 +945,13 @@
 1 NAME Lumpawaroo //
 1 NAME Lumpy
 1 SEX M
+1 EVEN
+2 TYPE Freed from slavery
+2 DATE (5 ABY)
+2 PLAC Kashyyyk
+1 NOTE As a boy he climbed down after berries that grown Wookiees did not dare to fetch.
 1 SOUR @S13@
+1 SOUR @S30@
 1 FAMC @F14@
 0 @F1@ FAM
 1 WIFE @I2@
@@ -607,4 +1078,72 @@
 1 TITL The Star Wars Holiday Special
 1 AUTH Lucasfilm
 1 PUBL 1978
+0 @S14@ SOUR
+1 TITL Solo: A Star Wars Story
+1 AUTH Lucasfilm
+1 PUBL 2018
+0 @S15@ SOUR
+1 TITL Star Wars Rebels
+1 AUTH Lucasfilm
+1 PUBL 2014
+0 @S16@ SOUR
+1 TITL Obi-Wan Kenobi
+1 AUTH Lucasfilm
+1 PUBL 2022
+0 @S17@ SOUR
+1 TITL The Book of Boba Fett
+1 AUTH Lucasfilm
+1 PUBL 2021
+0 @S18@ SOUR
+1 TITL Ahsoka
+1 AUTH Lucasfilm
+1 PUBL 2023
+0 @S19@ SOUR
+1 TITL Leia, Princess of Alderaan (novel)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S20@ SOUR
+1 TITL Bloodline (novel)
+1 AUTH Lucasfilm
+1 PUBL 2016
+0 @S21@ SOUR
+1 TITL Ahsoka (novel)
+1 AUTH Lucasfilm
+1 PUBL 2016
+0 @S22@ SOUR
+1 TITL Darth Vader: Dark Lord of the Sith (comic)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S23@ SOUR
+1 TITL Dooku: Jedi Lost (audio drama)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S24@ SOUR
+1 TITL Shadow of the Sith (novel)
+1 AUTH Lucasfilm
+1 PUBL 2022
+0 @S25@ SOUR
+1 TITL From a Certain Point of View (stories)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S26@ SOUR
+1 TITL Star Wars: Timelines (reference book)
+1 AUTH Lucasfilm
+1 PUBL 2023
+0 @S27@ SOUR
+1 TITL Queen’s Shadow (novel)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S28@ SOUR
+1 TITL Rey’s Survival Guide (book)
+1 AUTH Lucasfilm
+1 PUBL 2015
+0 @S29@ SOUR
+1 TITL The Rise of Kylo Ren (comic)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S30@ SOUR
+1 TITL Tales from Vandor (book)
+1 AUTH Lucasfilm
+1 PUBL 2018
 0 TRLR

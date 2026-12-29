@@ -29,7 +29,7 @@ test('a source is corrected in one place, and merged with another by giving it t
 
 test('a source on a person’s page leads to everything it tells', async ({ page }) => {
   await openExample(page);
-  await page.goto(page.url().replace(/#.*/, (hash) => hash.replace(/ancestors.*/, 'person/start')));
+  await page.goto(page.url().replace(/#.*/, (hash) => hash.replace(/hourglass.*/, 'person/start')));
   const note = page.locator('details', { hasText: 'Civil registration' }).first();
   await note.locator('summary').click();
   await note.getByRole('link', { name: 'Everything from this source' }).click();

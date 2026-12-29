@@ -9,7 +9,7 @@ const generationsOnLargeScreens: Generations = {
   descendants: 4,
   fan: 7,
 };
-const generationsOnPhones: Generations = { ancestors: 2, hourglass: 1, descendants: 2, fan: 4 };
+const generationsOnPhones: Generations = { ancestors: 2, hourglass: 2, descendants: 2, fan: 4 };
 
 const isPhone = (): boolean => window.matchMedia?.('(max-width: 760px)').matches ?? false;
 

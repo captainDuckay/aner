@@ -39,6 +39,31 @@
 2 DATE (19 BBY)
 2 PLAC Mustafar
 2 SOUR @S3@
+1 EVEN
+2 TYPE Mistede højre arm
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE I en duel med grev Dooku. Den nye var af metal.
+2 SOUR @S2@
+1 EVEN
+2 TYPE Fik sin egen borg
+2 DATE (ABT 12 BBY)
+2 PLAC Mustafar
+2 NOTE Over lavaen, på den planet hvor han brændte. Den blev tegnet ni gange, før den var rigtig.
+2 SOUR @S22@
+1 EVEN
+2 TYPE Flyttede ind på Dødsstjernen
+2 DATE (1 BBY)
+2 PLAC Dødsstjerne I, Alderaan
+2 NOTE Han var ikke imponeret. Kraften var stærkere, sagde han, og tog kvælertag på den officer, der var uenig.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Fortalte Luke, at han var hans far
+2 DATE (3 ABY)
+2 PLAC Skybyen, Bespin
+2 NOTE Lige efter at han havde hugget hånden af ham.
+2 SOUR @S5@
+1 DSCR 1,88 meter høj og 2,03 i rustning
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Dødsstjerne II, Endor
@@ -61,6 +86,17 @@
 1 SEX F
 1 BIRT
 2 DATE (BEF 66 BBY)
+1 EVEN
+2 TYPE Taget af pirater og solgt som slave
+2 DATE (66 BBY)
+2 NOTE Hun var kun et barn.
+2 SOUR @S26@
+1 EVEN
+2 TYPE Blev fri
+2 DATE (ABT 27 BBY)
+2 PLAC Tatooine
+2 NOTE Cliegg lokkede Watto til at spille, og Watto tabte.
+2 SOUR @S26@
 1 DEAT
 2 DATE (22 BBY)
 2 PLAC Tatooine
@@ -73,6 +109,12 @@
 1 NAME Cliegg /Lars/
 1 SEX M
 1 OCCU Fugtfarmer
+1 EVEN
+2 TYPE Mistede et ben
+2 DATE (22 BBY)
+2 PLAC Tatooine
+2 NOTE Tredive farmere tog ud for at finde Shmi. Fire kom tilbage.
+2 SOUR @S2@
 1 DEAT
 2 DATE (AFT 22 BBY)
 2 PLAC Tatooine
@@ -92,6 +134,18 @@
 1 NAME Owen /Lars/
 1 SEX M
 1 OCCU Fugtfarmer
+1 EVEN
+2 TYPE Fik overrakt en baby at passe på
+2 DATE (19 BBY)
+2 PLAC Tatooine
+2 NOTE Obi-Wan kom forbi ved solnedgang med Luke.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Købte to droider af jawaerne
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 NOTE Den røde brød sammen med det samme, så han tog den blå i stedet. Det fik betydning.
+2 SOUR @S4@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Tatooine
@@ -110,7 +164,9 @@
 2 PLAC Tatooine
 2 CAUS Dræbt af stormtropper
 2 SOUR @S4@
+1 NOTE Hendes lærer sagde, at hendes blå ost var den bedste, han nogensinde havde smagt. Hun drømte om at åbne en café i Anchorhead.
 1 SOUR @S2@
+1 SOUR @S25@
 1 FAMS @F5@
 0 @I7@ INDI
 1 NAME Padmé /Amidala/
@@ -121,6 +177,24 @@
 2 PLAC Naboo
 2 SOUR @S1@
 1 OCCU Dronning, senere senator
+1 EVEN
+2 TYPE Dronning som fjortenårig
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 NOTE Når det blev farligt, bar en kammerpige kronen, og selv var hun kammerpigen.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Blev senator
+2 DATE (28 BBY)
+2 PLAC Coruscant
+2 NOTE Nogle ville lave loven om, så hun kunne blive ved med at være dronning. Hun sagde nej.
+2 SOUR @S27@
+1 EVEN
+2 TYPE Dømt til døden i en arena
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE Hun dirkede selv låsen op og stod på toppen af søjlen, før nogen kom for at redde hende.
+2 SOUR @S2@
 1 DEAT
 2 DATE (19 BBY)
 2 PLAC Polis Massa
@@ -137,6 +211,45 @@
 2 PLAC Polis Massa
 2 SOUR @S3@
 1 OCCU Bondedreng, pilot og jedimester
+1 RESI
+2 DATE (FROM 19 BBY TO 1 BBY)
+2 PLAC Tatooine
+2 NOTE På Owen og Berus fugtfarm.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Reddede en prinsesse
+2 DATE (1 BBY)
+2 PLAC Dødsstjerne I, Alderaan
+2 NOTE Ingen af dem vidste, at hun var hans tvilling.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Sprængte Dødsstjernen i luften
+2 DATE (0 ABY)
+2 PLAC Yavin
+2 NOTE Alle år tælles fra denne dag.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Kom i lære hos Yoda
+2 DATE (3 ABY)
+2 PLAC Dagobah
+2 NOTE Han tog af sted, før han var færdig.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Mistede højre hånd og fandt sin far
+2 DATE (3 ABY)
+2 PLAC Skybyen, Bespin
+2 SOUR @S5@
+1 EVEN
+2 TYPE Åbnede en skole for jedier
+2 DATE (ABT 15 ABY)
+2 PLAC Ossus
+2 NOTE Hans nevø Ben var blandt de første.
+2 SOUR @S26@
+1 RESI
+2 DATE (FROM 28 ABY TO 34 ABY)
+2 PLAC Ahch-To
+2 NOTE Alene på en ø for enden af galaksen, efter at skolen var brændt. Han levede af fisk og grøn mælk.
+2 SOUR @S8@
 1 DEAT
 2 DATE (34 ABY)
 2 PLAC Ahch-To
@@ -159,6 +272,35 @@
 2 PLAC Polis Massa
 2 SOUR @S3@
 1 OCCU Prinsesse, senator og general
+1 EVEN
+2 TYPE Løb hjemmefra
+2 DATE (10 BBY)
+2 PLAC Alderaan
+2 NOTE Hun boede i skoven i en uge, fordi hun troede, at hendes forældre ville gifte hende væk.
+2 SOUR @S19@
+1 EVEN
+2 TYPE Blev kidnappet
+2 DATE (9 BBY)
+2 PLAC Alderaan
+2 NOTE Obi-Wan forlod sin hule for at få hende hjem.
+2 SOUR @S16@
+1 EVEN
+2 TYPE Holdt fanget af sin egen far
+2 DATE (1 BBY)
+2 PLAC Dødsstjerne I, Alderaan
+2 NOTE Ingen af dem vidste det. Hun så sin hjemplanet blive sprængt.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Kvalte Jabba the Hutt
+2 DATE (4 ABY)
+2 PLAC Tatooine
+2 NOTE Med den lænke, han havde lagt på hende.
+2 SOUR @S6@
+1 EVEN
+2 TYPE Alle fik at vide, hvem hendes far var
+2 DATE (28 ABY)
+2 NOTE Det blev sagt midt i senatet og blev enden på hendes karriere der.
+2 SOUR @S20@
 1 DEAT
 2 DATE (35 ABY)
 2 PLAC Ajan Kloss
@@ -177,6 +319,41 @@
 2 DATE (32 BBY)
 2 PLAC Corellia
 1 OCCU Smugler, senere general
+1 EVEN
+2 TYPE Kom med i en tyvebande
+2 DATE (ABT 24 BBY)
+2 PLAC Corellia
+2 NOTE Det var der, han mødte Qi’ra.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Fik navnet Solo
+2 DATE (13 BBY)
+2 PLAC Corellia
+2 NOTE Han havde hverken efternavn eller familie, så manden, der hvervede ham, fandt på et på stedet.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Fløj Kessel-ruten
+2 DATE (10 BBY)
+2 PLAC Kessel
+2 NOTE På tolv parsec, hvis man runder ned.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Vandt Tusindårsfalken i kortspil
+2 DATE (10 BBY)
+2 PLAC Numidian Prime
+2 NOTE Fra Lando Calrissian, da først kortene i hans ærme var væk.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Frosset ned i karbonit
+2 DATE (3 ABY)
+2 PLAC Skybyen, Bespin
+2 NOTE Leia sagde, at hun elskede ham. Han sagde, at det vidste han.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Fandt Tusindårsfalken igen
+2 DATE (34 ABY)
+2 NOTE Den var blevet stjålet flere år før. Rey var om bord.
+2 SOUR @S7@
 1 DEAT
 2 DATE (34 ABY)
 2 PLAC Starkiller-basen
@@ -194,6 +371,25 @@
 2 DATE (5 ABY)
 2 PLAC Chandrila
 1 OCCU Jedilærling, senere øverste leder
+1 EVEN
+2 TYPE Kom i lære hos onkel Luke
+2 DATE (15 ABY)
+2 SOUR @S26@
+1 EVEN
+2 TYPE Gik med i Ren-ridderne
+2 DATE (28 ABY)
+2 NOTE Efter den nat, hvor skolen brændte.
+2 SOUR @S29@
+1 EVEN
+2 TYPE Slog sin far ihjel
+2 DATE (34 ABY)
+2 PLAC Starkiller-basen
+2 SOUR @S7@
+1 EVEN
+2 TYPE Gjorde sig selv til øverste leder
+2 DATE (34 ABY)
+2 NOTE Ved at skære den gamle midt over.
+2 SOUR @S8@
 1 DEAT
 2 DATE (35 ABY)
 2 PLAC Exegol
@@ -209,6 +405,7 @@
 0 @I12@ INDI
 1 NAME Ruwee /Naberrie/
 1 SEX M
+1 OCCU Lærer, bygmester og nødhjælper
 1 SOUR @S2@
 1 FAMS @F6@
 0 @I13@ INDI
@@ -219,7 +416,9 @@
 0 @I14@ INDI
 1 NAME Sola /Naberrie/
 1 SEX F
+1 NOTE Ville gerne have børn, men ikke en partner. Det er ikke usædvanligt på Naboo.
 1 SOUR @S2@
+1 SOUR @S27@
 1 FAMC @F6@
 1 FAMS @F9@
 0 @I15@ INDI
@@ -239,6 +438,12 @@
 1 NAME Bail /Organa/
 1 SEX M
 1 OCCU Senator
+1 EVEN
+2 TYPE Så jeditemplet brænde
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE Han fløj derhen for at hjælpe og blev næsten skudt. Så tog han ud for at finde de jedier, der var tilbage.
+2 SOUR @S3@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Alderaan
@@ -255,7 +460,9 @@
 2 PLAC Alderaan
 2 CAUS Ødelæggelsen af Alderaan
 2 SOUR @S4@
+1 NOTE Efter en ulykke fik hun hjerte og lunger af metal og lod dem lyse gennem huden. Lille Leia troede, det var blomster.
 1 SOUR @S3@
+1 SOUR @S19@
 1 FAMS @F7@
 0 @I20@ INDI
 1 NAME Sheev /Palpatine/
@@ -265,6 +472,29 @@
 2 DATE (84 BBY)
 2 PLAC Naboo
 1 OCCU Senator, kansler og kejser
+1 EVEN
+2 TYPE Valgt til senator for Naboo
+2 DATE (52 BBY)
+2 PLAC Coruscant
+2 SOUR @S26@
+1 EVEN
+2 TYPE Valgt til kansler
+2 DATE (32 BBY)
+2 PLAC Coruscant
+2 NOTE Alle havde ondt af hans planet, som lige var blevet invaderet. Det havde han selv sørget for.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Gjorde sig selv til kejser
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE Senatet klappede.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Flyttede ind på den anden Dødsstjerne
+2 DATE (4 ABY)
+2 PLAC Dødsstjerne II, Endor
+2 NOTE Den så ufærdig ud. Det var fælden.
+2 SOUR @S6@
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Dødsstjerne II, Endor
@@ -283,6 +513,12 @@
 1 BIRT
 2 DATE (12 BBY)
 2 PLAC Exegol
+1 EVEN
+2 TYPE Stak af og tog et navn
+2 DATE (ABT 3 ABY)
+2 PLAC Exegol
+2 NOTE Han havde aldrig haft et. Han tog det efter den eneste ven, han nogensinde havde haft.
+2 SOUR @S24@
 1 DEAT
 2 DATE (21 ABY)
 2 PLAC Jakku
@@ -311,6 +547,29 @@
 2 DATE (15 ABY)
 2 PLAC Hyperkarn
 1 OCCU Skrotsamler, senere jedi
+1 EVEN
+2 TYPE Efterladt hos en skrothandler
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 NOTE Hendes forældre gemte hende der for at redde hendes liv. I årevis troede hun, at de havde solgt hende.
+2 SOUR @S9@
+1 RESI
+2 DATE (FROM 21 ABY TO 34 ABY)
+2 PLAC Jakku
+2 NOTE I en væltet krigsmaskine i ørkenen. Hun ridsede et mærke i væggen for hver dag.
+2 SOUR @S28@
+1 EVEN
+2 TYPE Stjal Tusindårsfalken
+2 DATE (34 ABY)
+2 PLAC Jakku
+2 NOTE Hun kaldte den skrammel, men det gode skib var lige blevet sprængt.
+2 SOUR @S7@
+1 EVEN
+2 TYPE Begravede Lukes og Leias lyssværd
+2 DATE (35 ABY)
+2 PLAC Tatooine
+2 NOTE Ved den gamle farm. Da nogen spurgte, hvem hun var, sagde hun Rey Skywalker.
+2 SOUR @S9@
 1 NOTE Født Palpatine. Hun valgte selv navnet Skywalker, så et navn siger ikke altid, hvem forældrene var.
 1 SOUR @S7@
 1 ASSO @I8@
@@ -324,12 +583,19 @@
 1 BIRT
 2 DATE (66 BBY)
 1 OCCU Dusørjæger
+1 EVEN
+2 TYPE Lod sig kopiere
+2 DATE (ABT 32 BBY)
+2 PLAC Kamino
+2 NOTE For tyve millioner kreditter og én kopi, som han kunne opdrage som sin egen søn.
+2 SOUR @S2@
 1 DEAT
 2 DATE (22 BBY)
 2 PLAC Geonosis
 2 CAUS Dræbt af Mace Windu
 2 SOUR @S2@
 1 NOTE Millioner af soldater blev lavet af ham. Kun nogle få af dem er i dette træ.
+1 NOTE Mandalorianerne tog ham til sig, da hans forældre blev myrdet.
 1 SOUR @S2@
 1 FAMS @F12@
 0 @I25@ INDI
@@ -340,6 +606,30 @@
 2 PLAC Kamino
 1 OCCU Dusørjæger
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Så sin far dø
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 NOTE Han tog hjelmen med sig.
+2 SOUR @S2@
+1 EVEN
+2 TYPE Fragtede Han Solo væk, dybfrossen
+2 DATE (3 ABY)
+2 PLAC Skybyen, Bespin
+2 NOTE Til Jabba, som hængte ham op på væggen.
+2 SOUR @S5@
+1 EVEN
+2 TYPE Slugt af en sarlacc
+2 DATE (4 ABY)
+2 PLAC Tatooine
+2 NOTE Den er tusind år om at fordøje et menneske. Han kravlede op igen.
+2 SOUR @S6@
+1 EVEN
+2 TYPE Overtog Jabbas palads
+2 DATE (9 ABY)
+2 PLAC Tatooine
+2 NOTE Og byen Mos Espa med. Han sov i en tank med bacta.
+2 SOUR @S17@
 1 NOTE En uændret kopi af Jango, som voksede op som hans søn.
 1 SOUR @S2@
 1 FAMC @F12@
@@ -352,6 +642,21 @@
 2 PLAC Kamino
 1 OCCU Kaptajn blandt klonerne
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Fik fjernet en chip fra hovedet
+2 DATE (19 BBY)
+2 NOTE Den fik klonerne til at vende sig mod jedierne. Ahsoka nåede lige at få den ud.
+2 SOUR @S10@
+1 RESI
+2 DATE (BEF 4 BBY)
+2 PLAC Seelos
+2 NOTE I en gammel gangmaskine i ørkenen sammen med to andre kloner.
+2 SOUR @S15@
+1 EVEN
+2 TYPE Kæmpede i slaget om Endor
+2 DATE (4 ABY)
+2 PLAC Endor
+2 SOUR @S15@
 1 NOTE En kopi af Jango, så der er ingen mor at lede efter.
 1 SOUR @S10@
 1 ASSO @I34@
@@ -362,6 +667,12 @@
 1 SEX F
 1 OCCU Lægeassistent, senere pilot
 1 _ANERSKIP mother
+1 EVEN
+2 TYPE Fandt et hjem på en ø
+2 DATE (ABT 18 BBY)
+2 PLAC Pabu
+2 NOTE Med brødre, der så dobbelt så gamle ud, men var lavet efter hende.
+2 SOUR @S12@
 1 NOTE En kopi af Jango, så der er ingen mor at lede efter.
 1 SOUR @S12@
 1 FAMC @F12@
@@ -373,6 +684,33 @@
 2 DATE (57 BBY)
 2 PLAC Stewjon
 1 OCCU Jedimester
+1 EVEN
+2 TYPE Passede på en hertuginde i et år
+2 DATE (BET 41 BBY AND 40 BBY)
+2 PLAC Mandalore
+2 NOTE Hun hed Satine. Havde hun bedt om det, ville han have forladt jedierne for hende.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Besejrede Darth Maul
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 NOTE Og lovede sin døende mester at oplære Anakin.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Duel med Anakin
+2 DATE (19 BBY)
+2 PLAC Mustafar
+2 NOTE Han vandt og havde ingen glæde af det.
+2 SOUR @S3@
+1 RESI
+2 DATE (FROM 19 BBY TO 1 BBY)
+2 PLAC Tatooine
+2 NOTE Som eneboeren Ben, tæt nok på til at holde øje med Luke.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Reddede Leia på ti år
+2 DATE (9 BBY)
+2 SOUR @S16@
 1 DEAT
 2 DATE (1 BBY)
 2 PLAC Dødsstjerne I, Alderaan
@@ -388,6 +726,18 @@
 2 DATE (ABT 80 BBY)
 2 PLAC Coruscant
 1 OCCU Jedimester
+1 EVEN
+2 TYPE Kom i lære hos Dooku
+2 DATE (ABT 68 BBY)
+2 PLAC Coruscant
+2 NOTE Han var tolv.
+2 SOUR @S23@
+1 EVEN
+2 TYPE Satsede alt på en dreng på ni
+2 DATE (32 BBY)
+2 PLAC Tatooine
+2 NOTE I et podrace. Drengen vandt.
+2 SOUR @S1@
 1 DEAT
 2 DATE (32 BBY)
 2 PLAC Theed, Naboo
@@ -403,6 +753,18 @@
 2 DATE (896 BBY)
 1 OCCU Stormester af jedierne
 1 _ANERSKIP very-old
+1 RESI
+2 DATE (FROM 19 BBY TO 4 ABY)
+2 PLAC Dagobah
+2 NOTE I en hytte i en sump.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Underviste Luke
+2 DATE (3 ABY)
+2 PLAC Dagobah
+2 NOTE Først lod han, som om han var en anden, og spiste hans mad.
+2 SOUR @S5@
+1 DSCR 66 centimeter høj
 1 DEAT
 2 DATE (4 ABY)
 2 PLAC Dagobah
@@ -418,6 +780,21 @@
 2 DATE (102 BBY)
 2 PLAC Serenno
 1 OCCU Greve og engang jedi
+1 EVEN
+2 TYPE Forlod jedierne
+2 DATE (ABT 42 BBY)
+2 PLAC Coruscant
+2 NOTE Han var tres. De satte en buste op af ham.
+2 SOUR @S23@
+1 EVEN
+2 TYPE Opfordrede planeterne til at forlade Republikken
+2 DATE (24 BBY)
+2 PLAC Raxus
+1 EVEN
+2 TYPE Huggede armen af Anakin
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 SOUR @S2@
 1 DEAT
 2 DATE (19 BBY)
 2 PLAC Coruscant
@@ -435,6 +812,36 @@
 2 DATE (36 BBY)
 2 PLAC Shili
 1 OCCU Jedilærling
+1 EVEN
+2 TYPE Kom i lære hos Anakin
+2 DATE (22 BBY)
+2 PLAC Christophsis
+2 NOTE Han havde ikke bedt om en elev.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Forlod jedierne
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE De havde smidt hende ud for noget, hun ikke havde gjort, og ville have hende tilbage.
+2 SOUR @S10@
+1 EVEN
+2 TYPE Gemte sig under navnet Ashla
+2 DATE (18 BBY)
+2 PLAC Raada
+2 NOTE Hun reparerede landbrugsmaskiner.
+2 SOUR @S21@
+1 EVEN
+2 TYPE Kæmpede mod Darth Vader
+2 DATE (3 BBY)
+2 PLAC Malachor
+2 NOTE Og så sin gamle lærer bag den ødelagte maske.
+2 SOUR @S15@
+1 EVEN
+2 TYPE Rejste til en anden galakse
+2 DATE (9 ABY)
+2 PLAC Peridea
+2 NOTE I munden på en rumhval.
+2 SOUR @S18@
 1 SOUR @S10@
 1 ASSO @I1@
 2 RELA Jedimester
@@ -445,6 +852,22 @@
 1 BIRT
 2 DATE (BEF 19 BBY)
 1 OCCU Dusørjæger
+1 EVEN
+2 TYPE Reddet af mandalorianere
+2 DATE (BEF 19 BBY)
+2 PLAC Aq Vetina
+2 NOTE Hans forældre gemte ham for kampdroiderne og døde.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Blev sendt ud efter et barn og beholdt ham
+2 DATE (9 ABY)
+2 PLAC Arvala-7
+2 SOUR @S11@
+1 RESI
+2 DATE (AFT 9 ABY)
+2 PLAC Nevarro
+2 NOTE I et hus med en dam, hvilket er godt for frøerne, indtil Grogu spiser dem.
+2 SOUR @S11@
 1 SOUR @S11@
 1 FAMS @F13@
 0 @I36@ INDI
@@ -454,6 +877,24 @@
 1 BIRT
 2 DATE (ABT 41 BBY)
 1 OCCU Mandaloriansk lærling
+1 EVEN
+2 TYPE Smuglet ud af jeditemplet
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 NOTE Jedien Kelleran Beq fik ham væk, mens de andre blev dræbt.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Spiste en passagers æg
+2 DATE (9 ABY)
+2 NOTE De var de sidste i hendes slægt. Han fik besked på at holde op.
+2 SOUR @S11@
+1 EVEN
+2 TYPE Valgte en trøje frem for et lyssværd
+2 DATE (9 ABY)
+2 PLAC Ossus
+2 NOTE Luke lod ham vælge. Ringbrynjen var fra Din, så han tog hjem til ham.
+2 SOUR @S17@
+1 DSCR 34 centimeter høj
 1 NOTE Halvtreds år gammel og stadig et lille barn.
 1 SOUR @S11@
 1 ASSO @I8@
@@ -468,6 +909,30 @@
 2 DATE (200 BBY)
 2 PLAC Kashyyyk
 1 OCCU Styrmand på Tusindårsfalken
+1 EVEN
+2 TYPE Kæmpede side om side med Yoda
+2 DATE (19 BBY)
+2 PLAC Kashyyyk
+2 NOTE Og hjalp ham væk.
+2 SOUR @S3@
+1 EVEN
+2 TYPE Holdt i et hul som et uhyre
+2 DATE (10 BBY)
+2 PLAC Mimban
+2 NOTE Han blev smidt ned til ham som føde. De har været venner lige siden.
+2 SOUR @S14@
+1 EVEN
+2 TYPE Fik ingen medalje
+2 DATE (0 ABY)
+2 PLAC Yavin
+2 NOTE Luke og Han fik hver sin. Han hylede.
+2 SOUR @S4@
+1 EVEN
+2 TYPE Fandt sin kone og søn igen
+2 DATE (5 ABY)
+2 PLAC Kashyyyk
+2 NOTE De havde været slaver for Imperiet.
+1 DSCR 2,28 meter høj
 1 SOUR @S4@
 1 FAMS @F14@
 0 @I41@ INDI
@@ -480,7 +945,13 @@
 1 NAME Lumpawaroo //
 1 NAME Lumpy
 1 SEX M
+1 EVEN
+2 TYPE Fri fra slaveri
+2 DATE (5 ABY)
+2 PLAC Kashyyyk
+1 NOTE Som dreng klatrede han ned efter bær, som voksne wookieer ikke turde hente.
 1 SOUR @S13@
+1 SOUR @S30@
 1 FAMC @F14@
 0 @F1@ FAM
 1 WIFE @I2@
@@ -607,4 +1078,72 @@
 1 TITL The Star Wars Holiday Special
 1 AUTH Lucasfilm
 1 PUBL 1978
+0 @S14@ SOUR
+1 TITL Solo: A Star Wars Story
+1 AUTH Lucasfilm
+1 PUBL 2018
+0 @S15@ SOUR
+1 TITL Star Wars Rebels
+1 AUTH Lucasfilm
+1 PUBL 2014
+0 @S16@ SOUR
+1 TITL Obi-Wan Kenobi
+1 AUTH Lucasfilm
+1 PUBL 2022
+0 @S17@ SOUR
+1 TITL The Book of Boba Fett
+1 AUTH Lucasfilm
+1 PUBL 2021
+0 @S18@ SOUR
+1 TITL Ahsoka
+1 AUTH Lucasfilm
+1 PUBL 2023
+0 @S19@ SOUR
+1 TITL Leia, Princess of Alderaan (roman)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S20@ SOUR
+1 TITL Bloodline (roman)
+1 AUTH Lucasfilm
+1 PUBL 2016
+0 @S21@ SOUR
+1 TITL Ahsoka (roman)
+1 AUTH Lucasfilm
+1 PUBL 2016
+0 @S22@ SOUR
+1 TITL Darth Vader: Dark Lord of the Sith (tegneserie)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S23@ SOUR
+1 TITL Dooku: Jedi Lost (hørespil)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S24@ SOUR
+1 TITL Shadow of the Sith (roman)
+1 AUTH Lucasfilm
+1 PUBL 2022
+0 @S25@ SOUR
+1 TITL From a Certain Point of View (noveller)
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S26@ SOUR
+1 TITL Star Wars: Timelines (opslagsbog)
+1 AUTH Lucasfilm
+1 PUBL 2023
+0 @S27@ SOUR
+1 TITL Queen’s Shadow (roman)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S28@ SOUR
+1 TITL Rey’s Survival Guide (bog)
+1 AUTH Lucasfilm
+1 PUBL 2015
+0 @S29@ SOUR
+1 TITL The Rise of Kylo Ren (tegneserie)
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S30@ SOUR
+1 TITL Tales from Vandor (bog)
+1 AUTH Lucasfilm
+1 PUBL 2018
 0 TRLR

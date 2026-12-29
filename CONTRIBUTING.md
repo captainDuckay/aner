@@ -63,7 +63,9 @@ There are three families to look around in, listed in `tree-import/constants.ts`
 
 - **Linden** is an ordinary family, small enough to know by heart. Most browser tests use it.
 - **Ravnsmark** has 30,000 people on a few islands, where relatives marry each other again and again. It shows what is slow, and what goes wrong when one person is an ancestor in more than one way. The file would be 8 MB, so `large-example/` makes it up on the device instead, in a fraction of a second. It uses the same dice every time, so everyone gets the same people.
-- **Skywalker** is a family from a story. It has everything families can have at once: a father who is not known, step, foster and adoptive parents, people with several names, and years that are not counted from ours. Star Wars belongs to Lucasfilm. The example says so, and holds only names, years and our own words, never pictures, logos or text from the films.
+- **Skywalker** is a family from a story. It has everything families can have at once: a father who is not known, step, foster and adoptive parents, people with several names, and years that are not counted from ours. It also holds several families that are not connected, so it opens on the page where you choose who the tree starts from (`welcome/`, with the families found in `start-person/`). Star Wars belongs to Lucasfilm. The example says so, and holds only names, years and our own words, never pictures, logos or text from the films.
+
+A tree opens in Both ways (`defaultView` in `tree-route/constants.ts`), because it is the only chart that shows something for everyone: a grandmother has no parents in most files, and a child has no children.
 
 A year is a number and an `Era` (`dates/`). Show it with `describeYear`, and never compare it with the year today, the map or the events of the world when the era is not `common`.
 

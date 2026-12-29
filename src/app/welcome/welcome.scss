@@ -20,6 +20,24 @@ p {
   font-size: 17px;
 }
 
+h2 {
+  margin: 34px 0 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+
+  small {
+    margin-inline-start: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 450;
+    letter-spacing: 0;
+  }
+}
+
+h2 + ul {
+  margin-top: 10px;
+}
+
 ul {
   display: grid;
   gap: 8px;

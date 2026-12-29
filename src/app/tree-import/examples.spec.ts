@@ -11,6 +11,7 @@ import { tellLife } from '../life-story/functions';
 import { drawLifelines } from '../lifelines/functions';
 import { findNextSteps, readDismissedSteps } from '../next-steps/functions';
 import { findOtherName } from '../person-search/functions';
+import { findSeparateFamilies } from '../start-person/functions';
 import { listRelatives } from '../relatives/functions';
 import { mapFolder } from '../world-map/constants';
 import { examples } from './constants';
@@ -26,6 +27,7 @@ const translatedTags = [
   'CAUS',
   'TYPE',
   'RELA',
+  'DSCR',
 ];
 
 const read = (name: string): string => readFileSync(`public/examples/${name}`, 'utf8');
@@ -94,6 +96,28 @@ describe('a family from a story', () => {
   it('has a lifeline that begins before year 0', () => {
     const chart = drawLifelines(tree, anakin, 2026);
     expect([chart.era, chart.firstYear, chart.lastYear]).toEqual(['galactic', -75, 25]);
+  });
+
+  it('is several families, and each can be the one to start from', () => {
+    const { families, alone } = findSeparateFamilies(tree, anakin.id);
+    expect(
+      families.map(({ name, peopleCount, choices }) => [
+        name,
+        peopleCount,
+        choices.map(({ person }) => person.givenName),
+      ]),
+    ).toEqual([
+      ['Skywalker', 18, ['Anakin', 'Ben', 'Shmi']],
+      ['Palpatine', 4, ['Sheev', 'Rey']],
+      ['Fett', 4, ['Boba', 'Jango', 'Rex']],
+      ['Chewbacca', 3, ['Chewbacca', 'Lumpawaroo']],
+      ['Djarin', 2, ['Grogu', 'Din']],
+    ]);
+    const afterRey = findSeparateFamilies(tree, named('Rey Skywalker').id).families;
+    expect(afterRey.map(({ name }) => name)).toEqual(families.map(({ name }) => name));
+    expect(afterRey[0].choices[0].person).toBe(anakin);
+    expect(families[0].choices[0]).toMatchObject({ ancestorCount: 1, descendantCount: 3 });
+    expect(alone.map(({ name }) => name)).toContain('Obi-Wan Kenobi');
   });
 
   it('is nowhere on Earth', () => {

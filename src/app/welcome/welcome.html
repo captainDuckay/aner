@@ -1,6 +1,10 @@
 <article>
   <h1>{{ 'common.whoIsThisTreeAbout' | translate }}</h1>
-  <p>{{ 'welcome.choosePersonEverythingShouldStart' | translate: { summary: summary() } }}</p>
+  @if (families().length > 0) {
+    <p>{{ 'welcome.chooseAmongFamilies' | translate: { summary: summary() } }}</p>
+  } @else {
+    <p>{{ 'welcome.choosePersonEverythingShouldStart' | translate: { summary: summary() } }}</p>
+  }
   <label class="field">
     {{ 'welcome.findSomeoneElse' | translate }}
     <input
@@ -10,19 +14,24 @@
       [formField]="search.query"
     />
   </label>
-  <ul>
-    @for (choice of choices(); track choice.person.id) {
-      <li>
-        <button
-          app-start-choice
-          [person]="choice.person"
-          [remark]="choice.remark"
-          [isCurrent]="choice.person.id === currentId()"
-          (click)="choose(choice.person)"
-        ></button>
-      </li>
-    } @empty {
-      <li class="none">{{ 'common.noOneByThatName' | translate }}</li>
+  @for (group of groups(); track group.key) {
+    @if (group.title) {
+      <h2>{{ group.title }} <small>{{ group.size }}</small></h2>
     }
-  </ul>
+    <ul>
+      @for (choice of group.choices; track choice.person.id) {
+        <li>
+          <button
+            app-start-choice
+            [person]="choice.person"
+            [remark]="choice.remark"
+            [isCurrent]="choice.person.id === currentId()"
+            (click)="choose(choice.person)"
+          ></button>
+        </li>
+      } @empty {
+        <li class="none">{{ 'common.noOneByThatName' | translate }}</li>
+      }
+    </ul>
+  }
 </article>

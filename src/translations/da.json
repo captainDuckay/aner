@@ -74,6 +74,10 @@
     "backTo": "Tilbage til {person}"
   },
   "counts": {
+    "descendants": {
+      "one": "{count} efterkommer",
+      "other": "{count} efterkommere"
+    },
     "people": {
       "one": "{count} person",
       "other": "{count} personer"
@@ -1567,6 +1571,8 @@
     "downloadWithoutLivingPeople": "Hent uden nulevende personer"
   },
   "welcome": {
+    "chooseAmongFamilies": "{summary} Der er flere familier, som ikke hænger sammen. Vælg den person, alt skal begynde med. Du kan ændre det senere i menuen under træets navn.",
+    "alone": "Uden familie i filen",
     "choosePersonEverythingShouldStart": "{summary} Vælg den person, det hele skal begynde med. Som regel er det dig selv eller dit barn. Du kan ændre det senere.",
     "findSomeoneElse": "Find en anden",
     "noAncestorsInFile": "Ingen aner i filen",

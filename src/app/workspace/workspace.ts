@@ -9,6 +9,7 @@ import { PersonSummary } from '../person-summary/person-summary';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
 import { TreeHeader } from '../tree-header/tree-header';
+import { defaultView } from '../tree-route/constants';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -38,7 +39,7 @@ const hasOpenPopover = (): boolean => document.querySelector(':popover-open') !=
 export class Workspace {
   protected readonly store = inject(TreeStore);
   protected readonly export = inject(TreeExport);
-  protected readonly startLink = computed(() => this.store.linkTo('ancestors'));
+  protected readonly startLink = computed(() => this.store.linkTo(defaultView));
   protected readonly isWelcome = computed(() => this.#route.view() === 'welcome');
 
   readonly #document = inject(TreeDocument);

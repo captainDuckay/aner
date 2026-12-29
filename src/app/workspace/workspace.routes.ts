@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { closeDialogFirst } from '../open-dialog/functions';
 import { TreeChart } from '../tree-chart/tree-chart';
+import { defaultView, startPersonAlias } from '../tree-route/constants';
 import { Workspace } from './workspace';
 
 export const workspaceRoutes: Routes = [
@@ -10,7 +11,7 @@ export const workspaceRoutes: Routes = [
     canActivateChild: [closeDialogFirst],
     canDeactivate: [closeDialogFirst],
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'ancestors/start' },
+      { path: '', pathMatch: 'full', redirectTo: `${defaultView}/${startPersonAlias}` },
       {
         path: 'welcome',
         loadComponent: () => import('../welcome/welcome').then(({ Welcome }) => Welcome),
