@@ -1,11 +1,14 @@
-import { defineConfig } from '@playwright/test';
+import { Project, defineConfig } from '@playwright/test';
 
 const port = 4173;
 const liveUrl = process.env['E2E_URL'];
+const chromium: Project = { name: 'chromium', use: { browserName: 'chromium' } };
+const webkit: Project = { name: 'webkit', use: { browserName: 'webkit' } };
 
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  workers: process.env['CI'] ? '100%' : undefined,
   forbidOnly: !!process.env['CI'],
   timeout: 15_000,
   expect: { timeout: 4_000 },
@@ -15,6 +18,7 @@ export default defineConfig({
     locale: 'en-GB',
     trace: 'retain-on-failure',
   },
+  projects: liveUrl ? [chromium] : [chromium, webkit],
   webServer: liveUrl
     ? undefined
     : {

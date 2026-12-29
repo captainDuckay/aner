@@ -3,6 +3,11 @@ import { card, smallFile } from './journeys';
 
 const fileName = 'berg.ged';
 
+test.skip(
+  ({ browserName }) => browserName !== 'chromium',
+  'Only Chromium lets a site save into the file it opened',
+);
+
 const writeFile = (page: Page, text: string): Promise<void> =>
   page.evaluate(
     async ([name, content]) => {

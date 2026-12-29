@@ -7,13 +7,15 @@ import {
   savedTogether,
   thumbnailStore,
 } from './constants';
-import { PhotoFile, PhotoSource, StoredPhoto } from './models';
+import { canStoreFiles, packFile, unpackFile } from './functions';
+import { KeptPhoto, PackedFile, PhotoFile, PhotoSource, StoredPhoto } from './models';
 
 const everythingIn = (treeId: string): IDBKeyRange => IDBKeyRange.bound([treeId], [treeId, []]);
 
 @Injectable({ providedIn: 'root' })
 export class PhotoArchive {
   #database: Promise<IDBDatabase> | undefined;
+  #storesFiles: Promise<boolean> | undefined;
 
   async list(treeId: string): Promise<readonly string[]> {
     const transaction = await this.#begin('readonly');
@@ -23,7 +25,10 @@ export class PhotoArchive {
 
   async read(treeId: string, file: string): Promise<StoredPhoto | undefined> {
     const transaction = await this.#begin('readonly');
-    return settle<StoredPhoto | undefined>(transaction.objectStore(photoStore).get([treeId, file]));
+    const photo = await settle<KeptPhoto | undefined>(
+      transaction.objectStore(photoStore).get([treeId, file]),
+    );
+    return photo && { ...photo, content: unpackFile(photo.content) };
   }
 
   async readAll(treeId: string): Promise<readonly PhotoFile[]> {
@@ -31,15 +36,24 @@ export class PhotoArchive {
     const store = transaction.objectStore(photoStore);
     const [keys, photos] = await Promise.all([
       settle(store.getAllKeys(everythingIn(treeId))),
-      settle<StoredPhoto[]>(store.getAll(everythingIn(treeId))),
+      settle<KeptPhoto[]>(store.getAll(everythingIn(treeId))),
     ]);
-    return photos.map((photo, index) => ({ ...photo, file: (keys[index] as string[])[1] }));
+    return photos.map((photo, index) => ({
+      ...photo,
+      content: unpackFile(photo.content),
+      file: (keys[index] as string[])[1],
+    }));
   }
 
   async save(treeId: string, sources: readonly PhotoSource[]): Promise<void> {
     for (let start = 0; start < sources.length; start += savedTogether) {
       const part = sources.slice(start, start + savedTogether);
-      const photos = await Promise.all(part.map((source) => source.read()));
+      const photos = await Promise.all(
+        part.map(async (source) => {
+          const photo = await source.read();
+          return { ...photo, content: await this.#pack(photo.content) };
+        }),
+      );
       const transaction = await this.#begin('readwrite');
       part.forEach(({ file }, index) =>
         transaction
@@ -70,20 +84,33 @@ export class PhotoArchive {
 
   async readThumbnail(key: readonly string[]): Promise<Blob | undefined> {
     const transaction = await this.#begin('readonly');
-    return settle<Blob | undefined>(transaction.objectStore(thumbnailStore).get([...key]));
+    const thumbnail = await settle<Blob | PackedFile | undefined>(
+      transaction.objectStore(thumbnailStore).get([...key]),
+    );
+    return thumbnail && unpackFile(thumbnail);
   }
 
   async saveThumbnail(key: readonly string[], thumbnail: Blob): Promise<void> {
+    const content = await this.#pack(thumbnail);
     const transaction = await this.#begin('readwrite');
-    transaction.objectStore(thumbnailStore).put(thumbnail, [...key]);
+    transaction.objectStore(thumbnailStore).put(content, [...key]);
     await complete(transaction);
   }
 
+  async #pack(content: Blob): Promise<Blob | PackedFile> {
+    this.#storesFiles ??= this.#open().then(canStoreFiles);
+    return (await this.#storesFiles) ? content : packFile(content);
+  }
+
   async #begin(mode: IDBTransactionMode): Promise<IDBTransaction> {
+    return (await this.#open()).transaction([photoStore, thumbnailStore], mode);
+  }
+
+  #open(): Promise<IDBDatabase> {
     this.#database ??= openDatabase(databaseName, databaseVersion, (database) => {
       database.createObjectStore(photoStore);
       database.createObjectStore(thumbnailStore);
     });
-    return (await this.#database).transaction([photoStore, thumbnailStore], mode);
+    return this.#database;
   }
 }

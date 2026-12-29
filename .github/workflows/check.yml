@@ -26,7 +26,7 @@ jobs:
       - run: vp check
       - run: vp test run
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm exec playwright install --with-deps --only-shell chromium webkit
       - run: pnpm e2e
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'release'

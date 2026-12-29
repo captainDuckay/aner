@@ -104,7 +104,7 @@ export class Photos {
       const content = (await this.#archive.read(treeId, file))?.content;
       if (!content) return undefined;
       const small = await createThumbnail(content, crop).catch(() => content);
-      if (small !== content) await this.#archive.saveThumbnail(key, small);
+      if (small !== content) void this.#archive.saveThumbnail(key, small).catch(() => undefined);
       return small;
     });
     this.#thumbnailInProgress = thumbnail.catch(() => undefined);

@@ -10,7 +10,7 @@ Aner stays free, private and personal. Changes that need an account, a server, a
 
 ```bash
 pnpm install
-pnpm exec playwright install chromium
+pnpm exec playwright install chromium webkit
 
 pnpm start         # development server
 vp check --fix     # formatting, linting and types
