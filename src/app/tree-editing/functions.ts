@@ -17,7 +17,7 @@ import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { searchedTag } from '../searches/constants';
-import { dismissedTag, emptyPerson } from './constants';
+import { dismissedTag, emptyPerson, idPrefixes } from './constants';
 import { CitationDraft, EventDraft, PersonDraft, RelativeLink, SearchDraft } from './models';
 import { Relation } from './types';
 
@@ -73,13 +73,10 @@ const highestNumber = (records: GedcomRecords, prefix: string): number =>
 export const nextId = (records: GedcomRecords, prefix: string): string =>
   `${prefix}${highestNumber(records, prefix) + 1}`;
 
-export const createIds = (
-  records: GedcomRecords,
-  prefixes: Readonly<Record<string, string>>,
-): ((tag: string) => string) => {
+export const createIds = (records: GedcomRecords): ((tag: string) => string) => {
   const latest = new Map<string, number>();
   return (tag) => {
-    const prefix = prefixes[tag] ?? 'X';
+    const prefix = idPrefixes[tag] ?? 'X';
     const number = (latest.get(prefix) ?? highestNumber(records, prefix)) + 1;
     latest.set(prefix, number);
     return `${prefix}${number}`;
@@ -88,6 +85,14 @@ export const createIds = (
 
 export const findRecord = (records: GedcomRecords, id: string): GedcomRecord | undefined =>
   records.find((record) => record.id === id);
+
+// GEDCOM 7 lets a record go without an id when nothing in the file points to it.
+export const giveMissingIds = (records: GedcomRecords): GedcomRecords => {
+  const createId = createIds(records);
+  return records.map((record) =>
+    record.id || !idPrefixes[record.tag] ? record : { ...record, id: createId(record.tag) },
+  );
+};
 
 const changeHead = (
   records: GedcomRecords,
@@ -581,7 +586,9 @@ const formatHeaderDate = (date: Date): string =>
 export const stampHeader = (records: GedcomRecords, now: Date): GedcomRecords =>
   changeHead(records, (head) => {
     const isModern = valueOf(childWithTag(head, 'GEDC'), 'VERS').startsWith('7');
-    const stamped = setChildValue(head, 'DATE', formatHeaderDate(now));
+    const date = createRecord('DATE', formatHeaderDate(now));
+    const index = head.children.findIndex(({ tag }) => tag === 'DATE');
+    const stamped = index < 0 ? addChild(head, date) : replaceChildAt(head, index, date);
     return isModern ? stamped : setChildValue(stamped, 'CHAR', 'UTF-8');
   });
 

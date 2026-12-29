@@ -8,6 +8,7 @@ import {
   canBeRelative,
   createTree,
   findRecord,
+  giveMissingIds,
   keepStartPerson,
   linkRelative,
   readEventDraft,
@@ -16,6 +17,7 @@ import {
   removePerson,
   saveEvent,
   saveNote,
+  stampHeader,
   unlinkRelative,
   updatePerson,
 } from './functions';
@@ -212,5 +214,25 @@ describe('keepStartPerson', () => {
   it('forgets the choice when the person is no longer in the file', () => {
     const others = withoutStart.filter(({ tag }) => tag !== 'INDI');
     expect(keepStartPerson(others, start)).toBe(others);
+  });
+});
+
+describe('giveMissingIds', () => {
+  it('tells people without an id apart, and leaves the others alone', () => {
+    const records = parseRecords(
+      '0 HEAD\n0 @I4@ INDI\n0 INDI\n1 NAME Anna\n0 INDI\n1 NAME Bo\n0 FAM\n0 TRLR',
+    );
+    expect(writeGedcom(giveMissingIds(records))).toMatch(
+      /^0 HEAD\r?\n0 @I4@ INDI\r?\n0 @I5@ INDI\r?\n1 NAME Anna\r?\n0 @I6@ INDI\r?\n1 NAME Bo\r?\n0 @F1@ FAM\r?\n0 TRLR/,
+    );
+  });
+});
+
+describe('stampHeader', () => {
+  it('leaves no old time beside the new date', () => {
+    const records = parseRecords('0 HEAD\n1 DATE 1 JAN 2001\n2 TIME 10:00\n1 SOUR X\n0 TRLR');
+    const stamped = writeGedcom(stampHeader(records, new Date(2026, 11, 29)));
+    expect(stamped).toContain('1 DATE 29 DEC 2026');
+    expect(stamped).not.toContain('TIME');
   });
 });

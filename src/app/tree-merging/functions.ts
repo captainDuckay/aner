@@ -15,17 +15,6 @@ const noteTags = ['NOTE', 'SNOTE'];
 const familyLinkTags = ['FAMC', 'FAMS'];
 const partnerTags = ['HUSB', 'WIFE'];
 const memberTags = [...partnerTags, 'CHIL'];
-const idPrefixes: Readonly<Record<string, string>> = {
-  INDI: 'I',
-  FAM: 'F',
-  SOUR: 'S',
-  NOTE: 'N',
-  SNOTE: 'N',
-  OBJE: 'O',
-  REPO: 'R',
-  SUBM: 'U',
-};
-
 const isPointer = (value: string): boolean => /^@[^@#\s][^@]*@$/.test(value.trim());
 
 const describeContent = ({ tag, value, children }: GedcomRecord): string =>
@@ -53,7 +42,7 @@ const startImport = (
     ),
   );
   const noteTag = usesVersion7(mine) ? 'SNOTE' : 'NOTE';
-  const newId = createIds(mine, idPrefixes);
+  const newId = createIds(mine);
   const added: GedcomRecord[] = [];
   const shared = new Map<string, string>();
 
@@ -164,7 +153,7 @@ export const takePeople = (
   personIds: readonly string[],
 ): GedcomRecords => {
   const wanted = new Set(personIds);
-  const createId = createIds(mine, idPrefixes);
+  const createId = createIds(mine);
   const people = new Map([
     ...pairs.people,
     ...personIds.map((id) => [id, createId('INDI')] as const),

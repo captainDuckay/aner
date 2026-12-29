@@ -51,3 +51,14 @@ export const newNoteIndex = -1;
 export const newCitationIndex = -1;
 export const newSearchIndex = -1;
 export const dismissedTag = '_ANERSKIP';
+
+export const idPrefixes: Readonly<Record<string, string>> = {
+  INDI: 'I',
+  FAM: 'F',
+  SOUR: 'S',
+  NOTE: 'N',
+  SNOTE: 'N',
+  OBJE: 'O',
+  REPO: 'R',
+  SUBM: 'U',
+};

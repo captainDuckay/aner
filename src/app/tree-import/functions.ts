@@ -1,7 +1,7 @@
 import { readGedcom, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
-import { readStartPersonId } from '../tree-editing/functions';
+import { giveMissingIds, readStartPersonId } from '../tree-editing/functions';
 import { zipSignature } from './constants';
 import { ImportProblem, ReadTree } from './models';
 
@@ -26,7 +26,7 @@ export const describeTree = (records: GedcomRecords): ReadTree => ({
 });
 
 export const readTree = (fileName: string, data: ArrayBuffer): ReadTree | ImportProblem => {
-  const records = readGedcom(data);
+  const records = giveMissingIds(readGedcom(data));
   return findImportProblem(fileName, records) ?? describeTree(records);
 };
 
