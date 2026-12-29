@@ -1,15 +1,13 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
 import { countriesOfSettlers } from '../src/app/gazetteer/constants.ts';
 import { placeKey } from '../src/app/text/functions.ts';
 import { mapFolder, worldWidth } from '../src/app/world-map/constants.ts';
 import { project } from '../src/app/projection/functions.ts';
+import { askWikidata, download, downloads, readLines, save } from './downloads.ts';
 import { formerRegions } from './former-regions.ts';
 
-const downloads = join(tmpdir(), 'aner-map');
 const output = join(import.meta.dirname, '../public', mapFolder);
 const geoNames = 'https://download.geonames.org/export/dump';
 const naturalEarth =
@@ -81,19 +79,6 @@ interface Position {
   readonly latitude: number;
 }
 
-const download = async (name: string, address: string, accept = '*/*'): Promise<string> => {
-  const file = join(downloads, name);
-  if (!existsSync(file)) {
-    const answer = await fetch(address, { headers: { accept, 'user-agent': 'Mozilla/5.0' } });
-    if (!answer.ok) throw new Error(`${address} answered ${answer.status}`);
-    writeFileSync(file, Buffer.from(await answer.arrayBuffer()));
-  }
-  return file;
-};
-
-const readLines = (file: string): readonly string[] =>
-  readFileSync(file, 'utf8').split('\n').filter(Boolean);
-
 const fetchArchive = async (name: string): Promise<readonly (readonly string[])[]> => {
   const archive = await download(`${name}.zip`, `${geoNames}/${name}.zip`);
   if (!existsSync(join(downloads, `${name}.txt`)))
@@ -105,11 +90,7 @@ const fetchParishes = async (
   country: string,
 ): Promise<readonly (readonly [string, Position])[]> => {
   const query = `SELECT ?label ?point WHERE { ${parishQueries[country]} ; wdt:P625 ?point ; rdfs:label ?label FILTER(LANG(?label)="${labelLanguages[country]}") }`;
-  const file = await download(
-    `parishes-${country}.csv`,
-    `https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`,
-    'text/csv',
-  );
+  const file = await askWikidata(`parishes-${country}`, query);
   return readLines(file)
     .slice(1)
     .flatMap((line) => {
@@ -336,7 +317,7 @@ const writePlaces = async (): Promise<void> => {
       return [[key, [country, ...others].join(' ')]];
     }),
   );
-  save('places.json', JSON.stringify({ famous, countries }));
+  save(join(output, 'places.json'), JSON.stringify({ famous, countries }));
 };
 
 const distanceToLine = ([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number => {
@@ -491,19 +472,10 @@ const writeLand = async (): Promise<void> => {
     .map(placeOnPaper)
     .map((points) => simplify(points, 2, 8));
   save(
-    'land.json',
+    join(output, 'land.json'),
     JSON.stringify({ shores: cutIntoTiles(shores), borders: gatherInTiles(borders) }),
   );
 };
 
-const save = (name: string, content: string): void => {
-  writeFileSync(join(output, name), content);
-  const [size, packed] = [content, gzipSync(content)].map(({ length }) =>
-    Math.round(length / 1000),
-  );
-  console.log(`${name}: ${size} kB, ${packed} kB when sent`);
-};
-
-mkdirSync(downloads, { recursive: true });
 mkdirSync(output, { recursive: true });
 await Promise.all([writePlaces(), writeLand()]);
