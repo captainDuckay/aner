@@ -16,7 +16,7 @@ const tree = buildFamilyTree(records);
 const start = [...tree.people.values()][0];
 
 const listSteps = (dismissed: ReadonlySet<string> = new Set()) =>
-  findNextSteps(tree, start, dismissed).map(({ kind, title }) => `${kind}: ${title}`);
+  findNextSteps(tree, start, dismissed, new Set()).map(({ kind, title }) => `${kind}: ${title}`);
 
 describe('findNextSteps', () => {
   it('finds what is wrong, missing and unsourced along the line', () => {
@@ -30,13 +30,25 @@ describe('findNextSteps', () => {
     ]);
   });
 
+  it('sends nobody to closed archives for what the family knows', () => {
+    const reasons = findNextSteps(tree, start, new Set(), new Set(['I1'])).map(
+      ({ title, reason }) => `${title} ${reason}`,
+    );
+    expect(reasons).toContainEqual(
+      expect.stringMatching(/^Who was the mother of Anna Holm\? .* Someone in the family can/),
+    );
+    expect(reasons).toContainEqual(
+      expect.stringMatching(/^Who were the parents of Hans.* baptism/),
+    );
+  });
+
   it('knows what a name says about the father, and who stood by at the baptism', () => {
     const karen = buildFamilyTree(
       parseRecords(
         '0 @I1@ INDI\n1 NAME Karen /Jensdatter/\n1 BIRT\n2 DATE 1791\n1 ASSO @I2@\n2 RELA Godfather\n0 @I2@ INDI\n1 NAME Niels /Bertelsen/',
       ),
     );
-    const [step] = findNextSteps(karen, [...karen.people.values()][0], new Set());
+    const [step] = findNextSteps(karen, [...karen.people.values()][0], new Set(), new Set());
     expect(step).toMatchObject({
       missingParent: 'father',
       reason:
@@ -47,7 +59,7 @@ describe('findNextSteps', () => {
   });
 
   it('remembers in the file what the user has put aside', () => {
-    const [first] = findNextSteps(tree, start, new Set());
+    const [first] = findNextSteps(tree, start, new Set(), new Set());
     const dismissed = readDismissedSteps(dismissStep(records, first.person.id, nameOfStep(first)));
     expect(listSteps(dismissed)).not.toContain('conflict: Hans Holm died before being born');
     expect(listSteps(dismissed)).toHaveLength(5);

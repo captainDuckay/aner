@@ -32,3 +32,4 @@ export const youngestSpouseAge = 13;
 export const longestLifeYears = 110;
 export const fewestYearsToBirthAfterFathersDeath = 1;
 export const generationsWithProgress = 6;
+export const generationsInLivingMemory = 3;

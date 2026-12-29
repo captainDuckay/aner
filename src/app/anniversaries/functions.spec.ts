@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords } from '../gedcom/functions';
+import { findLivingIds } from '../living/functions';
 import { findAnniversaries } from './functions';
 
 const tree = buildFamilyTree(
@@ -41,7 +42,7 @@ const tree = buildFamilyTree(
 );
 
 const find = (day: Date) =>
-  findAnniversaries(tree, new Set(['I4']), day).map(
+  findAnniversaries(tree, new Set(['I4']), findLivingIds(tree, day.getFullYear()), day).map(
     ({ person, text, date }) =>
       `${date.getDate()}/${date.getMonth() + 1} ${person.givenName} ${text}`,
   );

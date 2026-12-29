@@ -11,6 +11,7 @@ import { offerDownload } from '../file-access/functions';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
+import { findLivingIds } from '../living/functions';
 import { stepKindExplanations, stepKindLabels, stepKinds } from '../next-steps/constants';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
 import { StepKind } from '../next-steps/types';
@@ -33,6 +34,7 @@ const stepsPerPage = 12;
 export class NextSteps {
   protected readonly store = inject(TreeStore);
   readonly #document = inject(TreeDocument);
+  readonly #now = new Date();
 
   readonly #ancestors = computed(() => {
     const [tree, start] = [this.store.tree(), this.store.startPerson()];
@@ -62,11 +64,15 @@ export class NextSteps {
       : `${count}.`;
   });
 
+  readonly #living = computed(() => {
+    const tree = this.store.tree();
+    return tree ? findLivingIds(tree, this.#now.getFullYear()) : new Set<string>();
+  });
   readonly #dismissed = computed(() => readDismissedSteps(this.#document.records()));
   protected readonly dismissedCount = computed(() => this.#dismissed().size);
   readonly #steps = computed(() => {
     const [tree, start] = [this.store.tree(), this.store.startPerson()];
-    return tree && start ? findNextSteps(tree, start, this.#dismissed()) : [];
+    return tree && start ? findNextSteps(tree, start, this.#dismissed(), this.#living()) : [];
   });
   protected readonly kinds = computed(() =>
     stepKinds
@@ -106,11 +112,11 @@ export class NextSteps {
   protected readonly anniversaries = computed(() => {
     const tree = this.store.tree();
     const ancestorIds = new Set(this.#ancestors().map(({ person }) => person.id));
-    return tree ? findAnniversaries(tree, ancestorIds, new Date()) : [];
+    return tree ? findAnniversaries(tree, ancestorIds, this.#living(), this.#now) : [];
   });
   protected readonly yearlyDays = computed(() => {
     const tree = this.store.tree();
-    return tree ? findYearlyDays(tree, new Date()) : [];
+    return tree ? findYearlyDays(tree, this.#living()) : [];
   });
   protected readonly latestSearches = computed(() => {
     const tree = this.store.tree();
@@ -126,7 +132,7 @@ export class NextSteps {
   }
 
   protected saveCalendar(): void {
-    const content = new Blob([writeCalendar(this.yearlyDays(), new Date())], {
+    const content = new Blob([writeCalendar(this.yearlyDays(), this.#now)], {
       type: calendarType,
     });
     offerDownload(`${translate('familyCalendar.fileName')}.ics`, content);

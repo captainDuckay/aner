@@ -848,6 +848,7 @@
     "whenWasBorn": "Hvornår blev {person} født?",
     "burialRecordOftenGivesAge": "Der står tit en alder ved begravelsen i kirkebogen, og den fører til fødselsåret.",
     "censusGivesAgeAndFrom": "Der står en alder i en folketælling, og derfra kan du finde dåben.",
+    "familyProbablyKnows": "Nogen i familien kan sikkert fortælle det. Så nye kilder er som regel lukkede i arkiverne, men måske ligger der en attest derhjemme.",
     "whenDidDie": "Hvornår døde {person}?",
     "bornAndNoDeathIs": "Født {birth}, men der er ikke noget dødsfald. Følg personen fra folketælling til folketælling, indtil sporet ender.",
     "whereDoFactsAboutCome": "Hvor kommer oplysningerne om {person} fra?",

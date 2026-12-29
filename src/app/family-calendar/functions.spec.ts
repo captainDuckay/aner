@@ -31,7 +31,7 @@ const tree = buildFamilyTree(
 );
 
 describe('the family calendar', () => {
-  const days = findYearlyDays(tree, now);
+  const days = findYearlyDays(tree, new Set(['I1', 'I2']));
   const lines = writeCalendar(days, now).replaceAll('\r\n ', '').split('\r\n');
 
   it('has the exact days of the living, and nobody else', () => {

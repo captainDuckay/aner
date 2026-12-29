@@ -1,7 +1,6 @@
 import { readDay } from '../dates/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { translate } from '../language/functions';
-import { findLivingIds } from '../living/functions';
 import {
   daysAhead,
   mostAnniversaries,
@@ -26,10 +25,10 @@ const isSoon = (date: Date, today: Date): boolean =>
 export const findAnniversaries = (
   tree: FamilyTree,
   ancestorIds: ReadonlySet<string>,
+  living: ReadonlySet<string>,
   now: Date,
 ): readonly Anniversary[] => {
   const today = startOfDay(now);
-  const living = findLivingIds(tree, now.getFullYear());
 
   const isWorthMentioning = (person: Person, years: number, isLiving: boolean): boolean => {
     if (years < 1) return false;

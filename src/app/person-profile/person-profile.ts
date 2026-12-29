@@ -92,6 +92,7 @@ export class PersonProfile {
     computation: () => false,
   });
   protected readonly hasOthers = computed(() => (this.store.tree()?.people.size ?? 0) > 1);
+  protected readonly isStart = computed(() => this.person()?.id === this.store.startPerson()?.id);
   protected readonly couples = computed(() => {
     const [tree, person] = [this.store.tree(), this.person()];
     if (!tree || !person) return [];

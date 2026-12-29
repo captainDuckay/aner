@@ -848,6 +848,7 @@
     "whenWasBorn": "When was {person} born?",
     "burialRecordOftenGivesAge": "The burial record often gives an age, which leads to the year of birth.",
     "censusGivesAgeAndFrom": "A census gives an age, and from there you can find the baptism.",
+    "familyProbablyKnows": "Someone in the family can probably tell you. Records this recent are usually closed in the archives, but there may be a certificate at home.",
     "whenDidDie": "When did {person} die?",
     "bornAndNoDeathIs": "Born {birth}, and no death is recorded. Follow them through the censuses until they are gone.",
     "whereDoFactsAboutCome": "Where do the facts about {person} come from?",

@@ -49,7 +49,7 @@
       </div>
     </header>
 
-    @if (hasOthers()) {
+    @if (hasOthers() && !isStart()) {
       <app-relation-path [person]="person" />
     }
 
@@ -191,5 +191,9 @@
         }
       </div>
     </div>
+
+    @if (hasOthers() && isStart()) {
+      <app-relation-path [person]="person" />
+    }
   </article>
 }

@@ -1,7 +1,6 @@
 import { readDay } from '../dates/functions';
 import { FamilyTree, LifeEvent } from '../family-tree/models';
 import { translate } from '../language/functions';
-import { findLivingIds } from '../living/functions';
 import { longestLineBytes } from './constants';
 import { YearlyDay } from './models';
 
@@ -11,8 +10,10 @@ const describeDay = (event: LifeEvent | undefined, title: string): readonly Year
   return event && day && year !== undefined ? [{ id: event.key, title, year, day }] : [];
 };
 
-export const findYearlyDays = (tree: FamilyTree, now: Date): readonly YearlyDay[] => {
-  const living = findLivingIds(tree, now.getFullYear());
+export const findYearlyDays = (
+  tree: FamilyTree,
+  living: ReadonlySet<string>,
+): readonly YearlyDay[] => {
   const birthdays = [...tree.people.values()].flatMap(({ id, name, birth }) =>
     living.has(id)
       ? describeDay(
