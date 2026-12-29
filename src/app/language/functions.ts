@@ -56,3 +56,8 @@ export const picturePath = (picture: string): string => `pictures/${currentLangu
 
 export const pageAddress = (page: string, language = currentLanguage()): string =>
   `${siteAddress}${languagePaths[language]}${page}`;
+
+export const joinInWords = (parts: readonly string[]): string =>
+  parts.length < 2
+    ? (parts[0] ?? '')
+    : translate('text.endOfList', { first: parts.slice(0, -1).join(', '), last: parts.at(-1) });

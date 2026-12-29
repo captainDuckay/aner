@@ -17,6 +17,7 @@ import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import {
+  chartLimits,
   dragThresholdPx,
   keyboardPanPx,
   smallestReadableScale,
@@ -70,14 +71,18 @@ export class PanZoom {
   readonly target = input<Point>();
   readonly targetKey = input<string>();
   readonly smallestStartScale = input(smallestReadableScale);
+  readonly startBounds = input<Bounds>();
+  readonly limits = input(chartLimits);
+  readonly isChart = input(true);
+  readonly label = input(translate('panZoom.chartDragToMovePinch'));
 
-  protected readonly label = computed(() => translate('panZoom.chartDragToMovePinch'));
   protected readonly isGliding = signal(false);
   protected readonly transform = computed(() => {
     const { x, y, scale } = this.#view();
     return `translate(${x}px, ${y}px) scale(${scale})`;
   });
-  protected readonly zoomPercent = computed(() => `${Math.round(this.#view().scale * 100)}%`);
+  readonly scale = computed(() => this.#view().scale);
+  protected readonly zoomPercent = computed(() => `${Math.round(this.scale() * 100)}%`);
 
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly #view = signal<View>({ x: 0, y: 0, scale: 1 });
@@ -111,7 +116,7 @@ export class PanZoom {
 
   fit(): void {
     const viewport = this.#viewport();
-    if (viewport) this.#glideTo(fitView(this.bounds(), viewport));
+    if (viewport) this.#glideTo(fitView(this.bounds(), viewport, this.limits()));
   }
 
   holdStill(before: Point, after: Point): void {
@@ -125,7 +130,7 @@ export class PanZoom {
   protected zoomBy(direction: 1 | -1): void {
     const { width, height } = this.#viewport() ?? { width: 0, height: 0 };
     const centre = { x: width / 2, y: height / 2 };
-    this.#glideTo(zoomAt(this.#view(), centre, zoomStep ** direction));
+    this.#glideTo(zoomAt(this.#view(), centre, zoomStep ** direction, this.limits()));
   }
 
   protected onWheel(event: WheelEvent): void {
@@ -133,7 +138,8 @@ export class PanZoom {
     if (event.ctrlKey || event.metaKey) {
       const { left, top } = this.#element.getBoundingClientRect();
       const pointer = { x: event.clientX - left, y: event.clientY - top };
-      this.#moveTo((view) => zoomAt(view, pointer, Math.exp(-event.deltaY * wheelZoomRate)));
+      const factor = Math.exp(-event.deltaY * wheelZoomRate);
+      this.#moveTo((view) => zoomAt(view, pointer, factor, this.limits()));
       return;
     }
     const [deltaX, deltaY] =
@@ -154,7 +160,7 @@ export class PanZoom {
     const after = this.#gesture();
     if (this.#pointers.size > 1) {
       this.#capture(event.pointerId);
-      this.#moveTo((view) => pinch(view, before, after));
+      this.#moveTo((view) => pinch(view, before, after, this.limits()));
       return;
     }
     if (!this.#dragStart) return;
@@ -238,7 +244,13 @@ export class PanZoom {
     const viewport = this.#viewport();
     if (viewport)
       this.#moveTo(() =>
-        startView(this.bounds(), viewport, this.anchor(), this.smallestStartScale()),
+        startView(
+          this.startBounds() ?? this.bounds(),
+          viewport,
+          this.anchor(),
+          this.smallestStartScale(),
+          this.limits(),
+        ),
       );
   }
 

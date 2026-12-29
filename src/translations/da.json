@@ -65,7 +65,8 @@
     "nationality": "Nationalitet",
     "religion": "Religion",
     "title": "Titel",
-    "added": "Tilføjet: {what}"
+    "added": "Tilføjet: {what}",
+    "places": "Steder"
   },
   "counts": {
     "people": {
@@ -500,7 +501,9 @@
     "gdzOrZipFileHolds": "En <strong>.gdz</strong>- eller <strong>.zip</strong>-fil rummer både et træ og dets billeder. Åbn den, som den er, så følger billederne med.",
     "ifYouDoNotHave": "Hvis du ikke har en fil endnu",
     "yourTreeMayBeOn": "Dit træ ligger måske på en hjemmeside eller i et program. Se, <link>hvordan du får det ud</link>, eller <link2>begynd et nyt træ med dig selv</link2>.",
-    "familyBookToPrint": "En slægtsbog med alle aner, som du kan udskrive eller gemme som PDF."
+    "familyBookToPrint": "En slægtsbog med alle aner, som du kan udskrive eller gemme som PDF.",
+    "mapOfWhereEveryoneLived": "Et kort over, hvor alle er født, gift og har boet, tegnet på din egen enhed.",
+    "mapWithDotForEachPlace": "Et kort med en prik for hvert sted, familien har boet, i farver efter bedsteforælder"
   },
   "generationProgress": {
     "of": "{known} af {possible}"
@@ -815,7 +818,8 @@
     "mergeWithSomeone": "Saml med en anden i træet",
     "whereYouHaveLooked": "Her har du ledt",
     "writeItDown": "Skriv det ned",
-    "lookedAndFoundNothing": "Har du kigget en kirkebog igennem uden at finde noget? Skriv det ned, så du ikke leder der igen."
+    "lookedAndFoundNothing": "Har du kigget en kirkebog igennem uden at finde noget? Skriv det ned, så du ikke leder der igen.",
+    "onMap": "På kortet"
   },
   "personSearch": {
     "findPerson": "Find en person",
@@ -849,6 +853,19 @@
   "placeField": {
     "parishCountyCountry": "Sogn, amt, land",
     "place": "Sted"
+  },
+  "placesPage": {
+    "everyoneInTree": "Alle i træet",
+    "allPlaces": "Alle steder",
+    "noDate": "Ingen dato",
+    "addParishOrCountry": "Navnet er ikke på kortet. Skriv sogn, amt eller land på, så bliver det måske fundet.",
+    "hollowDotMeans": "En åben prik betyder, at navnet ikke er på kortet.",
+    "drawnOnYourDevice": "Kortet tegnes på din enhed. Ingen korttjeneste får at vide, hvor din familie boede.",
+    "credit": "Stednavne fra GeoNames og Wikidata, kystlinjer fra Natural Earth.",
+    "noPlacesYet": "Ingen steder endnu. Skriv, hvor nogen er født eller har boet, så dukker de op her.",
+    "mapCouldNotBeFetched": "Kortet kunne ikke hentes. Det hentes én gang og virker derefter uden forbindelse.",
+    "tryAgain": "Prøv igen",
+    "unfoldingMap": "Folder kortet ud…"
   },
   "prerender": {
     "freeFamilyTreeThatStays": "Et gratis slægtstræ, der bliver hos dig. Åbn en GEDCOM-fil, eller begynd et stamtræ fra bunden, uden konto. Intet forlader din enhed.",
@@ -1041,6 +1058,9 @@
     "openingTree": "Åbner træet…",
     "hourglass": "Timeglas",
     "compare": "Sammenlign"
+  },
+  "worldMap": {
+    "dragToMove": "Kort. Træk for at flytte det, og knib eller brug knapperne for at zoome."
   },
   "yourTrees": {
     "yourTree": "Dit træ",

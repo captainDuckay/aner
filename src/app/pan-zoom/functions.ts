@@ -1,24 +1,19 @@
-import {
-  anchorMarginPx,
-  largestFitScale,
-  legendHeightPx,
-  maxScale,
-  minScale,
-  revealMarginPx,
-} from './constants';
-import { Bounds, Gesture, Point, Size, View } from './models';
+import { anchorMarginPx, chartLimits, legendHeightPx, revealMarginPx } from './constants';
+import { Bounds, Gesture, Point, ScaleLimits, Size, View } from './models';
 
-const clampScale = (scale: number): number => Math.min(Math.max(scale, minScale), maxScale);
+const clampScale = (scale: number, { smallest, largest }: ScaleLimits): number =>
+  Math.min(Math.max(scale, smallest), largest);
 
 const centre = (start: number, length: number, room: number): number => (room - length) / 2 - start;
 
 export const isSameSize = (one: Size | undefined, other: Size | undefined): boolean =>
   one?.width === other?.width && one?.height === other?.height;
 
-export const fitView = (bounds: Bounds, viewport: Size): View => {
+export const fitView = (bounds: Bounds, viewport: Size, limits = chartLimits): View => {
   const freeHeight = viewport.height - legendHeightPx;
   const scale = clampScale(
-    Math.min(viewport.width / bounds.width, freeHeight / bounds.height, largestFitScale),
+    Math.min(viewport.width / bounds.width, freeHeight / bounds.height, limits.largestFit),
+    limits,
   );
   return {
     scale,
@@ -37,8 +32,9 @@ export const startView = (
   viewport: Size,
   anchor: Point,
   smallestScale: number,
+  limits = chartLimits,
 ): View => {
-  const fitted = fitView(bounds, viewport);
+  const fitted = fitView(bounds, viewport, limits);
   if (fitted.scale >= smallestScale) return fitted;
   const [width, height] = [bounds.width * smallestScale, bounds.height * smallestScale];
   const freeHeight = viewport.height - legendHeightPx;
@@ -55,8 +51,8 @@ export const startView = (
   };
 };
 
-export const zoomAt = (view: View, point: Point, factor: number): View => {
-  const scale = clampScale(view.scale * factor);
+export const zoomAt = (view: View, point: Point, factor: number, limits = chartLimits): View => {
+  const scale = clampScale(view.scale * factor, limits);
   const change = scale / view.scale;
   return {
     scale,
@@ -87,9 +83,9 @@ export const describeGesture = ([first, second = first]: readonly Point[]): Gest
   spread: Math.hypot(second.x - first.x, second.y - first.y),
 });
 
-export const pinch = (view: View, before: Gesture, after: Gesture): View => {
+export const pinch = (view: View, before: Gesture, after: Gesture, limits = chartLimits): View => {
   const factor = before.spread > 0 && after.spread > 0 ? after.spread / before.spread : 1;
-  const zoomed = zoomAt(view, before.centre, factor);
+  const zoomed = zoomAt(view, before.centre, factor, limits);
   return {
     scale: zoomed.scale,
     x: zoomed.x + after.centre.x - before.centre.x,

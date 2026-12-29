@@ -39,6 +39,11 @@
         <a class="button" [routerLink]="links().hourglass">
           <msr-family-history-icon aria-hidden="true" /> {{ 'common.bothWays' | translate }}
         </a>
+        @if (hasPlaces()) {
+          <a class="button" [routerLink]="links().places" [queryParams]="{ person: person.id }">
+            <msr-location-on-icon aria-hidden="true" /> {{ 'personProfile.onMap' | translate }}
+          </a>
+        }
       </div>
     </header>
 

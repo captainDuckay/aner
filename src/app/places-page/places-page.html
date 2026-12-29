@@ -1,0 +1,64 @@
+<app-chart-toolbar class="no-print" view="places" [hasSwitch]="false">
+  <label class="everyone">
+    <input
+      type="checkbox"
+      [checked]="showsEveryone()"
+      (change)="showsEveryone.set(!showsEveryone())"
+    />
+    {{ 'placesPage.everyoneInTree' | translate }}
+  </label>
+  <app-line-legend />
+</app-chart-toolbar>
+
+@if (places(); as places) {
+  <div class="area">
+    <app-world-map
+      [places]="places"
+      [viewKey]="viewKey()"
+      [chosenKey]="chosenKey()"
+      [personId]="store.selected()?.id"
+      [journey]="journey()"
+      (choose)="chosenKey.set($event)"
+    />
+    <section class="list" [attr.aria-label]="'common.places' | translate">
+      @if (chosen(); as place) {
+        <app-place-details [place]="place" (back)="chosenKey.set(undefined)" />
+      } @else if (places.length > 0) {
+        <ul>
+          @for (place of places; track place.key) {
+            <li>
+              <button
+                type="button"
+                [attr.data-line]="place.line"
+                [class.is-unplaced]="!place.point"
+                (click)="chosenKey.set(place.key)"
+              >
+                <span class="name">{{ place.name }}</span>
+                <span class="years">{{ describeYears(place) }}</span>
+                <span class="count">{{ place.personIds.size }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        @if (unplaced() > 0) {
+          <p>{{ 'placesPage.hollowDotMeans' | translate }}</p>
+        }
+        <p>{{ 'placesPage.drawnOnYourDevice' | translate }}</p>
+        <p class="credit">{{ 'placesPage.credit' | translate }}</p>
+      } @else {
+        <p>{{ 'placesPage.noPlacesYet' | translate }}</p>
+      }
+    </section>
+  </div>
+} @else {
+  <div class="message" role="status">
+    @if (files.hasFailed()) {
+      <p>{{ 'placesPage.mapCouldNotBeFetched' | translate }}</p>
+      <button type="button" class="button" (click)="files.retry()">
+        {{ 'placesPage.tryAgain' | translate }}
+      </button>
+    } @else {
+      <p>{{ 'placesPage.unfoldingMap' | translate }}</p>
+    }
+  </div>
+}

@@ -3,6 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-rounded-icons/account-tree';
 import { MsrGroupIconComponent } from '@captains-chest/material-symbols-rounded-icons/group';
+import { MsrLocationOnIconComponent } from '@captains-chest/material-symbols-rounded-icons/location-on';
 import { MsrSignpostIconComponent } from '@captains-chest/material-symbols-rounded-icons/signpost';
 import { MsrTimelineIconComponent } from '@captains-chest/material-symbols-rounded-icons/timeline';
 import { translate } from '../language/functions';
@@ -40,6 +41,12 @@ export class MainNav {
         icon: MsrTimelineIconComponent,
         view: 'timeline',
         isActive: current === 'timeline',
+      },
+      {
+        label: translate('common.places'),
+        icon: MsrLocationOnIconComponent,
+        view: 'places',
+        isActive: current === 'places',
       },
       {
         label: translate('common.people'),

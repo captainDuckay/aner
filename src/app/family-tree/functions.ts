@@ -23,6 +23,7 @@ import {
   Note,
   Partnership,
   Person,
+  Position,
 } from './models';
 import { Evidence, Sex } from './types';
 
@@ -122,6 +123,18 @@ const readAddress = (record: GedcomRecord): string => {
   return toPlainText(parts.filter(Boolean).join(', '));
 };
 
+const readDegrees = (value: string): number =>
+  /^[NSEW]?-?\d+(?:\.\d+)?$/.test(value)
+    ? Number(value.replace(/^[NE]/, '').replace(/^[SW]/, '-'))
+    : Number.NaN;
+
+const readPosition = (event: GedcomRecord): Position | undefined => {
+  const map = childWithTag(childWithTag(event, 'PLAC'), 'MAP');
+  const [longitude, latitude] = ['LONG', 'LATI'].map((tag) => readDegrees(valueOf(map, tag)));
+  const isPosition = Math.abs(longitude) <= 180 && Math.abs(latitude) <= 90;
+  return isPosition && (longitude || latitude) ? { longitude, latitude } : undefined;
+};
+
 const readEvent = (
   record: GedcomRecord,
   ownerId: string,
@@ -138,6 +151,7 @@ const readEvent = (
     detail: record.value === 'Y' ? '' : toPlainText(record.value),
     date: parseDate(valueOf(record, 'DATE')),
     place: toPlainText(valueOf(record, 'PLAC')),
+    position: readPosition(record),
     address: readAddress(record),
     age: valueOf(record, 'AGE'),
     cause: toPlainText(valueOf(record, 'CAUS')),

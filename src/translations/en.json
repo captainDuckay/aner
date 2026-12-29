@@ -65,7 +65,8 @@
     "nationality": "Nationality",
     "religion": "Religion",
     "title": "Title",
-    "added": "Added {what}"
+    "added": "Added {what}",
+    "places": "Places"
   },
   "counts": {
     "people": {
@@ -500,7 +501,9 @@
     "gdzOrZipFileHolds": "A <strong>.gdz</strong> or <strong>.zip</strong> file holds a tree and its photos together. Open it as it is, and the photos come along.",
     "ifYouDoNotHave": "If you do not have a file yet",
     "yourTreeMayBeOn": "Your tree may be on a website or in a program. See <link>how to get it out</link>, or <link2>start a new tree with yourself</link2>.",
-    "familyBookToPrint": "A family book with every ancestor, to print or save as a PDF."
+    "familyBookToPrint": "A family book with every ancestor, to print or save as a PDF.",
+    "mapOfWhereEveryoneLived": "A map of where everyone was born, married and lived, drawn on your own device.",
+    "mapWithDotForEachPlace": "A map with a dot for each place the family lived, coloured by grandparent"
   },
   "generationProgress": {
     "of": "{known} of {possible}"
@@ -815,7 +818,8 @@
     "mergeWithSomeone": "Merge with someone else in the tree",
     "whereYouHaveLooked": "Where you have looked",
     "writeItDown": "Write it down",
-    "lookedAndFoundNothing": "Looked through a church book and found nothing? Write it down, so you do not look there twice."
+    "lookedAndFoundNothing": "Looked through a church book and found nothing? Write it down, so you do not look there twice.",
+    "onMap": "On the map"
   },
   "personSearch": {
     "findPerson": "Find a person",
@@ -849,6 +853,19 @@
   "placeField": {
     "parishCountyCountry": "Parish, county, country",
     "place": "Place"
+  },
+  "placesPage": {
+    "everyoneInTree": "Everyone in the tree",
+    "allPlaces": "All places",
+    "noDate": "No date",
+    "addParishOrCountry": "This name is not on the map. Add the parish, the county or the country to it, and it may be found.",
+    "hollowDotMeans": "A hollow dot means the name is not on the map.",
+    "drawnOnYourDevice": "The map is drawn on your device. No map service is told where your family lived.",
+    "credit": "Place names from GeoNames and Wikidata, coastlines from Natural Earth.",
+    "noPlacesYet": "No places yet. Write where someone was born or lived, and they will show up here.",
+    "mapCouldNotBeFetched": "The map could not be fetched. It is fetched once and then works without a connection.",
+    "tryAgain": "Try again",
+    "unfoldingMap": "Unfolding the map…"
   },
   "prerender": {
     "freeFamilyTreeThatStays": "A free family tree that stays with you. Open a GEDCOM file or start from scratch, with no account. Nothing leaves your device.",
@@ -1041,6 +1058,9 @@
     "openingTree": "Opening the tree…",
     "hourglass": "Hourglass",
     "compare": "Compare"
+  },
+  "worldMap": {
+    "dragToMove": "Map. Drag to move, pinch or use the buttons to zoom."
   },
   "yourTrees": {
     "yourTree": "Your tree",

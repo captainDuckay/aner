@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  padding: 0 20px 24px;
+}
+
+header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 10px 0 12px;
+  background: var(--canvas);
+}
+
+h2 {
+  margin-top: 6px;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 14px;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  gap: 1px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.date,
+.where {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.label {
+  font-weight: 600;
+}

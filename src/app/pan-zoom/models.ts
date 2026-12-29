@@ -23,3 +23,9 @@ export interface Gesture {
   readonly centre: Point;
   readonly spread: number;
 }
+
+export interface ScaleLimits {
+  readonly smallest: number;
+  readonly largest: number;
+  readonly largestFit: number;
+}

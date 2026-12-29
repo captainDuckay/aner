@@ -1,0 +1,40 @@
+<header>
+  <button type="button" class="back" (click)="back.emit()">
+    <msr-arrow-back-icon aria-hidden="true" /> {{ 'placesPage.allPlaces' | translate }}
+  </button>
+  <h2>{{ place().name }}</h2>
+  <p>
+    {{ 'counts.people' | translate: { count: place().personIds.size } }}
+    @if (years()) {
+      <span>· {{ years() }}</span>
+    }
+  </p>
+  @if (!place().point) {
+    <p>{{ 'placesPage.addParishOrCountry' | translate }}</p>
+  }
+</header>
+<ol>
+  @for (moment of moments(); track moment.event.key) {
+    <li>
+      <span class="date">{{ moment.event.date?.text ?? ('placesPage.noDate' | translate) }}</span>
+      <span class="label">{{ moment.event.label }}</span>
+      @for (person of moment.people; track person.id) {
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ person: person.id }"
+          queryParamsHandling="merge"
+          [replaceUrl]="true"
+          >{{ person.name }}</a
+        >
+      }
+      @if (moment.address) {
+        <span class="where">{{ moment.address }}</span>
+      }
+    </li>
+  }
+</ol>
+@if (hiddenCount() > 0) {
+  <button type="button" class="button" (click)="showMore()">
+    {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+  </button>
+}

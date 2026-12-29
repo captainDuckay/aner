@@ -1,7 +1,6 @@
 import { parentsOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
-import { translate } from '../language/functions';
-import { joinInWords } from '../text/functions';
+import { joinInWords, translate } from '../language/functions';
 import { ContrastRow } from './models';
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;

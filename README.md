@@ -22,6 +22,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 
 - **Tree views:** ancestors, descendants, both ways, and a fan. Zoom, pinch, fold branches in and out, and print on one sheet with empty boxes for the people you are missing.
 - **Timeline:** see who was alive at the same time.
+- **Map:** where everyone was born, married and lived, in the colour of the line they belong to. Choose a person to see their way from place to place. The map is drawn on your device, so no map service learns where your family is from.
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
 - **Family book:** every ancestor's life and sources, generation by generation, with a fan on the cover and an index of names. Print it or save it as a PDF.
 - **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
@@ -36,6 +37,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Quick:** the front page is finished HTML, and a file with 30,000 people opens in about a second on a laptop.
 
 ![A fan chart with seven generations](docs/fan.png)
+![A map of where the family lived](docs/places.png)
 ![A person's life story](docs/life-story.png)
 ![The first page of a family book](docs/family-book.png)
 ![Next steps, with progress for each generation](docs/next-steps.png)
@@ -66,3 +68,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a free archive for your country, 
 ## Licence
 
 [MIT](LICENSE)
+
+The map is made from open data: place names from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [Wikidata](https://www.wikidata.org) (CC0), and coastlines and borders from [Natural Earth](https://www.naturalearthdata.com) (public domain).

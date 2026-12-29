@@ -1,0 +1,37 @@
+@if (markers().length > 0) {
+  <app-pan-zoom
+    [bounds]="bounds()"
+    [startBounds]="startBounds()"
+    [viewKey]="viewKey()"
+    [target]="target()"
+    [targetKey]="chosenKey()"
+    [limits]="limits"
+    [smallestStartScale]="limits.smallest"
+    [isChart]="false"
+    [label]="'worldMap.dragToMove' | translate"
+  >
+    @if (files.land(); as land) {
+      <svg width="1" height="1" aria-hidden="true">
+        @for (shore of land.shores; track $index) {
+          <path class="land" [attr.d]="shore" />
+        }
+        @for (border of land.borders; track $index) {
+          <path class="border" [attr.d]="border" />
+        }
+        @if (path()) {
+          <path class="journey" [attr.d]="path()" />
+        }
+      </svg>
+    }
+    @for (marker of markers(); track marker.place.key) {
+      <button
+        app-place-marker
+        [marker]="marker"
+        [nameSide]="nameSides().get(marker.place.key)"
+        [isChosen]="marker.place.key === chosenKey()"
+        [isDimmed]="personId() !== undefined && !marker.place.personIds.has(personId() ?? '')"
+        (click)="choose.emit(marker.place.key)"
+      ></button>
+    }
+  </app-pan-zoom>
+}

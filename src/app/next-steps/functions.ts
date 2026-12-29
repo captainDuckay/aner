@@ -5,9 +5,8 @@ import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf, describeGeneration } from '../kinship/functions';
 import { Ancestor } from '../kinship/models';
-import { translate } from '../language/functions';
+import { joinInWords, translate } from '../language/functions';
 import { findTwice } from '../matching/functions';
-import { joinInWords } from '../text/functions';
 import { dismissedTag } from '../tree-editing/constants';
 import {
   fewestYearsToBirthAfterFathersDeath,

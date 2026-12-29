@@ -43,6 +43,12 @@ export const workspaceRoutes: Routes = [
         title: 'common.timeline',
       },
       {
+        path: 'places/:id',
+        loadComponent: () =>
+          import('../places-page/places-page').then(({ PlacesPage }) => PlacesPage),
+        title: 'common.places',
+      },
+      {
         path: 'people/:id',
         loadComponent: () =>
           import('../people-table/people-table').then(({ PeopleTable }) => PeopleTable),

@@ -1,7 +1,6 @@
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
-import { translate } from '../language/functions';
-import { joinInWords } from '../text/functions';
+import { joinInWords, translate } from '../language/functions';
 import { emptyPerson } from '../tree-editing/constants';
 import { PersonDraft } from '../tree-editing/models';
 import { Relation } from '../tree-editing/types';

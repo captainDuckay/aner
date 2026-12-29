@@ -3,9 +3,8 @@ import { parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions'
 import { FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { bySex } from '../kinship-words/functions';
-import { translate } from '../language/functions';
+import { joinInWords, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
-import { joinInWords } from '../text/functions';
 import { LifeMoment } from './models';
 
 const pronouns: Readonly<

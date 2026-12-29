@@ -8,6 +8,7 @@ const root = join(import.meta.dirname, '..');
 const views = {
   tree: 'hourglass/start',
   fan: 'fan/start',
+  places: 'places/start',
   'life-story': 'person/I8',
   'next-steps': 'next/start',
   'family-book': 'book/start',

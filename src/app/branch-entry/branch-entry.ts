@@ -1,9 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Branch } from '../comparison/models';
-import { translate } from '../language/functions';
+import { joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
-import { joinInWords } from '../text/functions';
 import { TreeComparison } from '../tree-comparison/tree-comparison';
 import { TreeStore } from '../tree-store/tree-store';
 import { mostNames, mostNamesInButton } from './constants';

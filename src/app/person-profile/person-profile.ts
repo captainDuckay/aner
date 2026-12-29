@@ -6,6 +6,7 @@ import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-r
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
 import { MsrHubIconComponent } from '@captains-chest/material-symbols-rounded-icons/hub';
+import { MsrLocationOnIconComponent } from '@captains-chest/material-symbols-rounded-icons/location-on';
 import { AddRelatives } from '../add-relatives/add-relatives';
 import { Editor } from '../editor/editor';
 import { EventEntry } from '../event-entry/event-entry';
@@ -39,6 +40,7 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrEditIconComponent,
     MsrFamilyHistoryIconComponent,
     MsrHubIconComponent,
+    MsrLocationOnIconComponent,
     PersonPhotos,
     Photo,
     Relatives,
@@ -117,7 +119,11 @@ export class PersonProfile {
     ancestors: this.store.linkTo('ancestors', this.person()),
     fan: this.store.linkTo('fan', this.person()),
     hourglass: this.store.linkTo('hourglass', this.person()),
+    places: this.store.linkTo('places'),
   }));
+  protected readonly hasPlaces = computed(
+    () => this.person()?.events.some(({ place }) => place) ?? false,
+  );
 
   readonly #photos = inject(Photos);
 

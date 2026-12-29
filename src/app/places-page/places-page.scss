@@ -1,0 +1,131 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+app-line-legend {
+  position: static;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.everyone {
+  display: inline-flex;
+  margin-inline-end: 12px;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.area {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 0;
+}
+
+app-world-map {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.list {
+  overflow: auto;
+  grid-column: 1;
+  grid-row: 1;
+  border-right: 1px solid var(--line);
+}
+
+ul {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+li button {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+
+  &::before {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--family, var(--ink));
+    border-radius: 50%;
+    background: var(--family, var(--ink));
+    content: '';
+  }
+
+  &.is-unplaced::before {
+    background: none;
+  }
+
+  &:hover {
+    background: var(--hover);
+  }
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.years,
+.count {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.count {
+  min-width: 2ch;
+  text-align: end;
+}
+
+.list > p,
+.message p {
+  margin: 0;
+  padding: 0 20px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.message {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .area {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  app-world-map {
+    grid-column: 1;
+  }
+
+  .list {
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+}

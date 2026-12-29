@@ -1,0 +1,10 @@
+export const mapFolder = 'map/1';
+export const worldWidth = 65_536;
+export const mapLimits = { smallest: 0.012, largest: 24, largestFit: 5 };
+export const smallestRadiusPx = 5;
+export const largestRadiusPx = 20;
+export const labelHeightPx = 18;
+export const letterWidthPx = 7.4;
+export const labelGapPx = 5;
+export const nameSides = ['right', 'left'] as const;
+export const labelStepsPerDoubling = 3;

@@ -33,6 +33,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
+| Finding places and drawing the map                          | `gazetteer/`, `family-places/`, `world-map/`                                          |
 
 These rules keep it that way:
 
@@ -54,6 +55,14 @@ These rules keep it that way:
 `src/offline.js` keeps the site working without a connection. It saves every file first and only then answers for the site, so a first visit never waits for it. The finish script fills in the list of files.
 
 Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
+
+## The map
+
+`scripts/make-map.ts` fetches place names and coastlines, and writes two small files to `public/map/`. The browser fetches them the first time someone opens "Places", and keeps them. They hold every place for every tree, on purpose: asking for one country at a time would tell the host where a family is from.
+
+- Places are found by name in `gazetteer/`. The county or the country after the name decides between places that are called the same. When it is not clear, Aner says that a name is not on the map, rather than guess.
+- To add a kind of place, such as the parishes of your country, add a query to `parishQueries` and run the script.
+- Browsers keep the files for a year. Raise the number in `mapFolder` (`world-map/constants.ts`) whenever they change after a release, and delete the old folder.
 
 ## Languages
 

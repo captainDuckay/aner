@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { joinInWords, normaliseForSearch } from './functions';
+import { normaliseForSearch, placeKey } from './functions';
 
 describe('normaliseForSearch', () => {
   it('lets a plain keyboard find names with other letters', () => {
@@ -10,12 +10,16 @@ describe('normaliseForSearch', () => {
   });
 });
 
-describe('joinInWords', () => {
+describe('placeKey', () => {
   it.each([
-    [[], ''],
-    [['a'], 'a'],
-    [['a', 'b', 'c'], 'a, b and c'],
-  ])('joins %j', (parts, text) => {
-    expect(joinInWords(parts)).toBe(text);
+    ['Sønderho Sogn', 'sonderho'],
+    ['Åbenrå', 'abenra'],
+    ['Aabenraa Amt', 'abenra'],
+    ['Co. Cork', 'cork'],
+    ['St. Ives', 'st ives'],
+    ['Skt. Peders Sogn', 'st peders'],
+    ['Sdr. Bork', 'sonder bork'],
+  ])('reads %s as %s', (name, key) => {
+    expect(placeKey(name)).toBe(key);
   });
 });

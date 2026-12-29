@@ -21,9 +21,20 @@ const takeOver = async () => {
   await clients.claim();
 };
 
+// The map is large and not everyone opens it, so it is only kept once it has been used.
+const keepMap = async (cache, request) => {
+  const response = await fetch(request);
+  if (response.ok) await cache.put(request, response.clone());
+  return response;
+};
+
 const answer = async (request) => {
   const current = await caches.open(cacheName);
-  return (await current.match(request)) ?? (await caches.match(request)) ?? fetch(request);
+  const saved = (await current.match(request)) ?? (await caches.match(request));
+  if (saved) return saved;
+  return request.url.startsWith(`${registration.scope}map/`)
+    ? keepMap(current, request)
+    : fetch(request);
 };
 
 addEventListener('install', (event) => event.waitUntil(save()));

@@ -22,6 +22,11 @@ export interface Citation {
   readonly isCopiedFromTree: boolean;
 }
 
+export interface Position {
+  readonly longitude: number;
+  readonly latitude: number;
+}
+
 export interface LifeEvent {
   readonly key: string;
   readonly ownerId: string;
@@ -31,6 +36,7 @@ export interface LifeEvent {
   readonly detail: string;
   readonly date: GedcomDate | undefined;
   readonly place: string;
+  readonly position: Position | undefined;
   readonly address: string;
   readonly age: string;
   readonly cause: string;
