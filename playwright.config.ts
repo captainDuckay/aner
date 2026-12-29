@@ -8,7 +8,6 @@ const webkit: Project = { name: 'webkit', use: { browserName: 'webkit' } };
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  workers: process.env['CI'] ? '100%' : undefined,
   forbidOnly: !!process.env['CI'],
   timeout: 15_000,
   expect: { timeout: 4_000 },

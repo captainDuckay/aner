@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { openExample } from './journeys';
+import { nameOf, openExample } from './journeys';
 
 test('a chart is in its place the first time it is painted', async ({ page }) => {
   await openExample(page);
@@ -30,7 +30,7 @@ for (const view of ['Ancestors', 'Fan']) {
     const started = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Save as a picture' }).click();
     const picture = await started;
-    expect(picture.suggestedFilename()).toBe('Clara Linden.png');
+    expect(nameOf(picture)).toBe('Clara Linden.png');
     const bytes = await readFile(await picture.path());
     expect(bytes.subarray(1, 4).toString()).toBe('PNG');
     expect(bytes.readUInt32BE(16)).toBeGreaterThan(2000);

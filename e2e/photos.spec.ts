@@ -1,5 +1,13 @@
 import { Page, expect, test } from '@playwright/test';
-import { card, choose, openExample, openFile, smallFile, withoutFilePickers } from './journeys';
+import {
+  card,
+  choose,
+  nameOf,
+  openExample,
+  openFile,
+  smallFile,
+  withoutFilePickers,
+} from './journeys';
 
 const picture = {
   name: 'Clara på stranden.png',
@@ -45,7 +53,7 @@ test('a photo can be added, described, and carried along in one file', async ({ 
   const started = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save file' }).click();
   const saved = await started;
-  expect(saved.suggestedFilename()).toBe('Example the Linden family.zip');
+  expect(nameOf(saved)).toBe('Example the Linden family.zip');
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 
   await page.goto('/#/');

@@ -75,5 +75,8 @@ export const download = async (page: Page, item: string): Promise<string> => {
   return readDownload(await started);
 };
 
+// WebKit on Linux writes spaces in a file name as underscores.
+export const nameOf = (file: Download): string => file.suggestedFilename().replaceAll('_', ' ');
+
 export const readDownload = async (file: Download): Promise<string> =>
   readFile(await file.path(), 'utf8');
