@@ -1,4 +1,10 @@
-import { anchorMarginPx, chartLimits, legendHeightPx, revealMarginPx } from './constants';
+import {
+  anchorMarginPx,
+  chartLimits,
+  focusMarginPx,
+  legendHeightPx,
+  revealMarginPx,
+} from './constants';
 import { Bounds, Gesture, Point, ScaleLimits, Size, View } from './models';
 
 const clampScale = (scale: number, { smallest, largest }: ScaleLimits): number =>
@@ -77,6 +83,20 @@ export const revealPoint = (view: View, viewport: Size, target: Point): View => 
         y: viewport.height / 2 - target.y * view.scale,
       };
 };
+
+const shiftInside = (start: number, length: number, room: number): number => {
+  const end = start + length;
+  if (start < focusMarginPx) return focusMarginPx - start;
+  return end > room - focusMarginPx
+    ? Math.max(room - focusMarginPx - end, focusMarginPx - start)
+    : 0;
+};
+
+export const revealBox = (view: View, viewport: Size, box: Bounds): View => ({
+  scale: view.scale,
+  x: view.x + shiftInside(view.x + box.left, box.width, viewport.width),
+  y: view.y + shiftInside(view.y + box.top, box.height, viewport.height - legendHeightPx),
+});
 
 export const describeGesture = ([first, second = first]: readonly Point[]): Gesture => ({
   centre: { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 },

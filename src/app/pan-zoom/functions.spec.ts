@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { legendHeightPx } from './constants';
-import { describeGesture, pinch, fitView, revealPoint, startView, zoomAt } from './functions';
+import {
+  describeGesture,
+  fitView,
+  pinch,
+  revealBox,
+  revealPoint,
+  startView,
+  zoomAt,
+} from './functions';
 
 const viewport = { width: 1000, height: 600 };
 const roomAboveLegend = { width: 1000, height: 600 + legendHeightPx };
@@ -40,6 +48,29 @@ describe('pan and zoom', () => {
     const view = { scale: 1, x: 0, y: 0 };
     expect(revealPoint(view, viewport, { x: 500, y: 300 })).toBe(view);
     expect(revealPoint(view, viewport, { x: 5000, y: 300 }).x).toBe(-4500);
+  });
+});
+
+describe('revealBox', () => {
+  const view = { x: 0, y: 0, scale: 1 };
+  const card = { width: 200, height: 60 };
+
+  it.each([
+    ['stays when the whole card can be seen', { left: 400, top: 300 }, { x: 0, y: 0 }],
+    ['moves down for a card above', { left: 400, top: -100 }, { x: 0, y: 124 }],
+    ['moves right for a card to the left', { left: -50, top: 300 }, { x: 74, y: 0 }],
+    ['moves up for a card under the legend', { left: 400, top: 590 }, { x: 0, y: -74 }],
+    ['moves left for a card to the right', { left: 900, top: 300 }, { x: -124, y: 0 }],
+  ])('%s', (_, corner, expected) => {
+    expect(revealBox(view, roomAboveLegend, { ...card, ...corner })).toEqual({
+      scale: 1,
+      ...expected,
+    });
+  });
+
+  it('shows the beginning of something larger than the window', () => {
+    const box = { left: 100, top: 300, width: 3000, height: 60 };
+    expect(revealBox(view, roomAboveLegend, box).x).toBe(-76);
   });
 });
 

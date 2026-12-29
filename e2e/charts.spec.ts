@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { nameOf, openExample } from './journeys';
+import { card, nameOf, openExample } from './journeys';
 
 test('a chart is in its place the first time it is painted', async ({ page }) => {
   await openExample(page);
@@ -51,4 +51,20 @@ test('the way to a relative goes over the ancestors they share', async ({ page }
     /Clara Linden\s*Start person/,
     /Karl Linden\s*Great-uncle/,
   ]);
+});
+
+test('the tree follows the keyboard to a card that is out of sight', async ({ page }) => {
+  await openExample(page);
+  const isCovered = () =>
+    page.evaluate(() => {
+      const focused = document.activeElement;
+      const { left, top, width, height } = focused!.getBoundingClientRect();
+      return !focused!.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+    });
+
+  await page.keyboard.press('Tab');
+  await card(page, 'Peder Linden').focus();
+  await expect.poll(isCovered).toBe(false);
+  await card(page, 'Agnes Birch').focus();
+  await expect.poll(isCovered).toBe(false);
 });

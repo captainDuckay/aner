@@ -8,4 +8,5 @@ export const wheelZoomRate = 0.01;
 export const keyboardPanPx = 80;
 export const dragThresholdPx = 4;
 export const revealMarginPx = 130;
+export const focusMarginPx = 24;
 export const anchorMarginPx = 110;

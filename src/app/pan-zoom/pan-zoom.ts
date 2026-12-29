@@ -34,6 +34,7 @@ import {
   fitView,
   isSameSize,
   pinch,
+  revealBox,
   revealPoint,
   startView,
   zoomAt,
@@ -66,6 +67,7 @@ import { Bounds, Gesture, Point, Size, View } from './models';
     '[style.--print-width.px]': 'bounds().width',
     '[style.--print-height.px]': 'bounds().height',
     '(keydown)': 'onKeydown($event)',
+    '(focusin)': 'followFocus($event)',
     '(window:beforeprint)': 'fitPaper()',
     '(window:afterprint)': 'releasePaper()',
   },
@@ -236,6 +238,17 @@ export class PanZoom {
     if (!action) return;
     event.preventDefault();
     action();
+  }
+
+  protected followFocus({ target }: FocusEvent): void {
+    const viewport = this.#viewport();
+    const stage = this.stage().nativeElement;
+    if (!viewport || !(target instanceof Element)) return;
+    if (!stage.contains(target) || !target.matches(':focus-visible')) return;
+    const origin = stage.getBoundingClientRect();
+    const { left, top, width, height } = target.getBoundingClientRect();
+    const box = { left: left - origin.left, top: top - origin.top, width, height };
+    this.#glideTo(revealBox(this.#view(), viewport, box));
   }
 
   #measure(): void {
