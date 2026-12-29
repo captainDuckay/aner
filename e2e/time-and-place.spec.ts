@@ -57,6 +57,13 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
       const scroller = section.closest('app-time-and-place');
       return section.getBoundingClientRect().top - (scroller?.getBoundingClientRect().top ?? 0);
     });
+  const rest = async (): Promise<number> => {
+    const before = await distanceTo(ribe);
+    await page.waitForTimeout(150);
+    const after = await distanceTo(ribe);
+    return before === after ? after : rest();
+  };
+
   await expect.poll(() => isGrey(ribe)).toBe(true);
   expect(await isGrey(varde)).toBe(false);
 
@@ -64,6 +71,11 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
   await view.hover();
   await page.mouse.wheel(0, 200);
   await expect.poll(() => view.evaluate(({ scrollTop }) => scrollTop)).toBe(200);
+
+  await page.mouse.wheel(0, (await distanceTo(ribe)) - height * 0.65);
+  await expect.poll(() => distanceTo(ribe)).toBeLessThan(height);
+  expect(await rest()).toBeGreaterThan(height * 0.6);
+  expect(await isGrey(ribe)).toBe(true);
 
   await page.mouse.wheel(0, (await distanceTo(ribe)) - height / 4);
   await expect.poll(() => distanceTo(ribe)).toBeCloseTo(0, 0);
@@ -73,13 +85,6 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
   await page.mouse.wheel(0, -height * 0.6);
   await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(height / 2);
   await expect.poll(() => isGrey(varde)).toBe(false);
-  const rest = async (): Promise<number> => {
-    const before = await distanceTo(ribe);
-    await page.waitForTimeout(150);
-    const after = await distanceTo(ribe);
-    return before === after ? after : rest();
-  };
-
   const end = await rest();
   expect(end).toBeLessThan(height);
   await page.mouse.wheel(0, -60);

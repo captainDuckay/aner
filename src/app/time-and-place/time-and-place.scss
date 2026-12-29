@@ -1,7 +1,7 @@
 :host {
-  --peek: 156px;
+  --peek: 144px;
   --reading-line: 25%;
-  --space-below: 72px;
+  --space-between: 48px;
 
   flex: 1;
   min-width: 0;
@@ -11,16 +11,21 @@
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-snap-type: y mandatory;
+
+    // With mandatory, Page Down in Firefox jumps over a part of a chapter taller than the window.
+    @supports (-moz-appearance: none) {
+      scroll-snap-type: y proximity;
+    }
   }
 }
 
 article {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
+  gap: var(--space-between);
   max-width: 860px;
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) var(--space-below);
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) 72px;
 }
 
 .kicker {
@@ -55,7 +60,7 @@ h1 {
     }
 
     &:last-of-type:not(:first-of-type) {
-      min-height: calc(100cqb - var(--space-below));
+      min-height: 100cqb;
     }
   }
 
@@ -71,21 +76,20 @@ h1 {
     content: '';
   }
 
-  // Safari and Firefox rest at the end of a chapter only when it is a place to snap to, and Safari
-  // jumps to the top of the chapter when the peek is padding
-  // (https://bugs.webkit.org/show_bug.cgi?id=253196). Chrome needs none of this, and would not
-  // scroll freely over the last screenful with it. Remove it when the browser tests pass without it.
-  @supports not (container-type: scroll-state) {
+  // Safari goes to the next chapter after any scroll past the last place to snap to, so that place is
+  // where the next chapter fills half the window. It has to be there, and be margin rather than
+  // padding, or a small scroll up from it goes to the top of the chapter
+  // (https://bugs.webkit.org/show_bug.cgi?id=253196). Only Safari knows -webkit-hyphens.
+  @supports (-webkit-hyphens: none) {
     :host {
+      --peek: calc(50cqb + var(--space-between));
+
       scroll-padding-bottom: 0;
     }
 
-    section,
-    section:last-of-type::after {
-      scroll-margin-bottom: var(--peek);
-    }
-
     section {
+      scroll-margin-bottom: var(--peek);
+
       &:not(:last-of-type)::after {
         height: min(100% + 1px, 100cqb - var(--peek));
         scroll-snap-align: start;
@@ -103,6 +107,7 @@ h1 {
       color: var(--ink);
       animation: read linear;
       animation-timeline: view(var(--reading-line) calc(100% - var(--reading-line)));
+      animation-range: cover 0% cover calc(100% + var(--space-between));
 
       &:not(:focus-within) {
         --ink: var(--muted);
