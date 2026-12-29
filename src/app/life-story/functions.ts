@@ -202,7 +202,10 @@ const tellBirth = (tree: FamilyTree, person: Person): string => {
   const { father, mother } = parentsOf(tree, person);
   const parents = joinInWords([father, mother].flatMap((parent) => (parent ? [parent.name] : [])));
   const known = `${describeWhen(birth)}${describeWhere(birth)}`;
-  if (!known && !parents) return '';
+  if (!known) {
+    const key = person.isDeceased ? 'lifeStory.wasChildOf' : 'lifeStory.isChildOf';
+    return parents && translate(key, { name: givenName, parents });
+  }
   const verb =
     birth?.tag === 'BIRT' || !birth ? translate('lifeStory.born') : translate('lifeStory.baptised');
   const childOf = parents && translate('lifeStory.childOf', { parents });

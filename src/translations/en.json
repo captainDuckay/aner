@@ -648,6 +648,8 @@
     "born": "born",
     "baptised": "baptised",
     "childOf": ", the child of {parents}",
+    "isChildOf": "{name} is the child of {parents}.",
+    "wasChildOf": "{name} was the child of {parents}.",
     "birth": "{name} was {bornOrBaptised}{whenAndWhere}{childOf}.",
     "placeAmongSiblings": "{subject} {was} the {place} of {count} known children.",
     "hadChildren": "{subject} had {count}.",

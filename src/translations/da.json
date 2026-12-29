@@ -648,6 +648,8 @@
     "born": "født",
     "baptised": "døbt",
     "childOf": " som barn af {parents}",
+    "isChildOf": "{name} er barn af {parents}.",
+    "wasChildOf": "{name} var barn af {parents}.",
     "birth": "{name} blev {bornOrBaptised}{whenAndWhere}{childOf}.",
     "placeAmongSiblings": "{subject} {was} det {place} af {count} kendte børn.",
     "hadChildren": "{subject} fik {count}.",

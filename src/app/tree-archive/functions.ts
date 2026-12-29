@@ -12,7 +12,7 @@ export const titleFromFileName = (fileName: string): string => {
   const label = fileName
     .replace(/\.(?:ged|gedcom|gdz|zip|txt)$/i, '')
     .replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, '')
-    .replace(/[-_]+/g, ' ')
+    .replace(/(?:[-_+]|%20)+/g, ' ')
     .trim();
   return label ? label.charAt(0).toUpperCase() + label.slice(1) : translate('common.familyTree');
 };

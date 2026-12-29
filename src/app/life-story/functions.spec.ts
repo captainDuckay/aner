@@ -38,6 +38,19 @@ describe('tellLife', () => {
   it('says nothing about what is not known', () => {
     expect(tellLife(tree, personAt('I2'))).toBe('He had 2 children. He died in 1850.');
   });
+
+  it.each([
+    ['1 BIRT', 'Bo is the child of Hans Holm.'],
+    ['1 BIRT\n1 DEAT Y', 'Bo was the child of Hans Holm.'],
+  ])('names the parents when nothing is known about the birth: %j', (lines, story) => {
+    const undated = buildFamilyTree(
+      parseRecords(
+        `0 @I1@ INDI\n1 NAME Bo /Holm/\n${lines}\n0 @I2@ INDI\n1 NAME Hans /Holm/\n0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@`,
+      ),
+    );
+    const bo = undated.people.get('I1');
+    expect(bo && tellLife(undated, bo)).toContain(story);
+  });
 });
 
 describe('the age of small children', () => {

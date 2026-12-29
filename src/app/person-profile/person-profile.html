@@ -13,7 +13,9 @@
       }
       <h1>{{ person.name }}</h1>
       <p class="facts">
-        <span>{{ person.lifespan }}</span>
+        @if (person.lifespan) {
+          <span>{{ person.lifespan }}</span>
+        }
         @if (relation()) {
           <span>{{ relation() }}</span>
         }
