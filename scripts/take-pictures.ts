@@ -19,7 +19,7 @@ const languages = {
   da: { locale: 'da-DK', promise: 'Gratis og uden konto. Din familie forlader aldrig din enhed.' },
 };
 const previewStyles = `
-  app-about, app-open-choices, app-fan-preview span { display: none !important; }
+  app-about, app-open-choices, app-fan-preview span, app-home > header button { display: none !important; }
   app-home { position: relative; height: 630px; overflow: hidden; }
   app-home > header { position: absolute; bottom: 60px; left: 72px; padding: 0 !important; font-size: 30px !important; }
   app-home > main { height: 630px; max-width: none !important; padding: 0 0 0 72px !important; }
@@ -64,7 +64,7 @@ const takePreview = async (browser: Browser, language: Language): Promise<void> 
   await page.goto(site);
   await page.waitForLoadState('networkidle');
   await page.addStyleTag({ content: previewStyles });
-  await page.locator('app-home > header').evaluate((header) => (header.textContent = 'aner.app'));
+  await page.locator('[app-logo]').evaluate((logo) => logo.lastChild?.replaceWith('aner.app'));
   await page
     .locator('[app-introduction] p')
     .first()

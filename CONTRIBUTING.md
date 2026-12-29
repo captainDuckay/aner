@@ -76,6 +76,10 @@ In browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent
 
 Chrome is still trying WebMCP out, and gives it only to sites that have signed up. The `origin-trial` token in `src/index.html` is for aner.app alone, and works until 25 May 2027. The one who signed up can renew it under [Chrome Origin Trials](https://developer.chrome.com/origintrials/). When it has run out, the tools are gone and everything else works as before.
 
+## The logo
+
+The sign is a table to sit at, and the outline of a dolmen. It is drawn on a grid of 12 by 10 in `logo/` and in `public/icon.svg`. The `.png` icons are made from that file: with its round corners at 192 and 512, and filling the whole square at 180 and in the maskable one, where the device cuts the corners.
+
 ## The map
 
 `scripts/make-map.ts` fetches place names and coastlines, and writes two small files to `public/map/`. The browser fetches them the first time someone opens "Places", and keeps them. They hold every place for every tree, on purpose: asking for one country at a time would tell the host where a family is from.
