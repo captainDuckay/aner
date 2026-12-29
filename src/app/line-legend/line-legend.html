@@ -5,3 +5,9 @@
     <strong>{{ entry.person.surname || entry.person.name }}</strong>
   </span>
 }
+@if (hasDashes()) {
+  <span class="entry">
+    <span class="dashes"></span>
+    {{ 'lineLegend.notByBirth' | translate }}
+  </span>
+}

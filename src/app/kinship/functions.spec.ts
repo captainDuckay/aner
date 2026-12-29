@@ -7,6 +7,7 @@ import {
   describeAncestor,
   findRelationPath,
   findSharedDescendant,
+  tellStepsNotByBirth,
 } from './functions';
 
 const people: Readonly<Record<string, string>> = {
@@ -115,6 +116,27 @@ describe('findRelationPath', () => {
     ['me', 'me', undefined],
   ])('leads from %s to %s', (start, person, expected) => {
     expect(find(start, person)).toEqual(expected);
+  });
+});
+
+describe('a way that is not by birth all along', () => {
+  const adopted = buildFamilyTree(
+    parseRecords(
+      [
+        '0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@\n2 PEDI adopted',
+        '0 @I2@ INDI\n1 NAME Hans //\n1 SEX M\n1 FAMC @F2@',
+        '0 @I3@ INDI\n1 NAME Jens //\n1 SEX M',
+        '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+        '0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I2@',
+      ].join('\n'),
+    ),
+  );
+  const [anna, hans, jens] = adopted.people.values();
+
+  it('says which step it is', () => {
+    const path = findRelationPath(adopted, anna, jens);
+    expect(path && tellStepsNotByBirth(adopted, path)).toEqual(['Anna was adopted by Hans.']);
+    expect(createRelationFinder(adopted, anna)(hans)).toBe('Adoptive father');
   });
 });
 

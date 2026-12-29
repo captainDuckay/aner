@@ -84,6 +84,9 @@ export class TreeChart {
         })
       : undefined;
   });
+  protected readonly hasDashes = computed(() =>
+    Boolean(this.chart()?.links.some(({ isByBirth }) => !isByBirth)),
+  );
   protected readonly personOutsideChart = computed(() => {
     const selected = this.store.selected();
     const isShown = this.chart()?.cards.some(({ person }) => person?.id === selected?.id);

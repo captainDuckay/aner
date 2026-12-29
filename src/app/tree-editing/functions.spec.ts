@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { buildFamilyTree, parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
+import {
+  buildFamilyTree,
+  parentKindsOf,
+  parentsOf,
+  partnershipsOf,
+  siblingsOf,
+} from '../family-tree/functions';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { emptyEvent, emptyPerson, newCitationIndex, newNoteIndex } from './constants';
@@ -17,6 +23,7 @@ import {
   removePerson,
   saveEvent,
   saveNote,
+  setParentKinds,
   stampHeader,
   unlinkRelative,
   updatePerson,
@@ -207,6 +214,27 @@ describe('saving an event with a source that has no name', () => {
         link: 'https://www.findmypast.co.uk/transcript?id=1',
       },
     ]);
+  });
+});
+
+describe('setParentKinds', () => {
+  const family = addRelative(
+    addRelative(start, link('I1', 'mother'), named('Mother')),
+    link('I1', 'father', 'F1'),
+    named('Father'),
+  );
+  const target = { familyId: 'F1', childId: 'I1' };
+
+  it('writes it for each parent, and for both when they are alike', () => {
+    const adopted = setParentKinds(family, target, { father: 'adopted', mother: 'adopted' });
+    expect(parentKindsOf(personIn(adopted, 'I1'))).toEqual({
+      father: 'adopted',
+      mother: 'adopted',
+    });
+    expect(writeGedcom(adopted)).toContain('1 FAMC @F1@\n2 PEDI adopted\n');
+    const mixed = setParentKinds(adopted, target, { father: 'step', mother: 'birth' });
+    expect(parentKindsOf(personIn(mixed, 'I1'))).toEqual({ father: 'step', mother: 'birth' });
+    expect(writeGedcom(mixed)).not.toContain('PEDI');
   });
 });
 

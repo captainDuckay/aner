@@ -25,6 +25,16 @@ p {
     min-width: 0;
   }
 
+  select {
+    flex: none;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 13px;
+  }
+
   button {
     display: grid;
     place-items: center;

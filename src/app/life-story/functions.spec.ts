@@ -53,6 +53,40 @@ describe('tellLife', () => {
   });
 });
 
+describe('someone who was adopted, and a stepmother', () => {
+  const family = buildFamilyTree(
+    parseRecords(
+      [
+        '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 1845\n1 FAMC @F1@\n2 PEDI adopted\n1 FAMC @F2@\n1 FAMS @F3@',
+        '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 DEAT\n2 DATE 1850',
+        '0 @I3@ INDI\n1 NAME Inger /Lund/\n1 SEX F',
+        '0 @I4@ INDI\n1 NAME Carl /Dam/\n1 SEX M',
+        '0 @I5@ INDI\n1 NAME Eva /Dam/\n1 SEX F\n1 BIRT\n2 DATE 1860',
+        '0 @I6@ INDI\n1 NAME Bo /Dam/\n1 SEX M\n1 BIRT\n2 DATE 1872',
+        '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+        '0 @F2@ FAM\n1 WIFE @I3@\n1 CHIL @I1@',
+        '0 @F3@ FAM\n1 HUSB @I4@\n1 WIFE @I1@\n1 CHIL @I5@\n2 _MREL Step\n1 CHIL @I6@',
+      ].join('\n'),
+    ),
+  );
+  const [anna] = family.people.values();
+
+  it('tells who gave birth and who adopted, and counts only their own children', () => {
+    expect(tellLife(family, anna)).toBe(
+      'Anna was born in 1845, the child of Inger Lund. Anna was adopted by Hans Holm. ' +
+        'She had 1 child with Carl Dam.',
+    );
+  });
+
+  it('was not there when the stepchild was born', () => {
+    expect(listMoments(family, anna).map(({ title }) => title)).toEqual([
+      'Birth',
+      'Adoptive father died',
+      'Son born',
+    ]);
+  });
+});
+
 describe('the age of small children', () => {
   const tellDeathOf = (born: string, died: string, language: 'en' | 'da' = 'en'): string => {
     showTranslations(language, language === 'da' ? danish : english);

@@ -13,7 +13,16 @@ import { GedcomRecords } from '../gedcom/types';
 import { currentLanguage, translate } from '../language/functions';
 import { isSearch, readSearches } from '../searches/functions';
 import { normaliseForSearch } from '../text/functions';
-import { birthTags, deathTags, eventLabels, longestLikelyLifeYears } from './constants';
+import {
+  birthTags,
+  bothByBirth,
+  deathTags,
+  eventLabels,
+  longestLikelyLifeYears,
+  parentKindWords,
+  parentRoles,
+  upbringings,
+} from './constants';
 import {
   Citation,
   Crop,
@@ -22,11 +31,12 @@ import {
   LifeEvent,
   Media,
   Note,
+  ParentKinds,
   Partnership,
   Person,
   Position,
 } from './models';
-import { Evidence, Sex } from './types';
+import { Evidence, ParentKind, Sex } from './types';
 
 export const unknownName = (): string => translate('familyTree.nameUnknown');
 
@@ -387,6 +397,11 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
     ...['NICK', '_AKA'].map((tag) => valueOf(nameRecord, tag)).filter(Boolean),
   ];
 
+  const parentFamilyIds = orderFamilies(
+    links.parentFamilyIds.get(id),
+    referencedIds(record, 'FAMC'),
+  );
+
   return {
     id,
     externalId: valueOf(record, 'RIN'),
@@ -409,7 +424,14 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
       ...readEventMedia(record, index),
       ...partnerFamilies.flatMap(({ media }) => media),
     ],
-    parentFamilyIds: orderFamilies(links.parentFamilyIds.get(id), referencedIds(record, 'FAMC')),
+    parentFamilyIds,
+    parentKinds: new Map(
+      parentFamilyIds.flatMap((familyId) => {
+        const family = links.families.get(familyId);
+        const kinds = family && readParentKinds(record, family);
+        return kinds && !areByBirth(kinds) ? [[familyId, kinds] as const] : [];
+      }),
+    ),
     partnerFamilyIds,
     evidence: assessEvidence(
       [...citations, ...events.flatMap((event) => event.citations)],
@@ -419,11 +441,50 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   };
 };
 
+const readKind = (record: GedcomRecord | undefined, tag: string): ParentKind | undefined =>
+  parentKindWords[valueOf(record, tag).trim().toLowerCase()];
+
+const readChildKinds = (family: GedcomRecord): ReadonlyMap<string, Partial<ParentKinds>> =>
+  new Map(
+    childrenWithTag(family, 'CHIL').flatMap((child) => {
+      const [father, mother] = ['_FREL', '_MREL'].map((tag) => readKind(child, tag));
+      return father || mother ? [[referencedId(child.value), { father, mother }] as const] : [];
+    }),
+  );
+
+const readAdoption = (person: GedcomRecord, familyId: string): Partial<ParentKinds> => {
+  const adopter = childrenWithTag(person, 'ADOP')
+    .flatMap((event) => childrenWithTag(event, 'FAMC'))
+    .find(({ value }) => referencedId(value) === familyId);
+  const who = adopter && valueOf(adopter, 'ADOP').toUpperCase();
+  return {
+    father: adopter && who !== 'WIFE' ? 'adopted' : undefined,
+    mother: adopter && who !== 'HUSB' ? 'adopted' : undefined,
+  };
+};
+
+const areByBirth = ({ father, mother }: ParentKinds): boolean =>
+  father === 'birth' && mother === 'birth';
+
+const readParentKinds = (person: GedcomRecord, family: Family): ParentKinds => {
+  const link = childrenWithTag(person, 'FAMC').find(
+    ({ value }) => referencedId(value) === family.id,
+  );
+  const both = readKind(link, 'PEDI');
+  const each = family.parentKinds.get(person.id ?? '');
+  const adopted = readAdoption(person, family.id);
+  return {
+    father: each?.father ?? both ?? adopted.father ?? 'birth',
+    mother: each?.mother ?? both ?? adopted.mother ?? 'birth',
+  };
+};
+
 const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
   id: record.id ?? '',
   fatherId: referencedIds(record, 'HUSB').find((id) => index.has(id)),
   motherId: referencedIds(record, 'WIFE').find((id) => index.has(id)),
   childIds: referencedIds(record, 'CHIL').filter((id) => index.has(id)),
+  parentKinds: readChildKinds(record),
   events: readEvents(record, index),
   notes: readNotes(record, index),
   citations: readCitations(record, index),
@@ -477,6 +538,9 @@ export const peopleWithIds = (
   ids: readonly (string | undefined)[],
 ): readonly Person[] => ids.map((id) => tree.people.get(id ?? '')).filter(isDefined);
 
+export const parentsIn = (tree: FamilyTree, { fatherId, motherId }: Family): readonly Person[] =>
+  peopleWithIds(tree, [fatherId, motherId]);
+
 export const parentsOf = (
   tree: FamilyTree,
   person: Person,
@@ -487,6 +551,21 @@ export const parentsOf = (
     mother: tree.people.get(family?.motherId ?? ''),
   };
 };
+
+export const parentKindsOf = (person: Person, familyId = person.parentFamilyIds[0]): ParentKinds =>
+  person.parentKinds.get(familyId) ?? bothByBirth;
+
+export const kindOfParent = (person: Person, family: Family, parentId: string): ParentKind =>
+  parentKindsOf(person, family.id)[family.fatherId === parentId ? 'father' : 'mother'];
+
+export const describeParent = ({ sex }: Person, kind: ParentKind): string =>
+  translate(parentRoles[kind][sex]);
+
+export const describeUpbringing = (
+  name: string,
+  parents: string,
+  kind: Exclude<ParentKind, 'birth'>,
+): string => translate(upbringings[kind], { name, parents });
 
 export const partnersOf = (tree: FamilyTree, person: Person): readonly Person[] =>
   peopleWithIds(

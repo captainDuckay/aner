@@ -32,7 +32,11 @@
     >
       <svg width="1" height="1" aria-hidden="true">
         @for (link of chart.links; track link.key) {
-          <path [attr.d]="link.path" [attr.data-line]="link.line" />
+          <path
+            [attr.d]="link.path"
+            [attr.data-line]="link.line"
+            [class.not-by-birth]="!link.isByBirth"
+          />
         }
       </svg>
       @for (card of chart.cards; track card.key) {
@@ -47,9 +51,7 @@
         />
       }
     </app-pan-zoom>
-    @if (kind() !== 'descendants') {
-      <app-line-legend />
-    }
+    <app-line-legend [hasLines]="kind() !== 'descendants'" [hasDashes]="hasDashes()" />
     @if (chart.cards.length === 1) {
       <p class="empty">{{ 'treeChart.noChildrenAreRecordedFor' | translate }}</p>
     }

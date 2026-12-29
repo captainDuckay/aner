@@ -1,4 +1,4 @@
-import { parentsOf, partnershipsOf } from '../family-tree/functions';
+import { kindOfParent, parentKindsOf, parentsOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { ancestorsOf, lineOf } from '../kinship/functions';
 import {
@@ -34,6 +34,7 @@ interface Household {
   readonly key: string;
   readonly people: readonly Person[];
   readonly parentPosition: number;
+  readonly isByBirth: boolean;
   readonly toggle: CardToggle | undefined;
 }
 
@@ -230,6 +231,12 @@ const countAppearances = (
   return counts;
 };
 
+const isParentByBirth = (child: Person | undefined, path: string): boolean => {
+  if (!child) return true;
+  const { father, mother } = parentKindsOf(child);
+  return (path.endsWith('f') ? father : mother) === 'birth';
+};
+
 const drawAncestors = (
   tree: FamilyTree,
   person: Person,
@@ -265,6 +272,7 @@ const drawAncestors = (
         ...children.map((child) => ({
           key: `link:${child.data.key}`,
           line: lineOf(child.data.path),
+          isByBirth: isParentByBirth(data.person, child.data.path),
           path: drawBranch(axis, fork, {
             breadth: child.centre - placed.centre,
             depth: depthOf(axis, child.depth) - half,
@@ -273,6 +281,7 @@ const drawAncestors = (
         {
           key: `stem:${data.key}`,
           line: lineOf(data.path),
+          isByBirth: true,
           path: drawLine(axis, { breadth, depth: edge }, fork),
         },
       ];
@@ -299,6 +308,7 @@ const buildHousehold = (
   options: ChartOptions,
   edge: Edge,
   parentPosition = 0,
+  isByBirth = true,
   ancestry: readonly string[] = [],
 ): Branch<Household> => {
   const line = [...ancestry, person.id];
@@ -315,6 +325,7 @@ const buildHousehold = (
       key,
       people,
       parentPosition,
+      isByBirth,
       toggle: hasChildren
         ? {
             key,
@@ -327,11 +338,12 @@ const buildHousehold = (
     },
     breadth: householdBreadth(options.orientation, people.length),
     children: open
-      ? partnerships.flatMap(({ partner, children }) => {
+      ? partnerships.flatMap(({ family, partner, children }) => {
           const position = partner ? people.indexOf(partner) : 0;
-          return children.map((child) =>
-            buildHousehold(tree, child, options, edge, position, line),
-          );
+          return children.map((child) => {
+            const isChildByBirth = kindOfParent(child, family, person.id) === 'birth';
+            return buildHousehold(tree, child, options, edge, position, isChildByBirth, line);
+          });
         })
       : [],
   };
@@ -379,7 +391,12 @@ const drawDescendants = (
         (position) =>
           `${toPoint(axis, { breadth: personCentre(household, position) - origin, depth })}`,
       );
-      return { key: `pair:${household.data.key}`, line: undefined, path: `M${ends.join(' L')}` };
+      return {
+        key: `pair:${household.data.key}`,
+        line: undefined,
+        isByBirth: true,
+        path: `M${ends.join(' L')}`,
+      };
     });
 
   const childLinks = households.flatMap((household) =>
@@ -393,6 +410,7 @@ const drawDescendants = (
       return {
         key: `link:${child.data.key}`,
         line: undefined,
+        isByBirth: child.data.isByBirth,
         path: drawElbow(axis, from, {
           breadth: personCentre(child, 0) - origin,
           depth: depthOf(axis, child.depth) - half,

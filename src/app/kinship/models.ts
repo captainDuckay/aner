@@ -9,6 +9,11 @@ export interface Ancestor {
   readonly line: FamilyLine | undefined;
 }
 
+export interface ParentStep {
+  readonly child: Person;
+  readonly parent: Person;
+}
+
 export interface RelationPath {
   readonly shared: readonly Person[];
   readonly toStart: readonly Person[];

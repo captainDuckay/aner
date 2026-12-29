@@ -1,11 +1,19 @@
-import { parentsOf, partnersOf, peopleWithIds } from '../family-tree/functions';
+import {
+  describeParent,
+  describeUpbringing,
+  kindOfParent,
+  parentKindsOf,
+  parentsOf,
+  partnersOf,
+  peopleWithIds,
+} from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { kinshipWordsIn } from '../kinship-words/constants';
 import { BloodRelation } from '../kinship-words/models';
 import { currentLanguage } from '../language/functions';
 import { familyLines } from './constants';
-import { Ancestor, RelationPath } from './models';
+import { Ancestor, ParentStep, RelationPath } from './models';
 import { FamilyLine, RelationFinder } from './types';
 
 const kinshipWords = () => kinshipWordsIn[currentLanguage()];
@@ -96,6 +104,10 @@ export const createRelationFinder = (tree: FamilyTree, start: Person): RelationF
   return (person) => {
     if (person.id === start.id) return kinshipWords().startPerson;
     const path = paths.get(person.id);
+    if (path?.length === 1) {
+      const kind = parentKindsOf(start)[path === 'f' ? 'father' : 'mother'];
+      if (kind !== 'birth') return describeParent(person, kind);
+    }
     if (path) return describeAncestor(person.sex, path);
     const blood = relations.get(person.id);
     if (blood) {
@@ -174,6 +186,19 @@ export const findRelationPath = (
   const { shared, toStart, toPerson } = fromPartner;
   return { shared, toStart: toPerson, toPerson: toStart, startPartner: start, partner: undefined };
 };
+
+const listSteps = ({ shared, toStart, toPerson }: RelationPath): readonly ParentStep[] =>
+  [toStart, toPerson].flatMap((chain) => [
+    ...(chain.length > 0 ? shared.map((parent) => ({ child: chain[0], parent })) : []),
+    ...chain.slice(1).map((child, index) => ({ child, parent: chain[index] })),
+  ]);
+
+export const tellStepsNotByBirth = (tree: FamilyTree, path: RelationPath): readonly string[] =>
+  listSteps(path).flatMap(({ child, parent }) => {
+    const family = tree.families.get(child.parentFamilyIds[0]);
+    const kind = family ? kindOfParent(child, family, parent.id) : 'birth';
+    return kind === 'birth' ? [] : [describeUpbringing(child.name, parent.name, kind)];
+  });
 
 const descendantsInOrder = (tree: FamilyTree, person: Person): ReadonlySet<Person> => {
   const found = new Set<Person>();

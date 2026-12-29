@@ -1,5 +1,5 @@
 import { GedcomDate } from '../dates/models';
-import { parentsOf } from '../family-tree/functions';
+import { parentKindsOf, parentsOf } from '../family-tree/functions';
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { currentLocale, translate } from '../language/functions';
@@ -107,12 +107,14 @@ const measureParentAges = (tree: FamilyTree): readonly Measure[] =>
   [...tree.people.values()].flatMap((child) => {
     if (!isWellKnown(child.birth?.date)) return [];
     const { father, mother } = parentsOf(tree, child);
+    const kinds = parentKindsOf(child);
     return [
-      { person: father, oldest: oldestFatherAge },
-      { person: mother, oldest: oldestMotherAge },
-    ].flatMap(({ person, oldest }) => {
+      { person: father, kind: kinds.father, oldest: oldestFatherAge },
+      { person: mother, kind: kinds.mother, oldest: oldestMotherAge },
+    ].flatMap(({ person, kind, oldest }) => {
       const amount = person && ageAt(person, child.birth);
       return person &&
+        kind === 'birth' &&
         amount !== undefined &&
         amount >= youngestParentAge &&
         amount <= oldest &&

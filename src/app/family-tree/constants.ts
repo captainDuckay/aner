@@ -1,5 +1,6 @@
 import { TranslationKey } from '../language/types';
-import { Evidence } from './types';
+import { ParentKinds } from './models';
+import { Evidence, ParentKind, Sex } from './types';
 
 export const longestLikelyLifeYears = 110;
 
@@ -61,3 +62,44 @@ export const evidenceExplanations: Readonly<Record<Evidence, TranslationKey>> = 
 };
 
 export const evidenceLevels: readonly Evidence[] = ['cited', 'noted', 'copied', 'none'];
+
+export const bothByBirth: ParentKinds = { father: 'birth', mother: 'birth' };
+
+export const parentKinds: readonly ParentKind[] = ['birth', 'adopted', 'foster', 'step'];
+
+// The words Family Tree Maker and Ancestry write under a child, one for each parent.
+export const parentKindWords: Readonly<Record<string, ParentKind>> = {
+  natural: 'birth',
+  birth: 'birth',
+  biological: 'birth',
+  adopted: 'adopted',
+  foster: 'foster',
+  guardian: 'foster',
+  step: 'step',
+  stepchild: 'step',
+};
+
+export const parentRoles: Readonly<Record<ParentKind, Readonly<Record<Sex, TranslationKey>>>> = {
+  birth: { male: 'common.father', female: 'common.mother', unknown: 'common.parent' },
+  adopted: {
+    male: 'familyTree.adoptiveFather',
+    female: 'familyTree.adoptiveMother',
+    unknown: 'familyTree.adoptiveParent',
+  },
+  foster: {
+    male: 'familyTree.fosterFather',
+    female: 'familyTree.fosterMother',
+    unknown: 'familyTree.fosterParent',
+  },
+  step: {
+    male: 'familyTree.stepfather',
+    female: 'familyTree.stepmother',
+    unknown: 'familyTree.stepParent',
+  },
+};
+
+export const upbringings: Readonly<Record<Exclude<ParentKind, 'birth'>, TranslationKey>> = {
+  adopted: 'familyTree.wasAdoptedBy',
+  foster: 'familyTree.grewUpAsFosterChild',
+  step: 'familyTree.grewUpAsStepchild',
+};

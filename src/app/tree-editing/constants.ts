@@ -1,3 +1,4 @@
+import { ParentKind } from '../family-tree/types';
 import { EventDraft, PersonDraft } from './models';
 
 export const emptyPerson: PersonDraft = {
@@ -61,4 +62,19 @@ export const idPrefixes: Readonly<Record<string, string>> = {
   OBJE: 'O',
   REPO: 'R',
   SUBM: 'U',
+};
+
+export const parentKindWords: Readonly<Record<ParentKind, string>> = {
+  birth: 'Natural',
+  adopted: 'Adopted',
+  foster: 'Foster',
+  step: 'Step',
+};
+
+// The standard has no word for a stepchild.
+export const pedigreeWords: Readonly<Record<ParentKind, string>> = {
+  birth: 'birth',
+  adopted: 'adopted',
+  foster: 'foster',
+  step: '',
 };

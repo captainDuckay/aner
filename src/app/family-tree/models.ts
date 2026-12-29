@@ -1,5 +1,5 @@
 import { GedcomDate } from '../dates/models';
-import { Evidence, Sex } from './types';
+import { Evidence, ParentKind, Sex } from './types';
 
 export interface Note {
   readonly index: number;
@@ -65,11 +65,17 @@ export interface Media {
   readonly crop: Crop | undefined;
 }
 
+export interface ParentKinds {
+  readonly father: ParentKind;
+  readonly mother: ParentKind;
+}
+
 export interface Family {
   readonly id: string;
   readonly fatherId: string | undefined;
   readonly motherId: string | undefined;
   readonly childIds: readonly string[];
+  readonly parentKinds: ReadonlyMap<string, Partial<ParentKinds>>;
   readonly events: readonly LifeEvent[];
   readonly notes: readonly Note[];
   readonly citations: readonly Citation[];
@@ -95,6 +101,7 @@ export interface Person {
   readonly citations: readonly Citation[];
   readonly media: readonly Media[];
   readonly parentFamilyIds: readonly string[];
+  readonly parentKinds: ReadonlyMap<string, ParentKinds>;
   readonly partnerFamilyIds: readonly string[];
   readonly evidence: Evidence;
   readonly searchText: string;

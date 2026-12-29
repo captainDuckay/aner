@@ -8,6 +8,19 @@
           [role]="relative.role"
           [opensProfile]="opensProfile()"
         />
+        @if (canDisconnect() && relative.bond; as bond) {
+          <select
+            [attr.aria-label]="'relatives.howBelongs' | translate: { person: relative.person.name }"
+            (change)="changeKind(relative, kindField.value)"
+            #kindField
+          >
+            @for (option of kinds; track option.kind) {
+              <option [value]="option.kind" [selected]="option.kind === bond.kinds[bond.slot]">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        }
         @if (canDisconnect()) {
           <button
             type="button"

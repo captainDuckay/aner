@@ -172,6 +172,9 @@ const paintLabel = (
   });
 };
 
+const readDashes = (dashes: string): readonly number[] =>
+  dashes === 'none' ? [] : dashes.split(',').map(parseFloat);
+
 const paintShape = (
   context: CanvasRenderingContext2D,
   path: SVGPathElement,
@@ -185,6 +188,7 @@ const paintShape = (
   if (style.stroke !== 'none') {
     context.strokeStyle = style.stroke;
     context.lineWidth = parseFloat(style.strokeWidth);
+    context.setLineDash(readDashes(style.strokeDasharray));
     context.lineJoin = 'round';
     context.stroke(shape);
   }

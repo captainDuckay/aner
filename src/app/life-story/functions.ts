@@ -1,8 +1,18 @@
 import { readDay } from '../dates/functions';
 import { GedcomDate } from '../dates/models';
 import { DateForm } from '../dates/types';
-import { parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
-import { FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
+import {
+  describeParent,
+  describeUpbringing,
+  kindOfParent,
+  parentKindsOf,
+  parentsIn,
+  parentsOf,
+  partnershipsOf,
+  siblingsOf,
+} from '../family-tree/functions';
+import { Family, FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
+import { ParentKind } from '../family-tree/types';
 import { Sex } from '../family-tree/types';
 import { bySex } from '../kinship-words/functions';
 import { joinInWords, translate } from '../language/functions';
@@ -109,24 +119,19 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
         ]
       : [];
   const { father, mother } = parentsOf(tree, person);
+  const kinds = parentKindsOf(person);
   const partnerships = partnershipsOf(tree, person);
+  const deathOf = (parent: Person | undefined, kind: ParentKind) =>
+    parent
+      ? moment(
+          parent,
+          parent.death,
+          translate('lifeStory.relativeDied', { role: describeParent(parent, kind) }),
+        )
+      : [];
   return [
-    ...[father, mother].flatMap((parent) =>
-      parent
-        ? moment(
-            parent,
-            parent.death,
-            translate('lifeStory.relativeDied', {
-              role: bySex(
-                parent.sex,
-                translate('common.father'),
-                translate('common.mother'),
-                translate('common.parent'),
-              ),
-            }),
-          )
-        : [],
-    ),
+    ...deathOf(father, kinds.father),
+    ...deathOf(mother, kinds.mother),
     ...siblingsOf(tree, person).flatMap((sibling) => {
       const role = bySex(
         sibling.sex,
@@ -139,7 +144,7 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
         ...moment(sibling, sibling.death, translate('lifeStory.relativeDied', { role })),
       ];
     }),
-    ...partnerships.flatMap(({ partner, children }) => [
+    ...partnerships.flatMap(({ family, partner, children }) => [
       ...(partner ? moment(partner, partner.death, translate('lifeStory.partnerDied')) : []),
       ...children.flatMap((child) => {
         const role = bySex(
@@ -149,7 +154,9 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
           translate('common.child'),
         );
         return [
-          ...moment(child, child.birth, translate('lifeStory.relativeBorn', { role })),
+          ...(kindOfParent(child, family, person.id) === 'birth'
+            ? moment(child, child.birth, translate('lifeStory.relativeBorn', { role }))
+            : []),
           ...moment(child, child.death, translate('lifeStory.relativeDied', { role })),
         ];
       }),
@@ -197,10 +204,25 @@ const describeWhen = (event: LifeEvent | undefined): string =>
 const describeWhere = (event: LifeEvent | undefined): string =>
   event?.place ? translate('lifeStory.inPlace', { place: event.place.split(',')[0].trim() }) : '';
 
+const nameParents = (tree: FamilyTree, person: Person, kind: ParentKind): string => {
+  const families = person.parentFamilyIds.flatMap((id) => tree.families.get(id) ?? []);
+  const namesIn = families.map((family) =>
+    parentsIn(tree, family)
+      .filter((parent) => kindOfParent(person, family, parent.id) === kind)
+      .map(({ name }) => name),
+  );
+  return joinInWords(namesIn.find((names) => names.length > 0) ?? []);
+};
+
+const tellUpbringing = (tree: FamilyTree, person: Person): readonly string[] =>
+  (['adopted', 'foster', 'step'] as const).map((kind) => {
+    const parents = nameParents(tree, person, kind);
+    return parents && describeUpbringing(person.givenName, parents, kind);
+  });
+
 const tellBirth = (tree: FamilyTree, person: Person): string => {
   const { birth, givenName } = person;
-  const { father, mother } = parentsOf(tree, person);
-  const parents = joinInWords([father, mother].flatMap((parent) => (parent ? [parent.name] : [])));
+  const parents = nameParents(tree, person, 'birth');
   const known = `${describeWhen(birth)}${describeWhere(birth)}`;
   if (!known) {
     const key = person.isDeceased ? 'lifeStory.wasChildOf' : 'lifeStory.isChildOf';
@@ -236,8 +258,17 @@ const tellSiblings = (tree: FamilyTree, person: Person): string => {
     : '';
 };
 
-const tellPartnership = (person: Person, { family, partner, children }: Partnership): string => {
+const isChildOfBoth = (child: Person, { id, fatherId, motherId }: Family): boolean => {
+  const kinds = parentKindsOf(child, id);
+  return [fatherId && kinds.father, motherId && kinds.mother].every(
+    (kind) => kind !== 'step' && kind !== 'foster',
+  );
+};
+
+const tellPartnership = (person: Person, partnership: Partnership): string => {
+  const { family, partner } = partnership;
   const { subject } = pronounsFor(person);
+  const children = partnership.children.filter((child) => isChildOfBoth(child, family));
   const marriage = family.events.find(({ tag }) => tag === 'MARR');
   const age = tellAge(person, marriage);
   const count = translate('counts.children', { count: children.length });
@@ -274,6 +305,7 @@ const tellDeath = (person: Person): string => {
 export const tellLife = (tree: FamilyTree, person: Person): string =>
   [
     tellBirth(tree, person),
+    ...tellUpbringing(tree, person),
     tellSiblings(tree, person),
     person.occupation
       ? translate('lifeStory.occupation', {

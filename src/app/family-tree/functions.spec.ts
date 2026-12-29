@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
-import { buildFamilyTree, siblingsOf } from './functions';
+import { buildFamilyTree, parentKindsOf, siblingsOf } from './functions';
 
 const readPerson = (lines: string) => {
   const tree = buildFamilyTree(parseRecords(`0 @I1@ INDI\n1 NAME Jens /Holm/\n${lines}`));
@@ -112,6 +112,37 @@ describe('family links', () => {
     );
     expect(tree.people.get('I1')?.parentFamilyIds).toEqual(['F1']);
     expect(tree.people.get('I2')?.partnerFamilyIds).toEqual(['F1']);
+  });
+});
+
+describe('how children belong to their parents', () => {
+  const kindsIn = (family: string, person: string) => {
+    const tree = buildFamilyTree(
+      parseRecords(
+        `0 @I1@ INDI\n1 NAME Anna //\n${person}\n0 @I2@ INDI\n0 @I3@ INDI\n0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I3@\n1 CHIL @I1@${family}`,
+      ),
+    );
+    const anna = tree.people.get('I1');
+    return anna && parentKindsOf(anna);
+  };
+
+  it('is by birth, unless the file says something else', () => {
+    expect(kindsIn('', '1 FAMC @F1@')).toEqual({ father: 'birth', mother: 'birth' });
+    expect(kindsIn('', '1 FAMC @F1@\n2 PEDI ADOPTED')).toEqual({
+      father: 'adopted',
+      mother: 'adopted',
+    });
+    expect(kindsIn('', '1 FAMC @F1@\n1 ADOP\n2 FAMC @F1@\n3 ADOP WIFE')).toEqual({
+      father: 'birth',
+      mother: 'adopted',
+    });
+  });
+
+  it('can differ between the two parents', () => {
+    expect(kindsIn('\n2 _FREL Step\n2 _MREL Natural', '1 FAMC @F1@')).toEqual({
+      father: 'step',
+      mother: 'birth',
+    });
   });
 });
 

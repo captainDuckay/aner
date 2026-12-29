@@ -2,7 +2,7 @@ import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
 import { titleOfCitation } from '../family-tree/functions';
-import { FamilyTree, Person } from '../family-tree/models';
+import { FamilyTree, ParentKinds, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import {
   childWithTag,
@@ -19,8 +19,15 @@ import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { searchedTag } from '../searches/constants';
-import { dismissedTag, emptyPerson, idPrefixes } from './constants';
-import { CitationDraft, EventDraft, PersonDraft, RelativeLink, SearchDraft } from './models';
+import { dismissedTag, emptyPerson, idPrefixes, parentKindWords, pedigreeWords } from './constants';
+import {
+  ChildLink,
+  CitationDraft,
+  EventDraft,
+  PersonDraft,
+  RelativeLink,
+  SearchDraft,
+} from './models';
 import { Relation } from './types';
 
 const programName = 'ANER';
@@ -365,6 +372,43 @@ export const removePerson = (records: GedcomRecords, id: string): GedcomRecords 
     .filter((record) => record.id !== id)
     .map((record) => removePointers(record, id));
   return removeLoneFamilies(remaining, familyIds);
+};
+
+const changeLinks = (
+  record: GedcomRecord,
+  tag: 'CHIL' | 'FAMC',
+  id: string,
+  change: (link: GedcomRecord) => GedcomRecord,
+): GedcomRecord => ({
+  ...record,
+  children: record.children.map((child) =>
+    child.tag === tag && referencedId(child.value) === id ? change(child) : child,
+  ),
+});
+
+// Programs disagree on where this belongs: some read it for each parent, others only for both.
+export const setParentKinds = (
+  records: GedcomRecords,
+  { familyId, childId }: ChildLink,
+  { father, mother }: Partial<ParentKinds>,
+): GedcomRecords => {
+  const kinds = [father, mother].filter((kind) => kind !== undefined);
+  const word = kinds.every((kind) => kind === kinds[0]) ? pedigreeWords[kinds[0]] : '';
+  const version = valueOf(childWithTag(findRecord(records, 'HEAD'), 'GEDC'), 'VERS');
+  const withFamily = changeRecord(records, familyId, (family) =>
+    changeLinks(family, 'CHIL', childId, (link) =>
+      setChildValue(
+        setChildValue(link, '_FREL', father ? parentKindWords[father] : ''),
+        '_MREL',
+        mother ? parentKindWords[mother] : '',
+      ),
+    ),
+  );
+  return changeRecord(withFamily, childId, (child) =>
+    changeLinks(child, 'FAMC', familyId, (link) =>
+      setChildValue(link, 'PEDI', version.startsWith('7') ? word.toUpperCase() : word),
+    ),
+  );
 };
 
 export const unlinkRelative = (

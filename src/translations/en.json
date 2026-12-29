@@ -519,7 +519,19 @@
     "buriedShort": "bur. {death}",
     "datesUnknown": "Dates unknown",
     "bornShort": "b. {born}",
-    "marriedName": "{marriedName} (married name)"
+    "marriedName": "{marriedName} (married name)",
+    "adoptiveFather": "Adoptive father",
+    "adoptiveMother": "Adoptive mother",
+    "adoptiveParent": "Adoptive parent",
+    "fosterFather": "Foster father",
+    "fosterMother": "Foster mother",
+    "fosterParent": "Foster parent",
+    "stepfather": "Stepfather",
+    "stepmother": "Stepmother",
+    "stepParent": "Step-parent",
+    "wasAdoptedBy": "{name} was adopted by {parents}.",
+    "grewUpAsFosterChild": "{name} grew up as a foster child of {parents}.",
+    "grewUpAsStepchild": "{name} grew up as a stepchild of {parents}."
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Free family tree templates to print",
@@ -676,6 +688,9 @@
     "firstSeen": "First seen {startYear}",
     "lastSeen": "{start}, last seen {endYear}",
     "died": "{start}, died {endYear}"
+  },
+  "lineLegend": {
+    "notByBirth": "Not by birth"
   },
   "living": {
     "living": "Living"
@@ -1069,7 +1084,14 @@
     "childrenWith": "Children with {partner}",
     "children": "Children",
     "siblings": "Siblings",
-    "isNoLongerConnectedHere": "{person} is no longer connected here, but still in the tree"
+    "isNoLongerConnectedHere": "{person} is no longer connected here, but still in the tree",
+    "byBirth": "By birth",
+    "adopted": "Adopted",
+    "fosterChild": "Foster child",
+    "stepchild": "Stepchild",
+    "otherParents": "Other parents",
+    "howBelongs": "How {person} belongs here",
+    "connectionChanged": "Connection changed"
   },
   "saveStatus": {
     "saveWithPhotos": "Save with photos",

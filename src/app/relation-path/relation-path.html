@@ -25,6 +25,10 @@
   </p>
 }
 
+@if (notByBirth()) {
+  <p class="not-by-birth">{{ notByBirth() }}</p>
+}
+
 @if (line().length > 0) {
   <ol class="line">
     @if (startPartner(); as partner) {

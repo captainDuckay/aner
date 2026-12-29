@@ -1,5 +1,5 @@
 import { birthTags, deathTags } from '../family-tree/constants';
-import { parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
+import { kindOfParent, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
@@ -222,7 +222,9 @@ const findFamilyConflicts = (tree: FamilyTree, person: Person): readonly Finding
       }),
     },
     ...partnershipsOf(tree, person).flatMap(({ family, children }) =>
-      children.map((child) => findChildConflict(person, child, family.motherId === person.id)),
+      children
+        .filter((child) => kindOfParent(child, family, person.id) === 'birth')
+        .map((child) => findChildConflict(person, child, family.motherId === person.id)),
     ),
   ].filter(isSet);
 };

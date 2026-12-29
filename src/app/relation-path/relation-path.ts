@@ -2,7 +2,12 @@ import { Component, computed, inject, input, linkedSignal } from '@angular/core'
 import { RouterLink } from '@angular/router';
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { Person } from '../family-tree/models';
-import { createRelationFinder, findRelationPath, findSharedDescendant } from '../kinship/functions';
+import {
+  createRelationFinder,
+  findRelationPath,
+  findSharedDescendant,
+  tellStepsNotByBirth,
+} from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { RelativePicker } from '../relative-picker/relative-picker';
@@ -40,6 +45,10 @@ export class RelationPath {
   protected readonly path = computed(() => {
     const [tree, origin] = [this.store.tree(), this.origin()];
     return tree && origin ? findRelationPath(tree, origin, this.person()) : undefined;
+  });
+  protected readonly notByBirth = computed(() => {
+    const [tree, path] = [this.store.tree(), this.path()];
+    return tree && path ? tellStepsNotByBirth(tree, path).join(' ') : '';
   });
   protected readonly relation = computed(() => {
     const [tree, path] = [this.store.tree(), this.path()];

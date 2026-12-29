@@ -34,6 +34,11 @@ export interface SearchDraft {
   readonly date: string;
 }
 
+export interface ChildLink {
+  readonly familyId: string;
+  readonly childId: string;
+}
+
 export interface RelativeLink {
   readonly personId: string;
   readonly relation: Relation;
