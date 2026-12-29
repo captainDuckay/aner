@@ -2,12 +2,18 @@ import { countryOfPerson } from '../archives/functions';
 import { partnershipsOf, parentKindsOf, parentsOf, siblingsOf } from '../family-tree/functions';
 import { LifeEvent, Person } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
+import { countWork, tellPlace } from '../place-facts/functions';
+import { listPlaceLinks, soughtPlaceOf } from '../place-links/functions';
 import { ancestorsOf, createRelationFinder, findRelationPath } from '../kinship/functions';
 import { currentLanguage } from '../language/functions';
+import { describeSpan } from '../life-chapters/functions';
+import { Chapter } from '../life-chapters/models';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
 import { filterSources, listSources } from '../sources/functions';
 import { normaliseForSearch } from '../text/functions';
 import { findRecord } from '../tree-editing/functions';
+import { describeYearsOf, linkToArticle } from '../world-events/functions';
+import { EventTexts } from '../world-events/types';
 import { AgentProblem } from './agent-problem';
 import {
   archivesPerStep,
@@ -234,6 +240,42 @@ export const listNextSteps = ({ records, tree, start, living }: OpenTree, offset
     })),
   };
 };
+
+const describeChapter = (person: Person, chapter: Chapter, texts: EventTexts) => {
+  const { place, span, gap, facts, isReturn, moments, events } = chapter;
+  const resident = { name: person.givenName, birthYear: person.birth?.date?.year };
+  const sought = isReturn ? undefined : soughtPlaceOf(chapter);
+  return withoutEmpty({
+    place: place?.name,
+    years: span && describeSpan(span),
+    whereaboutsUnknown: gap && describeSpan(gap),
+    aboutThePlace:
+      place && facts && span && !isReturn ? tellPlace(facts, place.name, span, resident) : [],
+    livedFromIn1890:
+      facts && span && !isReturn
+        ? countWork(facts, span).map(({ label, value }) => `${label} ${value}`)
+        : [],
+    inTheFamily: moments.map(({ event, title, relative }) =>
+      withoutEmpty({ date: event.date?.text, what: title, who: relative && nameBriefly(relative) }),
+    ),
+    inTheWorld: events.map((event) => ({
+      years: describeYearsOf(event),
+      what: texts[event.id],
+      article: linkToArticle(event, currentLanguage()),
+    })),
+    links:
+      sought && listPlaceLinks(sought).map(({ title, source, url }) => ({ title, source, url })),
+  });
+};
+
+export const tellTimeAndPlace = (
+  person: Person,
+  chapters: readonly Chapter[],
+  texts: EventTexts,
+) => ({
+  person: nameBriefly(person),
+  chapters: chapters.map((chapter) => describeChapter(person, chapter, texts)),
+});
 
 export const searchSources = ({ records, tree }: OpenTree, query: string, offset: number) => {
   const { items, counts } = takePage(

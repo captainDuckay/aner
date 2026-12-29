@@ -6,6 +6,8 @@ const placeAt = (key: string, x: number, y: number, people = 1): FamilyPlace => 
   key,
   name: key,
   point: { x, y },
+  country: undefined,
+  isRegion: false,
   moments: [],
   personIds: new Set(Array.from({ length: people }, (_, index) => `${key}${index}`)),
   line: undefined,

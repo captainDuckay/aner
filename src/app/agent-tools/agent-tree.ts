@@ -57,16 +57,29 @@ export class AgentTree {
   }
 
   async whenOpen(treeId: string): Promise<void> {
+    await this.waitFor(
+      () => this.#document.entry()?.id === treeId || undefined,
+      this.#document.isMissing,
+      `The tree "${treeId}" could not be opened.`,
+    );
+  }
+
+  async waitFor<Value>(
+    read: () => Value | undefined,
+    hasFailed: () => boolean,
+    problem: string,
+  ): Promise<Value> {
     let watcher: ReturnType<typeof effect> | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      await new Promise<void>((resolve, reject) => {
-        const fail = () => reject(new AgentProblem(`The tree "${treeId}" could not be opened.`));
+      return await new Promise<Value>((resolve, reject) => {
+        const fail = () => reject(new AgentProblem(problem));
         timer = setTimeout(fail, longestWaitMs);
         watcher = effect(
           () => {
-            if (this.#document.entry()?.id === treeId) resolve();
-            else if (this.#document.isMissing()) fail();
+            const value = read();
+            if (value !== undefined) resolve(value);
+            else if (hasFailed()) fail();
           },
           { injector: this.#injector },
         );

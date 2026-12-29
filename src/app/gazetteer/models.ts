@@ -10,6 +10,7 @@ export interface FoundPlace extends Point {
   readonly country: string;
   readonly name: string;
   readonly isRough: boolean;
+  readonly isRegion: boolean;
   readonly isCertain: boolean;
   readonly others: readonly Point[];
 }

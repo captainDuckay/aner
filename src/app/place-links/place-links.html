@@ -1,0 +1,12 @@
+@for (link of links(); track link.url) {
+  <li>
+    <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+      <span class="icon" aria-hidden="true"><ng-container *ngComponentOutlet="link.icon" /></span>
+      <span class="title">{{ link.title }}</span>
+      <span class="source">
+        {{ link.source }}
+        <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
+      </span>
+    </a>
+  </li>
+}

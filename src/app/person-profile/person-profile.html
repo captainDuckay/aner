@@ -49,6 +49,16 @@
       </div>
     </header>
 
+    @if (hasPlaces()) {
+      <a class="invitation no-print" [routerLink]="links().times">
+        <msr-history-edu-icon aria-hidden="true" />
+        <span class="question">{{ 'personProfile.timeAndPlace' | translate }}</span>
+        <span>
+          {{ 'personProfile.timeAndPlaceExplained' | translate: { name: person.givenName } }}
+        </span>
+      </a>
+    }
+
     @if (hasOthers() && !isStart()) {
       <app-relation-path [person]="person" />
     }

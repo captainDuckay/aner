@@ -34,6 +34,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
 | Finding places and drawing the map                          | `gazetteer/`, `family-places/`, `world-map/`                                          |
+| Telling about the time and the places of a life             | `life-chapters/`, `place-history/`, `world-events/`, `place-links/`                   |
 
 These rules keep it that way:
 
@@ -87,6 +88,16 @@ The sign is a table to sit at, and the outline of a dolmen. It is drawn on a gri
 - Places are found by name in `gazetteer/`. The county or the country after the name decides between places that are called the same. When it is not clear, Aner says that a name is not on the map, rather than guess.
 - To add a kind of place, such as the parishes of your country, add a query to `parishQueries` and run the script.
 - Browsers keep the files for a year. Raise the number in `mapFolder` (`world-map/constants.ts`) whenever they change after a release, and delete the old folder.
+
+## The time and the place
+
+"What was it like back then?" on the page about a person divides the life into chapters, one for each place (`life-chapters/`). A chapter has three kinds of history, and each is easy to add to.
+
+- **Figures about a place** come from `scripts/make-history.ts`, which writes one file to `public/history/`. As with the map, it holds every place on purpose. The Danish parishes and towns are read by `scripts/trap.ts` from the scanned third edition of _Trap Danmark_ (1898–1906), which is in the public domain. Figures that do not add up are left out, and the page links to the printed page so everyone can check. The first railway stations are from Wikidata. Raise the number in `historyFolder` (`place-history/constants.ts`) whenever the file changes after a release, and delete the old folder.
+- **What happened in the world** is a list of years, countries and Wikidata items in `world-events/constants.ts`, with a sentence for each in `src/translations/history/`. Choose what changed everyday life, write it for someone who has never heard of it, and check it against the article. Southern Jutland has the code `SJ`, because it was German from 1864 to 1920.
+- **Links to see and read more** are listed by country in `place-links/functions.ts`. A link may hold the name of the place, its position and the years, and never anything about a person. The site has to be free and open to everyone, and to accept a search in the address.
+
+Data can only be shipped with Aner when its licence allows it. That is why the censuses of Link-Lives and the figures of A Vision of Britain are not here.
 
 ## Languages
 

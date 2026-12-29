@@ -173,6 +173,10 @@
     "godparents": {
       "one": "The godparent was {names}.",
       "other": "The godparents were {names}."
+    },
+    "yearsBeforeBirth": {
+      "one": ", a year before {name} was born",
+      "other": ", {count} years before {name} was born"
     }
   },
   "about": {
@@ -324,6 +328,13 @@
     "throughThem": "Through them: {others}",
     "only": "Only {names}",
     "onlyClosest": "Only the closest {count}"
+  },
+  "chapterSection": {
+    "backIn": "Back in {place}",
+    "placeNotKnown": "Place not known",
+    "addPlace": "Write where {name} was born or lived, and this chapter can tell about the place.",
+    "nothingBetween": "The tree does not say where {name} was between {from} and {to}. A census may tell.",
+    "seeAndRead": "See and read more about {place}"
   },
   "chartCard": {
     "hideEmptyPlaces": "Hide the empty places",
@@ -1062,7 +1073,9 @@
     "whereYouHaveLooked": "Where you have looked",
     "writeItDown": "Write it down",
     "lookedAndFoundNothing": "Looked through a church book and found nothing? Write it down, so you do not look there twice.",
-    "onMap": "On the map"
+    "onMap": "On the map",
+    "timeAndPlace": "What was it like back then?",
+    "timeAndPlaceExplained": "Read about the places where {name} lived, and what happened in the world meanwhile."
   },
   "personSearch": {
     "findPerson": "Find a person",
@@ -1093,9 +1106,54 @@
     "changedMainPhoto": "Changed the main photo",
     "removedPhoto": "Removed the photo"
   },
+  "placeFacts": {
+    "peopleInTown": "In {year}, {count} people lived in {place}.",
+    "peopleInParish": "In {year}, {count} people lived in the parish of {place}.",
+    "peopleInHomes": "In {year}, {count} people lived in the parish of {place}, in {homes} homes.",
+    "closestParish": "There are no old figures for this place, but there are for {place} close by.",
+    "animals": "In {year} the farms kept {horses} horses, {cattle} cattle, {sheep} sheep and {pigs} pigs.",
+    "sights": "Around {year} there was {sights}.",
+    "railwayCame": "The railway came to {place} in {year}{when}.",
+    "nearestStation": "The nearest railway station we know of, {station}, opened in {year}{when}.",
+    "yearOfBirth": ", the year {name} was born",
+    "whenAged": ", when {name} was about {age}",
+    "howManyLivedThere": "People in {place}",
+    "whatTheyLivedFrom": "What they lived from in {year}",
+    "source": "The figures are read by a machine from Trap Danmark. Check the printed page before you write them down.",
+    "farming": "Farming",
+    "fishing": "Fishing",
+    "craft": "Crafts and industry",
+    "trade": "Trade",
+    "sea": "Shipping",
+    "labour": "Day labour",
+    "office": "Church, school and office",
+    "means": "Their own means",
+    "poor": "Poor relief",
+    "school": "a school",
+    "inn": "an inn",
+    "mill": "a mill",
+    "dairy": "a dairy",
+    "hall": "a village hall",
+    "mission": "a mission house",
+    "poorhouse": "a poorhouse",
+    "brickworks": "a brickworks",
+    "station": "a railway station"
+  },
   "placeField": {
     "parishCountyCountry": "Parish, county, country",
     "place": "Place"
+  },
+  "placeLinks": {
+    "asItWasIn1900": "{place} as it was around 1900",
+    "asItWasIn1960": "{place} as it was around 1960",
+    "localPictures": "Pictures and papers from {place}",
+    "pictures": "Old pictures of {place}",
+    "fromTheAir": "{place} from the air",
+    "storiesNearby": "Old maps and stories nearby",
+    "oldMaps": "Old maps of {place}",
+    "newspapers": "Newspapers that mention {place}, {years}",
+    "childrensStories": "Stories children wrote down in {place} in the 1930s",
+    "lookUp": "Look up {place}"
   },
   "placesPage": {
     "everyoneInTree": "Everyone in the tree",
@@ -1183,7 +1241,7 @@
     "agentsPassOn": "Some browsers have an AI agent that can use Aner for you. It can read and edit the trees in your browser, and what it reads goes to the company behind it. What happens to it there is between you and that company.",
     "agentsAreYourChoice": "Aner tells you when an agent begins, shows you what it has changed, and lets you undo it. You can turn agents off under Settings.",
     "otherSites": "Links to other sites",
-    "otherSitesHaveOwnRules": "Aner links to archives, and to GitHub, where the source code is. When you follow a link, the rules of that site apply. Aner does not tell it where you came from. What you write on GitHub is public, so leave out living people.",
+    "otherSitesHaveOwnRules": "Aner links to archives, and to GitHub, where the source code is. When you follow a link, the rules of that site apply. A link about a place takes its name and the years with it, and never a person. Aner does not tell it where you came from. What you write on GitHub is public, so leave out living people.",
     "yourRights": "Your rights",
     "youCanAsk": "You can ask what is known about you, and ask to have it corrected, deleted or restricted. You can also object to its use. Aner does not know who its visitors are, so there will seldom be anything to find.",
     "youCanComplain": "You can also complain to the data protection authority where you live. In Denmark that is <link>Datatilsynet</link>.",
@@ -1387,6 +1445,18 @@
   },
   "text": {
     "endOfList": "{first} and {last}"
+  },
+  "timeAndPlace": {
+    "title": "The time and the place",
+    "lead": "The places where {name} lived, what they were like back then, and what happened in the world meanwhile.",
+    "nothingYet": "There is nothing to tell yet. Write when and where {name} was born or lived, and the story begins.",
+    "onlyThePlaceIsSent": "The links open other websites. They are told the name of the place and the years, and never who you are reading about.",
+    "credit": "Figures from Trap Danmark, 1898–1906. Railway stations and the way to articles from Wikidata, place names from GeoNames and Wikidata.",
+    "couldNotBeFetched": "The story of the places could not be fetched. It is fetched once and then works without a connection.",
+    "lookingUpPlaces": "Looking up the places…"
+  },
+  "timeEntry": {
+    "readMore": "Read more"
   },
   "titleForm": {
     "renameTree": "Rename the tree"

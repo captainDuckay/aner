@@ -70,6 +70,10 @@ test('an agent opens a tree, reads it and shows a person', async ({ page }) => {
   };
   await use(page, 'showPerson', { personId: people[0].id });
   await expect(page.getByRole('heading', { level: 1, name: /Jonas/ })).toBeVisible();
+  const { chapters } = (await use(page, 'getTimeAndPlace', { personId: people[0].id })) as {
+    chapters: readonly { place: string }[];
+  };
+  expect(chapters.map(({ place }) => place)).toEqual(['Ribe', 'Copenhagen']);
   expect(await use(page, 'openTree', { treeId: 'missing' })).toMatchObject({
     error: expect.stringContaining('listTrees'),
   });

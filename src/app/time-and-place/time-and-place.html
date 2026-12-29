@@ -1,0 +1,42 @@
+@if (person(); as person) {
+  <article>
+    <header>
+      <p class="kicker">{{ 'timeAndPlace.title' | translate }}</p>
+      <h1>{{ person.name }}</h1>
+      <p class="lead">{{ 'timeAndPlace.lead' | translate: { name: name() } }}</p>
+      <div class="actions no-print">
+        <a class="button" [routerLink]="profileLink()">
+          <msr-person-icon aria-hidden="true" /> {{ 'common.life' | translate }}
+        </a>
+        <button type="button" class="button" (click)="print()">
+          <msr-print-icon aria-hidden="true" /> {{ 'panZoom.printOrSaveAsPdf' | translate }}
+        </button>
+      </div>
+    </header>
+
+    @if (chapters(); as chapters) {
+      @for (chapter of chapters; track chapter.key) {
+        <section app-chapter-section [chapter]="chapter" [person]="person"></section>
+      } @empty {
+        <p>{{ 'timeAndPlace.nothingYet' | translate: { name: name() } }}</p>
+      }
+      @if (chapters.length > 0) {
+        <footer>
+          <p class="no-print">{{ 'timeAndPlace.onlyThePlaceIsSent' | translate }}</p>
+          <p>{{ 'timeAndPlace.credit' | translate }}</p>
+        </footer>
+      }
+    } @else {
+      <div role="status">
+        @if (lives.hasFailed()) {
+          <p>{{ 'timeAndPlace.couldNotBeFetched' | translate }}</p>
+          <button type="button" class="button" (click)="lives.retry()">
+            {{ 'placesPage.tryAgain' | translate }}
+          </button>
+        } @else {
+          <p>{{ 'timeAndPlace.lookingUpPlaces' | translate }}</p>
+        }
+      </div>
+    }
+  </article>
+}

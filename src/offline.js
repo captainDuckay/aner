@@ -21,8 +21,10 @@ const takeOver = async () => {
   await clients.claim();
 };
 
-// The map is large and not everyone opens it, so it is only kept once it has been used.
-const keepMap = async (cache, request) => {
+// These are large and not everyone opens them, so they are only kept once they have been used.
+const largeFolders = ['map/', 'history/'];
+
+const fetchAndKeep = async (cache, request) => {
   const response = await fetch(request);
   if (response.ok) await cache.put(request, response.clone());
   return response;
@@ -32,8 +34,8 @@ const answer = async (request) => {
   const current = await caches.open(cacheName);
   const saved = (await current.match(request)) ?? (await caches.match(request));
   if (saved) return saved;
-  return request.url.startsWith(`${registration.scope}map/`)
-    ? keepMap(current, request)
+  return largeFolders.some((folder) => request.url.startsWith(registration.scope + folder))
+    ? fetchAndKeep(current, request)
     : fetch(request);
 };
 

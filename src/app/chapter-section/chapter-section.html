@@ -1,0 +1,31 @@
+<header>
+  <p class="years">{{ years() }}</p>
+  <h2>{{ title() }}</h2>
+</header>
+@if (known(); as known) {
+  <app-place-facts
+    [facts]="known.facts"
+    [placeName]="known.name"
+    [span]="known.span"
+    [resident]="resident()"
+  />
+}
+<ol>
+  @for (entry of entries(); track entry.key) {
+    <li app-time-entry [entry]="entry" [name]="name()"></li>
+  }
+</ol>
+@if (chapter().gap; as gap) {
+  <p class="gap">
+    {{ 'chapterSection.nothingBetween' | translate: { name: name(), from: gap.from, to: gap.to } }}
+  </p>
+}
+@if (!chapter().place) {
+  <p class="gap">{{ 'chapterSection.addPlace' | translate: { name: name() } }}</p>
+}
+@if (sought(); as place) {
+  <div class="more no-print">
+    <h3>{{ 'chapterSection.seeAndRead' | translate: { place: place.name } }}</h3>
+    <ul app-place-links [place]="place"></ul>
+  </div>
+}

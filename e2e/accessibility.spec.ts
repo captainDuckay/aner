@@ -28,6 +28,7 @@ const views = [
   'book',
   'sources',
   'numbers',
+  'times',
   'person',
 ];
 

@@ -98,6 +98,12 @@ export const workspaceRoutes: Routes = [
         title: 'workspace.compare',
       },
       {
+        path: 'times/:id',
+        loadComponent: () =>
+          import('../time-and-place/time-and-place').then(({ TimeAndPlace }) => TimeAndPlace),
+        title: 'timeAndPlace.title',
+      },
+      {
         path: 'person/:id',
         loadComponent: () =>
           import('../person-profile/person-profile').then(({ PersonProfile }) => PersonProfile),

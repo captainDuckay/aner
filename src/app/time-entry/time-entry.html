@@ -1,0 +1,24 @@
+<div class="when">{{ entry().when }}</div>
+<div>
+  <p class="title">
+    {{ entry().title }}
+    @if (entry().person; as person) {
+      @if (entry().kind === 'own') {
+        {{ 'eventEntry.with' | translate }}
+      }
+      <a [routerLink]="link()">{{ person.name }}</a>
+    }
+    @if (entry().url; as url) {
+      <a class="more no-print" [href]="url" target="_blank" rel="noopener noreferrer">
+        {{ 'timeEntry.readMore' | translate }}
+        <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
+      </a>
+    }
+  </p>
+  @if (entry().detail) {
+    <p class="note">{{ entry().detail }}</p>
+  }
+  @if (entry().age) {
+    <p class="note">{{ 'lifeMoment.wasAge' | translate: { name: name(), age: entry().age } }}</p>
+  }
+</div>

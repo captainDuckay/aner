@@ -4,6 +4,7 @@ import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-ro
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
+import { MsrHistoryEduIconComponent } from '@captains-chest/material-symbols-rounded-icons/history-edu';
 import { MsrHubIconComponent } from '@captains-chest/material-symbols-rounded-icons/hub';
 import { MsrLocationOnIconComponent } from '@captains-chest/material-symbols-rounded-icons/location-on';
 import { AddRelatives } from '../add-relatives/add-relatives';
@@ -37,6 +38,7 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrAddIconComponent,
     MsrEditIconComponent,
     MsrFamilyHistoryIconComponent,
+    MsrHistoryEduIconComponent,
     MsrHubIconComponent,
     MsrLocationOnIconComponent,
     PersonPhotos,
@@ -113,6 +115,7 @@ export class PersonProfile {
     fan: this.store.linkTo('fan', this.person()),
     hourglass: this.store.linkTo('hourglass', this.person()),
     places: this.store.linkTo('places'),
+    times: this.store.linkTo('times', this.person()),
   }));
   protected readonly hasPlaces = computed(
     () => this.person()?.events.some(({ place }) => place) ?? false,

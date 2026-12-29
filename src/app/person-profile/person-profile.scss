@@ -63,6 +63,39 @@ h2 {
   gap: 8px;
 }
 
+.invitation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1px 14px;
+  max-width: 62ch;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+
+  msr-history-edu-icon {
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--ink);
+    font-size: 28px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
+  }
+}
+
+.question {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 620;
+}
+
 app-relation-path {
   margin-top: 36px;
 }

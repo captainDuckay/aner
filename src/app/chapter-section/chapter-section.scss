@@ -1,0 +1,57 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.years {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+h2 {
+  font-size: clamp(24px, 3.4vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 620;
+}
+
+ol {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gap {
+  max-width: 62ch;
+  text-wrap: pretty;
+  margin: 0;
+  color: var(--muted);
+}
+
+@media print {
+  :host {
+    display: block;
+  }
+
+  :host > * + * {
+    margin-top: 24px;
+  }
+
+  header {
+    break-after: avoid;
+  }
+
+  app-place-facts,
+  li {
+    break-inside: avoid;
+  }
+}

@@ -13,6 +13,8 @@ interface Spot {
   readonly key: string;
   readonly name: string;
   readonly point: Point | undefined;
+  readonly country: string | undefined;
+  readonly isRegion: boolean;
 }
 
 interface Gathered {
@@ -64,19 +66,35 @@ const findSpots = (
   const known = found.flatMap(({ place }) => (place?.isCertain ? [place] : []));
   return new Map(
     found.map(({ text, place }): readonly [string, Spot] => {
-      if (!place)
-        return [text, { key: placeKey(text), name: withoutDoubt(text), point: undefined }];
+      if (!place) {
+        const country = finder.countryOf(text);
+        return [
+          text,
+          {
+            key: placeKey(text),
+            name: withoutDoubt(text),
+            point: undefined,
+            country,
+            isRegion: false,
+          },
+        ];
+      }
       const { x, y } = settle(place, known);
-      return [text, { key: `${x} ${y}`, name: place.name, point: { x, y } }];
+      const { name, country, isRegion } = place;
+      return [text, { key: `${x} ${y}`, name, point: { x, y }, country, isRegion }];
     }),
   );
 };
 
-const spotFromFile = ({ place, position }: LifeEvent): Spot | undefined => {
+const spotFromFile = (
+  { place, position }: LifeEvent,
+  country: string | undefined,
+): Spot | undefined => {
   if (!position) return undefined;
   const { x, y } = project(position.longitude, position.latitude, worldWidth);
   const point = { x: Math.round(x), y: Math.round(y) };
-  return { key: `${point.x} ${point.y}`, name: withoutDoubt(place).split(',')[0].trim(), point };
+  const name = withoutDoubt(place).split(',')[0].trim();
+  return { key: `${point.x} ${point.y}`, name, point, country, isRegion: false };
 };
 
 const compareMoments = (first: PlaceMoment, second: PlaceMoment): number =>
@@ -90,6 +108,8 @@ const describePlace = ({ spot, names, moments, lines }: Gathered): FamilyPlace =
     key: spot.key,
     name: mostCommon(names) ?? spot.name,
     point: spot.point,
+    country: spot.country,
+    isRegion: spot.isRegion,
     moments: sorted,
     personIds: new Set(sorted.flatMap(({ people }) => people.map(({ id }) => id))),
     line: lines.size === 1 ? line : undefined,
@@ -108,7 +128,8 @@ export const findFamilyPlaces = (
   const gathered = new Map<string, Gathered>();
   for (const { person, line } of members) {
     for (const event of eventsWithPlaces(person)) {
-      const spot = spotFromFile(event) ?? spots.get(event.place);
+      const named = spots.get(event.place);
+      const spot = spotFromFile(event, named?.country) ?? named;
       if (!spot) continue;
       const place = gathered.get(spot.key) ?? {
         spot,

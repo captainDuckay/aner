@@ -86,6 +86,8 @@ describe('findHeartland', () => {
     key: name,
     name,
     point: finder.find(name, 'DK'),
+    country: 'DK',
+    isRegion: false,
     moments: [],
     personIds: new Set(Array.from({ length: count }, (_, index) => `${name} ${index}`)),
     line: undefined,

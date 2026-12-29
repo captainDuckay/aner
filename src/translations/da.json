@@ -173,6 +173,10 @@
     "godparents": {
       "one": "Fadder var {names}.",
       "other": "Faddere var {names}."
+    },
+    "yearsBeforeBirth": {
+      "one": ", året før {name} blev født",
+      "other": ", {count} år før {name} blev født"
     }
   },
   "about": {
@@ -324,6 +328,13 @@
     "throughThem": "Gennem dem: {others}",
     "only": "Kun {names}",
     "onlyClosest": "Kun de {count} nærmeste"
+  },
+  "chapterSection": {
+    "backIn": "Tilbage i {place}",
+    "placeNotKnown": "Stedet kendes ikke",
+    "addPlace": "Skriv, hvor {name} blev født eller boede, så kan kapitlet fortælle om stedet.",
+    "nothingBetween": "Træet siger ikke, hvor {name} var mellem {from} og {to}. En folketælling kan måske fortælle det.",
+    "seeAndRead": "Se og læs mere om {place}"
   },
   "chartCard": {
     "hideEmptyPlaces": "Skjul de tomme pladser",
@@ -1062,7 +1073,9 @@
     "whereYouHaveLooked": "Her har du ledt",
     "writeItDown": "Skriv det ned",
     "lookedAndFoundNothing": "Har du kigget en kirkebog igennem uden at finde noget? Skriv det ned, så du ikke leder der igen.",
-    "onMap": "På kortet"
+    "onMap": "På kortet",
+    "timeAndPlace": "Hvordan var det dengang?",
+    "timeAndPlaceExplained": "Læs om stederne, hvor {name} boede, og hvad der skete i verden imens."
   },
   "personSearch": {
     "findPerson": "Find en person",
@@ -1093,9 +1106,54 @@
     "changedMainPhoto": "Hovedbilledet er skiftet",
     "removedPhoto": "Billedet er fjernet"
   },
+  "placeFacts": {
+    "peopleInTown": "I {year} boede der {count} mennesker i {place}.",
+    "peopleInParish": "I {year} boede der {count} mennesker i {place} Sogn.",
+    "peopleInHomes": "I {year} boede der {count} mennesker i {place} Sogn, fordelt på {homes} hjem.",
+    "closestParish": "Der er ingen gamle tal for stedet, men der er for {place} lige i nærheden.",
+    "animals": "I {year} var der {horses} heste, {cattle} kreaturer, {sheep} får og {pigs} svin på gårdene.",
+    "sights": "Omkring {year} var der {sights}.",
+    "railwayCame": "Jernbanen kom til {place} i {year}{when}.",
+    "nearestStation": "Den nærmeste station, vi kender, {station}, åbnede i {year}{when}.",
+    "yearOfBirth": ", samme år som {name} blev født",
+    "whenAged": ", da {name} var omkring {age} år",
+    "howManyLivedThere": "Mennesker i {place}",
+    "whatTheyLivedFrom": "Hvad de levede af i {year}",
+    "source": "Tallene er læst af en maskine fra Trap Danmark. Se efter på den trykte side, før du skriver dem ned.",
+    "farming": "Landbrug",
+    "fishing": "Fiskeri",
+    "craft": "Håndværk og industri",
+    "trade": "Handel",
+    "sea": "Skibsfart",
+    "labour": "Daglejerarbejde",
+    "office": "Kirke, skole og kontor",
+    "means": "Egne midler",
+    "poor": "Fattighjælp",
+    "school": "skole",
+    "inn": "kro",
+    "mill": "mølle",
+    "dairy": "mejeri",
+    "hall": "forsamlingshus",
+    "mission": "missionshus",
+    "poorhouse": "fattiggård",
+    "brickworks": "teglværk",
+    "station": "jernbanestation"
+  },
   "placeField": {
     "parishCountyCountry": "Sogn, amt, land",
     "place": "Sted"
+  },
+  "placeLinks": {
+    "asItWasIn1900": "{place}, som det var omkring 1900",
+    "asItWasIn1960": "{place}, som det var omkring 1960",
+    "localPictures": "Billeder og papirer fra {place}",
+    "pictures": "Gamle billeder fra {place}",
+    "fromTheAir": "{place} set fra luften",
+    "storiesNearby": "Gamle kort og historier i nærheden",
+    "oldMaps": "Gamle kort over {place}",
+    "newspapers": "Aviser, der nævner {place}, {years}",
+    "childrensStories": "Historier, børn skrev ned i {place} i 1930'erne",
+    "lookUp": "Slå {place} op"
   },
   "placesPage": {
     "everyoneInTree": "Alle i træet",
@@ -1183,7 +1241,7 @@
     "agentsPassOn": "Nogle browsere har en AI-agent, der kan bruge Aner for dig. Den kan læse og rette i træerne i din browser, og det, den læser, bliver sendt til firmaet bag den. Hvad der sker med det dér, er en sag mellem dig og firmaet.",
     "agentsAreYourChoice": "Aner siger til, når en agent går i gang, viser, hvad den har ændret, og lader dig fortryde det. Du kan slå agenter fra under Indstillinger.",
     "otherSites": "Links til andre sider",
-    "otherSitesHaveOwnRules": "Aner linker til arkiver og til GitHub, hvor kildekoden ligger. Når du følger et link, gælder reglerne på den side. Aner fortæller den ikke, hvor du kom fra. Det, du skriver på GitHub, er offentligt, så lad være med at nævne nulevende personer.",
+    "otherSitesHaveOwnRules": "Aner linker til arkiver og til GitHub, hvor kildekoden ligger. Når du følger et link, gælder reglerne på den side. Et link om et sted har stedets navn og årene med, men aldrig en person. Aner fortæller den ikke, hvor du kom fra. Det, du skriver på GitHub, er offentligt, så lad være med at nævne nulevende personer.",
     "yourRights": "Dine rettigheder",
     "youCanAsk": "Du kan spørge, hvad der vides om dig, og bede om at få det rettet, slettet eller begrænset. Du kan også gøre indsigelse mod, at det bliver brugt. Aner ved ikke, hvem de besøgende er, så der vil sjældent være noget at finde.",
     "youCanComplain": "Du kan også klage til datatilsynet i det land, hvor du bor. I Danmark er det <link>Datatilsynet</link>.",
@@ -1387,6 +1445,18 @@
   },
   "text": {
     "endOfList": "{first} og {last}"
+  },
+  "timeAndPlace": {
+    "title": "Tiden og stedet",
+    "lead": "Stederne, hvor {name} boede, hvordan der var dengang, og hvad der skete i verden imens.",
+    "nothingYet": "Der er ikke noget at fortælle endnu. Skriv, hvornår og hvor {name} blev født eller boede, så begynder historien.",
+    "onlyThePlaceIsSent": "Linkene åbner andre hjemmesider. De får stedets navn og årene at vide, men aldrig hvem du læser om.",
+    "credit": "Tal fra Trap Danmark, 1898–1906. Jernbanestationer og vejen til artikler fra Wikidata, stednavne fra GeoNames og Wikidata.",
+    "couldNotBeFetched": "Stedernes historie kunne ikke hentes. Den hentes én gang og virker derefter uden forbindelse.",
+    "lookingUpPlaces": "Slår stederne op…"
+  },
+  "timeEntry": {
+    "readMore": "Læs mere"
   },
   "titleForm": {
     "renameTree": "Omdøb træet"

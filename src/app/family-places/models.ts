@@ -16,6 +16,8 @@ export interface FamilyPlace {
   readonly key: string;
   readonly name: string;
   readonly point: Point | undefined;
+  readonly country: string | undefined;
+  readonly isRegion: boolean;
   readonly moments: readonly PlaceMoment[];
   readonly personIds: ReadonlySet<string>;
   readonly line: FamilyLine | undefined;

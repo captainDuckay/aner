@@ -145,6 +145,7 @@ const findInCountry = (
       y: ranked[0].point.y,
       country,
       name: part.text,
+      isRegion: part.towns.length === 0,
       isRough: index > 0 || part.isShortened || part.towns.length === 0,
       isCertain: ranked.length === 1 || surroundings.length > 0,
       others: ranked.slice(1).map(({ point }) => point),

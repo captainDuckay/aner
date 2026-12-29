@@ -1,6 +1,7 @@
 import {
   EnvironmentProviders,
   Injectable,
+  Injector,
   declareExperimentalWebMcpTool,
   inject,
   provideEnvironmentInitializer,
@@ -15,6 +16,7 @@ import {
   listNextSteps,
   searchPeople,
   searchSources,
+  tellTimeAndPlace,
 } from '../agent-answers/functions';
 import {
   planConnection,
@@ -30,6 +32,7 @@ import { AgentLog } from '../agent-log/agent-log';
 import { Agents } from '../agents/agents';
 import { notAllowed } from '../agents/constants';
 import { translate } from '../language/functions';
+import { LifeChapters } from '../life-chapters/life-chapters';
 import { Notices } from '../notices/notices';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -38,6 +41,7 @@ import { describeTree as describeNewTree } from '../tree-import/functions';
 import { TreeImport } from '../tree-import/tree-import';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
+import { EventTexts } from '../world-events/event-texts';
 import { connectionFacts, eventFacts, offset, personFacts, personId, relation } from './constants';
 import { AgentTree } from './agent-tree';
 import { findInputProblems } from './functions';
@@ -61,6 +65,7 @@ export class AgentTools {
   readonly #current = inject(AgentTree);
   readonly #document = inject(TreeDocument);
   readonly #import = inject(TreeImport);
+  readonly #injector = inject(Injector);
   readonly #log = inject(AgentLog);
   readonly #notices = inject(Notices);
   readonly #route = inject(TreeRoute);
@@ -151,7 +156,7 @@ export class AgentTools {
         name: 'showPerson',
         title: 'Show a person on the screen',
         description:
-          'Shows a person to the human in one of the views: the page about their life, a chart around them, a timeline or a map.',
+          'Shows a person to the human in one of the views: the page about their life, the time and the places they lived in, a chart around them, a timeline or a map.',
         annotations: writes,
         inputSchema: {
           type: 'object',
@@ -161,6 +166,7 @@ export class AgentTools {
               type: 'string',
               enum: [
                 'person',
+                'times',
                 'ancestors',
                 'descendants',
                 'hourglass',
@@ -248,6 +254,15 @@ export class AgentTools {
           const open = this.#current.read();
           return explainRelation(open, findPerson(open, id), findPerson(open, otherPersonId));
         },
+      }),
+      describe({
+        name: 'getTimeAndPlace',
+        title: 'Read about the time and the places of a life',
+        description:
+          'Tells what it was like where a person lived, place by place: how many lived there and what from, the railway, what happened in the country in those years, and links to old maps, newspapers and pictures of the place. Use it to tell a story about a life, and say what is known about the place and not about the person. The figures are read by a machine, so check them on the page linked to.',
+        annotations: reads,
+        inputSchema: { type: 'object', properties: { personId }, required: ['personId'] },
+        execute: ({ personId: id }) => this.#tellTimeAndPlace(id),
       }),
       describe({
         name: 'getNextSteps',
@@ -429,6 +444,16 @@ export class AgentTools {
         },
       }),
     ];
+  }
+
+  async #tellTimeAndPlace(id: string) {
+    const person = findPerson(this.#current.read(), id);
+    const lives = this.#injector.get(LifeChapters);
+    const texts = this.#injector.get(EventTexts);
+    const problem = 'The history of the places could not be fetched. Try again in a moment.';
+    const chapters = await this.#current.waitFor(() => lives.of(person), lives.hasFailed, problem);
+    const told = await this.#current.waitFor(texts.all, texts.hasFailed, problem);
+    return tellTimeAndPlace(person, chapters, told);
   }
 
   #describeTree() {

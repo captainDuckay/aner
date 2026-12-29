@@ -1,0 +1,28 @@
+@if (sentences().length > 0) {
+  <p class="told">{{ sentences().join(' ') }}</p>
+}
+@if (people().length + work().length > 0) {
+  <div class="figures">
+    @if (people().length > 0) {
+      <div>
+        <h3>{{ 'placeFacts.howManyLivedThere' | translate: { place: facts().parish?.name } }}</h3>
+        <ol class="people">
+          @for (bar of people(); track bar.label) {
+            <li app-bar-row [label]="bar.label" [share]="bar.share" [value]="bar.value"></li>
+          }
+        </ol>
+      </div>
+    }
+    @if (work().length > 0) {
+      <div>
+        <h3>{{ 'placeFacts.whatTheyLivedFrom' | translate: { year: yearOfWork } }}</h3>
+        <ol class="work">
+          @for (bar of work(); track bar.label) {
+            <li app-bar-row [label]="bar.label" [share]="bar.share" [value]="bar.value"></li>
+          }
+        </ol>
+      </div>
+    }
+  </div>
+  <p class="source">{{ 'placeFacts.source' | translate }}</p>
+}
