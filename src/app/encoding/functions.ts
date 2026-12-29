@@ -23,15 +23,17 @@ const concPrefixLength = (bytes: Uint8Array, start: number): number => {
 };
 
 // Some programs cut long values by byte count, so a CONC line can start in the middle of "ø".
-// Joining after decoding would leave two broken characters.
+// Joining after decoding would leave two broken characters. The parser joins all other lines.
 export const joinSplitLines = (bytes: Uint8Array): Uint8Array => {
   const joined = new Uint8Array(bytes.length);
   let length = 0;
   let at = 0;
   while (at < bytes.length) {
-    const prefix = bytes[at] === newline ? concPrefixLength(bytes, at + 1) : 0;
+    const end = joined[length - 1] === carriageReturn ? length - 1 : length;
+    const canCutLetter = bytes[at] === newline && joined[end - 1] >= firstNonAsciiByte;
+    const prefix = canCutLetter ? concPrefixLength(bytes, at + 1) : 0;
     if (prefix > 0) {
-      if (joined[length - 1] === carriageReturn) length--;
+      length = end;
       at += 1 + prefix;
     } else {
       joined[length++] = bytes[at++];

@@ -43,8 +43,10 @@ describe('decodeGedcom', () => {
 });
 
 describe('joinSplitLines', () => {
-  it('keeps the space that belongs to the continued text, with Windows line ends too', () => {
-    const joined = joinSplitLines(encode('2 NOTE 28. januar\r\n3 CONC  1945\r\n2 AGE 0'));
-    expect(new TextDecoder().decode(joined)).toBe('2 NOTE 28. januar 1945\r\n2 AGE 0');
+  it('joins a line only where a letter can have been cut', () => {
+    const joined = joinSplitLines(
+      encode('1 NOTE ø\r\n2 CONC  a\r\n2 CONC b\r\n1 NOTE\r\n2 CONC c'),
+    );
+    expect(new TextDecoder().decode(joined)).toBe('1 NOTE ø a\r\n2 CONC b\r\n1 NOTE\r\n2 CONC c');
   });
 });

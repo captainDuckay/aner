@@ -23,6 +23,7 @@ const isGedcomLine = (level: number, tag: string, depth: number): boolean =>
 export const parseRecords = (text: string): GedcomRecords => {
   const roots: OpenRecord[] = [];
   const openRecords: OpenRecord[] = [];
+  let last: OpenRecord | undefined;
   const unescape = isVersion7(text)
     ? (value: string) => value.replace(/^@@/, '@')
     : (value: string) => value.replaceAll('@@', '@');
@@ -31,22 +32,29 @@ export const parseRecords = (text: string): GedcomRecords => {
     const match = linePattern.exec(line);
     const [, levelText = '', id, tag = '', rawValue = ''] = match ?? [];
     if (!match || !isGedcomLine(Number(levelText), tag, openRecords.length)) {
-      const current = openRecords.at(-1);
-      if (current && line) current.value += `\n${line}`;
+      last = openRecords.at(-1);
+      if (last && line) last.value += `\n${line}`;
       continue;
     }
     const level = Math.min(Number(levelText), openRecords.length);
     const value = unescape(rawValue);
+    if (last && tag === 'CONC') {
+      const isPairCut = last.value.endsWith('@') && value.startsWith('@');
+      last.value += isPairCut ? value.slice(1) : value;
+      continue;
+    }
     const parent = openRecords[level - 1];
-    if (parent && (tag === 'CONT' || tag === 'CONC')) {
-      parent.value += tag === 'CONT' ? `\n${value}` : value;
+    if (parent && tag === 'CONT') {
+      parent.value += `\n${value}`;
       openRecords.length = level;
+      last = parent;
       continue;
     }
     const record: OpenRecord = { tag, id, value, children: [] };
     (parent?.children ?? roots).push(record);
     openRecords.length = level;
     openRecords.push(record);
+    last = record;
   }
   return roots;
 };

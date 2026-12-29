@@ -11,6 +11,19 @@ describe('parseRecords', () => {
     expect(record.children[0].children[0]).toMatchObject({ tag: 'DATE', value: 'x' });
   });
 
+  it.each([
+    ['a note that starts with an empty line', '0 @N1@ NOTE\n1 CONC One', 'One'],
+    ['an empty line inside a note', '0 @N1@ NOTE\n1 CONT\n2 CONC One', '\nOne'],
+    ['a cut inside a doubled sign', '0 @N1@ NOTE a@\n1 CONC @b', 'a@b'],
+    ['a level that is one too low', '0 @N1@ NOTE On\n0 CONC e', 'One'],
+    ['a space that belongs to the text', '0 @N1@ NOTE 28. januar\n1 CONC  1945', '28. januar 1945'],
+  ])('joins CONC lines to the line above: %s', (_, text, value) => {
+    const records = parseRecords(`0 @F1@ FAM\n1 HUSB @I1@\n${text}\n0 TRLR`);
+    expect(records.map(({ tag }) => tag)).toEqual(['FAM', 'NOTE', 'TRLR']);
+    expect(records[0].children).toHaveLength(1);
+    expect(records[1].value).toBe(value);
+  });
+
   it('does not mistake a sentence that starts with a number for a record', () => {
     const [record] = parseRecords('0 @N1@ NOTE One\n1845 was a cold year\n12 MARCH too');
     expect(record.value).toBe('One\n1845 was a cold year\n12 MARCH too');
