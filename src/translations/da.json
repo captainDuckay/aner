@@ -769,6 +769,8 @@
     "showEverything0": "Vis det hele (0)",
     "showEverything": "Vis det hele",
     "savePicture": "Gem som billede",
+    "tooLargeForPicture": "Diagrammet er for stort til et billede. Vis færre generationer, eller udskriv det.",
+    "print": "Udskriv",
     "printOrSaveAsPdf": "Udskriv, eller gem som PDF",
     "chartDragToMovePinch": "Diagram. Træk for at flytte, knib eller tryk på plus og minus for at zoome, 0 for at se det hele."
   },

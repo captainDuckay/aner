@@ -5,6 +5,7 @@ import {
   mostPicturePixels,
   pictureMargin,
   signature,
+  smallestPictureScale,
 } from './constants';
 import { PictureSize, TextLine } from './models';
 
@@ -26,6 +27,9 @@ export const measurePicture = ({
     scale,
   };
 };
+
+export const isReadableAsPicture = (bounds: Bounds): boolean =>
+  measurePicture(bounds).scale >= smallestPictureScale;
 
 export const findCoverCrop = (
   image: { readonly width: number; readonly height: number },

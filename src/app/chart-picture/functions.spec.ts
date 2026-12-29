@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { longestPictureSide, mostPicturePixels } from './constants';
-import { findCoverCrop, measurePicture } from './functions';
+import { findCoverCrop, isReadableAsPicture, measurePicture } from './functions';
 
 describe('measurePicture', () => {
   it('draws a small chart at three times its size, with room around it', () => {
@@ -20,6 +20,13 @@ describe('measurePicture', () => {
       expect(width * height).toBeLessThanOrEqual(mostPicturePixels);
       expect(Math.max(width, height)).toBeLessThanOrEqual(longestPictureSide);
     }
+  });
+});
+
+describe('isReadableAsPicture', () => {
+  it('refuses a chart whose names would be too small to read', () => {
+    expect(isReadableAsPicture({ left: 0, top: 0, width: 20_000, height: 1500 })).toBe(true);
+    expect(isReadableAsPicture({ left: 0, top: 0, width: 900_000, height: 1500 })).toBe(false);
   });
 });
 

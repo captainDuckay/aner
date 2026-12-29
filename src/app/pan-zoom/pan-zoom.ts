@@ -19,6 +19,7 @@ import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded
 import { canShare, offerDownload, shareFile } from '../file-access/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
+import { Notices } from '../notices/notices';
 import { fileNameFor } from '../tree-archive/functions';
 import {
   chartLimits,
@@ -91,6 +92,7 @@ export class PanZoom {
   readonly scale = computed(() => this.#view().scale);
   protected readonly zoomPercent = computed(() => `${Math.round(this.scale() * 100)}%`);
 
+  readonly #notices = inject(Notices);
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly #view = signal<View>({ x: 0, y: 0, scale: 1 });
   readonly #viewport = signal<Size | undefined>(undefined, { equal: isSameSize });
@@ -190,7 +192,13 @@ export class PanZoom {
   }
 
   protected async savePicture(): Promise<void> {
-    const { drawPicture } = await import('../chart-picture/functions');
+    const { drawPicture, isReadableAsPicture } = await import('../chart-picture/functions');
+    if (!isReadableAsPicture(this.bounds())) {
+      this.#notices.show(translate('panZoom.tooLargeForPicture'), translate('panZoom.print'), () =>
+        this.print(),
+      );
+      return;
+    }
     const picture = await drawPicture(this.#element, this.stage().nativeElement, this.bounds());
     const name = fileNameFor(this.pictureName() ?? '', '.png');
     const file = new File([picture], name, { type: picture.type });
