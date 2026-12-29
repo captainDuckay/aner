@@ -311,6 +311,29 @@
     "remarkOnEvent": "{kind} on the {subject}",
     "placeOfEvent": "Place of {theirs}"
   },
+  "cousinChart": {
+    "whatAreYouToEachOther": "What are you to each other?",
+    "countBackToTheAncestor": "Second cousin, great-aunt, once removed: count back to the nearest ancestor two people share, and the rest follows.",
+    "toYouTheAncestorIs": "To you, the shared ancestor is a",
+    "toTheOtherTheAncestorIs": "To the other person, the same ancestor is a",
+    "theOtherIsYour": "The other person is your",
+    "youAreTheir": "You are their",
+    "sharedDna": "DNA you share on average",
+    "chartOfRelations": "Chart of relations",
+    "howToReadTheChart": "Find what the shared ancestor is to you at the top, and what they are to the other person on the left. Where the two meet, you see what the other person is to you.",
+    "howToCount": "How to count",
+    "findTheNearestAncestor": "Find the nearest ancestor you both come from. It is usually a couple.",
+    "countTheGenerations": "Count the generations from each of you up to that ancestor. A parent is one, a grandparent is two.",
+    "theSmallerNumber": "Look at the smaller number. Two makes you first cousins, three second cousins and four third cousins.",
+    "theDifference": "The difference between the numbers is how many times removed you are.",
+    "theDifficultWord": "What does once removed mean?",
+    "theDifficultWordExplained": "That the two of you are <link>one generation apart</link>. Your mother’s first cousin is your first cousin once removed, and so is your first cousin’s child. Twice removed is two generations apart, such as your grandmother’s first cousin. It has nothing to do with divorce or with how often you meet.",
+    "howMuchDna": "How much DNA do you share?",
+    "dnaIsAnAverage": "The numbers are averages. Siblings share about a half and first cousins about an eighth. The further out you go, the more chance decides, and distant cousins can be related without sharing anything a test can find.",
+    "halfRelations": "They assume that you share a couple. If you share only one ancestor, as half-siblings and their descendants do, it is half as much.",
+    "letTheTreeWorkItOut": "Let the tree work it out",
+    "everyPersonShowsIt": "<link>Open your family tree in Aner</link>, and every person shows what they are to you, however far out they are. It is free, there is no account, and the file stays on your device."
+  },
   "dateField": {
     "12March1845OrAbout": "12 March 1845, or about 1845",
     "date": "Date",
@@ -931,7 +954,9 @@
     "familyTreeTemplatesPdf": "Free family tree templates to print (PDF)",
     "blankAncestorChartsFor": "Blank ancestor charts for 4 and 5 generations, a fan chart and a family group sheet. Free PDFs in A4 and US Letter, with no account or email address.",
     "howToStartYourFamilyTree": "How to start your family tree: a guide for beginners",
-    "sixStepsForBeginners": "Six steps from what the family remembers to the records that name your ancestors: what to ask, which record tells what, and what to do when you get stuck."
+    "sixStepsForBeginners": "Six steps from what the family remembers to the records that name your ancestors: what to ask, which record tells what, and what to do when you get stuck.",
+    "cousinChart": "Cousin chart and calculator: what is a second cousin once removed?",
+    "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "New or already in the tree",
@@ -1011,7 +1036,8 @@
     "freeArchives": "Free archives",
     "anerOrMyheritage": "Aner or MyHeritage",
     "blankChartsToPrint": "Blank charts to print",
-    "howToBegin": "How to begin"
+    "howToBegin": "How to begin",
+    "cousinChart": "Cousin chart"
   },
   "sourceEntry": {
     "notUsed": "Not used",

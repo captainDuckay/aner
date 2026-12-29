@@ -311,6 +311,29 @@
     "remarkOnEvent": "{kind} til {subject}",
     "placeOfEvent": "Sted for {theirs}"
   },
+  "cousinChart": {
+    "whatAreYouToEachOther": "Hvad er I for hinanden?",
+    "countBackToTheAncestor": "Grandfætter, grandtante, mors kusine: Tæl tilbage til den nærmeste ane, to personer har til fælles, så giver resten sig selv.",
+    "toYouTheAncestorIs": "For dig er jeres fælles ane",
+    "toTheOtherTheAncestorIs": "For den anden er samme ane",
+    "theOtherIsYour": "For dig er den anden",
+    "youAreTheir": "For den anden er du",
+    "sharedDna": "Fælles DNA i gennemsnit",
+    "chartOfRelations": "Slægtskabsskema",
+    "howToReadTheChart": "Find øverst, hvad jeres fælles ane er for dig, og til venstre, hvad samme ane er for den anden. Hvor de mødes, står der, hvad den anden er for dig.",
+    "howToCount": "Sådan tæller du",
+    "findTheNearestAncestor": "Find den nærmeste ane, I begge stammer fra. Det er som regel et par.",
+    "countTheGenerations": "Tæl generationerne fra jer hver især op til den ane. En forælder er én, en bedsteforælder er to.",
+    "theSmallerNumber": "Er tallene ens, er I i samme generation. To gør jer til fætre og kusiner, tre til grandfætre og grandkusiner.",
+    "theDifference": "Er tallene forskellige, er den ene barn, barnebarn eller oldebarn af den andens fætter eller kusine. Forskellen er antallet af generationer imellem jer.",
+    "theDifficultWord": "Hvad er en grandfætter?",
+    "theDifficultWordExplained": "Ordet bruges om to forskellige. <link>Den Danske Ordbog</link> nævner først fars eller mors fætter, og derefter en søn af fars eller mors fætter eller kusine. Aner bruger det om den sidste, altså når I har oldeforældre til fælles. Vil du undgå misforståelser, kan du sige halvfætter eller næstsøskendebarn. En grandonkel er der ingen tvivl om: Det er fars eller mors onkel.",
+    "howMuchDna": "Hvor meget DNA deler I?",
+    "dnaIsAnAverage": "Tallene er gennemsnit. Søskende deler omkring halvdelen, og fætre og kusiner omkring en ottendedel. Jo længere ud I kommer, jo mere bestemmer tilfældet, og fjerne slægtninge kan være i familie uden at dele noget, en test kan finde.",
+    "halfRelations": "De gælder, når I har et par til fælles. Har I kun én ane til fælles, som halvsøskende og deres efterkommere har, er det halvt så meget.",
+    "letTheTreeWorkItOut": "Lad træet regne det ud",
+    "everyPersonShowsIt": "<link>Åbn dit slægtstræ i Aner</link>, så står der ved hver person, hvad de er for dig, uanset hvor langt ude de er. Det er gratis, der er ingen konto, og filen bliver på din enhed."
+  },
   "dateField": {
     "12March1845OrAbout": "12. marts 1845, eller ca. 1845",
     "date": "Dato",
@@ -931,7 +954,9 @@
     "familyTreeTemplatesPdf": "Skabelon til stamtræ: gratis anetavler til print (PDF)",
     "blankAncestorChartsFor": "Tomme anetavler med 4 og 5 generationer, en anevifte og et familieskema. Gratis PDF-filer til print, uden konto og uden e-mail.",
     "howToStartYourFamilyTree": "Slægtsforskning for begyndere: sådan kommer du i gang",
-    "sixStepsForBeginners": "Seks skridt fra det, familien husker, til de kirkebøger og folketællinger, der nævner dine aner: hvad du skal spørge om, hvad kilderne fortæller, og hvad du gør, når du går i stå."
+    "sixStepsForBeginners": "Seks skridt fra det, familien husker, til de kirkebøger og folketællinger, der nævner dine aner: hvad du skal spørge om, hvad kilderne fortæller, og hvad du gør, når du går i stå.",
+    "cousinChart": "Hvad er en grandfætter? Slægtskabsskema og beregner",
+    "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "Ny eller allerede i træet",
@@ -1011,7 +1036,8 @@
     "freeArchives": "Gratis arkiver",
     "anerOrMyheritage": "Aner eller MyHeritage",
     "blankChartsToPrint": "Tomme anetavler til print",
-    "howToBegin": "Kom i gang"
+    "howToBegin": "Kom i gang",
+    "cousinChart": "Slægtskabsskema"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",

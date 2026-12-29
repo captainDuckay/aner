@@ -26,15 +26,28 @@ describe('danish kinship words', () => {
     ['female', 3, 1, 'Grandtante'],
     ['male', 4, 1, 'Oldeonkel'],
     ['female', 2, 2, 'Kusine'],
-    ['male', 2, 3, 'Fætter, forskudt 1 generation'],
+    ['male', 2, 3, 'Søn af en fætter eller kusine'],
+    ['female', 2, 4, 'Barnebarn af en fætter eller kusine'],
+    ['male', 3, 2, 'Mors fætter'],
+    ['female', 4, 2, 'Bedsteforælders kusine'],
+    ['female', 4, 3, 'Mors grandkusine'],
     ['male', 3, 3, 'Grandfætter'],
-    ['female', 4, 6, 'Kusine i 3. led, forskudt 2 generationer'],
+    ['female', 4, 6, 'Barnebarn af en fætter eller kusine i 3. led'],
   ] as readonly (readonly [Sex, number, number, string])[])(
     'calls a %s %i up and %i down %s',
     (sex, up, down, expected) => {
       expect(danish.describeRelative(sex, { up, down, side: 'm' })).toBe(expected);
     },
   );
+
+  it('names people whose side of the family is not known', () => {
+    const [up, down, side] = [3, 2, ''];
+    expect(danish.describeRelative('unknown', { up, down, side })).toBe(
+      'Forælders fætter eller kusine',
+    );
+    expect(danish.describeRelative('unknown', { up: 2, down: 1, side })).toBe('Onkel eller tante');
+    expect(danish.describeAncestor('unknown', '??')).toBe('Bedsteforælder');
+  });
 
   it('names the generations', () => {
     expect([1, 2, 3, 4, 5].map(danish.describeGeneration)).toEqual([

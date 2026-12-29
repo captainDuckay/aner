@@ -18,6 +18,7 @@ There is no API, because there is no server. A person has to choose the file in 
 - [GEDCOM viewer](https://aner.app/gedcom-viewer/): what a GEDCOM file is, and how to open one without uploading it
 - [Move your tree](https://aner.app/move-your-tree/): how to export a tree and its photos from MyHeritage, Ancestry, Geni, Findmypast and FamilySearch
 - [Family tree templates](https://aner.app/family-tree-template/): blank ancestor charts, a fan chart and a family group sheet as free PDFs
+- [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
 

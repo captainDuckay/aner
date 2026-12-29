@@ -62,3 +62,15 @@ test('an unknown address says so, and leads back', async ({ page }) => {
   await page.getByRole('link', { name: 'Go to the front page' }).click();
   await expect(page.getByRole('button', { name: 'Open a GEDCOM file' })).toBeVisible();
 });
+
+test('the cousin chart answers without any code', async ({ page }) => {
+  await page.goto('/cousin-chart/');
+  const answer = page.getByRole('status').filter({ hasText: 'The other person is' });
+  await expect(answer).toContainText('1st cousin once removed');
+  await page
+    .getByRole('combobox', { name: 'To you, the shared ancestor is a' })
+    .selectOption('Great-grandparent');
+  await expect(answer.locator('dl:visible')).toHaveCount(1);
+  await expect(answer.locator('dl:visible')).toContainText('2nd cousin');
+  await expect(answer.locator('dl:visible')).toContainText('3.13%');
+});

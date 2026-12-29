@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { BeginnersGuide } from '../beginners-guide/beginners-guide';
+import { CousinChart } from '../cousin-chart/cousin-chart';
 import { FamilyTreeTemplate } from '../family-tree-template/family-tree-template';
 import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
@@ -38,6 +39,14 @@ export const readingRoutes: Routes = [
     title: 'reading.familyTreeTemplatesPdf',
     data: {
       description: 'reading.blankAncestorChartsFor',
+    },
+  },
+  {
+    path: 'cousin-chart',
+    component: CousinChart,
+    title: 'reading.cousinChart',
+    data: {
+      description: 'reading.whatIsASecondCousin',
     },
   },
   {

@@ -1,0 +1,95 @@
+<app-reading
+  [heading]="'cousinChart.whatAreYouToEachOther' | translate"
+  [introduction]="'cousinChart.countBackToTheAncestor' | translate"
+>
+  <div class="calculator">
+    <div class="choices">
+      <label class="field">
+        {{ 'cousinChart.toYouTheAncestorIs' | translate }}
+        <select class="mine">
+          @for (ancestor of ancestors(); track ancestor.generation) {
+            <option [attr.selected]="ancestor.generation === start.mine ? '' : null">
+              {{ ancestor.name }}
+            </option>
+          }
+        </select>
+      </label>
+      <label class="field">
+        {{ 'cousinChart.toTheOtherTheAncestorIs' | translate }}
+        <select class="theirs">
+          @for (ancestor of ancestors(); track ancestor.generation) {
+            <option [attr.selected]="ancestor.generation === start.theirs ? '' : null">
+              {{ ancestor.name }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+    <div class="answers" role="status">
+      @for (relation of relations(); track relation.key) {
+        <dl [attr.data-mine]="relation.mine" [attr.data-theirs]="relation.theirs">
+          <div class="other">
+            <dt>{{ 'cousinChart.theOtherIsYour' | translate }}</dt>
+            <dd>{{ relation.other }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'cousinChart.youAreTheir' | translate }}</dt>
+            <dd>{{ relation.you }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'cousinChart.sharedDna' | translate }}</dt>
+            <dd>{{ relation.sharedDna }}</dd>
+          </div>
+        </dl>
+      }
+    </div>
+    <p id="how-to-read">{{ 'cousinChart.howToReadTheChart' | translate }}</p>
+    <div
+      class="chart"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="'cousinChart.chartOfRelations' | translate"
+    >
+      <table aria-describedby="how-to-read">
+        <thead>
+          <tr>
+            <td></td>
+            @for (ancestor of ancestors(); track ancestor.generation) {
+              <th scope="col">{{ ancestor.name }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.ancestor) {
+            <tr>
+              <th scope="row">{{ row.ancestor }}</th>
+              @for (relation of row.relations; track relation.key) {
+                <td [attr.data-mine]="relation.mine" [attr.data-theirs]="relation.theirs">
+                  {{ relation.other }}
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>{{ 'cousinChart.howToCount' | translate }}</h2>
+  <ol>
+    <li>{{ 'cousinChart.findTheNearestAncestor' | translate }}</li>
+    <li>{{ 'cousinChart.countTheGenerations' | translate }}</li>
+    <li>{{ 'cousinChart.theSmallerNumber' | translate }}</li>
+    <li>{{ 'cousinChart.theDifference' | translate }}</li>
+  </ol>
+
+  <h2>{{ 'cousinChart.theDifficultWord' | translate }}</h2>
+  <p app-phrase="cousinChart.theDifficultWordExplained" [links]="{ link: dictionary() }"></p>
+
+  <h2>{{ 'cousinChart.howMuchDna' | translate }}</h2>
+  <p>{{ 'cousinChart.dnaIsAnAverage' | translate }}</p>
+  <p>{{ 'cousinChart.halfRelations' | translate }}</p>
+
+  <h2>{{ 'cousinChart.letTheTreeWorkItOut' | translate }}</h2>
+  <p app-phrase="cousinChart.everyPersonShowsIt" [links]="{ link: '' | pagePath }"></p>
+</app-reading>
