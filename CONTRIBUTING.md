@@ -97,6 +97,8 @@ The sign is a table to sit at, and the outline of a dolmen. It is drawn on a gri
 - **What happened in the world** is a list of years, countries and Wikidata items in `world-events/constants.ts`, with a sentence for each in `src/translations/history/`. Choose what changed everyday life, write it for someone who has never heard of it, and check it against the article. Southern Jutland has the code `SJ`, because it was German from 1864 to 1920.
 - **Links to see and read more** are listed by country in `place-links/functions.ts`. A link may hold the name of the place, its position and the years, and never anything about a person. The site has to be free and open to everyone, and to accept a search in the address.
 
+The page `back-then/` tells visitors how all of this works and where it comes from, so change it along with the sources. A test checks that it names every site the links lead to.
+
 Data can only be shipped with Aner when its licence allows it. That is why the censuses of Link-Lives and the figures of A Vision of Britain are not here.
 
 ## Languages

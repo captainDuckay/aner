@@ -1,0 +1,63 @@
+<app-reading
+  [heading]="'backThen.heading' | translate"
+  [introduction]="'backThen.introduction' | translate"
+>
+  <img appScreenshot="time-and-place" isFirst [alt]="'backThen.pictureOfChapter' | translate" />
+
+  <h2>{{ 'backThen.howToSeeIt' | translate }}</h2>
+  <p app-phrase="backThen.chooseTheCard" [links]="{ link: '#/example' }"></p>
+
+  <h2>{{ 'backThen.howChaptersAreMade' | translate }}</h2>
+  <ul>
+    <li app-phrase="backThen.onePlaceOneChapter"></li>
+    <li app-phrase="backThen.visitIsNotMove"></li>
+    <li app-phrase="backThen.gapsAreShown"></li>
+  </ul>
+
+  <h2>{{ 'backThen.whatPlaceWasLike' | translate }}</h2>
+  <p app-phrase="backThen.figuresAreFromTrap" [links]="{ link: trapUrl }"></p>
+  <p>{{ 'backThen.readByMachine' | translate }}</p>
+  <p>{{ 'backThen.closestParish' | translate }}</p>
+  <p app-phrase="backThen.stationsAreFromWikidata" [links]="{ link: wikidataUrl }"></p>
+
+  <h2>{{ 'backThen.whatHappenedMeanwhile' | translate }}</h2>
+  <p>{{ 'backThen.familyInLine' | translate }}</p>
+  <p>{{ 'backThen.eventsAreChosen' | translate }}</p>
+  <p>{{ 'backThen.countriesWithEvents' | translate }}</p>
+
+  <h2>{{ 'backThen.moreToSee' | translate }}</h2>
+  <p>{{ 'backThen.linksByCountry' | translate }}</p>
+  <table>
+    <tbody>
+      @for (entry of sitesByCountry; track entry.country) {
+        <tr>
+          <th scope="row">{{ entry.country | translate }}</th>
+          <td>
+            <ul class="sites">
+              @for (site of entry.sites; track site.name) {
+                <li>
+                  <a [href]="site.url">{{ site.name }}</a>
+                  <span class="holds"> {{ site.holds | translate }}</span>
+                </li>
+              }
+            </ul>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <h2>{{ 'backThen.whatOthersGetToKnow' | translate }}</h2>
+  <p>{{ 'backThen.filesAreSameForEveryone' | translate }}</p>
+  <p app-phrase="backThen.linksTellPlace" [links]="{ link: 'privacy/' }"></p>
+
+  <h2>{{ 'backThen.whatItCannotTell' | translate }}</h2>
+  <ul>
+    <li app-phrase="backThen.notAboutAncestor"></li>
+    <li app-phrase="backThen.onlyDenmark"></li>
+    <li app-phrase="backThen.onlyAsRightAsTree"></li>
+  </ul>
+
+  <h2>{{ 'backThen.goodSource' | translate }}</h2>
+  <p app-phrase="backThen.tellUs" [links]="{ link: reportUrl }"></p>
+</app-reading>

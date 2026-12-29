@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { BackThen } from '../back-then/back-then';
 import { BeginnersGuide } from '../beginners-guide/beginners-guide';
 import { CousinChart } from '../cousin-chart/cousin-chart';
 import { FamilyTreeTemplate } from '../family-tree-template/family-tree-template';
@@ -74,6 +75,14 @@ export const readingRoutes: Routes = [
     title: 'reading.freeGenealogyArchivesCountryBy',
     data: {
       description: 'reading.whereToFindChurchBooks',
+    },
+  },
+  {
+    path: 'what-was-it-like-back-then',
+    component: BackThen,
+    title: 'backThen.title',
+    data: {
+      description: 'reading.whatPlacesWereLike',
     },
   },
   {

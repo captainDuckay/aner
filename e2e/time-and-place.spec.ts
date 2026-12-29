@@ -33,6 +33,11 @@ test('a life is told through its places, from the page about a person', async ({
     .locator('app-time-and-place')
     .evaluate((view) => view.scrollWidth - view.clientWidth);
   expect(overflow).toBe(0);
+
+  await page.getByRole('link', { name: 'How it works, and where it comes from' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'What was it like back then?' }),
+  ).toBeVisible();
 });
 
 test('the story of the places asks nobody else, and works without a connection', async ({

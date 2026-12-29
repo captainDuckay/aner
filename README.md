@@ -25,7 +25,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Timeline:** see who was alive at the same time.
 - **Map:** where everyone was born, married and lived, in the colour of the line they belong to. Choose a person to see their way from place to place. The map is drawn on your device, so no map service learns where your family is from.
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
-- **The time and the place:** read a life through the places it was lived in. For Danish parishes and towns: how many lived there and what from, when the railway came, and whether there was a school, an inn or a dairy. For ten countries: what happened while they were alive, and how old they were. And straight to old maps, newspapers from those years and pictures of the place. The links tell those sites the name of the place and the years, and never who you are looking for.
+- **The time and the place:** read a life through the places it was lived in. For Danish parishes and towns: how many lived there and what from, when the railway came, and whether there was a school, an inn or a dairy. For ten countries: what happened while they were alive, and how old they were. And straight to old maps, newspapers from those years and pictures of the place. The links tell those sites where the place is and sometimes the years, and never who you are looking for. [How it works, and where it comes from](https://aner.app/what-was-it-like-back-then/).
 - **How you are related:** from a cousin or a great-aunt up to the ancestors you share and down again, with what each person on the way is to you. Or how any two people in the tree are related, by blood or through a marriage.
 - **Adoption, foster and step families:** say how a child belongs to each parent. The tree shows it with a dashed line, the life story puts it into words, and birth parents and adoptive parents can both be there.
 - **Godparents and witnesses:** add the people who stood by, such as the godparents at a baptism. They are often relatives, and lead you further. Each of them gets a page, with the godchild on it.
@@ -50,6 +50,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 ![A fan chart with seven generations](docs/fan.png)
 ![A map of where the family lived](docs/places.png)
 ![A person's life story](docs/life-story.png)
+![The years a person lived in Varde, with how many lived in the town and what they lived from](docs/time-and-place.png)
 ![The first page of a family book](docs/family-book.png)
 ![Next steps, with progress for each generation](docs/next-steps.png)
 

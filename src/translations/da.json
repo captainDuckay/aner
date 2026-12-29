@@ -281,6 +281,53 @@
     "savedName": "Gemte navnet",
     "removed": "Fjernede {name}"
   },
+  "backThen": {
+    "title": "Hvordan var livet, hvor dine aner boede?",
+    "heading": "Hvordan var det dengang?",
+    "introduction": "Et slægtstræ siger, hvem der boede hvor og hvornår. Aner kan fortælle, hvordan der var, og hvad der skete imens. Her står, hvordan det virker, hvor det kommer fra, og hvor meget du kan stole på det.",
+    "pictureOfChapter": "Et kapitel om årene fra 1898 til 1921 i Varde, med hvor mange der boede i byen, og hvad de levede af",
+    "howToSeeIt": "Sådan finder du det",
+    "chooseTheCard": "Åbn dit træ, gå til siden om en person, og vælg kortet <strong>Hvordan var det dengang?</strong> Det er der, så snart træet nævner et sted for personen. Har du ikke noget træ endnu, så prøv <link>eksempelfamilien</link>, og find Christen Linden.",
+    "howChaptersAreMade": "Sådan bliver et liv til kapitler",
+    "onePlaceOneChapter": "<strong>Hvert sted er et kapitel.</strong> En begivenhed med et sted siger, hvor personen var, for eksempel en fødsel, en folketælling eller et arbejde. Hvor et barn blev født, boede forældrene højst sandsynligt.",
+    "visitIsNotMove": "<strong>Et besøg er ikke en flytning.</strong> Et bryllup et andet sted får ikke sit eget kapitel, hvis den næste begivenhed er hjemme igen eller et helt nyt sted.",
+    "gapsAreShown": "<strong>Huller bliver vist.</strong> Når træet ikke siger noget i mere end 15 år, står det i kapitlet. En folketælling kan tit fylde hullet ud.",
+    "whatPlaceWasLike": "Hvordan stedet var",
+    "figuresAreFromTrap": "Tallene er fra <link>Trap Danmark</link>, en beskrivelse af Danmark sogn for sogn, trykt fra 1898 til 1906. Den er så gammel, at alle må bruge den. Aner har mere end 1.700 sogne og byer fra den: hvor mange der boede der, hvad de levede af, hvilke dyr de holdt, og om der var skole, kro eller mejeri.",
+    "readByMachine": "En computer har læst de scannede sider, og den kan læse et tal forkert. Tal, der ikke går op, er udeladt, så nogle steder har færre end andre. I 20 sogne, der blev sammenlignet med en korrekturlæst udgave, var alle de 88 tal rigtige, som kunne sammenlignes. Følg alligevel linket til den trykte side, før du skriver et tal ned.",
+    "closestParish": "Hvis der ikke er tal for et sted, kan Aner vise tallene for det nærmeste sogn, op til 3,5 kilometer væk. Så står der, hvilket sogn det er.",
+    "stationsAreFromWikidata": "Jernbanestationerne er fra <link>Wikidata</link>, som ikke kender dem alle. Du kan se, hvornår jernbanen kom til stedet, eller hvilken kendt station der lå nærmest, op til 10 kilometer væk.",
+    "whatHappenedMeanwhile": "Hvad der skete imens",
+    "familyInLine": "Fødsler, bryllupper og dødsfald i familien står på linje med det, der skete i landet og i verden, og du kan se, hvor gammel personen var.",
+    "eventsAreChosen": "Aner har en liste med mere end hundrede begivenheder, der ændrede hverdagen, såsom krige, fejlslagen høst, den første jernbane og kvinders stemmeret. Du ser kun dem fra de år, hvor personen boede på stedet. Hver af dem har et link til en artikel i Wikipedia.",
+    "countriesWithEvents": "Danmark, Norge, Sverige, Finland, Island, Storbritannien, Irland, Tyskland, Holland og USA har deres egne begivenheder. Det har Sønderjylland også, for det var tysk fra 1864 til 1920. Alle andre steder får de begivenheder, der ramte hele verden.",
+    "moreToSee": "Mere at se og læse",
+    "linksByCountry": "Et kapitel slutter med links til andre sider. De fleste åbner med stedet slået op, og aviserne også med årene. De er gratis, men aviser fra de seneste hundrede år kan tit kun læses på et bibliotek.",
+    "finland": "Finland",
+    "britain": "Storbritannien",
+    "restOfEurope": "Resten af Europa",
+    "everywhere": "Alle steder",
+    "everyParish": "hvert sogn omkring 1900",
+    "sameParishLater": "det samme sogn omkring 1960",
+    "localArchives": "billeder og papirer fra lokale arkiver",
+    "airPhotos": "gårde og huse set fra luften",
+    "mapsAndStories": "gamle kort og historier i nærheden",
+    "newspapers": "aviser",
+    "newspapersAndPictures": "aviser og billeder",
+    "pictures": "billeder",
+    "oldMaps": "gamle kort",
+    "childrensStories": "historier, børn skrev ned i 1930’erne",
+    "articles": "en artikel om stedet",
+    "whatOthersGetToKnow": "Hvad andre sider får at vide",
+    "filesAreSameForEveryone": "Tallene og begivenhederne er filer på aner.app, og de er ens for alle. Når de bliver hentet, kan ingen se, hvilket sted du læser om. Når du har åbnet en historie én gang, virker det også uden forbindelse.",
+    "linksTellPlace": "Når du følger et link, får den anden side stedets navn eller placering at vide, og nogle gange årene. Den får aldrig at vide, hvem du læser om. Læs mere om <link>privatliv</link>.",
+    "whatItCannotTell": "Hvad det ikke kan fortælle",
+    "notAboutAncestor": "<strong>Det handler om stedet og ikke om din ane.</strong> De fleste i et sogn kunne leve af landbrug, uden at din ane var landmand.",
+    "onlyDenmark": "<strong>Kun Danmark har tal.</strong> København og Sønderjylland er ikke med. Sønderjylland var tysk, da bogen blev skrevet.",
+    "onlyAsRightAsTree": "<strong>Det er kun så rigtigt som dit træ.</strong> En forkert dato eller et forkert sted giver et forkert kapitel.",
+    "goodSource": "Kender du en god kilde?",
+    "tellUs": "Aner vil gerne fortælle mere om andre lande. Kender du en hjemmeside eller en bog, der er gratis og åben for alle, så <link>skriv om den her</link>."
+  },
   "beginnersGuide": {
     "howToStart": "Sådan kommer du i gang med slægtsforskning",
     "oneGenerationAtATime": "Begynd med det, familien allerede ved, og gå én generation tilbage ad gangen. Det er den rækkefølge, der sparer dig for mest arbejde.",
@@ -1241,7 +1288,7 @@
     "agentsPassOn": "Nogle browsere har en AI-agent, der kan bruge Aner for dig. Den kan læse og rette i træerne i din browser, og det, den læser, bliver sendt til firmaet bag den. Hvad der sker med det dér, er en sag mellem dig og firmaet.",
     "agentsAreYourChoice": "Aner siger til, når en agent går i gang, viser, hvad den har ændret, og lader dig fortryde det. Du kan slå agenter fra under Indstillinger.",
     "otherSites": "Links til andre sider",
-    "otherSitesHaveOwnRules": "Aner linker til arkiver og til GitHub, hvor kildekoden ligger. Når du følger et link, gælder reglerne på den side. Et link om et sted har stedets navn og årene med, men aldrig en person. Aner fortæller den ikke, hvor du kom fra. Det, du skriver på GitHub, er offentligt, så lad være med at nævne nulevende personer.",
+    "otherSitesHaveOwnRules": "Aner linker til arkiver og til GitHub, hvor kildekoden ligger. Når du følger et link, gælder reglerne på den side. Et link om et sted har stedets navn eller placering med og nogle gange årene, men aldrig en person. Aner fortæller den ikke, hvor du kom fra. Det, du skriver på GitHub, er offentligt, så lad være med at nævne nulevende personer.",
     "yourRights": "Dine rettigheder",
     "youCanAsk": "Du kan spørge, hvad der vides om dig, og bede om at få det rettet, slettet eller begrænset. Du kan også gøre indsigelse mod, at det bliver brugt. Aner ved ikke, hvem de besøgende er, så der vil sjældent være noget at finde.",
     "youCanComplain": "Du kan også klage til datatilsynet i det land, hvor du bor. I Danmark er det <link>Datatilsynet</link>.",
@@ -1267,7 +1314,8 @@
     "howLargeThePaperMustBe": "Se, hvor stort papiret skal være til en anevifte eller et stamtræ med 4 til 8 generationer, og hvordan du udskriver det hjemme eller som plakat. Gratis.",
     "danishAndNordicSurnames": "Efternavne i Norden: hvad -sen og -datter fortæller",
     "howPatronymicsWorked": "Sådan virkede patronymer som Jensen og Jensdatter, sådan kommer du fra efternavnet til faren, og derfor hedder søskende noget forskelligt.",
-    "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser."
+    "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser.",
+    "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1384,7 +1432,8 @@
     "printYourTree": "Udskriv dit træ",
     "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>.",
     "whatSurnamesTell": "Hvad efternavne fortæller",
-    "privacy": "Privatliv"
+    "privacy": "Privatliv",
+    "whatItWasLike": "Hvordan det var dengang"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",
@@ -1450,10 +1499,11 @@
     "title": "Tiden og stedet",
     "lead": "Stederne, hvor {name} boede, hvordan der var dengang, og hvad der skete i verden imens.",
     "nothingYet": "Der er ikke noget at fortælle endnu. Skriv, hvornår og hvor {name} blev født eller boede, så begynder historien.",
-    "onlyThePlaceIsSent": "Linkene åbner andre hjemmesider. De får stedets navn og årene at vide, men aldrig hvem du læser om.",
+    "onlyThePlaceIsSent": "Linkene åbner andre hjemmesider. De får stedets navn eller placering og nogle gange årene at vide, men aldrig hvem du læser om.",
     "credit": "Tal fra Trap Danmark, 1898–1906. Jernbanestationer og vejen til artikler fra Wikidata, stednavne fra GeoNames og Wikidata.",
     "couldNotBeFetched": "Stedernes historie kunne ikke hentes. Den hentes én gang og virker derefter uden forbindelse.",
-    "lookingUpPlaces": "Slår stederne op…"
+    "lookingUpPlaces": "Slår stederne op…",
+    "howItWorks": "Sådan virker det, og her kommer det fra"
   },
   "timeEntry": {
     "readMore": "Læs mere"

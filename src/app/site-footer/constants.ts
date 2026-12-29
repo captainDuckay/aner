@@ -13,6 +13,7 @@ export const readingPages: readonly { readonly address: string; readonly title: 
     { address: 'cousin-chart/', title: 'siteFooter.cousinChart' },
     { address: 'nordic-surnames/', title: 'siteFooter.whatSurnamesTell' },
     { address: 'free-archives/', title: 'siteFooter.freeArchives' },
+    { address: 'what-was-it-like-back-then/', title: 'siteFooter.whatItWasLike' },
     { address: 'myheritage-alternative/', title: 'siteFooter.anerOrMyheritage' },
     { address: 'privacy/', title: 'siteFooter.privacy' },
   ];

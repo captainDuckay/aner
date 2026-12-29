@@ -281,6 +281,53 @@
     "savedName": "Saved the name",
     "removed": "Removed {name}"
   },
+  "backThen": {
+    "title": "What was life like where your ancestors lived?",
+    "heading": "What was it like back then?",
+    "introduction": "A family tree says who lived where, and when. Aner can add what the place was like, and what happened meanwhile. This page says how it works, where it comes from, and how far you can trust it.",
+    "pictureOfChapter": "A chapter about the years from 1898 to 1921 in Varde, with how many people lived in the town and what they lived from",
+    "howToSeeIt": "How to see it",
+    "chooseTheCard": "Open your tree, go to the page about a person, and choose the card <strong>What was it like back then?</strong> It is there as soon as the tree names a place for that person. If you have no tree yet, try <link>the example family</link> and look up Christen Linden.",
+    "howChaptersAreMade": "How a life becomes chapters",
+    "onePlaceOneChapter": "<strong>Each place is a chapter.</strong> An event with a place says where the person was, such as a birth, a census or a job. Where a child was born, the parents most likely lived.",
+    "visitIsNotMove": "<strong>A visit is not a move.</strong> A wedding away from home does not get a chapter of its own if the next event is back home or somewhere new.",
+    "gapsAreShown": "<strong>Gaps are shown.</strong> When the tree says nothing for more than 15 years, the chapter says so. A census can often fill the gap.",
+    "whatPlaceWasLike": "What the place was like",
+    "figuresAreFromTrap": "The figures are from <link>Trap Danmark</link>, a description of Denmark parish by parish, printed from 1898 to 1906. It is so old that everyone may use it. Aner has more than 1,700 parishes and towns from it: how many people lived there, what they lived from, which animals they kept, and whether there was a school, an inn or a dairy.",
+    "readByMachine": "A computer has read the scanned pages, and it can misread a figure. Figures that do not add up are left out, so some places have fewer than others. In 20 parishes checked against a proofread copy, all 88 figures that could be compared were right. Still, follow the link to the printed page before you write a figure down.",
+    "closestParish": "If there are no figures for a place, Aner can show those of the closest parish, up to 3.5 kilometres away. It then says which parish it is.",
+    "stationsAreFromWikidata": "The railway stations are from <link>Wikidata</link>, which does not know them all. You see when the railway came to the place, or else which known station was the nearest, up to 10 kilometres away.",
+    "whatHappenedMeanwhile": "What happened meanwhile",
+    "familyInLine": "Births, weddings and deaths in the family stand in line with what happened in the country and the world, and you see how old the person was.",
+    "eventsAreChosen": "Aner has a list of more than a hundred events that changed everyday life, such as wars, bad harvests, the first railway and votes for women. You only see those from the years the person lived in the place. Each one links to an article in Wikipedia.",
+    "countriesWithEvents": "Denmark, Norway, Sweden, Finland, Iceland, the United Kingdom, Ireland, Germany, the Netherlands and the United States have events of their own. So has Southern Jutland, which was German from 1864 to 1920. Everywhere else gets the events that touched the whole world.",
+    "moreToSee": "More to see and read",
+    "linksByCountry": "A chapter ends with links to other sites. Most of them open with the place already looked up, and the newspapers with the years too. They are free, but newspapers from the last hundred years can often only be read at a library.",
+    "finland": "Finland",
+    "britain": "United Kingdom",
+    "restOfEurope": "The rest of Europe",
+    "everywhere": "Everywhere",
+    "everyParish": "every parish around 1900",
+    "sameParishLater": "the same parish around 1960",
+    "localArchives": "pictures and papers from local archives",
+    "airPhotos": "farms and houses from the air",
+    "mapsAndStories": "old maps and stories nearby",
+    "newspapers": "newspapers",
+    "newspapersAndPictures": "newspapers and pictures",
+    "pictures": "pictures",
+    "oldMaps": "old maps",
+    "childrensStories": "stories children wrote down in the 1930s",
+    "articles": "an article about the place",
+    "whatOthersGetToKnow": "What other sites get to know",
+    "filesAreSameForEveryone": "The figures and the events are files on aner.app, and they are the same for everyone. Fetching them does not tell which place you read about. Once you have opened a story, it also works without a connection.",
+    "linksTellPlace": "When you follow a link, the other site is told the name or position of the place, and sometimes the years. It is never told who you are reading about. Read more about <link>privacy</link>.",
+    "whatItCannotTell": "What it cannot tell you",
+    "notAboutAncestor": "<strong>It is about the place, and not about your ancestor.</strong> Most of a parish could live from farming without your ancestor being a farmer.",
+    "onlyDenmark": "<strong>Only Denmark has figures.</strong> Copenhagen and Southern Jutland are not among them. Southern Jutland was German when the book was written.",
+    "onlyAsRightAsTree": "<strong>It is only as right as your tree.</strong> A wrong date or place gives a wrong chapter.",
+    "goodSource": "Do you know a good source?",
+    "tellUs": "Aner would like to tell more about other countries. If you know a site or a book that is free and open to everyone, <link>write about it here</link>."
+  },
   "beginnersGuide": {
     "howToStart": "How to start your family tree",
     "oneGenerationAtATime": "Begin with what the family already knows, and go back one generation at a time. This is the order that saves the most work.",
@@ -1241,7 +1288,7 @@
     "agentsPassOn": "Some browsers have an AI agent that can use Aner for you. It can read and edit the trees in your browser, and what it reads goes to the company behind it. What happens to it there is between you and that company.",
     "agentsAreYourChoice": "Aner tells you when an agent begins, shows you what it has changed, and lets you undo it. You can turn agents off under Settings.",
     "otherSites": "Links to other sites",
-    "otherSitesHaveOwnRules": "Aner links to archives, and to GitHub, where the source code is. When you follow a link, the rules of that site apply. A link about a place takes its name and the years with it, and never a person. Aner does not tell it where you came from. What you write on GitHub is public, so leave out living people.",
+    "otherSitesHaveOwnRules": "Aner links to archives, and to GitHub, where the source code is. When you follow a link, the rules of that site apply. A link about a place takes its name or position with it, and sometimes the years, and never a person. Aner does not tell it where you came from. What you write on GitHub is public, so leave out living people.",
     "yourRights": "Your rights",
     "youCanAsk": "You can ask what is known about you, and ask to have it corrected, deleted or restricted. You can also object to its use. Aner does not know who its visitors are, so there will seldom be anything to find.",
     "youCanComplain": "You can also complain to the data protection authority where you live. In Denmark that is <link>Datatilsynet</link>.",
@@ -1267,7 +1314,8 @@
     "howLargeThePaperMustBe": "How large the paper must be for a fan or a tree of 4 to 8 generations, and how to print it at home or as a poster. Free, from your own GEDCOM file.",
     "danishAndNordicSurnames": "Danish and Nordic surnames: what -sen and -datter tell you",
     "howPatronymicsWorked": "How patronymics such as Jensen and Jensdatter worked, how to get from a surname to the father, and when names became fixed in Denmark, Norway, Sweden, Finland and Iceland.",
-    "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser."
+    "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser.",
+    "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1384,7 +1432,8 @@
     "printYourTree": "Print your tree",
     "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>.",
     "whatSurnamesTell": "What surnames tell",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "whatItWasLike": "What it was like back then"
   },
   "sourceEntry": {
     "notUsed": "Not used",
@@ -1450,10 +1499,11 @@
     "title": "The time and the place",
     "lead": "The places where {name} lived, what they were like back then, and what happened in the world meanwhile.",
     "nothingYet": "There is nothing to tell yet. Write when and where {name} was born or lived, and the story begins.",
-    "onlyThePlaceIsSent": "The links open other websites. They are told the name of the place and the years, and never who you are reading about.",
+    "onlyThePlaceIsSent": "The links open other websites. They are told the name or position of the place and sometimes the years, and never who you are reading about.",
     "credit": "Figures from Trap Danmark, 1898–1906. Railway stations and the way to articles from Wikidata, place names from GeoNames and Wikidata.",
     "couldNotBeFetched": "The story of the places could not be fetched. It is fetched once and then works without a connection.",
-    "lookingUpPlaces": "Looking up the places…"
+    "lookingUpPlaces": "Looking up the places…",
+    "howItWorks": "How it works, and where it comes from"
   },
   "timeEntry": {
     "readMore": "Read more"

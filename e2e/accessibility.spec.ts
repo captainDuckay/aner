@@ -12,6 +12,7 @@ const readingPages = [
   'cousin-chart/',
   'nordic-surnames/',
   'free-archives/',
+  'what-was-it-like-back-then/',
   'myheritage-alternative/',
   'privacy/',
 ];

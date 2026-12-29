@@ -11,6 +11,7 @@ const views = {
   fan: 'fan/start',
   places: 'places/start',
   'life-story': 'person/I8',
+  'time-and-place': 'times/I8',
   'next-steps': 'next/start',
   'family-book': 'book/start',
 };
