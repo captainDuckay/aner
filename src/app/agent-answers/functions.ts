@@ -1,5 +1,11 @@
 import { countryOfPerson } from '../archives/functions';
-import { partnershipsOf, parentKindsOf, parentsOf, siblingsOf } from '../family-tree/functions';
+import {
+  partnershipsOf,
+  parentKindsOf,
+  parentsOf,
+  siblingsOf,
+  describeOtherName,
+} from '../family-tree/functions';
 import { LifeEvent, Person } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { countWork, tellPlace } from '../place-facts/functions';
@@ -123,7 +129,7 @@ export const describePerson = (open: OpenTree, person: Person) => {
     ...describeBriefly(open, person),
     givenName: person.givenName,
     surname: person.surname,
-    otherNames: person.otherNames,
+    otherNames: person.otherNames.map(describeOtherName),
     sex: person.sex,
     father: describeParent(father, kinds.father),
     mother: describeParent(mother, kinds.mother),

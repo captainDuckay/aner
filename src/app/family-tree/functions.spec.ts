@@ -4,6 +4,7 @@ import {
   associatedWith,
   buildFamilyTree,
   describeAssociate,
+  describeOtherName,
   parentKindsOf,
   siblingsOf,
 } from './functions';
@@ -133,11 +134,38 @@ describe('family links', () => {
 describe('names and people beside the family', () => {
   it('knows the titles and other names, but does not repeat what the name already says', () => {
     const person = readPerson('2 NPFX Sir\n2 NSFX [Captain]\n1 ALIA Jens Smed\n1 ALIA @I9@');
-    expect(person.otherNames).toEqual(['Sir Jens Holm, Captain', 'Jens Smed']);
+    expect(person.otherNames.map(({ name }) => name)).toEqual([
+      'Sir Jens Holm, Captain',
+      'Jens Smed',
+    ]);
     const king = buildFamilyTree(
       parseRecords('0 @I1@ INDI\n1 NAME Malcolm // King of Scotland\n2 NSFX King of Scotland'),
     );
     expect([...king.people.values()][0].otherNames).toEqual([]);
+  });
+
+  it.each([
+    ['5.5.1', '2 TYPE maiden', '2 TYPE Stage name'],
+    ['7.0', '2 TYPE MAIDEN', '2 TYPE OTHER\n3 PHRASE Stage name'],
+  ])('tells what kind of name each is, in version %s', (_, maiden, own) => {
+    const person = readPerson(
+      `2 _MARNM Lund\n1 NAME A /Smed/\n${maiden}\n1 NAME B //\n${own}\n1 NAME C //`,
+    );
+    expect(person.otherNames.map(describeOtherName)).toEqual([
+      'A Smed (Maiden name)',
+      'B (Stage name)',
+      'C',
+      'Lund (Married name)',
+    ]);
+  });
+
+  it('knows a name change in any language, and a date told in words in version 7', () => {
+    const { events } = readPerson(
+      '1 EVEN Jens Dahl\n2 TYPE Navneforandring\n2 DATE\n3 PHRASE harvest 1905',
+    );
+    const event = events.find(({ tag }) => tag === 'EVEN');
+    expect(event).toMatchObject({ label: 'Name change', detail: 'Jens Dahl' });
+    expect(event?.date).toMatchObject({ text: 'harvest 1905', year: 1905 });
   });
 
   it('finds godparents and witnesses, whatever the program calls them', () => {

@@ -42,7 +42,7 @@ export const connectionFacts = {
 export const eventFacts = {
   type: { type: 'string', enum: Object.keys(eventTypes) as (keyof typeof eventTypes)[] },
   partnerId: text('Who it was with, for an engagement, banns, a marriage or a divorce.'),
-  label: text('A short name for the event, when the type is "other".'),
+  label: text('A short name for the event, when the type is "other", such as "Name change".'),
   date: text(dateHelp),
   place: text(placeHelp),
   detail: text('For an occupation, an education or a religion: which one.'),

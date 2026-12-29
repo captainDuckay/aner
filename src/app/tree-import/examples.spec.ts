@@ -89,7 +89,7 @@ describe('a family from a story', () => {
   });
 
   it('says why a search for another name finds somebody', () => {
-    expect(findOtherName(anakin, ['vader'])).toBe('Darth Vader');
+    expect(findOtherName(anakin, ['vader'])).toBe('Darth Vader (Sith name)');
     expect(findOtherName(anakin, ['anakin'])).toBeUndefined();
   });
 

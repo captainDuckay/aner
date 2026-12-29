@@ -81,7 +81,7 @@ describe('mergePeople', () => {
       '0 @I2@ INDI\n1 NAME Kirsten /Lund/\n1 BIRT\n2 DATE 1843\n1 OCCU Weaver\n1 NOTE Moved away',
     ]).people.get('I1');
     expect(person?.name).toBe('Karen Lund');
-    expect(person?.otherNames).toEqual(['Kirsten Lund']);
+    expect(person?.otherNames.map(({ name }) => name)).toEqual(['Kirsten Lund']);
     expect(person?.events.map(({ tag, date }) => [tag, date?.text])).toEqual([
       ['BIRT', '1840'],
       ['BIRT', '1843'],

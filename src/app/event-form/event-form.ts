@@ -13,7 +13,14 @@ import { TreeDocument } from '../tree-document/tree-document';
 import { customEventTag, emptyEvent, newCitationIndex } from '../tree-editing/constants';
 import { readEventDraft, removeChildAt, saveEvent } from '../tree-editing/functions';
 import { CitationDraft, EventDraft } from '../tree-editing/models';
-import { detailLabelOf, joinChoice, listEventChoices, splitChoice } from './functions';
+import {
+  applyChoice,
+  chooseTag,
+  detailLabelOf,
+  joinChoice,
+  listEventChoices,
+  splitChoice,
+} from './functions';
 
 const blankCitation: CitationDraft = { index: newCitationIndex, title: '', page: '' };
 
@@ -65,8 +72,9 @@ export class EventForm {
     );
   });
   readonly #draft = linkedSignal(() => {
-    const { tag, citations, ...facts } = this.#original();
-    return { ...facts, choice: joinChoice(this.ownerId(), tag), citations: [...citations] };
+    const { tag: _, citations, ...facts } = this.#original();
+    const choice = joinChoice(this.ownerId(), chooseTag(this.#original()));
+    return { ...facts, choice, citations: [...citations] };
   });
   protected readonly fields = form(this.#draft);
 
@@ -74,7 +82,7 @@ export class EventForm {
     const tree = this.#document.tree();
     const person = tree?.people.get(this.personId());
     if (!tree || !person) return [];
-    const currentTag = this.isNew() ? undefined : this.#original().tag;
+    const currentTag = this.isNew() ? undefined : chooseTag(this.#original());
     return listEventChoices(tree, person, this.ownerId(), currentTag);
   });
   readonly #chosenTag = computed(() => splitChoice(this.#draft().choice).tag);
@@ -97,8 +105,8 @@ export class EventForm {
     event.preventDefault();
     const { choice, citations, ...facts } = this.#draft();
     const { ownerId, tag } = splitChoice(choice);
-    const draft: EventDraft = { ...facts, tag, citations: citations.map(nameSource) };
-    const label = facts.customLabel.trim() || translate(eventLabels[tag]);
+    const draft = applyChoice({ ...facts, tag, citations: citations.map(nameSource) }, tag);
+    const label = draft.customLabel.trim() || translate(eventLabels[draft.tag]);
     this.#document.edit(translate('eventForm.saved', { label: label.toLowerCase() }), (records) =>
       saveEvent(records, ownerId, this.index(), draft),
     );

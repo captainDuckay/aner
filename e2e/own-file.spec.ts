@@ -59,6 +59,39 @@ test('an event with a source can be changed, undone and redone', async ({ page }
   await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 });
 
+for (const { version, type } of [
+  { version: '5.5.1', type: 'TYPE married' },
+  { version: '7.0', type: 'TYPE MARRIED' },
+]) {
+  test(`a new name is saved the way version ${version} writes it`, async ({ page }) => {
+    await openFile(page, { ...smallFile, text: smallFile.text.replace('5.5.1', version) });
+    await page.getByRole('button', { name: /Nora Berg/ }).click();
+    await card(page, 'Nora Berg').click();
+    await page.getByRole('link', { name: 'Life story' }).click();
+
+    const dialog = page.getByRole('dialog');
+    await page.getByRole('button', { name: 'Add a name' }).click();
+    await dialog.getByLabel('First names').fill('Nora');
+    await dialog.getByLabel('Surname').fill('Dahl');
+    await dialog.getByLabel('What kind of name is it?').selectOption('Married name');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByRole('button', { name: 'Edit Nora Dahl' })).toBeVisible();
+    await expect(page.getByText('Married name', { exact: true })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Add something that happened' }).click();
+    await dialog.getByRole('combobox', { name: /^What/ }).selectOption('Name change');
+    await dialog.getByLabel('New name').fill('Nora Dahl');
+    await dialog.getByLabel('When').fill('1 May 2015');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByRole('button', { name: 'Edit name change' })).toBeVisible();
+
+    const text = await download(page, 'Download the whole tree');
+    expect(text).toContain(`1 NAME Nora /Dahl/\n2 ${type}`);
+    expect(text).toContain('1 EVEN Nora Dahl\n');
+    expect(text).toContain('2 TYPE Name change');
+  });
+}
+
 test('a copy without living people keeps the shape and drops the details', async ({ page }) => {
   await openFile(page, smallFile);
   await page.getByRole('button', { name: /Nora Berg/ }).click();

@@ -51,3 +51,9 @@ export interface SearchFacts {
   readonly result?: string;
   readonly date?: string;
 }
+
+export interface NameFacts {
+  readonly givenName?: string;
+  readonly surname?: string;
+  readonly kind?: string;
+}

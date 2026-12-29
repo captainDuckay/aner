@@ -2,7 +2,14 @@ import { compareDates, compareWords } from '../comparison/functions';
 import { parseDate } from '../dates/functions';
 import { partnersOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
-import { areSameRecords, childrenWithTag, pointerTo, valueOf } from '../gedcom/functions';
+import {
+  areSameRecords,
+  childrenWithTag,
+  dateOf,
+  pointerTo,
+  readDateValue,
+  valueOf,
+} from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
@@ -25,13 +32,15 @@ const readDetail = ({ value }: GedcomRecord): string => (value === 'Y' ? '' : va
 const isMoreExact = (mine: GedcomRecord, theirs: GedcomRecord): boolean => {
   if (mine.tag === 'SEX') return !['M', 'F'].includes(mine.value);
   if (mine.tag === 'DATE') {
-    return compareDates(parseDate(mine.value), parseDate(theirs.value)) === 'moreExact';
+    return (
+      compareDates(parseDate(readDateValue(mine)), parseDate(readDateValue(theirs))) === 'moreExact'
+    );
   }
   return ['missing', 'moreExact'].includes(compareWords(readName(mine), readName(theirs)));
 };
 
 const haveSameTime = (mine: GedcomRecord, theirs: GedcomRecord): boolean => {
-  const [myDate, theirDate] = [mine, theirs].map((event) => parseDate(valueOf(event, 'DATE')));
+  const [myDate, theirDate] = [mine, theirs].map((event) => parseDate(dateOf(event)));
   return onceInLifeTags.includes(mine.tag)
     ? compareDates(myDate, theirDate) !== 'disagrees'
     : myDate?.text === theirDate?.text;
@@ -45,7 +54,12 @@ const haveSameDetails = (mine: GedcomRecord, theirs: GedcomRecord): boolean =>
 const canJoin = (mine: GedcomRecord, theirs: GedcomRecord): boolean => {
   if (mine.tag !== theirs.tag) return false;
   if (singleTags.includes(mine.tag)) return true;
-  if (mine.tag === 'NAME') return compareWords(readName(mine), readName(theirs)) !== 'disagrees';
+  if (mine.tag === 'NAME') {
+    return (
+      compareWords(readName(mine), readName(theirs)) !== 'disagrees' &&
+      compareWords(valueOf(mine, 'TYPE'), valueOf(theirs, 'TYPE')) !== 'disagrees'
+    );
+  }
   const isEvent = [mine, theirs].every(
     ({ tag, children }) =>
       onceInLifeTags.includes(tag) || children.some((part) => ['DATE', 'PLAC'].includes(part.tag)),
@@ -66,6 +80,7 @@ const joinParts = (mine: GedcomRecords, theirs: GedcomRecords): GedcomRecords =>
   }, mine);
 
 const join = (mine: GedcomRecord, theirs: GedcomRecord): GedcomRecord => {
+  if (mine.tag === 'DATE') return isMoreExact(mine, theirs) ? theirs : mine;
   const children = joinParts(mine.children, theirs.children);
   const hasValue = singleTags.includes(mine.tag) || mine.tag === 'NAME';
   if (hasValue) return { ...(isMoreExact(mine, theirs) ? theirs : mine), children };

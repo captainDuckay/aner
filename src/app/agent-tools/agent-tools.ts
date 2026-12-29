@@ -23,6 +23,7 @@ import {
   planEvent,
   planEventRemoval,
   planNewPerson,
+  planName,
   planNote,
   planPersonFacts,
   planRemoval,
@@ -367,6 +368,29 @@ export class AgentTools {
         },
         execute: ({ personId: id, eventId, ...facts }) =>
           this.#current.change(planEvent(this.#current.read(), id, eventId, facts)),
+      }),
+      describe({
+        name: 'addName',
+        title: 'Add another name',
+        description:
+          'Adds another name a person has had, such as a married name. The name they are known by is changed with updatePerson. When a name was changed on a known day, also save an event with the label "Name change".',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            givenName: { type: 'string' },
+            surname: { type: 'string' },
+            kind: {
+              type: 'string',
+              description:
+                'One of birth, maiden, married, immigrant, professional or aka, or else in your own words.',
+            },
+          },
+          required: ['personId'],
+        },
+        execute: ({ personId: id, ...facts }) =>
+          this.#current.change(planName(this.#current.read(), id, facts)),
       }),
       describe({
         name: 'addNote',

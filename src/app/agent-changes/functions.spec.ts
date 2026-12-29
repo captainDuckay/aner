@@ -6,6 +6,7 @@ import {
   planConnection,
   planEvent,
   planEventRemoval,
+  planName,
   planNewPerson,
   planNote,
   planPersonFacts,
@@ -67,6 +68,15 @@ describe('what an agent can change', () => {
     expect([birth?.date?.text, birth?.place]).toEqual(['4 Mar 1840', 'Skagen, Denmark']);
     expect(writeGedcom(changed.records)).toContain('2 _KEEP this');
     expect(() => planPersonFacts(open, 'I1', { deathDate: 'some day' })).toThrow('not understood');
+  });
+
+  it('adds another name, of a kind it knows or in its own words', () => {
+    const namesAfter = (kind: string) =>
+      findPerson(after(planName(open, 'I1', { givenName: 'Karen', surname: 'Holm', kind })), 'I1')
+        .otherNames;
+    expect(namesAfter('married')).toMatchObject([{ name: 'Karen Holm', kind: 'Married name' }]);
+    expect(namesAfter('Farm name')).toMatchObject([{ name: 'Karen Holm', kind: 'Farm name' }]);
+    expect(() => planName(open, 'I1', {})).toThrow('at least');
   });
 
   it('writes an event with a source, corrects it and removes it', () => {

@@ -520,7 +520,8 @@
     "somethingElse": "Noget andet",
     "with": "{event} med {partner}",
     "schoolOrSubject": "Skole eller fag",
-    "details": "Detaljer"
+    "details": "Detaljer",
+    "newName": "Nyt navn"
   },
   "exportGuide": {
     "myheritage": "MyHeritage",
@@ -634,7 +635,7 @@
     "buriedShort": "begr. {death}",
     "datesUnknown": "Datoer ukendt",
     "bornShort": "f. {born}",
-    "marriedName": "{marriedName} (navn som gift)",
+    "marriedName": "Navn som gift",
     "adoptiveFather": "Adoptivfar",
     "adoptiveMother": "Adoptivmor",
     "adoptiveParent": "Adoptivforælder",
@@ -664,7 +665,14 @@
     "friend": "Ven",
     "neighbour": "Nabo",
     "godchild": "Gudbarn",
-    "wasWitnessFor": "Var vidne for"
+    "wasWitnessFor": "Var vidne for",
+    "nameChange": "Navneændring",
+    "nameAtBirth": "Navn ved fødslen",
+    "maidenName": "Pigenavn",
+    "nameAfterImmigration": "Navn efter indvandring",
+    "professionalName": "Navn i arbejdet",
+    "alsoKnownAs": "Også kendt som",
+    "otherName": "Et andet slags"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Gratis skabeloner til stamtræ og anetavle",
@@ -1035,6 +1043,19 @@
   "notFound": {
     "addressMayBeMistypedOr": "Adressen er måske skrevet forkert, eller siden er flyttet. De træer, du har åbnet, er stadig i din browser."
   },
+  "nameForm": {
+    "addName": "Tilføj et navn",
+    "editName": "Rediger navnet",
+    "editThis": "Rediger {name}",
+    "surname": "Efternavn",
+    "kind": "Hvad er det for et navn?",
+    "notSaid": "Ikke angivet",
+    "callIt": "Kald det",
+    "stageName": "Kunstnernavn",
+    "removeName": "Fjern navn",
+    "saved": "Gemte navnet {name}",
+    "removed": "Fjernede navnet {name}"
+  },
   "noteForm": {
     "editNote": "Rediger noten",
     "whatDoYouWantTo": "Hvad vil du huske?",
@@ -1134,7 +1155,8 @@
     "lookedAndFoundNothing": "Har du kigget en kirkebog igennem uden at finde noget? Skriv det ned, så du ikke leder der igen.",
     "onMap": "På kortet",
     "timeAndPlace": "Hvordan var det dengang?",
-    "timeAndPlaceExplained": "Læs om stederne, hvor {name} boede, og hvad der skete i verden imens."
+    "timeAndPlaceExplained": "Læs om stederne, hvor {name} boede, og hvad der skete i verden imens.",
+    "whatElseWereTheyCalled": "Et pigenavn, et kælenavn eller et nyt efternavn? Tilføj det, så kan personen også findes på det."
   },
   "personSearch": {
     "findPerson": "Find en person",

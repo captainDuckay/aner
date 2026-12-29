@@ -65,7 +65,9 @@ const describeSex = (sex: Sex): string =>
 const compareIdentity = (mine: Person, theirs: Person): readonly Finding[] => {
   const place = { from: { ownerId: theirs.id, path: [] }, toPath: [] };
   const myName = mine.name === unknownName() ? '' : mine.name;
-  const isNameKnown = mine.otherNames.some((name) => compareWords(name, theirs.name) === 'same');
+  const isNameKnown = mine.otherNames.some(
+    ({ name }) => compareWords(name, theirs.name) === 'same',
+  );
   const agreements = [
     {
       label: translate('common.name'),

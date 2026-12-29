@@ -24,6 +24,9 @@ export const emptyEvent: EventDraft = {
 
 export const customEventTag = 'EVEN';
 
+// GEDCOM has no event for this, so it is saved as a custom one with a name everyone understands.
+export const nameChangeTag = 'EVEN NAME';
+
 export const personEventTags: readonly string[] = [
   'BIRT',
   'CHR',
@@ -37,6 +40,7 @@ export const personEventTags: readonly string[] = [
   'IMMI',
   'NATU',
   'RELI',
+  nameChangeTag,
   'RETI',
   'WILL',
   'DEAT',
@@ -79,11 +83,9 @@ export const pedigreeWords: Readonly<Record<ParentKind, string>> = {
   step: '',
 };
 
-export const associateRoles: Readonly<
-  Record<AssociateRole, { readonly code: string; readonly word: string }>
-> = {
-  godparent: { code: 'GODP', word: 'Godparent' },
-  witness: { code: 'WITN', word: 'Witness' },
-  friend: { code: 'FRIEND', word: 'Friend' },
-  neighbour: { code: 'NGHBR', word: 'Neighbour' },
+export const associateRoles: Readonly<Record<AssociateRole, string>> = {
+  godparent: 'Godparent',
+  witness: 'Witness',
+  friend: 'Friend',
+  neighbour: 'Neighbour',
 };

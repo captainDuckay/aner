@@ -128,6 +128,38 @@
           }
           <app-add-relatives class="no-print" [person]="person" />
         </section>
+        <section [class.no-print]="person.otherNames.length === 0">
+          <div class="heading">
+            <h2>{{ 'personProfile.otherNames' | translate }}</h2>
+            <button
+              type="button"
+              class="quiet no-print"
+              (click)="editor.open({ kind: 'name', personId: person.id, index: undefined })"
+            >
+              {{ 'nameForm.addName' | translate }}
+            </button>
+          </div>
+          @for (other of person.otherNames; track $index) {
+            <p class="other-name">
+              <span>{{ other.name }}</span>
+              @if (other.kind) {
+                <small>{{ other.kind }}</small>
+              }
+              @if (other.index !== undefined) {
+                <button
+                  type="button"
+                  class="quiet no-print"
+                  [attr.aria-label]="'nameForm.editThis' | translate: { name: other.name }"
+                  (click)="editor.open({ kind: 'name', personId: person.id, index: other.index })"
+                >
+                  {{ 'common.edit' | translate }}
+                </button>
+              }
+            </p>
+          } @empty {
+            <p class="none">{{ 'personProfile.whatElseWereTheyCalled' | translate }}</p>
+          }
+        </section>
         <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>
         <section [class.no-print]="person.notes.length === 0">
           <div class="heading">
@@ -188,14 +220,6 @@
             <h2>{{ 'personProfile.sourcesAboutPerson' | translate }}</h2>
             @for (citation of person.citations; track citation.index) {
               <details app-source-note [citation]="citation"></details>
-            }
-          </section>
-        }
-        @if (person.otherNames.length > 0) {
-          <section>
-            <h2>{{ 'personProfile.otherNames' | translate }}</h2>
-            @for (name of person.otherNames; track $index) {
-              <p>{{ name }}</p>
             }
           </section>
         }

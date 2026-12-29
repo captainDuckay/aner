@@ -520,7 +520,8 @@
     "somethingElse": "Something else",
     "with": "{event} with {partner}",
     "schoolOrSubject": "School or subject",
-    "details": "Details"
+    "details": "Details",
+    "newName": "New name"
   },
   "exportGuide": {
     "myheritage": "MyHeritage",
@@ -634,7 +635,7 @@
     "buriedShort": "bur. {death}",
     "datesUnknown": "Dates unknown",
     "bornShort": "b. {born}",
-    "marriedName": "{marriedName} (married name)",
+    "marriedName": "Married name",
     "adoptiveFather": "Adoptive father",
     "adoptiveMother": "Adoptive mother",
     "adoptiveParent": "Adoptive parent",
@@ -664,7 +665,14 @@
     "friend": "Friend",
     "neighbour": "Neighbour",
     "godchild": "Godchild",
-    "wasWitnessFor": "Was a witness for"
+    "wasWitnessFor": "Was a witness for",
+    "nameChange": "Name change",
+    "nameAtBirth": "Name at birth",
+    "maidenName": "Maiden name",
+    "nameAfterImmigration": "Name after immigrating",
+    "professionalName": "Professional name",
+    "alsoKnownAs": "Also known as",
+    "otherName": "Another kind"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Free family tree templates to print",
@@ -1035,6 +1043,19 @@
   "notFound": {
     "addressMayBeMistypedOr": "The address may be mistyped, or the page may have moved. Trees you have opened are still in your browser."
   },
+  "nameForm": {
+    "addName": "Add a name",
+    "editName": "Edit the name",
+    "editThis": "Edit {name}",
+    "surname": "Surname",
+    "kind": "What kind of name is it?",
+    "notSaid": "Not said",
+    "callIt": "Call it",
+    "stageName": "Stage name",
+    "removeName": "Remove name",
+    "saved": "Saved the name {name}",
+    "removed": "Removed the name {name}"
+  },
   "noteForm": {
     "editNote": "Edit the note",
     "whatDoYouWantTo": "What do you want to remember?",
@@ -1134,7 +1155,8 @@
     "lookedAndFoundNothing": "Looked through a church book and found nothing? Write it down, so you do not look there twice.",
     "onMap": "On the map",
     "timeAndPlace": "What was it like back then?",
-    "timeAndPlaceExplained": "Read about the places where {name} lived, and what happened in the world meanwhile."
+    "timeAndPlaceExplained": "Read about the places where {name} lived, and what happened in the world meanwhile.",
+    "whatElseWereTheyCalled": "A maiden name, a nickname or a new surname? Add it, and a search finds them by it."
   },
   "personSearch": {
     "findPerson": "Find a person",

@@ -3,10 +3,13 @@ import { eventTypes } from '../agent-answers/constants';
 import { findEvent, findPerson } from '../agent-answers/functions';
 import { OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
-import { eventLabels } from '../family-tree/constants';
+import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
+import { NameKind } from '../family-tree/types';
 import { translate } from '../language/functions';
+import { saveName } from '../name-editing/functions';
+import { NameDraft } from '../name-editing/models';
 import { familiesWithoutPartner, namesOfChildren } from '../relative-form/functions';
 import { describeDay } from '../searches/functions';
 import {
@@ -39,6 +42,7 @@ import {
   Connection,
   EventFacts,
   LinkName,
+  NameFacts,
   PersonFacts,
   PlannedChange,
   SearchFacts,
@@ -292,6 +296,28 @@ export const planEventRemoval = (
       event: label.toLowerCase(),
     }),
     change: (records) => removeChildAt(records, ownerId, index),
+    personId,
+  };
+};
+
+export const planName = (
+  open: OpenTree,
+  personId: string,
+  { givenName = '', surname = '', kind = '' }: NameFacts,
+): PlannedChange => {
+  findPerson(open, personId);
+  const name = `${givenName.trim()} ${surname.trim()}`.trim();
+  if (!name) throw new AgentProblem('Give at least a givenName or a surname.');
+  const isKnownKind = kind in nameKindLabels;
+  const draft: NameDraft = {
+    givenName,
+    surname,
+    kind: isKnownKind ? (kind as NameKind) : kind.trim() ? 'other' : '',
+    customKind: isKnownKind ? '' : kind,
+  };
+  return {
+    description: translate('nameForm.saved', { name }),
+    change: (records) => saveName(records, personId, undefined, draft),
     personId,
   };
 };

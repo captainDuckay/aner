@@ -117,6 +117,14 @@ The page `back-then/` tells visitors how all of this works and where it comes fr
 
 Data can only be shipped with Aner when its licence allows it. That is why the censuses of Link-Lives and the figures of A Vision of Britain are not here.
 
+## Versions of GEDCOM
+
+Most programs write version 5.5.1, and some write 7.0. Aner reads both, and saves a file in the version it came in, so the program it came from can read it again. A new tree gets 5.5.1, because every program can open that.
+
+- Inside Aner, write a record with the words of 5.5.1: `TYPE married`, `RELA Godparent`, `DATE (at harvest)`. `gedcom-versions/` turns them into what the version of the file asks for when it is saved, in both directions. That also covers what is taken from a file of the other version.
+- Read both forms. `dateOf` reads a date, also one that is told in words.
+- Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.
+
 ## Languages
 
 Every page has one address, whatever the language. The language is the one chosen in the settings, or else the first one the browser asks for that Aner has.

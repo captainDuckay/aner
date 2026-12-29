@@ -1,9 +1,15 @@
 import { eventLabels } from '../family-tree/constants';
-import { partnershipsOf } from '../family-tree/functions';
+import { isNameChange, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
-import { coupleEventTags, customEventTag, personEventTags } from '../tree-editing/constants';
+import {
+  coupleEventTags,
+  customEventTag,
+  nameChangeTag,
+  personEventTags,
+} from '../tree-editing/constants';
+import { EventDraft } from '../tree-editing/models';
 import { EventChoice } from './models';
 
 const onceOnlyTags = ['BIRT', 'DEAT'];
@@ -15,8 +21,28 @@ export const splitChoice = (choice: string): { readonly ownerId: string; readonl
   return { ownerId, tag };
 };
 
-const labelOf = (tag: string): string =>
-  translate(tag === customEventTag ? 'eventForm.somethingElse' : eventLabels[tag]);
+const ownLabels: Readonly<Record<string, TranslationKey>> = {
+  [customEventTag]: 'eventForm.somethingElse',
+  [nameChangeTag]: 'familyTree.nameChange',
+};
+
+const labelOf = (tag: string): string => translate(ownLabels[tag] ?? eventLabels[tag]);
+
+export const chooseTag = ({ tag, customLabel }: EventDraft): string =>
+  tag === customEventTag && isNameChange(customLabel) ? nameChangeTag : tag;
+
+export const applyChoice = (draft: EventDraft, chosenTag: string): EventDraft => {
+  const wasNameChange = isNameChange(draft.customLabel);
+  if (chosenTag !== nameChangeTag) {
+    const isLeft = wasNameChange && chosenTag !== customEventTag;
+    return { ...draft, tag: chosenTag, customLabel: isLeft ? '' : draft.customLabel };
+  }
+  return {
+    ...draft,
+    tag: customEventTag,
+    customLabel: wasNameChange ? draft.customLabel : translate('familyTree.nameChange'),
+  };
+};
 
 export const listEventChoices = (
   tree: FamilyTree,
@@ -45,6 +71,7 @@ export const listEventChoices = (
 };
 
 const detailLabels: Readonly<Record<string, TranslationKey>> = {
+  [nameChangeTag]: 'eventForm.newName',
   OCCU: 'common.occupation',
   EDUC: 'eventForm.schoolOrSubject',
   RELI: 'common.religion',

@@ -89,13 +89,19 @@ export interface Family {
   readonly media: readonly Media[];
 }
 
+export interface OtherName {
+  readonly name: string;
+  readonly kind: string;
+  readonly index: number | undefined;
+}
+
 export interface Person {
   readonly id: string;
   readonly externalId: string;
   readonly name: string;
   readonly givenName: string;
   readonly surname: string;
-  readonly otherNames: readonly string[];
+  readonly otherNames: readonly OtherName[];
   readonly associates: readonly Associate[];
   readonly sex: Sex;
   readonly events: readonly LifeEvent[];

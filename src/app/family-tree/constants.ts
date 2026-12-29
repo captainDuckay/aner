@@ -1,6 +1,6 @@
 import { TranslationKey } from '../language/types';
 import { ParentKinds } from './models';
-import { AssociateRole, Evidence, ParentKind, Sex } from './types';
+import { AssociateRole, Evidence, NameKind, ParentKind, Sex } from './types';
 
 export const longestLikelyLifeYears = 110;
 
@@ -55,6 +55,26 @@ export const eventLabels: Readonly<Record<string, TranslationKey>> = {
   'MYHERITAGE:REL_OTHER': 'familyTree.relationship',
   'MYHERITAGE:REL_PARTNERS': 'familyTree.partners',
   'MYHERITAGE:REL_UNKNOWN': 'familyTree.relationship',
+};
+
+// Each program writes the word in the language it was used in.
+export const nameChangeWords: readonly string[] = [
+  'name change',
+  'change of name',
+  'changed name',
+  'navneændring',
+  'navneforandring',
+  'navneskift',
+];
+
+export const nameKindLabels: Readonly<Record<NameKind, TranslationKey>> = {
+  birth: 'familyTree.nameAtBirth',
+  maiden: 'familyTree.maidenName',
+  married: 'familyTree.marriedName',
+  immigrant: 'familyTree.nameAfterImmigration',
+  professional: 'familyTree.professionalName',
+  aka: 'familyTree.alsoKnownAs',
+  other: 'familyTree.otherName',
 };
 
 export const evidenceLabels: Readonly<Record<Evidence, TranslationKey>> = {

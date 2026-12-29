@@ -2,6 +2,7 @@ import { parseDate } from '../dates/functions';
 import {
   childWithTag,
   childrenWithTag,
+  dateOf,
   readPlace,
   referencedId,
   toPlainText,
@@ -24,6 +25,8 @@ import {
   parentKindWords,
   parentRoles,
   upbringings,
+  nameChangeWords,
+  nameKindLabels,
 } from './constants';
 import {
   Associate,
@@ -38,8 +41,9 @@ import {
   Partnership,
   Person,
   Position,
+  OtherName,
 } from './models';
-import { Evidence, ParentKind, Sex } from './types';
+import { Evidence, ParentKind, Sex, NameKind } from './types';
 
 export const unknownName = (): string => translate('familyTree.nameUnknown');
 
@@ -206,7 +210,7 @@ const readEvent = (
     tag: record.tag,
     label: describeKind(record.tag, type),
     detail: record.value === 'Y' ? '' : toPlainText(record.value),
-    date: parseDate(valueOf(record, 'DATE')),
+    date: parseDate(dateOf(record)),
     place: readPlace(record),
     position: readPosition(record),
     address: readAddress(record),
@@ -218,8 +222,13 @@ const readEvent = (
   };
 };
 
-const describeKind = (tag: string, type: string): string =>
-  type && !(type in eventLabels) ? type : translate(eventLabels[type || tag]);
+export const isNameChange = (type: string): boolean =>
+  nameChangeWords.includes(type.trim().toLowerCase());
+
+const describeKind = (tag: string, type: string): string => {
+  if (tag === 'EVEN' && isNameChange(type)) return translate('familyTree.nameChange');
+  return type && !(type in eventLabels) ? type : translate(eventLabels[type || tag]);
+};
 
 const readEvents = (record: GedcomRecord, index: RecordIndex): readonly LifeEvent[] =>
   record.children.flatMap((child, position) =>
@@ -385,6 +394,46 @@ const readFullName = (nameRecord: GedcomRecord | undefined): string => {
   return prefix || suffix ? [start, suffix].filter(Boolean).join(', ') : '';
 };
 
+export const readNameKind = (
+  name: GedcomRecord,
+): { readonly kind: NameKind | undefined; readonly words: string } => {
+  const type = childWithTag(name, 'TYPE');
+  const written = toPlainText(type?.value ?? '');
+  const kind = (Object.keys(nameKindLabels) as NameKind[]).find(
+    (candidate) => candidate === written.toLowerCase(),
+  );
+  return { kind, words: toPlainText(valueOf(type, 'PHRASE')) || (kind ? '' : written) };
+};
+
+const describeNameKind = (name: GedcomRecord): string => {
+  const { kind, words } = readNameKind(name);
+  return words || (kind && kind !== 'other' ? translate(nameKindLabels[kind]) : '');
+};
+
+const readOtherNames = (person: GedcomRecord): readonly OtherName[] => {
+  const [first, ...others] = person.children.flatMap((record, index) =>
+    record.tag === 'NAME' ? [{ record, index }] : [],
+  );
+  const beside = (name: string, kind = ''): OtherName => ({ name, kind, index: undefined });
+  return [
+    beside(readFullName(first?.record)),
+    ...others.map(({ record, index }) => ({
+      name: formatName(record.value),
+      kind: describeNameKind(record),
+      index,
+    })),
+    ...childrenWithTag(person, 'ALIA')
+      .filter(({ value }) => !value.startsWith('@'))
+      .map(({ value }) => beside(formatName(toPlainText(value)))),
+    beside(valueOf(first?.record, '_MARNM'), translate(nameKindLabels.married)),
+    beside(valueOf(first?.record, 'NICK')),
+    beside(valueOf(first?.record, '_AKA'), translate(nameKindLabels.aka)),
+  ].filter(({ name }) => name);
+};
+
+export const describeOtherName = ({ name, kind }: OtherName): string =>
+  kind ? `${name} (${kind})` : name;
+
 const readAssociate = (record: GedcomRecord, index: number | undefined): Associate => {
   const text = toPlainText(
     valueOf(childWithTag(record, 'ROLE'), 'PHRASE') ||
@@ -412,7 +461,7 @@ const readAssociates = (person: GedcomRecord, index: RecordIndex): readonly Asso
 
 const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks): Person => {
   const id = record.id ?? '';
-  const [nameRecord, ...otherNameRecords] = childrenWithTag(record, 'NAME');
+  const nameRecord = childWithTag(record, 'NAME');
   const surname =
     /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
   const name = formatName(nameRecord?.value ?? '') || unknownName();
@@ -441,16 +490,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
 
   const notes = readNotes(record, index);
   const citations = readCitations(record, index);
-  const marriedName = valueOf(nameRecord, '_MARNM');
-  const otherNames = [
-    readFullName(nameRecord),
-    ...otherNameRecords.map(({ value }) => formatName(value)),
-    ...childrenWithTag(record, 'ALIA')
-      .filter(({ value }) => !value.startsWith('@'))
-      .map(({ value }) => formatName(toPlainText(value))),
-    ...(marriedName ? [translate('familyTree.marriedName', { marriedName })] : []),
-    ...['NICK', '_AKA'].map((tag) => valueOf(nameRecord, tag)),
-  ].filter(Boolean);
+  const otherNames = readOtherNames(record);
 
   const parentFamilyIds = orderFamilies(
     links.parentFamilyIds.get(id),
@@ -493,7 +533,9 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
       [...citations, ...events.flatMap((event) => event.citations)],
       [...notes, ...events.flatMap((event) => event.notes)],
     ),
-    searchText: normaliseForSearch([name, ...otherNames, lifespan].join(' ')),
+    searchText: normaliseForSearch(
+      [name, ...otherNames.map((other) => other.name), lifespan].join(' '),
+    ),
   };
 };
 

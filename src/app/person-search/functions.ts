@@ -1,3 +1,4 @@
+import { describeOtherName } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { normaliseForSearch } from '../text/functions';
 
@@ -8,9 +9,8 @@ export const findOtherName = (
 ): string | undefined => {
   const shown = normaliseForSearch(`${name} ${lifespan}`);
   const unexplained = words.filter((word) => !shown.includes(word));
-  return unexplained.length > 0
-    ? otherNames.find((other) =>
-        unexplained.some((word) => normaliseForSearch(other).includes(word)),
-      )
-    : undefined;
+  const found = otherNames.find((other) =>
+    unexplained.some((word) => normaliseForSearch(other.name).includes(word)),
+  );
+  return found && describeOtherName(found);
 };

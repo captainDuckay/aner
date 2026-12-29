@@ -8,10 +8,12 @@ import {
   childWithTag,
   childrenWithTag,
   createRecord,
+  dateOf,
   pointerTo,
   readPlace,
   referencedId,
   toPlainText,
+  usesVersion7,
   valueOf,
 } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
@@ -122,15 +124,18 @@ const changeHead = (
 
 const describeStoredDate = (value: string): string => parseDate(value)?.text ?? '';
 
-const setDate = (event: GedcomRecord, typed: string): GedcomRecord =>
-  typed.trim() === describeStoredDate(valueOf(event, 'DATE'))
-    ? event
-    : setChildValue(event, 'DATE', interpretDate(typed).value);
+const setDate = (event: GedcomRecord, typed: string): GedcomRecord => {
+  if (typed.trim() === describeStoredDate(dateOf(event))) return event;
+  const withoutPhrase = event.children.map((child) =>
+    child.tag === 'DATE' ? removeChildren(child, 'PHRASE') : child,
+  );
+  return setChildValue(withChildren(event, withoutPhrase), 'DATE', interpretDate(typed).value);
+};
 
 const setPlace = (event: GedcomRecord, typed: string): GedcomRecord =>
   typed.trim() === readPlace(event) ? event : setChildValue(event, 'PLAC', typed.trim());
 
-const splitName = (value: string) => {
+export const splitName = (value: string) => {
   const [, given = '', surname = '', suffix = ''] =
     /^([^/]*)(?:\/([^/]*)\/?)?(.*)$/s.exec(value) ?? [];
   return { given: given.trim(), surname: surname.trim(), suffix: suffix.trim() };
@@ -147,25 +152,29 @@ export const readPersonDraft = (record: GedcomRecord): PersonDraft => {
     givenName: given,
     surname: surname || valueOf(name, 'SURN'),
     sex: sex ?? 'unknown',
-    birthDate: describeStoredDate(valueOf(birth, 'DATE')),
+    birthDate: describeStoredDate(dateOf(birth)),
     birthPlace: readPlace(birth),
     isDeceased: deathTags.some((tag) => childWithTag(record, tag)),
-    deathDate: describeStoredDate(valueOf(death, 'DATE')),
+    deathDate: describeStoredDate(dateOf(death)),
     deathPlace: readPlace(death),
   };
+};
+
+export const changeName = (
+  current: GedcomRecord,
+  givenName: string,
+  surname: string,
+): GedcomRecord => {
+  const value = [givenName, surname && `/${surname}/`, splitName(current.value).suffix]
+    .filter(Boolean)
+    .join(' ');
+  return setChildValue(setChildValue({ ...current, value }, 'GIVN', givenName), 'SURN', surname);
 };
 
 const writeName = (record: GedcomRecord, givenName: string, surname: string): GedcomRecord => {
   const index = record.children.findIndex(({ tag }) => tag === 'NAME');
   const current = record.children[index] ?? createRecord('NAME');
-  const value = [givenName, surname && `/${surname}/`, splitName(current.value).suffix]
-    .filter(Boolean)
-    .join(' ');
-  const name = setChildValue(
-    setChildValue({ ...current, value }, 'GIVN', givenName),
-    'SURN',
-    surname,
-  );
+  const name = changeName(current, givenName, surname);
   if (index >= 0) return replaceChildAt(record, index, name);
   return withChildren(record, [name, ...record.children]);
 };
@@ -303,19 +312,13 @@ const ensurePartnerFamily = (
   };
 };
 
-const isVersion7 = (records: GedcomRecords): boolean => {
-  const head = records.find(({ tag }) => tag === 'HEAD');
-  return valueOf(childWithTag(head, 'GEDC'), 'VERS').startsWith('7');
-};
-
 const linkAssociate = (
   records: GedcomRecords,
   personId: string,
   associateId: string,
   role: AssociateRole,
 ): GedcomRecords => {
-  const { code, word } = associateRoles[role];
-  const kind = isVersion7(records) ? createRecord('ROLE', code) : createRecord('RELA', word);
+  const kind = createRecord('RELA', associateRoles[role]);
   return changeRecord(records, personId, (person) =>
     addChild(person, createRecord('ASSO', pointerTo(associateId), [kind])),
   );
@@ -430,9 +433,7 @@ export const setParentKinds = (
     ),
   );
   return changeRecord(withFamily, childId, (child) =>
-    changeLinks(child, 'FAMC', familyId, (link) =>
-      setChildValue(link, 'PEDI', isVersion7(records) ? word.toUpperCase() : word),
-    ),
+    changeLinks(child, 'FAMC', familyId, (link) => setChildValue(link, 'PEDI', word)),
   );
 };
 
@@ -510,7 +511,7 @@ export const readEventDraft = (
     tag: event.tag,
     customLabel: valueOf(event, 'TYPE'),
     detail: event.value === 'Y' ? '' : toPlainText(event.value),
-    date: describeStoredDate(valueOf(event, 'DATE')),
+    date: describeStoredDate(dateOf(event)),
     place: readPlace(event),
     note: note ? readNoteText(records, note) : '',
     citations: event.children.flatMap((child, position) =>
@@ -668,7 +669,7 @@ const formatHeaderDate = (date: Date): string =>
 
 export const stampHeader = (records: GedcomRecords, now: Date): GedcomRecords =>
   changeHead(records, (head) => {
-    const isModern = valueOf(childWithTag(head, 'GEDC'), 'VERS').startsWith('7');
+    const isModern = usesVersion7([head]);
     const date = createRecord('DATE', formatHeaderDate(now));
     const index = head.children.findIndex(({ tag }) => tag === 'DATE');
     const stamped = index < 0 ? addChild(head, date) : replaceChildAt(head, index, date);

@@ -1,4 +1,5 @@
 import { decodeGedcom } from '../encoding/functions';
+import { speakVersion } from '../gedcom-versions/functions';
 import { GedcomRecord } from './models';
 import { GedcomRecords } from './types';
 
@@ -12,7 +13,7 @@ interface OpenRecord {
 const longestLine = 240;
 const linePattern = /^\s*(\d+) +(?:@([^@]+)@ )?([A-Za-z0-9_]+)(?: (.*))?$/;
 const pointerPattern = /^@[^@#\s][^@]*@$/;
-const dateEscapePattern = /^@#[^@]+@/;
+const signPattern = /^@#[^@]+@|@#D[A-Z ]+@|@/g;
 
 const isVersion7 = (text: string): boolean => /^\s*1 GEDC\s+2 VERS 7/m.test(text);
 
@@ -64,8 +65,7 @@ export const readGedcom = (data: ArrayBuffer): GedcomRecords => parseRecords(dec
 const escapeValue = (value: string, isModern: boolean): string => {
   if (pointerPattern.test(value)) return value;
   if (isModern) return value.replace(/^@/, '@@');
-  const escape = dateEscapePattern.exec(value)?.[0] ?? '';
-  return escape + value.slice(escape.length).replaceAll('@', '@@');
+  return value.replace(signPattern, (sign) => (sign === '@' ? '@@' : sign));
 };
 
 const isSafeCut = (text: string, at: number): boolean =>
@@ -87,7 +87,13 @@ const cutLongLine = (text: string): readonly string[] => {
 
 const writtenRecords = new WeakMap<GedcomRecord, string>();
 
-const writeRecord = (record: GedcomRecord, level: number, isModern: boolean): string => {
+const writeRecord = (
+  stored: GedcomRecord,
+  level: number,
+  isModern: boolean,
+  parentTag?: string,
+): string => {
+  const record = speakVersion(stored, parentTag, isModern);
   const [firstLine, ...otherLines] = record.value.split('\n');
   const cut = (line: string) => {
     const escaped = escapeValue(line, isModern);
@@ -103,7 +109,7 @@ const writeRecord = (record: GedcomRecord, level: number, isModern: boolean): st
     ...otherLines.flatMap((line) =>
       cut(line).map((part, index) => writeLine(level + 1, index === 0 ? 'CONT' : 'CONC', part)),
     ),
-    ...record.children.map((child) => writeRecord(child, level + 1, isModern)),
+    ...record.children.map((child) => writeRecord(child, level + 1, isModern, record.tag)),
   ].join('\n');
 };
 
@@ -117,6 +123,15 @@ export const childWithTag = (
 
 export const valueOf = (record: GedcomRecord | undefined, tag: string): string =>
   childWithTag(record, tag)?.value.trim() ?? '';
+
+// Version 7 keeps a date that is told in words apart from the date itself.
+export const readDateValue = (date: GedcomRecord | undefined): string => {
+  const phrase = valueOf(date, 'PHRASE');
+  return date?.value.trim() || (phrase && `(${phrase})`);
+};
+
+export const dateOf = (event: GedcomRecord | undefined): string =>
+  readDateValue(childWithTag(event, 'DATE'));
 
 export const usesVersion7 = (records: GedcomRecords): boolean =>
   valueOf(

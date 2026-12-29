@@ -178,6 +178,17 @@ describe('saveEvent', () => {
     expect(draft && saveEvent(saved, 'I1', index, draft)).toEqual(saved);
   });
 
+  it('replaces a date told in words, the way version 7 keeps it', () => {
+    const told = asVersion7(saveEvent(start, 'I1', undefined, { ...event, date: 'at harvest' }));
+    expect(writeGedcom(told)).toContain('2 DATE\n3 PHRASE at harvest\n');
+    const index = position(told);
+    const draft = readEventDraft(told, 'I1', index);
+    expect(draft?.date).toBe('at harvest');
+    const dated = writeGedcom(saveEvent(told, 'I1', index, { ...event, ...draft, date: '44 BC' }));
+    expect(dated).toContain('2 DATE 44 BCE\n');
+    expect(dated).not.toContain('PHRASE');
+  });
+
   it('removes a source and a note that were cleared', () => {
     const index = position(saved);
     const cleared = saveEvent(saved, 'I1', index, { ...event, note: '', citations: [] });

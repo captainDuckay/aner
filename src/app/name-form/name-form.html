@@ -1,0 +1,41 @@
+@if (isNew()) {
+  <h2>{{ 'nameForm.addName' | translate }}</h2>
+} @else {
+  <h2>{{ 'nameForm.editName' | translate }}</h2>
+}
+<div class="pair is-even">
+  <label class="field">
+    {{ 'personFields.firstNames' | translate }}
+    <input type="text" autocomplete="off" autofocus [formField]="fields.givenName" />
+  </label>
+  <label class="field">
+    {{ 'nameForm.surname' | translate }}
+    <input type="text" autocomplete="off" [formField]="fields.surname" />
+  </label>
+</div>
+<label class="field">
+  {{ 'nameForm.kind' | translate }}
+  <select [formField]="fields.kind">
+    <option value="">{{ 'nameForm.notSaid' | translate }}</option>
+    @for (kind of kinds; track kind.value) {
+      <option [value]="kind.value">{{ kind.label | translate }}</option>
+    }
+  </select>
+</label>
+@if (fields.kind().value() === 'other') {
+  <label class="field">
+    {{ 'nameForm.callIt' | translate }}
+    <input
+      type="text"
+      autocomplete="off"
+      [placeholder]="'nameForm.stageName' | translate"
+      [formField]="fields.customKind"
+    />
+  </label>
+}
+<footer
+  app-editor-actions
+  [removeLabel]="removeLabel()"
+  [isBlank]="isBlank()"
+  (remove)="remove()"
+></footer>
