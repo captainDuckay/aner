@@ -31,7 +31,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Comparing:** open a file someone in the family sent you beside your own tree. See which people and details it has that you lack, where the two disagree, and take over what you believe, with the sources behind it.
 - **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
 - **Sources:** every source in one list, with everything it tells about the family. Correct a name once, merge copies and remove the ones nothing uses.
-- **Sharing:** download the whole tree, or a copy without details about living people.
+- **Sharing:** download the whole tree, or a copy without details about living people. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
 - **English and Danish:** switch in the menu of the tree, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.
 - **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.

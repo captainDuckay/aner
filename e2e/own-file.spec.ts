@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { card, download, openFile, smallFile, withoutFilePickers } from './journeys';
+import { card, download, openExample, openFile, smallFile, withoutFilePickers } from './journeys';
 
 test.beforeEach(async ({ page }) => {
   await withoutFilePickers(page);
@@ -67,4 +67,17 @@ test('a copy without living people keeps the shape and drops the details', async
   expect(text).not.toContain('1988');
   expect(text).toContain('Emil /Berg/');
   expect(text).toContain('1 CHIL @I1@');
+});
+
+test('the tree can be sent on where the browser is able to share a file', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = async ({ files = [] }: ShareData = {}) => {
+      document.title = `${files[0].name}: ${(await files[0].text()).slice(0, 6)}`;
+    };
+  });
+  await openExample(page);
+  await page.getByRole('button', { name: /Linden family/ }).click();
+  await page.getByRole('button', { name: 'Share the whole tree' }).click();
+  await expect(page).toHaveTitle(/Linden family\.ged: 0 HEAD$/);
 });

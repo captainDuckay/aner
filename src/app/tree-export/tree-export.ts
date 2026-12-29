@@ -2,6 +2,7 @@ import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } f
 import { gedcomType } from '../file-access/constants';
 import {
   askPermission,
+  canShareFiles,
   findFilePickers,
   gedcomFileTypes,
   isCancelled,
@@ -27,6 +28,7 @@ export class TreeExport {
   readonly #photos = inject(Photos);
 
   readonly canChooseFile = findFilePickers() !== undefined;
+  readonly canShare = canShareFiles();
   readonly linkedFileName = computed(() => this.#document.entry()?.file?.handle.name);
   readonly hasPhotos = computed(() => this.#photos.stored().size > 0);
   readonly onlyLacksPhotos = computed(
@@ -80,6 +82,17 @@ export class TreeExport {
     offerDownload(name, await this.#createFile(includesPhotos));
     this.#document.markKept({ includesPhotos });
     this.#notices.show(translate('treeExport.downloadedKeepFileSomewhereSafe'));
+  }
+
+  async share(): Promise<void> {
+    const includesPhotos = this.hasPhotos();
+    const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
+    const content = await this.#createFile(includesPhotos);
+    try {
+      await navigator.share({ files: [new File([content], name, { type: content.type })] });
+    } catch (error) {
+      if (!isCancelled(error)) await this.download();
+    }
   }
 
   downloadWithoutLiving(): void {

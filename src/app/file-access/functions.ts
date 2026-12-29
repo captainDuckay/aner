@@ -39,6 +39,10 @@ export const offerDownload = (fileName: string, content: Blob): void => {
   setTimeout(() => URL.revokeObjectURL(url));
 };
 
+export const canShareFiles = (): boolean =>
+  'canShare' in navigator &&
+  navigator.canShare({ files: [new File([], 'tree.ged', { type: gedcomType })] });
+
 export const chooseFiles = (
   source: 'folder' | readonly string[],
   isMultiple = true,

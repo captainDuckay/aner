@@ -30,6 +30,11 @@
       <msr-save-icon /> {{ 'treeMenu.saveAsFileOnThis' | translate }}
     </button>
   }
+  @if (export.canShare) {
+    <button type="button" (click)="export.share()">
+      <msr-ios-share-icon /> {{ 'treeMenu.shareWholeTree' | translate }}
+    </button>
+  }
   <button type="button" (click)="export.download()">
     <msr-download-icon /> {{ 'treeMenu.downloadWholeTree' | translate }}
   </button>
