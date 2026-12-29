@@ -10,6 +10,7 @@ import {
 import { Editor } from '../editor/editor';
 import { EditorForms } from '../editor-forms/editor-forms';
 import { Translate } from '../language/translate';
+import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'dialog[app-editor-dialog]',
@@ -22,7 +23,9 @@ export class EditorDialog {
   protected readonly editor = inject(Editor);
   protected readonly content = viewChild('content');
 
-  readonly #window = inject(DOCUMENT).defaultView;
+  readonly #document = inject(DOCUMENT);
+  readonly #store = inject(TreeStore);
+  #hasLostFocus = false;
 
   constructor() {
     const dialog = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
@@ -32,12 +35,22 @@ export class EditorDialog {
         if (!dialog.open) dialog.showModal();
       } else if (dialog.open) {
         dialog.close();
+        this.#hasLostFocus = this.#document.activeElement === this.#document.body;
       }
+    });
+    afterRenderEffect(() => {
+      if (this.#store.selected() && !this.editor.isOpen()) this.#focusChosenPerson();
     });
   }
 
   // Browsers remember that a module failed, so only a new page asks for it again.
   protected loadAgain(): void {
-    this.#window?.location.reload();
+    this.#document.defaultView?.location.reload();
+  }
+
+  // Browsers give the focus back to the button that opened the form, but a new person replaces it.
+  #focusChosenPerson(): void {
+    if (this.#hasLostFocus) this.#document.querySelector<HTMLElement>('.is-selected')?.focus();
+    this.#hasLostFocus = false;
   }
 }

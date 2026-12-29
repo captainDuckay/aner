@@ -54,3 +54,20 @@ test('the page stays where it is while the panel beside it leaves', async ({ pag
   await expect(page.getByRole('complementary')).toHaveCount(0);
   await expect(page.locator('body')).toHaveAttribute('data-places', '1');
 });
+
+test('a tree can be started and grown with the keyboard alone', async ({ page }) => {
+  await page.goto('/#/start');
+  await page.getByLabel('Your first names').focus();
+  await page.keyboard.type('Mona');
+  await expect(page.getByRole('button', { name: 'Show my tree' })).toBeEnabled();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Add father' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('First names')).toBeFocused();
+
+  await page.keyboard.type('Otto');
+  await expect(page.locator('dialog [type=submit]')).toBeEnabled();
+  await page.keyboard.press('Enter');
+
+  await expect(card(page, 'Otto')).toBeFocused();
+});
