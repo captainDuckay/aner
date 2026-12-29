@@ -92,6 +92,7 @@ Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. 
 1. It checks and builds that commit.
 2. It sends that same build to Cloudflare.
 3. It waits until every file has reached Cloudflare's servers, and runs the browser tests against the live site.
+4. It tells search engines which pages have new words, through [IndexNow](https://www.indexnow.org). The key in `public/` is meant to be public; it shows that the site is ours.
 
 To go back to an earlier version, run the workflow of that release again.
 

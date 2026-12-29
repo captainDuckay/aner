@@ -62,8 +62,7 @@ export class PageHead extends PageTitle {
   #describeSite(address: string): void {
     const script = this.#document.createElement('script');
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
+    const application = {
       '@type': 'WebApplication',
       name: 'Aner',
       url: address,
@@ -76,6 +75,17 @@ export class PageHead extends PageTitle {
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
       license: 'https://opensource.org/license/mit',
       image: `${siteAddress}${picturePath('preview.png')}`,
+    };
+    // Google reads the name of a site from its front page only.
+    const site = {
+      '@type': 'WebSite',
+      name: 'Aner',
+      alternateName: ['Aner family tree', 'aner.app'],
+      url: siteAddress,
+    };
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': address === siteAddress ? [site, application] : [application],
     });
     this.#document.head.appendChild(script);
   }

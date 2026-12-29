@@ -21,6 +21,8 @@ jobs:
     environment:
       name: production
       url: https://aner.app
+    outputs:
+      changed-pages: ${{ steps.pages.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
       - uses: voidzero-dev/setup-vp@v1.23.3
@@ -31,6 +33,8 @@ jobs:
         with:
           name: site
           path: dist/aner/browser
+      - id: pages
+        run: echo "changed=$(node scripts/changed-pages.ts https://aner.app/)" >> "$GITHUB_OUTPUT"
       - run: vp dlx cf@1.4.0 deploy dist/aner/browser --tag "$GITHUB_REF_NAME"
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -56,3 +60,6 @@ jobs:
       - run: pnpm e2e
         env:
           E2E_URL: https://aner.app/
+      - run: node scripts/tell-search-engines.ts
+        env:
+          PAGES: ${{ needs.deploy.outputs.changed-pages }}
