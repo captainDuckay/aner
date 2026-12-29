@@ -24,6 +24,9 @@
         [tag]="request.tag"
       ></form>
     }
+    @case ('merge') {
+      <form app-merge-form [personId]="request.personId" [otherId]="request.otherId"></form>
+    }
     @case ('note') {
       <form app-note-form [ownerId]="request.ownerId" [index]="request.index"></form>
     }

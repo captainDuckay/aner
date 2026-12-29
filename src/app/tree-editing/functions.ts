@@ -592,7 +592,7 @@ const childIdsOf = (tree: FamilyTree, id: string): readonly string[] =>
     (familyId) => tree.families.get(familyId)?.childIds ?? [],
   );
 
-const descendantIds = (tree: FamilyTree, person: Person): ReadonlySet<string> => {
+export const descendantIds = (tree: FamilyTree, person: Person): ReadonlySet<string> => {
   const found = new Set([person.id]);
   for (const id of found) childIdsOf(tree, id).forEach((childId) => found.add(childId));
   return found;

@@ -1,1 +1,1 @@
-export type StepKind = 'conflict' | 'parents' | 'dates' | 'source';
+export type StepKind = 'conflict' | 'duplicate' | 'parents' | 'dates' | 'source';

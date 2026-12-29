@@ -30,15 +30,21 @@ export class StepEntry {
   protected readonly profileLink = computed(() => this.#store.linkTo('person', this.step().person));
   protected readonly actionLabel = computed(() => {
     const { kind, missingParent } = this.step();
+    if (kind === 'duplicate') return translate('stepEntry.compareAndMerge');
     if (missingParent === 'mother') return translate('common.addMother');
     if (missingParent) return translate('common.addFather');
     return kind === 'dates' ? translate('stepEntry.addDate') : translate('common.addSource');
   });
+  protected readonly needsArchive = computed(
+    () => !['conflict', 'duplicate'].includes(this.step().kind),
+  );
   protected readonly hasAction = computed(() => this.step().kind !== 'conflict');
 
   protected act(): void {
-    const { kind, person, missingParent } = this.step();
-    if (missingParent) {
+    const { kind, person, missingParent, otherId } = this.step();
+    if (kind === 'duplicate') {
+      this.#editor.open({ kind: 'merge', personId: person.id, otherId });
+    } else if (missingParent) {
       this.#editor.open({ kind: 'relative', personId: person.id, relation: missingParent });
     } else if (kind === 'dates') {
       this.#editor.open({ kind: 'person', personId: person.id });

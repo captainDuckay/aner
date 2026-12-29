@@ -114,6 +114,15 @@
             </button>
           </div>
           <app-relatives [person]="person" [opensProfile]="true" [canDisconnect]="isConnecting()" />
+          @if (isConnecting()) {
+            <button
+              type="button"
+              class="button merge"
+              (click)="editor.open({ kind: 'merge', personId: person.id })"
+            >
+              {{ 'personProfile.mergeWithSomeone' | translate }}
+            </button>
+          }
           <app-add-relatives class="no-print" [person]="person" />
         </section>
         <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>

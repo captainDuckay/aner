@@ -1,0 +1,33 @@
+@if (people(); as people) {
+  <h2>{{ 'mergeForm.mergeIntoOnePerson' | translate }}</h2>
+  <fieldset>
+    <legend>{{ 'mergeForm.whoseDetailsAreRight' | translate }}</legend>
+    <div class="people">
+      @for (person of people; track person.id) {
+        <label>
+          <input type="radio" [value]="person.id" [formField]="choice.keptId" />
+          <span class="name">{{ person.name }}</span>
+        </label>
+      }
+    </div>
+  </fieldset>
+  <dl>
+    @for (row of rows(); track row.label) {
+      <div [class.is-same]="row.isSame">
+        <dt>{{ row.label }}</dt>
+        @for (value of row.values; track $index) {
+          <dd>{{ value || '–' }}</dd>
+        }
+      </div>
+    }
+  </dl>
+  <p>{{ 'mergeForm.nothingIsLost' | translate }}</p>
+} @else if (person()) {
+  <h2>{{ 'mergeForm.whoIsTheSamePerson' | translate: { person: person()?.name } }}</h2>
+  <app-relative-picker [people]="candidates()" (pick)="pick($event)" />
+}
+<footer
+  app-editor-actions
+  [isBlank]="!people()"
+  [saveLabel]="(people() ? 'mergeForm.merge' : 'relativeForm.chooseSomeoneAbove') | translate"
+></footer>

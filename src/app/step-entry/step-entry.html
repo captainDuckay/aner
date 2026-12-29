@@ -6,7 +6,7 @@
     <p class="relation">{{ relation() }}</p>
   }
   <p>{{ step().reason }}</p>
-  @if (country() && step().kind !== 'conflict') {
+  @if (country() && needsArchive()) {
     <app-archive-links [country]="country()" [isCompact]="true" />
   }
 </div>

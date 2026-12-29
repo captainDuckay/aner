@@ -1,10 +1,17 @@
 import { TranslationKey } from '../language/types';
 import { StepKind } from './types';
 
-export const stepKinds: readonly StepKind[] = ['conflict', 'parents', 'dates', 'source'];
+export const stepKinds: readonly StepKind[] = [
+  'conflict',
+  'duplicate',
+  'parents',
+  'dates',
+  'source',
+];
 
 export const stepKindLabels: Readonly<Record<StepKind, TranslationKey>> = {
   conflict: 'nextSteps.looksWrong',
+  duplicate: 'nextSteps.inTreeTwice',
   parents: 'nextSteps.missingParents',
   dates: 'nextSteps.missingDates',
   source: 'common.noSource',
@@ -12,6 +19,7 @@ export const stepKindLabels: Readonly<Record<StepKind, TranslationKey>> = {
 
 export const stepKindExplanations: Readonly<Record<StepKind, TranslationKey>> = {
   conflict: 'nextSteps.factsThatDoNotFit',
+  duplicate: 'nextSteps.probablyTheSamePerson',
   parents: 'nextSteps.endsOfYourLineFind',
   dates: 'nextSteps.peopleYouKnowByName',
   source: 'nextSteps.factsNobodyCouldCheckLater',

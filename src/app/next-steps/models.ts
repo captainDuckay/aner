@@ -11,6 +11,7 @@ export interface NextStep {
   readonly reason: string;
   readonly missingParent: Extract<Relation, 'father' | 'mother'> | undefined;
   readonly eventIndex: number | undefined;
+  readonly otherId: string | undefined;
 }
 
 export interface GenerationProgress {

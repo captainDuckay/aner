@@ -1,12 +1,13 @@
 import { birthTags, deathTags } from '../family-tree/constants';
-import { parentsOf, partnershipsOf } from '../family-tree/functions';
+import { parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf, describeGeneration } from '../kinship/functions';
 import { Ancestor } from '../kinship/models';
 import { translate } from '../language/functions';
-import { normaliseForSearch } from '../text/functions';
+import { findTwice } from '../matching/functions';
+import { joinInWords } from '../text/functions';
 import { dismissedTag } from '../tree-editing/constants';
 import {
   fewestYearsToBirthAfterFathersDeath,
@@ -20,7 +21,7 @@ import {
 import { GenerationProgress, NextStep } from './models';
 
 type Finding = Pick<NextStep, 'title' | 'reason'> & { readonly name: string } & Partial<
-    Pick<NextStep, 'missingParent' | 'eventIndex'>
+    Pick<NextStep, 'missingParent' | 'eventIndex' | 'otherId'>
   >;
 
 const eventsOutsideLife = [...birthTags, ...deathTags, 'PROB', 'WILL'];
@@ -227,19 +228,30 @@ const findFamilyConflicts = (tree: FamilyTree, person: Person): readonly Finding
   ].filter(isSet);
 };
 
-const findTwins = (tree: FamilyTree): readonly { person: Person; other: Person }[] => {
-  const seen = new Map<string, Person>();
-  return [...tree.people.values()].flatMap((person) => {
-    const { birth, surname } = person;
-    if (!surname || birth?.date?.year === undefined || birth.date.year === birth.date.sortValue) {
-      return [];
-    }
-    const key = `${normaliseForSearch(person.name)}|${birth.date.text}`;
-    const other = seen.get(key);
-    seen.set(key, person);
-    return other ? [{ person, other }] : [];
-  });
+const describeLife = (tree: FamilyTree, person: Person): string => {
+  const { father, mother } = parentsOf(tree, person);
+  const [birth, death] = [person.birth, person.death].map((event) => event?.date?.text);
+  const parents = [father, mother].filter(isSet).map(({ name }) => name);
+  const partners = partnersOf(tree, person).map(({ name }) => name);
+  return [
+    person.name,
+    birth && translate('nextSteps.bornOn', { birth }),
+    death && translate('nextSteps.diedOn', { death }),
+    parents.length > 0 && translate('nextSteps.childOf', { parents: joinInWords(parents) }),
+    partners.length > 0 && translate('nextSteps.marriedTo', { partners: joinInWords(partners) }),
+  ]
+    .filter(isSet)
+    .join(', ');
 };
+
+const findDuplicates = (tree: FamilyTree): readonly (Finding & { readonly person: Person })[] =>
+  findTwice(tree).map(([other, person]) => ({
+    person,
+    otherId: other.id,
+    name: `twin-${other.id}`,
+    title: translate('nextSteps.isInTreeTwice', { person: person.name }),
+    reason: translate('nextSteps.alsoInTree', { life: describeLife(tree, other) }),
+  }));
 
 export const readDismissedSteps = (records: GedcomRecords): ReadonlySet<string> =>
   new Set(
@@ -257,7 +269,7 @@ export const findNextSteps = (
   const generations = new Map(ancestors.map(({ person, generation }) => [person.id, generation]));
   const toSteps =
     (kind: NextStep['kind'], person: Person) =>
-    ({ name, title, reason, missingParent, eventIndex }: Finding): NextStep => ({
+    ({ name, title, reason, missingParent, eventIndex, otherId }: Finding): NextStep => ({
       key: `${person.id}|${name}`,
       kind,
       person,
@@ -266,6 +278,7 @@ export const findNextSteps = (
       reason,
       missingParent,
       eventIndex,
+      otherId,
     });
 
   const conflicts = [
@@ -274,16 +287,7 @@ export const findNextSteps = (
         toSteps('conflict', person),
       ),
     ),
-    ...findTwins(tree).map(({ person, other }) =>
-      toSteps(
-        'conflict',
-        person,
-      )({
-        name: `twin-${other.id}`,
-        title: translate('nextSteps.isInTreeTwice', { person: person.name }),
-        reason: translate('nextSteps.twoPeopleHaveThisName', { birth: person.birth?.date?.text }),
-      }),
-    ),
+    ...findDuplicates(tree).map((finding) => toSteps('duplicate', finding.person)(finding)),
   ].sort((a, b) => a.generation - b.generation);
 
   const alongTheLine = ancestors.flatMap(({ person }) => [

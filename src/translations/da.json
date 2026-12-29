@@ -531,6 +531,18 @@
   "living": {
     "living": "Nulevende"
   },
+  "mergeForm": {
+    "mergeIntoOnePerson": "Saml til én person",
+    "whoseDetailsAreRight": "Hvem har de rigtige oplysninger?",
+    "parents": "Forældre",
+    "partners": "Partnere",
+    "children": "Børn",
+    "sources": "Kilder",
+    "nothingIsLost": "Alt, hvad der er kendt om dem begge, bliver bevaret. Hvor de ikke er enige, kommer den, du vælger, først, og den anden vises længere nede på livssiden.",
+    "whoIsTheSamePerson": "Hvem er den samme person som {person}?",
+    "merge": "Saml",
+    "isNowOnePerson": "{person} er nu én person"
+  },
   "moveYourTree": {
     "takeYourFamilyTreeWith": "Tag dit slægtstræ med dig",
     "mostServicesLetYouSave": "De fleste tjenester lader dig gemme dit træ som en GEDCOM-fil, som andre programmer kan åbne. Her kan du se, hvor du finder den, og hvad der ikke følger med.",
@@ -644,9 +656,15 @@
     "deathIsBirth": "Dødsfaldet er {death}, fødslen {childBorn}.",
     "marriedAt": "{person} blev gift som {age}-årig",
     "bornMarried": "Født {birth}, gift {married}.",
-    "isInTreeTwice": "{person} er i træet to gange",
-    "twoPeopleHaveThisName": "To personer har dette navn og er født {birth}.",
-    "inPlace": "i {place}"
+    "isInTreeTwice": "Er {person} i træet to gange?",
+    "inPlace": "i {place}",
+    "inTreeTwice": "To gange i træet?",
+    "probablyTheSamePerson": "Personer, der ligner den samme. Sammenlign dem, og saml dem til én, hvis de er det.",
+    "alsoInTree": "Også i træet: {life}.",
+    "bornOn": "født {birth}",
+    "diedOn": "død {death}",
+    "childOf": "barn af {parents}",
+    "marriedTo": "gift med {partners}"
   },
   "nextStepsPage": {
     "howFarYouHaveCome": "Så langt er du nået",
@@ -750,7 +768,8 @@
     "sourcesAboutPerson": "Kilder om personen",
     "otherNames": "Andre navne",
     "aboutAnd": "Om {person} og {partner}",
-    "aboutFamily": "Om familien"
+    "aboutFamily": "Om familien",
+    "mergeWithSomeone": "Saml med en anden i træet"
   },
   "personSearch": {
     "findPerson": "Find en person",
@@ -887,7 +906,8 @@
     "lookAtIt": "Se på det",
     "hideThisStep": "Skjul dette skridt",
     "addDate": "Tilføj datoen",
-    "hidden": "Skjult"
+    "hidden": "Skjult",
+    "compareAndMerge": "Sammenlign og saml"
   },
   "text": {
     "endOfList": "{first} og {last}"

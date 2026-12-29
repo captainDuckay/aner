@@ -531,6 +531,18 @@
   "living": {
     "living": "Living"
   },
+  "mergeForm": {
+    "mergeIntoOnePerson": "Merge into one person",
+    "whoseDetailsAreRight": "Who has the right details?",
+    "parents": "Parents",
+    "partners": "Partners",
+    "children": "Children",
+    "sources": "Sources",
+    "nothingIsLost": "Everything known about both is kept. Where they disagree, the one you choose comes first, and the other is shown further down on the life page.",
+    "whoIsTheSamePerson": "Who is the same person as {person}?",
+    "merge": "Merge",
+    "isNowOnePerson": "{person} is now one person"
+  },
   "moveYourTree": {
     "takeYourFamilyTreeWith": "Take your family tree with you",
     "mostServicesLetYouSave": "Most services let you save your tree as a GEDCOM file, which other programs can open. Here is where to find it, and what does not come along.",
@@ -644,9 +656,15 @@
     "deathIsBirth": "The death is {death}, the birth {childBorn}.",
     "marriedAt": "{person} married at {age}",
     "bornMarried": "Born {birth}, married {married}.",
-    "isInTreeTwice": "{person} is in the tree twice",
-    "twoPeopleHaveThisName": "Two people have this name and were born {birth}.",
-    "inPlace": "in {place}"
+    "isInTreeTwice": "Is {person} in the tree twice?",
+    "inPlace": "in {place}",
+    "inTreeTwice": "In the tree twice?",
+    "probablyTheSamePerson": "People who look like the same person. Compare them, and merge them into one if they are.",
+    "alsoInTree": "Also in the tree: {life}.",
+    "bornOn": "born {birth}",
+    "diedOn": "died {death}",
+    "childOf": "child of {parents}",
+    "marriedTo": "married to {partners}"
   },
   "nextStepsPage": {
     "howFarYouHaveCome": "How far you have come",
@@ -750,7 +768,8 @@
     "sourcesAboutPerson": "Sources about the person",
     "otherNames": "Other names",
     "aboutAnd": "About {person} and {partner}",
-    "aboutFamily": "About the family"
+    "aboutFamily": "About the family",
+    "mergeWithSomeone": "Merge with someone else in the tree"
   },
   "personSearch": {
     "findPerson": "Find a person",
@@ -887,7 +906,8 @@
     "lookAtIt": "Look at it",
     "hideThisStep": "Hide this step",
     "addDate": "Add the date",
-    "hidden": "Hidden"
+    "hidden": "Hidden",
+    "compareAndMerge": "Compare and merge"
   },
   "text": {
     "endOfList": "{first} and {last}"

@@ -7,7 +7,14 @@ import {
 } from '../family-tree/functions';
 import { Family, FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { normaliseForSearch } from '../text/functions';
-import { mostPartners, mostYearsApart, mostYearsBetweenNamesakes, pointsNeeded } from './constants';
+import {
+  mostPartners,
+  mostYearsApart,
+  mostYearsBetweenNamesakes,
+  pointsForSharedPartner,
+  pointsNeeded,
+  pointsNeededWithinTree,
+} from './constants';
 import { FamilyPairs, TreePairs } from './models';
 import { MyIdByTheirId } from './types';
 
@@ -164,6 +171,95 @@ const groupByName = (tree: FamilyTree): ReadonlyMap<string, readonly Person[]> =
     else groups.set(name, [person]);
   }
   return groups;
+};
+
+const isWithinYears = (
+  first: LifeEvent | undefined,
+  second: LifeEvent | undefined,
+  most: number,
+): boolean => (yearsBetween(first, second) ?? 0) <= most;
+
+const diedBeforeBirthOf = ({ death }: Person, { birth }: Person): boolean =>
+  (death?.date?.year ?? Number.POSITIVE_INFINITY) < (birth?.date?.year ?? Number.NEGATIVE_INFINITY);
+
+const couldBeTwice = (one: Person, other: Person): boolean =>
+  isWithinYears(one.birth, other.birth, mostYearsBetweenNamesakes) &&
+  isWithinYears(one.death, other.death, mostYearsBetweenNamesakes) &&
+  !diedBeforeBirthOf(one, other) &&
+  !diedBeforeBirthOf(other, one);
+
+const isCloseRelative = (tree: FamilyTree, one: Person, other: Person): boolean => {
+  const { father, mother, partners, children } = relativesOf(tree, one);
+  return [...father, ...mother, ...partners, ...children].some(({ id }) => id === other.id);
+};
+
+const pairUp = <T>(items: readonly T[]): readonly (readonly [T, T])[] =>
+  items.flatMap((one, index) => items.slice(index + 1).map((other) => [one, other] as const));
+
+const haveSameFirstName = (one: Person, other: Person): boolean => {
+  const [first, second] = [one, other].map((person) => givenSoundsOf(person)[0]);
+  return first !== undefined && first === second;
+};
+
+const areBothBornIn = (one: Person, other: Person): boolean =>
+  yearsBetween(one.birth, other.birth) === 0;
+
+const haveSameSurname = (one: Person, other: Person): boolean =>
+  shareWord(soundsIn(one.surname), soundsIn(other.surname));
+
+// Two parents, partners or children in the same place in one family, with nearly the same name.
+const findTwiceInFamilies = (tree: FamilyTree): readonly (readonly [Person, Person])[] => {
+  const people = [...tree.people.values()];
+  const parents = people
+    .filter(({ parentFamilyIds }) => parentFamilyIds.length > 1)
+    .flatMap(({ parentFamilyIds }) =>
+      (['fatherId', 'motherId'] as const).flatMap((slot) =>
+        pairUp(
+          peopleWithIds(tree, [
+            ...new Set(parentFamilyIds.map((id) => tree.families.get(id)?.[slot])),
+          ]),
+        ),
+      ),
+    );
+  const partners = people
+    .filter(({ partnerFamilyIds }) => partnerFamilyIds.length > 1)
+    .flatMap((person) => pairUp([...new Set(partnersOf(tree, person))]))
+    .filter(([one, other]) => haveSameSurname(one, other));
+  const siblings = [...tree.families.values()]
+    .flatMap(({ childIds }) => pairUp(peopleWithIds(tree, childIds)))
+    .filter(([one, other]) => areBothBornIn(one, other));
+  return [...parents, ...partners, ...siblings].filter(
+    ([one, other]) =>
+      haveSameFirstName(one, other) && canBeSame(one, other, 0) && couldBeTwice(one, other),
+  );
+};
+
+const pointsWithinTree = (tree: FamilyTree, one: Person, other: Person): number => {
+  const partnerIds = partnersOf(tree, other).map(({ id }) => id);
+  const sharesPartner = partnersOf(tree, one).some(({ id }) => partnerIds.includes(id));
+  const likeness = measureLikeness(tree, tree, { their: one, my: other });
+  return likeness === undefined ? 0 : likeness + (sharesPartner ? pointsForSharedPartner : 0);
+};
+
+export const findTwice = (tree: FamilyTree): readonly (readonly [Person, Person])[] => {
+  const namesakes = [...groupByName(tree).values()].flatMap((group) =>
+    pairUp(group).filter(
+      ([one, other]) =>
+        couldBeTwice(one, other) &&
+        pointsWithinTree(tree, one, other) >= pointsNeededWithinTree &&
+        !isCloseRelative(tree, one, other),
+    ),
+  );
+  const keyOf = (pair: readonly [Person, Person]) =>
+    pair
+      .map(({ id }) => id)
+      .sort()
+      .join('|');
+  return [
+    ...new Map(
+      [...namesakes, ...findTwiceInFamilies(tree)].map((pair) => [keyOf(pair), pair]),
+    ).values(),
+  ];
 };
 
 // A name and a year are not enough. Half a parish could be called Jens Hansen, so the dates,
