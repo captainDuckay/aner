@@ -107,7 +107,7 @@ describe('updatePerson', () => {
       '1 BIRT',
       '2 _UID 77',
       '2 DATE ABT 1820',
-      '2 PLAC <b>Ribe</b>',
+      '2 PLAC , <b>Ribe</b>,Denmark',
       '2 SOUR @S1@',
       '1 _OWN keep me',
     ].join('\n'),

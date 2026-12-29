@@ -174,6 +174,14 @@ export const toPlainText = (value: string): string => {
     .trim();
 };
 
+// Programs leave out what they do not know, so a place can be ", , France".
+export const readPlace = (event: GedcomRecord | undefined): string =>
+  toPlainText(valueOf(event, 'PLAC'))
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join(', ');
+
 const isSameRecord = (first: GedcomRecord, second: GedcomRecord): boolean =>
   first === second ||
   (first.id === second.id &&

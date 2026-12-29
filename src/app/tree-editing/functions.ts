@@ -8,6 +8,7 @@ import {
   childrenWithTag,
   createRecord,
   pointerTo,
+  readPlace,
   referencedId,
   toPlainText,
   valueOf,
@@ -112,9 +113,7 @@ const setDate = (event: GedcomRecord, typed: string): GedcomRecord =>
     : setChildValue(event, 'DATE', interpretDate(typed).value);
 
 const setPlace = (event: GedcomRecord, typed: string): GedcomRecord =>
-  typed.trim() === toPlainText(valueOf(event, 'PLAC'))
-    ? event
-    : setChildValue(event, 'PLAC', typed.trim());
+  typed.trim() === readPlace(event) ? event : setChildValue(event, 'PLAC', typed.trim());
 
 const splitName = (value: string) => {
   const [, given = '', surname = '', suffix = ''] =
@@ -134,10 +133,10 @@ export const readPersonDraft = (record: GedcomRecord): PersonDraft => {
     surname: surname || valueOf(name, 'SURN'),
     sex: sex ?? 'unknown',
     birthDate: describeStoredDate(valueOf(birth, 'DATE')),
-    birthPlace: toPlainText(valueOf(birth, 'PLAC')),
+    birthPlace: readPlace(birth),
     isDeceased: deathTags.some((tag) => childWithTag(record, tag)),
     deathDate: describeStoredDate(valueOf(death, 'DATE')),
-    deathPlace: toPlainText(valueOf(death, 'PLAC')),
+    deathPlace: readPlace(death),
   };
 };
 
@@ -446,7 +445,7 @@ export const readEventDraft = (
     customLabel: valueOf(event, 'TYPE'),
     detail: event.value === 'Y' ? '' : toPlainText(event.value),
     date: describeStoredDate(valueOf(event, 'DATE')),
-    place: toPlainText(valueOf(event, 'PLAC')),
+    place: readPlace(event),
     note: note ? readNoteText(records, note) : '',
     citations: event.children.flatMap((child, position) =>
       child.tag === 'SOUR'

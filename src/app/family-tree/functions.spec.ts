@@ -43,6 +43,26 @@ describe('buildFamilyTree', () => {
     expect(readPerson(lines).evidence).toBe(evidence);
   });
 
+  it.each([
+    ['William/Windsor/', 'William Windsor'],
+    ['Jens  /Holm/ Jr.', 'Jens Holm Jr.'],
+    ['Jens /Holm/, Jr.', 'Jens Holm, Jr.'],
+    ["Anna d'/Este/", "Anna d'Este"],
+    ['/Holm/', 'Holm'],
+    ['Karen //', 'Karen'],
+  ])('reads the name %j as %s', (written, name) => {
+    const tree = buildFamilyTree(parseRecords(`0 @I1@ INDI\n1 NAME ${written}`));
+    expect(tree.people.get('I1')?.name).toBe(name);
+  });
+
+  it.each([
+    [', , France', 'France'],
+    ['London,England', 'London, England'],
+    ['Ribe, Denmark', 'Ribe, Denmark'],
+  ])('reads the place %j as %s', (written, place) => {
+    expect(readPerson(`1 BIRT\n2 PLAC ${written}`).birth?.place).toBe(place);
+  });
+
   it('gives a marriage to both partners and finds siblings', () => {
     const tree = buildFamilyTree(
       parseRecords(

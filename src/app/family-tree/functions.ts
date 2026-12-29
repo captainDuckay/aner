@@ -3,6 +3,7 @@ import {
   childWithTag,
   childrenWithTag,
   readGedcom,
+  readPlace,
   referencedId,
   toPlainText,
   valueOf,
@@ -151,7 +152,7 @@ const readEvent = (
     label: describeKind(record.tag, type),
     detail: record.value === 'Y' ? '' : toPlainText(record.value),
     date: parseDate(valueOf(record, 'DATE')),
-    place: toPlainText(valueOf(record, 'PLAC')),
+    place: readPlace(record),
     position: readPosition(record),
     address: readAddress(record),
     age: valueOf(record, 'AGE'),
@@ -306,10 +307,18 @@ const orderFamilies = (
   ...new Set([...preferredOrder.filter((id) => linked.includes(id)), ...linked]),
 ];
 
+// Some programs write "Philip/Windsor/", without a space before the surname.
+const formatName = (value: string): string =>
+  value
+    .replace(/(['’])\//g, '$1')
+    .replaceAll('/', ' ')
+    .replace(/\s+/g, ' ')
+    .replaceAll(' ,', ',')
+    .trim();
+
 const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks): Person => {
   const id = record.id ?? '';
   const [nameRecord, ...otherNameRecords] = childrenWithTag(record, 'NAME');
-  const formatName = (value: string) => value.replaceAll('/', '').replace(/\s+/g, ' ').trim();
   const surname =
     /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
   const name = formatName(nameRecord?.value ?? '') || unknownName();
