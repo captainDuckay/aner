@@ -91,7 +91,7 @@ Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. 
 
 1. It checks and builds that commit.
 2. It sends that same build to Cloudflare.
-3. It runs the browser tests against the live site.
+3. It waits until every file has reached Cloudflare's servers, and runs the browser tests against the live site.
 
 To go back to an earlier version, run the workflow of that release again.
 
@@ -101,6 +101,8 @@ The address is set in `cloudflare.config.ts` and the headers in `public/_headers
 - `www.aner.app` goes to `aner.app` (a redirect rule). Trees are stored per address, so there must only be one.
 - Web Analytics is off (a configuration rule). Otherwise Cloudflare adds a script to every page for visitors outside the EU.
 - Network Error Logging is off, so browsers do not report failed visits to Cloudflare.
+
+The files with a code in their name are kept for a minute only, although they never change. Cloudflare sends a missing file with the same headers as one it has, so a visitor who came while a release was on its way would otherwise keep the "not found" for a year. The service worker keeps the files after the first visit.
 
 Never publish a second address with the same site, such as `workers.dev`, for the same reason.
 

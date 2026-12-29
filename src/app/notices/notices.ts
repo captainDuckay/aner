@@ -9,10 +9,10 @@ export class Notices {
   readonly current = this.#current.asReadonly();
   #timer: ReturnType<typeof setTimeout> | undefined;
 
-  show(text: string, actionLabel?: string, act?: () => void): void {
+  show(text: string, actionLabel?: string, act?: () => void, durationMs = noticeDurationMs): void {
     clearTimeout(this.#timer);
     this.#current.set({ text, actionLabel, act });
-    this.#timer = setTimeout(() => this.close(), noticeDurationMs);
+    this.#timer = setTimeout(() => this.close(), durationMs);
   }
 
   close(): void {

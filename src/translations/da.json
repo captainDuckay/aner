@@ -168,6 +168,8 @@
   },
   "app": {
     "freeFamilyTreeInYour": "Gratis stamtræ i din browser, uden konto",
+    "loadAgain": "Indlæs igen",
+    "partDidNotLoad": "En del af siden blev ikke hentet. Dit træ er i god behold.",
     "startTree": "Begynd et træ"
   },
   "archiveLinks": {

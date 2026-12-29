@@ -46,7 +46,13 @@ jobs:
         with:
           node-version: '24'
           cache: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/aner/browser
       - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: node scripts/await-release.ts https://aner.app/
+        timeout-minutes: 2
       - run: pnpm e2e
         env:
           E2E_URL: https://aner.app/

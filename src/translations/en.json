@@ -168,6 +168,8 @@
   },
   "app": {
     "freeFamilyTreeInYour": "Free family tree in your browser, without an account",
+    "loadAgain": "Load again",
+    "partDidNotLoad": "Part of the site did not load. Your tree is safe.",
     "startTree": "Start a tree"
   },
   "archiveLinks": {
