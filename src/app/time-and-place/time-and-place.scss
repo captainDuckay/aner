@@ -16,6 +16,12 @@
     @supports (-moz-appearance: none) {
       scroll-snap-type: y proximity;
     }
+
+    // Away from Apple's devices, WebKit takes a mouse wheel to the next place to snap to from
+    // anywhere in a chapter, and skips the text between. Only Apple has -apple-system-body.
+    @supports (-webkit-hyphens: none) and (not (font: -apple-system-body)) {
+      scroll-snap-type: none;
+    }
   }
 }
 

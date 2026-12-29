@@ -40,7 +40,10 @@ test('a life is told through its places, from the page about a person', async ({
   ).toBeVisible();
 });
 
-test('one chapter is read at a time, and the page snaps from one to the next', async ({ page }) => {
+test('one chapter is read at a time, and the page snaps from one to the next', async ({
+  page,
+  browserName,
+}) => {
   await openExample(page);
   await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/I8'));
   const view = page.locator('app-time-and-place');
@@ -71,6 +74,13 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
   await view.hover();
   await page.mouse.wheel(0, 200);
   await expect.poll(() => view.evaluate(({ scrollTop }) => scrollTop)).toBe(200);
+
+  if (browserName === 'webkit' && process.platform !== 'darwin') {
+    await page.mouse.wheel(0, await distanceTo(ribe));
+    await expect.poll(() => isGrey(ribe)).toBe(false);
+    expect(await isGrey(varde)).toBe(true);
+    return;
+  }
 
   await page.mouse.wheel(0, (await distanceTo(ribe)) - height * 0.65);
   await expect.poll(() => distanceTo(ribe)).toBeLessThan(height);
