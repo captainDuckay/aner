@@ -20,6 +20,7 @@ export interface Citation {
   readonly publisher: string;
   readonly page: string;
   readonly text: string;
+  readonly link: string;
   readonly isCopiedFromTree: boolean;
 }
 

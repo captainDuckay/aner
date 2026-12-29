@@ -1,6 +1,7 @@
 import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
+import { titleOfCitation } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import {
@@ -425,12 +426,8 @@ export const saveSearch = (
     return index < 0 ? addChild(person, search) : replaceChildAt(person, index, search);
   });
 
-const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string => {
-  const source = findRecord(records, referencedId(citation.value));
-  return toPlainText(
-    source ? valueOf(source, 'TITL') || translate('common.untitledSource') : citation.value,
-  );
-};
+const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string =>
+  titleOfCitation(citation, findRecord(records, referencedId(citation.value)));
 
 export const readEventDraft = (
   records: GedcomRecords,
@@ -479,17 +476,31 @@ const ensureSources = (
     return addRecord(current, source);
   }, records);
 
+const isSameSource = (
+  records: GedcomRecords,
+  citation: GedcomRecord | undefined,
+  { title }: CitationDraft,
+): boolean => citation !== undefined && sourceTitle(records, citation) === title.trim();
+
+// A source without a name keeps its link and reference when it is given one.
+const pointCitation = (
+  records: GedcomRecords,
+  draft: CitationDraft,
+  current: GedcomRecord | undefined,
+): GedcomRecord => {
+  if (current && isSameSource(records, current, draft)) return current;
+  const source = pointerTo(findSourceId(records, draft.title.trim()) ?? '');
+  return current && !current.value ? { ...current, value: source } : createRecord('SOUR', source);
+};
+
 const writeCitation = (
   records: GedcomRecords,
-  { title, page }: CitationDraft,
+  draft: CitationDraft,
   current: GedcomRecord | undefined,
 ): GedcomRecord | undefined => {
-  const name = title.trim();
-  if (!name) return undefined;
-  const isSameSource = current && sourceTitle(records, current) === name;
-  const citation = isSameSource
-    ? current
-    : createRecord('SOUR', pointerTo(findSourceId(records, name) ?? ''));
+  const { title, page } = draft;
+  if (!title.trim()) return undefined;
+  const citation = pointCitation(records, draft, current);
   return page.trim() === toPlainText(valueOf(citation, 'PAGE'))
     ? citation
     : setChildValue(citation, 'PAGE', page.trim());
@@ -537,7 +548,11 @@ export const saveEvent = (
   index: number | undefined,
   draft: EventDraft,
 ): GedcomRecords => {
-  const prepared = ensureSources(records, draft.citations);
+  const before = index === undefined ? undefined : findRecord(records, ownerId)?.children[index];
+  const renamed = draft.citations.filter(
+    (citation) => !isSameSource(records, before?.children[citation.index], citation),
+  );
+  const prepared = ensureSources(records, renamed);
   return changeRecord(prepared, ownerId, (owner) => {
     const current = index === undefined ? undefined : owner.children[index];
     const event = writeEvent(prepared, current, draft);

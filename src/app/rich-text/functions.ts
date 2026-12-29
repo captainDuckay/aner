@@ -2,7 +2,8 @@ import { TextPart } from './models';
 
 const urlPattern = /(https?:\/\/[^\s<>"]*[^\s<>".,;:)\]])/;
 
-const describeUrl = (url: string): string => new URL(url).hostname.replace(/^www\./, '');
+export const describeUrl = (url: string): string =>
+  URL.canParse(url) ? new URL(url).hostname.replace(/^www\./, '') : '';
 
 export const splitLinks = (text: string): readonly TextPart[] =>
   text

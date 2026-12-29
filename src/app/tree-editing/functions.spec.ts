@@ -175,6 +175,41 @@ describe('saveEvent', () => {
   });
 });
 
+describe('saving an event with a source that has no name', () => {
+  const file = parseRecords(
+    [
+      '0 @I1@ INDI',
+      '1 NAME Jens /Holm/',
+      '1 CENS',
+      '2 DATE 1881',
+      '2 SOUR',
+      '3 PAGE Archive: The National Archives; Record set: 1881 Census; Folio: 12',
+      '3 REF https://www.findmypast.co.uk/transcript?id=1',
+      '0 TRLR',
+    ].join('\n'),
+  );
+  const draft = readEventDraft(file, 'I1', 1) ?? emptyEvent;
+
+  it('calls it what its reference says, and keeps it as it was', () => {
+    expect(draft.citations).toMatchObject([{ title: '1881 Census' }]);
+    expect(writeGedcom(saveEvent(file, 'I1', 1, { ...draft, date: '1882' }))).toBe(
+      writeGedcom(file).replace('DATE 1881', 'DATE 1882'),
+    );
+  });
+
+  it('keeps its link and reference when it gets a name', () => {
+    const [citation] = draft.citations;
+    const renamed = { ...draft, citations: [{ ...citation, title: 'England census 1881' }] };
+    expect(personIn(saveEvent(file, 'I1', 1, renamed), 'I1').events[0].citations).toMatchObject([
+      {
+        title: 'England census 1881',
+        page: citation.page,
+        link: 'https://www.findmypast.co.uk/transcript?id=1',
+      },
+    ]);
+  });
+});
+
 describe('removing', () => {
   const withMother = addRelative(start, link('I1', 'mother'), named('Mother'));
   const family = addRelative(withMother, link('I1', 'sibling', 'F1'), named('Bo'));

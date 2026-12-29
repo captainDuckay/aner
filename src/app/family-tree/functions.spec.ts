@@ -82,6 +82,29 @@ describe('buildFamilyTree', () => {
   });
 });
 
+describe('sources', () => {
+  const linkIn = (lines: string) =>
+    readPerson(`1 CENS\n2 SOUR Census\n${lines}`).events[0].citations[0].link;
+
+  it('leads to the record, however the program that wrote the file says where it is', () => {
+    expect(linkIn('3 _LINK https://search.ancestry.com/collections/7602/records/9')).toBe(
+      'https://search.ancestry.com/collections/7602/records/9',
+    );
+    expect(linkIn('3 _APID 1,6061::32975734')).toBe(
+      'https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=6061&h=32975734',
+    );
+    expect(linkIn('3 REF https://www.findmypast.co.uk/transcript?id=1')).toBe(
+      'https://www.findmypast.co.uk/transcript?id=1',
+    );
+  });
+
+  it('makes no link from something that is not an address on the web', () => {
+    expect(linkIn('3 REF page 4')).toBe('');
+    expect(linkIn('3 _LINK javascript:alert(1)')).toBe('');
+    expect(linkIn('3 _APID 1,1030::0')).toBe('');
+  });
+});
+
 describe('family links', () => {
   it('finds parents that only the family record mentions', () => {
     const tree = buildFamilyTree(

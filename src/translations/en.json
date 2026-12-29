@@ -1137,7 +1137,8 @@
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Another family tree, not a record",
-    "everythingFromSource": "Everything from this source"
+    "everythingFromSource": "Everything from this source",
+    "seeRecord": "See the record at {site}"
   },
   "sources": {
     "aboutThePerson": "About the person"

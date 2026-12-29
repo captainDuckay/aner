@@ -40,6 +40,8 @@ interface Reading<T> {
 const tagsBeforeLife = birthTags.length;
 
 const treeCopyPattern = /smart match|discovery/i;
+// Ancestry and Family Tree Maker write _LINK, and Findmypast writes REF.
+const recordLinkTags: ReadonlySet<string> = new Set(['_LINK', 'REF', 'WWW', '_URL', 'URL']);
 const sourceNotePattern =
   /\b(?:kilde(?:r|bevis)?|source)\s*:|https?:\/\/|\bfolketælling|\bkontraministerialbog|\bKB \d{4}|\blink-lives\b/i;
 
@@ -90,23 +92,55 @@ const readNotes = (record: GedcomRecord, index: RecordIndex): readonly Note[] =>
     }))
     .filter(({ text }) => text);
 
+// Findmypast leaves the source without a name, and tells it in the middle of the reference.
+const recordSetPattern = /(?:^|;)\s*record set:\s*([^;]+)/i;
+
+const nameOfSource = (source: GedcomRecord): string =>
+  toPlainText(valueOf(source, 'TITL') || valueOf(source, 'ABBR'));
+
+export const titleOfSource = (source: GedcomRecord): string =>
+  nameOfSource(source) || translate('common.untitledSource');
+
+export const titleOfCitation = (
+  citation: GedcomRecord,
+  source: GedcomRecord | undefined,
+): string => {
+  const [, recordSet = ''] = recordSetPattern.exec(valueOf(citation, 'PAGE')) ?? [];
+  const name = source ? nameOfSource(source) : toPlainText(citation.value);
+  return name || toPlainText(recordSet) || translate('common.untitledSource');
+};
+
+const readAncestryLink = (id: string): string => {
+  const [, collection, entry] = /^\d+,(\d+)::([1-9]\d*)$/.exec(id) ?? [];
+  return collection
+    ? `https://search.ancestry.com/cgi-bin/sse.dll?indiv=1&dbid=${collection}&h=${entry}`
+    : '';
+};
+
+const readRecordLink = (citation: GedcomRecord): string =>
+  citation.children.find(
+    ({ tag, value }) =>
+      recordLinkTags.has(tag) && /^https?:\/\//i.test(value) && URL.canParse(value),
+  )?.value ?? readAncestryLink(valueOf(citation, '_APID'));
+
 const readCitation = (record: GedcomRecord, position: number, index: RecordIndex): Citation => {
   const source = index.get(referencedId(record.value));
   const data = childWithTag(record, 'DATA');
   const text = valueOf(data, 'TEXT') || valueOf(record, 'TEXT');
+  const page = valueOf(record, 'PAGE');
+  const link = readRecordLink(record);
   const origin = `${valueOf(record, 'EVEN')} ${valueOf(source, '_TYPE')} ${text}`;
   return {
     index: position,
     sourceId: source?.id,
-    title: toPlainText(
-      source ? valueOf(source, 'TITL') || translate('common.untitledSource') : record.value,
-    ),
+    title: titleOfCitation(record, source),
     publisher: [valueOf(source, 'AUTH'), valueOf(source, 'PUBL')]
       .map(toPlainText)
       .filter(Boolean)
       .join(', '),
-    page: toPlainText(valueOf(record, 'PAGE')),
+    page: toPlainText(page),
     text: toPlainText(text),
+    link: `${page} ${text}`.includes(link) ? '' : link,
     isCopiedFromTree: treeCopyPattern.test(origin),
   };
 };

@@ -55,8 +55,14 @@ p {
 }
 
 a {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-top: 8px;
+}
+
+msr-open-in-new-icon {
+  font-size: 15px;
+  vertical-align: -2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

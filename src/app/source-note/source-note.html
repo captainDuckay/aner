@@ -12,6 +12,12 @@
   @if (citation().text) {
     <p><app-rich-text [text]="citation().text" /></p>
   }
+  @if (citation().link; as link) {
+    <a [href]="link" target="_blank" rel="noopener noreferrer">
+      {{ 'sourceNote.seeRecord' | translate: { site: site() } }}
+      <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
+    </a>
+  }
   @if (citation().sourceId; as id) {
     <a class="no-print" [routerLink]="sourcesLink()" [queryParams]="{ source: id }">{{
       'sourceNote.everythingFromSource' | translate

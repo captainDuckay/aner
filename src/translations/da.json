@@ -1137,7 +1137,8 @@
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde",
-    "everythingFromSource": "Alt fra denne kilde"
+    "everythingFromSource": "Alt fra denne kilde",
+    "seeRecord": "Se kilden hos {site}"
   },
   "sources": {
     "aboutThePerson": "Om personen"

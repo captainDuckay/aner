@@ -1,4 +1,4 @@
-import { sortByBirth } from '../family-tree/functions';
+import { sortByBirth, titleOfSource } from '../family-tree/functions';
 import { Citation, FamilyTree, Person } from '../family-tree/models';
 import { referencedId, toPlainText, valueOf } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
@@ -27,7 +27,8 @@ export const findUnusedSources = (records: GedcomRecords): readonly GedcomRecord
   return records.filter(({ tag, id }) => tag === 'SOUR' && id && !used.has(id));
 };
 
-const keyOf = ({ sourceId, title }: Citation): string => sourceId ?? `text ${title}`;
+const keyOf = ({ sourceId, title }: Citation): string =>
+  sourceId ?? `text ${normaliseForSearch(title)}`;
 
 const findFindings = (tree: FamilyTree, person: Person): readonly Finding[] => {
   const describe = (ownerKey: string, label: string, citations: readonly Citation[]) =>
@@ -35,7 +36,11 @@ const findFindings = (tree: FamilyTree, person: Person): readonly Finding[] => {
       source: keyOf(citation),
       title: citation.title,
       person,
-      fact: { key: `${ownerKey}-${citation.index}`, label, page: citation.page },
+      fact: {
+        key: `${ownerKey}-${citation.index}`,
+        label,
+        page: [citation.page, citation.link].filter(Boolean).join(' '),
+      },
     }));
   return [
     ...person.events.flatMap(({ key, label, citations }) => describe(key, label, citations)),
@@ -71,7 +76,7 @@ export const listSources = (records: GedcomRecords, tree: FamilyTree): readonly 
           {
             key: record.id,
             id: record.id,
-            title: toPlainText(valueOf(record, 'TITL')) || translate('common.untitledSource'),
+            title: titleOfSource(record),
             author: toPlainText(valueOf(record, 'AUTH')),
             publisher: toPlainText(valueOf(record, 'PUBL')),
             isUsed: used.has(record.id),
