@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MsrBook2IconComponent } from '@captains-chest/material-symbols-rounded-icons/book-2';
 import { MsrCompareArrowsIconComponent } from '@captains-chest/material-symbols-rounded-icons/compare-arrows';
 import { MsrDescriptionIconComponent } from '@captains-chest/material-symbols-rounded-icons/description';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
@@ -26,6 +27,7 @@ import { TreeStore } from '../tree-store/tree-store';
   selector: 'app-tree-menu',
   imports: [
     FindPhotos,
+    MsrBook2IconComponent,
     MsrCompareArrowsIconComponent,
     MsrDescriptionIconComponent,
     MsrDownloadIconComponent,
@@ -55,6 +57,7 @@ export class TreeMenu {
     translate('counts.people', { count: this.document.tree()?.people.size ?? 0 }),
   );
   protected readonly welcomeLink = computed(() => ['/tree', this.#route.treeId() ?? '', 'welcome']);
+  protected readonly bookLink = computed(() => this.#store.linkTo('book', this.#store.focus()));
   protected readonly compareLink = computed(() => this.#store.linkTo('compare'));
 
   protected readonly missingPhotos = computed(() => this.#photos.missing().length);

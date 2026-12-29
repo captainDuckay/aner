@@ -1,0 +1,6 @@
+@for (segment of fan().segments; track segment.key) {
+  <svg:g app-fan-segment [segment]="segment" [isDecorative]="true" />
+}
+<svg:circle r="66" />
+<svg:text dy="-0.1em">{{ person().givenName }}</svg:text>
+<svg:text dy="1.1em">{{ person().surname }}</svg:text>

@@ -23,6 +23,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Tree views:** ancestors, descendants, both ways, and a fan. Zoom, pinch, fold branches in and out, and print on one sheet with empty boxes for the people you are missing.
 - **Timeline:** see who was alive at the same time.
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
+- **Family book:** every ancestor's life and sources, generation by generation, with a fan on the cover and an index of names. Print it or save it as a PDF.
 - **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
 - **Photos:** add them to a person, write who is in them, and see them in the tree. Saving puts the tree and the photos in one file, a `.gdz` (GEDZIP) for GEDCOM 7 and otherwise a `.zip`.
 - **Comparing:** open a file someone in the family sent you beside your own tree. See which people and details it has that you lack, where the two disagree, and take over what you believe, with the sources behind it.
@@ -34,6 +35,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 
 ![A fan chart with seven generations](docs/fan.png)
 ![A person's life story](docs/life-story.png)
+![The first page of a family book](docs/family-book.png)
 ![Next steps, with progress for each generation](docs/next-steps.png)
 
 The family in the pictures is invented. You can open it from the front page.

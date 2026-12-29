@@ -19,6 +19,7 @@
       <msr-translate-icon /> {{ languageNames[language] }}
     </button>
   }
+  <a [routerLink]="bookLink()"><msr-book-2-icon /> {{ 'familyBook.title' | translate }}</a>
   <a [routerLink]="compareLink()"
     ><msr-compare-arrows-icon /> {{ 'common.compareWithAnotherTree' | translate }}</a
   >

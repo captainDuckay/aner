@@ -1,0 +1,52 @@
+@let person = entry().person;
+@if (portrait(); as portrait) {
+  <img
+    app-photo
+    [media]="portrait"
+    [isSmall]="true"
+    [alt]="'common.photoOf' | translate: { person: person.name }"
+  />
+}
+<h3>
+  <span class="number">{{ entry().number }}</span>
+  <a [routerLink]="link()">{{ person.name }}</a>
+</h3>
+<p class="facts">
+  @if (person.lifespan) {
+    <span>{{ person.lifespan }}</span>
+  }
+  @if (entry().relation) {
+    <span>{{ entry().relation }}</span>
+  }
+  @if (hasSources() && entry().sources.length > 0) {
+    <span class="sources">[{{ entry().sources.join(', ') }}]</span>
+  }
+</p>
+@if (entry().story) {
+  <p class="story">{{ entry().story }}</p>
+}
+@if (entry().events.length > 0) {
+  <dl>
+    @for (told of entry().events; track told.event.key) {
+      <dt>{{ told.event.date?.text }}</dt>
+      <dd>
+        <strong>{{ told.event.label }}</strong>
+        @if (told.event.detail) {
+          <span>: <app-rich-text [text]="told.event.detail" /></span>
+        }
+        @if (told.event.place) {
+          <span>, {{ told.event.place }}</span>
+        }
+        @if (hasSources() && told.sources.length > 0) {
+          <span class="sources"> [{{ told.sources.join(', ') }}]</span>
+        }
+        @for (note of told.event.notes; track note.index) {
+          <p><app-rich-text [text]="note.text" /></p>
+        }
+      </dd>
+    }
+  </dl>
+}
+@for (note of entry().notes; track note.index) {
+  <p class="note"><app-rich-text [text]="note.text" /></p>
+}

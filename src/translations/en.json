@@ -317,6 +317,21 @@
     "programOnYourComputer": "A program on your computer",
     "ifItAsksForCharacter": "If it asks for a character set, choose UTF-8."
   },
+  "familyBook": {
+    "title": "Family book",
+    "ancestorsOf": "The ancestors of {person}",
+    "extent": "{people} in {generations}, {date}",
+    "howNumbersWork": "Everyone has a number. A father has twice the number of his child, and a mother has one more than that.",
+    "sources": "Sources",
+    "leaveOutLiving": "Leave out living people",
+    "children": "Children",
+    "notFoundYet": "Not found yet",
+    "fatherOf": "the father of {person}",
+    "motherOf": "the mother of {person}",
+    "names": "Names",
+    "madeWith": "Made with Aner, the free family tree at aner.app",
+    "parentsOf": "the parents of {person}"
+  },
   "familyTree": {
     "nameUnknown": "Name unknown",
     "adoption": "Adoption",
@@ -416,7 +431,8 @@
     "versions5555": "Versions 5.5, 5.5.1 and 7.0, from any program or service. Old files where letters such as æ, ö and é have turned into nonsense elsewhere are often read correctly here, because Aner looks at how the text was stored. Details that Aner does not show are kept, and are still there when you save.",
     "gdzOrZipFileHolds": "A <strong>.gdz</strong> or <strong>.zip</strong> file holds a tree and its photos together. Open it as it is, and the photos come along.",
     "ifYouDoNotHave": "If you do not have a file yet",
-    "yourTreeMayBeOn": "Your tree may be on a website or in a program. See <link>how to get it out</link>, or <link2>start a new tree with yourself</link2>."
+    "yourTreeMayBeOn": "Your tree may be on a website or in a program. See <link>how to get it out</link>, or <link2>start a new tree with yourself</link2>.",
+    "familyBookToPrint": "A family book with every ancestor, to print or save as a PDF."
   },
   "generationProgress": {
     "of": "{known} of {possible}"

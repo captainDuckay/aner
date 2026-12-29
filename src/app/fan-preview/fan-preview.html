@@ -1,13 +1,6 @@
 @if (fan(); as fan) {
   <a routerLink="/example">
-    <svg [attr.viewBox]="fan.viewBox" aria-hidden="true">
-      @for (segment of fan.segments; track segment.key) {
-        <g app-fan-segment [segment]="segment" [isDecorative]="true" />
-      }
-      <circle r="66" />
-      <text dy="-0.1em">{{ fan.person.givenName }}</text>
-      <text dy="1.1em">{{ fan.person.surname }}</text>
-    </svg>
+    <svg app-fan-drawing [tree]="fan.tree" [person]="fan.person"></svg>
     <span>{{ 'fanPreview.inventedLindenFamilyOpenIt' | translate }}</span>
   </a>
 }

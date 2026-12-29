@@ -55,6 +55,12 @@ export const workspaceRoutes: Routes = [
         title: 'common.nextSteps',
       },
       {
+        path: 'book/:id',
+        loadComponent: () =>
+          import('../family-book/family-book').then(({ FamilyBook }) => FamilyBook),
+        title: 'familyBook.title',
+      },
+      {
         path: 'compare/:id',
         loadComponent: () =>
           import('../compare-page/compare-page').then(({ ComparePage }) => ComparePage),

@@ -1,0 +1,131 @@
+<div class="options no-print">
+  <h1>{{ 'familyBook.title' | translate }}</h1>
+  <div class="tools">
+    <app-number-stepper
+      [label]="'common.generations' | translate"
+      [max]="deepest()"
+      [(value)]="generations"
+    />
+    <label>
+      <input type="checkbox" [checked]="hasSources()" (change)="hasSources.set(!hasSources())" />
+      {{ 'familyBook.sources' | translate }}
+    </label>
+    <label>
+      <input type="checkbox" [checked]="hasPhotos()" (change)="hasPhotos.set(!hasPhotos())" />
+      {{ 'common.photos' | translate }}
+    </label>
+    <label>
+      <input type="checkbox" [checked]="hidesLiving()" (change)="hidesLiving.set(!hidesLiving())" />
+      {{ 'familyBook.leaveOutLiving' | translate }}
+    </label>
+    <button type="button" class="button is-primary" (click)="print()">
+      <msr-print-icon aria-hidden="true" /> {{ 'panZoom.printOrSaveAsPdf' | translate }}
+    </button>
+  </div>
+</div>
+
+@if (book(); as book) {
+  <article>
+    <header>
+      <h2>{{ 'familyBook.ancestorsOf' | translate: { person: book.start.name } }}</h2>
+      <p>
+        {{
+          'familyBook.extent'
+            | translate
+              : {
+                  people: 'counts.people' | translate: { count: book.peopleCount },
+                  generations: 'counts.generations' | translate: { count: book.chapters.length },
+                  date: today(),
+                }
+        }}
+      </p>
+      @if (tree(); as tree) {
+        <svg
+          app-fan-drawing
+          [tree]="tree"
+          [person]="book.start"
+          [generations]="generationsOnCover"
+        ></svg>
+      }
+      <p class="numbers">{{ 'familyBook.howNumbersWork' | translate }}</p>
+    </header>
+
+    @for (chapter of book.chapters; track chapter.generation) {
+      <div class="chapter" [class.is-parents]="chapter.generation === 1">
+        @if (chapter.generation > 0) {
+          <h2>{{ chapter.title }}</h2>
+        }
+        @for (couple of chapter.couples; track couple.childNumber) {
+          <div class="couple">
+            @for (entry of couple.people; track entry.number) {
+              <section
+                app-book-person
+                [entry]="entry"
+                [hasPhoto]="hasPhotos()"
+                [hasSources]="hasSources()"
+              ></section>
+            }
+            @if (couple.children.length > 0) {
+              <div class="children">
+                <h4>{{ 'familyBook.children' | translate }}</h4>
+                <ul>
+                  @for (child of couple.children; track child.id) {
+                    <li>{{ child.name }} <span class="years">{{ child.lifespan }}</span></li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        }
+        @if (chapter.missing.length > 0) {
+          <div class="missing">
+            <h3>{{ 'familyBook.notFoundYet' | translate }}</h3>
+            <ul>
+              @for (missing of chapter.missing; track $index) {
+                <li>{{ missing }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    }
+
+    @if (hasSources() && book.sources.length > 0) {
+      <div class="chapter">
+        <h2>{{ 'familyBook.sources' | translate }}</h2>
+        <ol class="sources">
+          @for (source of book.sources; track source.key) {
+            <li>
+              <strong>{{ source.title }}</strong>
+              @if (source.page) {
+                <span>, <app-rich-text [text]="source.page" /></span>
+              }
+              @if (source.text) {
+                <p><app-rich-text [text]="source.text" /></p>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+    }
+
+    <div class="chapter">
+      <h2>{{ 'familyBook.names' | translate }}</h2>
+      <ol class="names">
+        @for (entry of book.names; track entry.number) {
+          <li>
+            <span>
+              @if (entry.person.surname) {
+                <strong>{{ entry.person.surname }}</strong>, {{ entry.person.givenName }}
+              } @else {
+                <strong>{{ entry.person.name }}</strong>
+              }
+            </span>
+            <span>{{ entry.number }}</span>
+          </li>
+        }
+      </ol>
+      <p class="made">{{ 'familyBook.madeWith' | translate }}</p>
+    </div>
+  </article>
+}

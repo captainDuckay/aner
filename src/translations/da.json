@@ -317,6 +317,21 @@
     "programOnYourComputer": "Et program på din computer",
     "ifItAsksForCharacter": "Spørger det om tegnsæt, så vælg UTF-8."
   },
+  "familyBook": {
+    "title": "Slægtsbog",
+    "ancestorsOf": "Aner til {person}",
+    "extent": "{people} i {generations}, {date}",
+    "howNumbersWork": "Alle har et nummer. En far har det dobbelte af sit barns nummer, og en mor har ét mere end det.",
+    "sources": "Kilder",
+    "leaveOutLiving": "Udelad nulevende",
+    "children": "Børn",
+    "notFoundYet": "Ikke fundet endnu",
+    "fatherOf": "far til {person}",
+    "motherOf": "mor til {person}",
+    "names": "Navne",
+    "madeWith": "Lavet med Aner, det gratis slægtstræ på aner.app",
+    "parentsOf": "forældrene til {person}"
+  },
   "familyTree": {
     "nameUnknown": "Navn ukendt",
     "adoption": "Adoption",
@@ -416,7 +431,8 @@
     "versions5555": "Version 5.5, 5.5.1 og 7.0, fra ethvert program og enhver tjeneste. Gamle filer, hvor bogstaver som æ, ö og é er blevet til volapyk andre steder, bliver tit læst rigtigt her, fordi Aner ser på, hvordan teksten er gemt. Oplysninger, som Aner ikke viser, bliver bevaret og er der stadig, når du gemmer.",
     "gdzOrZipFileHolds": "En <strong>.gdz</strong>- eller <strong>.zip</strong>-fil rummer både et træ og dets billeder. Åbn den, som den er, så følger billederne med.",
     "ifYouDoNotHave": "Hvis du ikke har en fil endnu",
-    "yourTreeMayBeOn": "Dit træ ligger måske på en hjemmeside eller i et program. Se, <link>hvordan du får det ud</link>, eller <link2>begynd et nyt træ med dig selv</link2>."
+    "yourTreeMayBeOn": "Dit træ ligger måske på en hjemmeside eller i et program. Se, <link>hvordan du får det ud</link>, eller <link2>begynd et nyt træ med dig selv</link2>.",
+    "familyBookToPrint": "En slægtsbog med alle aner, som du kan udskrive eller gemme som PDF."
   },
   "generationProgress": {
     "of": "{known} af {possible}"

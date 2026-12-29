@@ -1,6 +1,6 @@
+import { type Browser, type Page, chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Browser, type Page, chromium } from '@playwright/test';
 
 const site = 'http://127.0.0.1:4173/';
 const root = join(import.meta.dirname, '..');
@@ -9,6 +9,7 @@ const views = {
   fan: 'fan/start',
   'life-story': 'person/I8',
   'next-steps': 'next/start',
+  'family-book': 'book/start',
 };
 const languages = {
   en: { locale: 'en-GB', promise: 'Free, with no account. Your family never leaves your device.' },
