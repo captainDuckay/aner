@@ -7,10 +7,10 @@
 
 summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0 6px;
   align-items: center;
-  padding: 7px 10px 7px 7px;
+  padding: 7px;
   border-radius: 9px;
   list-style: none;
   cursor: pointer;
@@ -26,9 +26,13 @@ summary {
   }
 }
 
+msr-library-books-icon,
 msr-chevron-right-icon {
-  font-size: 18px;
   color: var(--muted);
+  font-size: 18px;
+}
+
+msr-chevron-right-icon {
   transition: rotate 150ms ease-out;
 }
 

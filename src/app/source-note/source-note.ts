@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
+import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-rounded-icons/library-books';
 import { MsrOpenInNewIconComponent } from '@captains-chest/material-symbols-rounded-icons/open-in-new';
 import { Citation } from '../family-tree/models';
 import { translate } from '../language/functions';
@@ -13,6 +14,7 @@ import { TreeStore } from '../tree-store/tree-store';
   selector: 'details[app-source-note]',
   imports: [
     MsrChevronRightIconComponent,
+    MsrLibraryBooksIconComponent,
     MsrOpenInNewIconComponent,
     RichText,
     RouterLink,

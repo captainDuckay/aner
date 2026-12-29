@@ -1,6 +1,7 @@
 <summary>
-  <msr-chevron-right-icon />
+  <msr-library-books-icon [ariaLabel]="'common.source' | translate" />
   <span class="title">{{ citation().title }}</span>
+  <msr-chevron-right-icon />
   @if (origin()) {
     <span class="origin">{{ origin() }}</span>
   }
