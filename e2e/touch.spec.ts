@@ -81,3 +81,23 @@ test('sliding sideways over the timeline shows who was alive', async ({ page }) 
   await slide(page, { x: 340, y: 500 }, { x: 200, y: 505 }, false);
   await expect(page.locator('.hint')).toHaveText(/^\d{4} \d+ alive\s*$/);
 });
+
+test('nothing hides under the camera when the phone lies on its side', async ({
+  page,
+  context,
+}) => {
+  const cutOut = 59;
+  const width = 852;
+  await page.setViewportSize({ width, height: 393 });
+  const session = await context.newCDPSession(page);
+  await session.send('Emulation.setSafeAreaInsetsOverride', {
+    insets: { left: cutOut, right: cutOut },
+  });
+
+  await openExample(page);
+  const treeMenu = await page.getByRole('button', { name: /people$/ }).boundingBox();
+  const printButton = await page.getByRole('button', { name: /^Print/ }).boundingBox();
+
+  expect(treeMenu?.x).toBeGreaterThanOrEqual(cutOut);
+  expect((printButton?.x ?? width) + (printButton?.width ?? 0)).toBeLessThanOrEqual(width - cutOut);
+});

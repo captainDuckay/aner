@@ -40,9 +40,10 @@ app-line-legend {
 }
 
 .hint {
-  padding-left: 24px;
+  padding: 0 20px 0 24px;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.25;
 
   ::ng-deep strong {
     color: var(--ink);

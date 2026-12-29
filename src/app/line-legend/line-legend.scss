@@ -52,11 +52,20 @@
     padding-block: 5px;
   }
 
+  :host-context(main:has(> aside)) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px), (max-height: 480px) {
   .label {
     @include visually-hidden;
   }
+}
 
-  :host-context(main:has(> aside)) {
-    display: none;
+@media (max-height: 480px) {
+  :host {
+    bottom: 10px;
+    left: 10px;
   }
 }

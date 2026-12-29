@@ -55,3 +55,17 @@ a {
     font-size: 23px;
   }
 }
+
+@media (max-width: 860px) {
+  :host(:not(.bottom-nav)) a {
+    padding: 0 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  :host(.bottom-nav) a {
+    flex-direction: row;
+    gap: 6px;
+    height: 36px;
+  }
+}

@@ -71,3 +71,24 @@ app-person-search {
     order: 1;
   }
 }
+
+@media (max-height: 480px) {
+  :host {
+    flex-wrap: nowrap;
+    min-height: 48px;
+    padding-block: 4px;
+  }
+
+  app-person-search {
+    flex: 0 1 280px;
+    min-width: 110px;
+    order: 0;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 761px) {
+  app-tree-menu {
+    flex: 0 0 auto;
+    max-width: 128px;
+  }
+}
