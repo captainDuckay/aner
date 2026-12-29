@@ -29,4 +29,15 @@
     <ul app-place-links [place]="place"></ul>
   </div>
 }
+@if (credit(); as credit) {
+  <p
+    class="credit no-print"
+    app-phrase="chapterSection.pictureBy"
+    [values]="credit.values"
+    [links]="credit.links"
+  ></p>
+}
 <ng-content />
+@if (picture(); as picture) {
+  <app-chapter-picture [picture]="picture" />
+}

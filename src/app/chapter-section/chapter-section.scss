@@ -30,6 +30,12 @@ ol {
   list-style: none;
 }
 
+.credit {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .gap {
   max-width: 62ch;
   text-wrap: pretty;

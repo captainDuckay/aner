@@ -82,4 +82,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a free archive for your country, 
 
 [MIT](LICENSE)
 
-The map is made from open data: place names from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [Wikidata](https://www.wikidata.org) (CC0), and coastlines and borders from [Natural Earth](https://www.naturalearthdata.com) (public domain).
+The map is made from open data: place names from [GeoNames](https://www.geonames.org) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [Wikidata](https://www.wikidata.org) (CC0), and coastlines and borders from [Natural Earth](https://www.naturalearthdata.com) (public domain). The pictures behind the chapters of a life are in the public domain, CC0 or without known restrictions, from [the National Gallery of Denmark](https://open.smk.dk) and [Wikimedia Commons](https://commons.wikimedia.org).

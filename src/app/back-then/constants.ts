@@ -2,6 +2,8 @@ import { Site, SitesInCountry } from './models';
 
 export const trapUrl = 'https://runeberg.org/trap/';
 export const wikidataUrl = 'https://www.wikidata.org/';
+export const smkUrl = 'https://open.smk.dk/';
+export const commonsUrl = 'https://commons.wikimedia.org/';
 
 const europeana: Site = {
   name: 'Europeana',

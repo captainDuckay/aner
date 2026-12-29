@@ -305,6 +305,9 @@
     "familyInLine": "Fødsler, bryllupper og dødsfald i familien står på linje med det, der skete i landet og i verden, og du kan se, hvor gammel personen var.",
     "eventsAreChosen": "Aner har en liste med mere end hundrede begivenheder, der ændrede hverdagen, såsom krige, fejlslagen høst, den første jernbane og kvinders stemmeret. Du ser kun dem fra de år, hvor personen boede på stedet. Hver af dem har et link til en artikel i Wikipedia.",
     "countriesWithEvents": "Danmark, Norge, Sverige, Finland, Island, Storbritannien, Irland, Tyskland, Holland og USA har deres egne begivenheder. Det har Sønderjylland også, for det var tysk fra 1864 til 1920. Alle andre steder får de begivenheder, der ramte hele verden.",
+    "pictureBehind": "Billedet bag et kapitel",
+    "picturesAreFrom": "Bag et kapitel er der et maleri eller et fotografi fra stedet og årene, eller så tæt på dem, som Aner har. Aner har mere end hundrede af dem, fra <smk>Statens Museum for Kunst</smk> og <commons>Wikimedia Commons</commons>. De er så gamle, eller givet fri, at alle må bruge dem.",
+    "pictureIsSeldomTheFarm": "Linjen sidst i kapitlet siger, hvad billedet viser, hvem der har lavet det og hvornår. Det er sjældent din anes egen gade eller gård. Når træet ikke siger, hvor en person var, ser du himlen.",
     "moreToSee": "Mere at se og læse",
     "linksByCountry": "Et kapitel slutter med links til andre sider. De fleste åbner med stedet slået op, og aviserne også med årene. De er gratis, men aviser fra de seneste hundrede år kan tit kun læses på et bibliotek.",
     "finland": "Finland",
@@ -323,7 +326,7 @@
     "childrensStories": "historier, børn skrev ned i 1930’erne",
     "articles": "en artikel om stedet",
     "whatOthersGetToKnow": "Hvad andre sider får at vide",
-    "filesAreSameForEveryone": "Tallene og begivenhederne er filer på aner.app, og de er ens for alle. Når de bliver hentet, kan ingen se, hvilket sted du læser om. Når du har åbnet en historie én gang, virker det også uden forbindelse.",
+    "filesAreSameForEveryone": "Tallene, begivenhederne og billederne er filer på aner.app, og de er ens for alle. Alle billederne bliver hentet på én gang, så ingen kan se, hvilket sted du læser om. Når du har åbnet en historie én gang, virker det også uden forbindelse.",
     "linksTellPlace": "Når du følger et link, får den anden side stedets navn eller placering at vide, og nogle gange årene. Den får aldrig at vide, hvem du læser om. Læs mere om <link>privatliv</link>.",
     "whatItCannotTell": "Hvad det ikke kan fortælle",
     "notAboutAncestor": "<strong>Det handler om stedet og ikke om din ane.</strong> De fleste i et sogn kunne leve af landbrug, uden at din ane var landmand.",
@@ -385,7 +388,9 @@
     "placeNotKnown": "Stedet kendes ikke",
     "addPlace": "Skriv, hvor {name} blev født eller boede, så kan kapitlet fortælle om stedet.",
     "nothingBetween": "Træet siger ikke, hvor {name} var mellem {from} og {to}. En folketælling kan måske fortælle det.",
-    "seeAndRead": "Se og læs mere om {place}"
+    "seeAndRead": "Se og læs mere om {place}",
+    "pictureBy": "Billedet: <link>{title}</link>, {by}, {year}.",
+    "unknownPhotographer": "ukendt fotograf"
   },
   "chartCard": {
     "hideEmptyPlaces": "Skjul de tomme pladser",

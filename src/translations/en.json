@@ -305,6 +305,9 @@
     "familyInLine": "Births, weddings and deaths in the family stand in line with what happened in the country and the world, and you see how old the person was.",
     "eventsAreChosen": "Aner has a list of more than a hundred events that changed everyday life, such as wars, bad harvests, the first railway and votes for women. You only see those from the years the person lived in the place. Each one links to an article in Wikipedia.",
     "countriesWithEvents": "Denmark, Norway, Sweden, Finland, Iceland, the United Kingdom, Ireland, Germany, the Netherlands and the United States have events of their own. So has Southern Jutland, which was German from 1864 to 1920. Everywhere else gets the events that touched the whole world.",
+    "pictureBehind": "The picture behind a chapter",
+    "picturesAreFrom": "Behind a chapter is a painting or a photograph from the place and the years, or from as close to them as Aner has. Aner has more than a hundred of them, from <smk>the National Gallery of Denmark</smk> and <commons>Wikimedia Commons</commons>. They are so old, or given away, that everyone may use them.",
+    "pictureIsSeldomTheFarm": "The line at the end of the chapter says what the picture shows, who made it and when. It is seldom the street or the farm of your ancestor. When the tree does not say where somebody was, you see the sky.",
     "moreToSee": "More to see and read",
     "linksByCountry": "A chapter ends with links to other sites. Most of them open with the place already looked up, and the newspapers with the years too. They are free, but newspapers from the last hundred years can often only be read at a library.",
     "finland": "Finland",
@@ -323,7 +326,7 @@
     "childrensStories": "stories children wrote down in the 1930s",
     "articles": "an article about the place",
     "whatOthersGetToKnow": "What other sites get to know",
-    "filesAreSameForEveryone": "The figures and the events are files on aner.app, and they are the same for everyone. Fetching them does not tell which place you read about. Once you have opened a story, it also works without a connection.",
+    "filesAreSameForEveryone": "The figures, the events and the pictures are files on aner.app, and they are the same for everyone. All the pictures are fetched together, so fetching them does not tell which place you read about. Once you have opened a story, it also works without a connection.",
     "linksTellPlace": "When you follow a link, the other site is told the name or position of the place, and sometimes the years. It is never told who you are reading about. Read more about <link>privacy</link>.",
     "whatItCannotTell": "What it cannot tell you",
     "notAboutAncestor": "<strong>It is about the place, and not about your ancestor.</strong> Most of a parish could live from farming without your ancestor being a farmer.",
@@ -385,7 +388,9 @@
     "placeNotKnown": "Place not known",
     "addPlace": "Write where {name} was born or lived, and this chapter can tell about the place.",
     "nothingBetween": "The tree does not say where {name} was between {from} and {to}. A census may tell.",
-    "seeAndRead": "See and read more about {place}"
+    "seeAndRead": "See and read more about {place}",
+    "pictureBy": "The picture: <link>{title}</link>, {by}, {year}.",
+    "unknownPhotographer": "unknown photographer"
   },
   "chartCard": {
     "hideEmptyPlaces": "Hide the empty places",

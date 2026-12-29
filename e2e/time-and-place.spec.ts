@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { card, openExample } from './journeys';
 
+const widthOf = (picture: Element): number => (picture as HTMLImageElement).naturalWidth;
+const isPicture = (path: string): boolean => /scenes|\.(avif|jpg|png|webp)$/.test(path);
+
 test('a life is told through its places, from the page about a person', async ({ page }) => {
   await openExample(page);
   await page.getByRole('combobox', { name: 'Find a person' }).fill('Christen Linden 1898');
@@ -55,6 +58,8 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
         getComputedStyle(section).color !==
         getComputedStyle(section.parentElement ?? section).color,
     );
+  const pictureBehind = (chapter: typeof ribe): Promise<number> =>
+    chapter.locator('img').evaluate((picture) => Number(getComputedStyle(picture).opacity));
   const distanceTo = (chapter: typeof ribe): Promise<number> =>
     chapter.evaluate((section) => {
       const scroller = section.closest('app-time-and-place');
@@ -69,6 +74,8 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
 
   await expect.poll(() => isGrey(ribe)).toBe(true);
   expect(await isGrey(varde)).toBe(false);
+  await expect.poll(() => pictureBehind(varde)).toBeCloseTo(0.46);
+  await expect.poll(() => pictureBehind(ribe)).toBe(0);
 
   const { height = 0 } = (await view.boundingBox()) ?? {};
   await view.hover();
@@ -91,6 +98,8 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
   await expect.poll(() => distanceTo(ribe)).toBeCloseTo(0, 0);
   await expect.poll(() => isGrey(ribe)).toBe(false);
   expect(await isGrey(varde)).toBe(true);
+  await expect.poll(() => pictureBehind(ribe)).toBeCloseTo(0.46);
+  await expect.poll(() => pictureBehind(varde)).toBe(0);
 
   await page.mouse.wheel(0, -height * 0.6);
   await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(height / 2);
@@ -124,10 +133,19 @@ test('the story of the places asks nobody else, and works without a connection',
   await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/start'));
   const chapter = page.getByRole('heading', { name: 'Copenhagen', exact: true });
   await expect(chapter).toBeVisible();
+  const source = page.getByText(/^The picture: /).first();
+  await expect(source).toBeVisible();
 
   await context.setOffline(true);
   await page.reload();
   await expect(chapter).toBeVisible();
+  await expect(source).toBeVisible();
+  await expect
+    .poll(() => page.locator('app-chapter-picture img').first().evaluate(widthOf))
+    .toBeGreaterThan(1000);
+  expect(new Set(requests.map(({ pathname }) => pathname).filter(isPicture))).toEqual(
+    new Set(['/scenes/1/pictures.json']),
+  );
   const { origin } = new URL(page.url());
   expect(requests.filter((url) => url.origin !== origin && url.protocol !== 'blob:')).toEqual([]);
 });

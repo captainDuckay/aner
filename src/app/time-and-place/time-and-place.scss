@@ -2,6 +2,12 @@
   --peek: 144px;
   --reading-line: 25%;
   --space-between: 48px;
+  --unread: var(--muted);
+
+  // These can be read at 4.5:1 even where the picture behind them is black, or white in the dark.
+  --read-muted: light-dark(#45524e, #a9b8b3);
+  --read-link: light-dark(#174f98, #7db6f5);
+  --picture: 1;
 
   flex: 1;
   min-width: 0;
@@ -56,7 +62,11 @@ h1 {
 
 @media screen {
   section {
+    --muted: var(--read-muted);
+    --link: var(--read-link);
+
     position: relative;
+    isolation: isolate;
     align-content: start;
     min-height: 30cqb;
     scroll-snap-align: start;
@@ -116,9 +126,11 @@ h1 {
       animation-range: cover 0% cover calc(100% + var(--space-between));
 
       &:not(:focus-within) {
-        --ink: var(--muted);
-        --link: var(--muted);
+        --ink: var(--unread);
+        --muted: var(--unread);
+        --link: var(--unread);
         --surface: var(--canvas);
+        --picture: 0;
       }
 
       &:first-of-type {
@@ -140,8 +152,10 @@ h1 {
   from,
   to {
     --ink: inherit;
-    --link: inherit;
+    --muted: var(--read-muted);
+    --link: var(--read-link);
     --surface: inherit;
+    --picture: inherit;
   }
 }
 

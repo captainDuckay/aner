@@ -5,6 +5,8 @@ import { MsrPrintIconComponent } from '@captains-chest/material-symbols-rounded-
 import { ChapterSection } from '../chapter-section/chapter-section';
 import { Translate } from '../language/translate';
 import { LifeChapters } from '../life-chapters/life-chapters';
+import { placePictures } from '../place-pictures/constants';
+import { choosePictures } from '../place-pictures/functions';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
@@ -24,6 +26,10 @@ export class TimeAndPlace {
     const person = this.person();
     return person && this.lives.of(person);
   });
+
+  protected readonly pictures = computed(() =>
+    choosePictures(placePictures, this.chapters() ?? []),
+  );
 
   protected print(): void {
     window.print();

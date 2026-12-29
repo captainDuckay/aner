@@ -1,0 +1,46 @@
+:host {
+  position: absolute;
+  inset: 0 calc(50% - 50cqi);
+  z-index: -1;
+  pointer-events: none;
+}
+
+img {
+  --beside-text: 0.46;
+  --behind-text: rgb(0 0 0 / 43%);
+  --half-of-text: 430px;
+
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: min(100%, 100cqb);
+  object-fit: cover;
+  opacity: calc(var(--beside-text) * var(--picture));
+  transition: opacity 0.7s ease-out;
+  mask:
+    linear-gradient(transparent, #000 160px calc(100% - 160px), transparent),
+    linear-gradient(
+      to right,
+      #000,
+      var(--behind-text) max(0px, 50% - var(--half-of-text)) min(100%, 50% + var(--half-of-text)),
+      #000
+    );
+  mask-composite: intersect;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition: none;
+  }
+}
+
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  :host {
+    display: none;
+  }
+}

@@ -50,6 +50,10 @@ const takeViews = async (browser: Browser, language: Language): Promise<void> =>
   for (const [name, view] of Object.entries(views)) {
     await page.goto(`${site}#/${tree}/${view}`);
     await page.waitForLoadState('networkidle');
+    if (name === 'time-and-place') {
+      const behind = page.locator('app-chapter-picture img').first();
+      await behind.evaluate((image) => (image as HTMLImageElement).decode());
+    }
     const picture = await page.screenshot();
     writeFileSync(join(folder, `${name}.webp`), await toWebp(page, picture));
     writeFileSync(join(folder, `${name}-small.webp`), await toWebp(page, picture, 900));

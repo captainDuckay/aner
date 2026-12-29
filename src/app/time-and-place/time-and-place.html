@@ -16,7 +16,12 @@
 
     @if (chapters(); as chapters) {
       @for (chapter of chapters; track chapter.key) {
-        <section app-chapter-section [chapter]="chapter" [person]="person">
+        <section
+          app-chapter-section
+          [chapter]="chapter"
+          [person]="person"
+          [picture]="pictures()[$index]"
+        >
           @if ($last) {
             <footer>
               <p class="no-print">{{ 'timeAndPlace.onlyThePlaceIsSent' | translate }}</p>

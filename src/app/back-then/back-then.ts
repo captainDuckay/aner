@@ -4,7 +4,7 @@ import { Phrase } from '../phrase/phrase';
 import { Reading } from '../reading/reading';
 import { Screenshot } from '../screenshot/screenshot';
 import { reportUrl } from '../site-footer/constants';
-import { sitesByCountry, trapUrl, wikidataUrl } from './constants';
+import { commonsUrl, sitesByCountry, smkUrl, trapUrl, wikidataUrl } from './constants';
 
 @Component({
   selector: 'app-back-then',
@@ -16,5 +16,7 @@ export class BackThen {
   protected readonly sitesByCountry = sitesByCountry;
   protected readonly trapUrl = trapUrl;
   protected readonly wikidataUrl = wikidataUrl;
+  protected readonly smkUrl = smkUrl;
+  protected readonly commonsUrl = commonsUrl;
   protected readonly reportUrl = reportUrl;
 }
