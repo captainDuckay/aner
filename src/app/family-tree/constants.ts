@@ -4,7 +4,8 @@ import { AssociateRole, Evidence, NameKind, ParentKind, Sex } from './types';
 
 export const longestLikelyLifeYears = 110;
 
-export const birthTags: readonly string[] = ['BIRT', 'CHR', 'BAPM'];
+export const baptismTags: readonly string[] = ['CHR', 'BAPM'];
+export const birthTags: readonly string[] = ['BIRT', ...baptismTags];
 export const deathTags: readonly string[] = ['DEAT', 'BURI', 'CREM'];
 
 export const eventLabels: Readonly<Record<string, TranslationKey>> = {

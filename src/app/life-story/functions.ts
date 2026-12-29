@@ -1,6 +1,7 @@
 import { readDay } from '../dates/functions';
 import { GedcomDate } from '../dates/models';
 import { DateForm } from '../dates/types';
+import { baptismTags } from '../family-tree/constants';
 import {
   associatedWith,
   describeParent,
@@ -139,6 +140,11 @@ const isWithinLife = (person: Person, event: LifeEvent | undefined): event is Li
   );
 };
 
+const describeArrival = (event: LifeEvent | undefined, role: string): string =>
+  event && baptismTags.includes(event.tag)
+    ? translate('lifeStory.relativeBaptised', { role })
+    : translate('lifeStory.relativeBorn', { role });
+
 const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[] => {
   const moment = (relative: Person, event: LifeEvent | undefined, title: string) =>
     isWithinLife(person, event)
@@ -169,15 +175,8 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
     ...associatedWith(tree, person)
       .filter(({ associate }) => associate.role === 'godparent')
       .flatMap(({ person: child }) => {
-        const baptism = child.events.find(({ tag }) => tag === 'CHR' || tag === 'BAPM');
-        const role = translate('familyTree.godchild');
-        return moment(
-          child,
-          baptism ?? child.birth,
-          baptism
-            ? translate('lifeStory.relativeBaptised', { role })
-            : translate('lifeStory.relativeBorn', { role }),
-        );
+        const event = child.events.find(({ tag }) => baptismTags.includes(tag)) ?? child.birth;
+        return moment(child, event, describeArrival(event, translate('familyTree.godchild')));
       }),
     ...siblingsOf(tree, person).flatMap((sibling) => {
       const role = bySex(
@@ -187,7 +186,7 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
         translate('common.sibling'),
       );
       return [
-        ...moment(sibling, sibling.birth, translate('lifeStory.relativeBorn', { role })),
+        ...moment(sibling, sibling.birth, describeArrival(sibling.birth, role)),
         ...moment(sibling, sibling.death, translate('lifeStory.relativeDied', { role })),
       ];
     }),
@@ -202,7 +201,7 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
         );
         return [
           ...(kindOfParent(child, family, person.id) === 'birth'
-            ? moment(child, child.birth, translate('lifeStory.relativeBorn', { role }))
+            ? moment(child, child.birth, describeArrival(child.birth, role))
             : []),
           ...moment(child, child.death, translate('lifeStory.relativeDied', { role })),
         ];

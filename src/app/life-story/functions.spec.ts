@@ -161,4 +161,24 @@ describe('listMoments', () => {
       ['Death', '66'],
     ]);
   });
+
+  it('tells of a baptism when the birth of a relative is not recorded', () => {
+    const family = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 1845\n1 FAMC @F1@\n1 FAMS @F2@',
+          '0 @I2@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 BAPM\n2 DATE 1848\n1 FAMC @F1@',
+          '0 @I3@ INDI\n1 NAME Eva /Lund/\n1 SEX F\n1 CHR\n2 DATE 1872\n1 FAMC @F2@',
+          '0 @F1@ FAM\n1 CHIL @I1@\n1 CHIL @I2@',
+          '0 @F2@ FAM\n1 WIFE @I1@\n1 CHIL @I3@',
+        ].join('\n'),
+      ),
+    );
+    const [anna] = family.people.values();
+    expect(listMoments(family, anna).map(({ title }) => title)).toEqual([
+      'Birth',
+      'Brother baptised',
+      'Daughter baptised',
+    ]);
+  });
 });
