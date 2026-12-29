@@ -4,27 +4,42 @@ export const firstYearOfFixedNames = 1826;
 
 export const namesEndingInS: ReadonlySet<string> = new Set(
   (
-    'Andreas Anders Asmus Claus Elias Esaias Frands Frans Gregers Hannes Hans Jens Jes ' +
-    'Johannes Jonas Jöns Klaus Lars Laurids Laurits Magnus Mads Mathias Mathies Mats Mogens ' +
-    'Måns Niels Nils Nis Rasmus Thomas Tobias Troels Truels Villads Zacharias'
+    'Anders Andreas Andres Asmus Claus Cornelius Dines Elias Esaias Frands Frans Gravers ' +
+    'Gregers Hannes Hans Jens Jes Johannes Jonas Julius Jöns Klaus Lars Laurids Laurits Laurs ' +
+    'Lukas Mads Magnus Mans Marcus Marius Markus Mathias Mathies Mats Matthias Matthis Mattis ' +
+    'Matts Mogens Mons Mourids Mourits Måns Niels Nils Nis Paulus Petrus Rasmus Thomas ' +
+    'Thorgils Tobias Torgils Troels Truels Tyrgils Tønnes Villads Willads Zacharias'
   ).split(' '),
 );
 
 export const otherFatherNames: ReadonlySet<string> = new Set(
   (
-    'Adam Aksel Albert Anton August Axel Bendt Bent Bernt Bertel Bo Carl Christen Christian ' +
-    'Christoffer Daniel David Didrik Ditlev Ebbe Einar Eilert Enevold Erik Eskild Esper Frederik ' +
-    'Gudmund Gunder Gunnar Gustaf Gustav Halvor Harald Henrik Herman Ib Isak Ivar Iver Jacob Jakob ' +
-    'Jep Jeppe Jesper Johan Jon Jørgen Karl Kjeld Knud Knut Kristen Kristian Kristoffer Lasse ' +
-    'Laust Ludvig Marius Martin Mikael Mikkel Morten Ola Ole Olof Oluf Otto Paul Peder Per Peter ' +
-    'Petter Poul Povl Samuel Simon Sivert Steffen Sven Svend Søren Terkel Therkild Thor Thorvald ' +
-    'Thyge Thøger Tøger Ulrik Vilhelm'
+    'Abraham Adam Aksel Albert Albrecht Alf Alv Amund Anton Arne Asger Aslak August Axel ' +
+    'Bendt Bengt Bent Bernt Bertel Berthel Birger Björn Bjørn Bo Bård Carl Chresten Christen ' +
+    'Christian Christoffer Christopher Dan Daniel David Didrik Ditlev Ebbe Eilert Einar ' +
+    'Eivind Enevold Erich Erik Erling Ernst Eske Eskild Espen Esper Finn Frederik Gudmand ' +
+    'Gudmund Gunder Gunnar Gustaf Gustav Haagen Hallvard Halvard Halvor Harald Hemming ' +
+    'Hendrik Henrich Henrik Herman Holger Håkan Håkon Ib Ingvard Isaac Isak Ivar Iver Jacob ' +
+    'Jakob Jep Jeppe Jesper Jochum Johan John Jokum Jon Jørgen Karl Keld Kjeld Kjetil Knud ' +
+    'Knut Kristen Kristian Kristoffer Lasse Lauritz Laust Lorentz Lorenz Ludvig Martin Michel ' +
+    'Mikael Mikkel Morten Odd Ola Olaf Olav Ole Olof Oluf Orm Otte Otto Palle Paul Peder Peer ' +
+    'Per Peter Petter Philip Poul Povl Pål Roar Samuel Severin Sigurd Simon Sivert Steffen ' +
+    'Sten Stephan Strange Sven Svend Søren Terkel Terkild Therkild Thor Thorkild Thorsten ' +
+    'Thorvald Thue Thyge Thøger Tord Torkel Torsten Tyge Tøger Ulf Ulrik Valdemar Vilhelm ' +
+    'Villum'
   ).split(' '),
 );
+
+export const shortestSureName = 4;
 
 export const shortenedNames: Readonly<Record<string, string>> = {
   Ol: 'Ole',
   Las: 'Lasse',
   Thom: 'Thomas',
   Christof: 'Christoffer',
+};
+
+export const shortenedSwedishNames: Readonly<Record<string, string>> = {
+  ...shortenedNames,
+  Ol: 'Olof',
 };
