@@ -16,7 +16,12 @@
 
     @if (chapters(); as chapters) {
       @for (chapter of chapters; track chapter.key) {
-        <section app-chapter-section [chapter]="chapter" [person]="person"></section>
+        <section
+          app-chapter-section
+          [class.is-away]="$index !== current()"
+          [chapter]="chapter"
+          [person]="person"
+        ></section>
       } @empty {
         <p>{{ 'timeAndPlace.nothingYet' | translate: { name: name() } }}</p>
       }

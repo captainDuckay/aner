@@ -1,7 +1,9 @@
 :host {
+  position: relative;
   flex: 1;
   min-width: 0;
   overflow: auto;
+  container-type: size;
 }
 
 article {
@@ -33,6 +35,24 @@ h1 {
   line-height: 1.5;
 }
 
+section {
+  color: var(--ink);
+  transition: color 200ms ease-out;
+
+  &:last-of-type:not(:first-of-type) {
+    align-content: start;
+    min-height: 100cqb;
+  }
+}
+
+@media screen {
+  .is-away:not(:focus-within) {
+    --ink: var(--muted);
+    --link: var(--muted);
+    --surface: var(--canvas);
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -54,6 +74,11 @@ footer {
 @media print {
   :host {
     overflow: visible;
+    container-type: normal;
+  }
+
+  section:last-of-type:not(:first-of-type) {
+    min-height: 0;
   }
 
   article {
@@ -64,5 +89,11 @@ footer {
 
   article > * + * {
     margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section {
+    transition-duration: 1ms;
   }
 }
