@@ -1,3 +1,10 @@
 {
-  "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+  "prerender": [
+    {
+      "where": {
+        "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/templates/*" } }]
+      },
+      "eagerness": "moderate"
+    }
+  ]
 }

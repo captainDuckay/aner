@@ -377,6 +377,32 @@
     "bornShort": "b. {born}",
     "marriedName": "{marriedName} (married name)"
   },
+  "familyTreeTemplate": {
+    "freeTemplatesToPrint": "Free family tree templates to print",
+    "blankChartsToFillIn": "Blank charts for four or five generations, a fan, and a sheet for one family. They are PDFs, with nothing to sign up for.",
+    "ancestorChart4Generations": "Ancestor chart, 4 generations",
+    "roomForPlaces": "You and 14 ancestors, with room for dates and places. The best one to begin with.",
+    "ancestorChart5Generations": "Ancestor chart, 5 generations",
+    "asFarBackAsOneSheetGoes": "You and 30 ancestors, as far back as one sheet of paper goes. The last column has room for names and years.",
+    "fanChart5Generations": "Fan chart, 5 generations",
+    "oneToHangUp": "You in the middle and 30 ancestors around you, with a colour for each grandparent. The one to hang on the wall.",
+    "familyGroupSheet": "Family group sheet",
+    "oneCoupleAndTheirChildren": "One couple and up to eight children, with room to note where the details come from.",
+    "pdfA4": "PDF, A4",
+    "pdfLetter": "PDF, US Letter",
+    "printAsManyAsYouLike": "Print, copy and share as many as you like, also for a class, a course or a family party.",
+    "howToFillInAncestorChart": "How to fill in an ancestor chart",
+    "beginWithYourself": "Begin with yourself, or with your child, as number 1.",
+    "howTheNumbersWork": "A father always has twice the number of his child, and a mother has one more. The parents of number 5 are 10 and 11.",
+    "surnameAtBirth": "Write each woman with the surname she was born with. That is the name to search for.",
+    "monthInLetters": "Write the month in letters, as in 4 Mar 1871. Then nobody confuses the day and the month.",
+    "pencilFirst": "Use a pencil until you have seen the record itself.",
+    "nextSheet": "When a chart is full, give it a number. Begin a new one with the last person as number 1, and note at the bottom which chart that person comes from.",
+    "whereToFindTheRest": "Is a box still empty? See <link>where to find church books, censuses and civil records</link>, country by country.",
+    "orLetItDrawItself": "Or let the chart draw itself",
+    "typeTheNamesInstead": "<link>Type the names in Aner</link>, or <link2>open a GEDCOM file</link2>, and the chart, the fan and a whole family book draw themselves, ready to print. It is free, there is no account, and what you write stays on your device.",
+    "firstPageOfFamilyBook": "The first page of a family book, with a fan of the ancestors"
+  },
   "fanChart": {
     "colourBy": "Colour by",
     "familyLines": "Family lines",
@@ -771,7 +797,9 @@
     "howToGetYourFamily": "How to get your family tree out of MyHeritage, Ancestry, Geni, Findmypast and FamilySearch as a GEDCOM file, what comes along, and what you must save yourself.",
     "freeGenealogyArchivesCountryBy": "Free genealogy archives, country by country",
     "whereToFindChurchBooks": "Where to find church books, censuses and civil records for free, in 16 countries, and how to begin when all you have is a name.",
-    "anerIsFreeOpenSource": "Aner is a free, open source family tree with no account and no limit on people. See what it does instead of MyHeritage, and what it does not."
+    "anerIsFreeOpenSource": "Aner is a free, open source family tree with no account and no limit on people. See what it does instead of MyHeritage, and what it does not.",
+    "familyTreeTemplatesPdf": "Free family tree templates to print (PDF)",
+    "blankAncestorChartsFor": "Blank ancestor charts for 4 and 5 generations, a fan chart and a family group sheet. Free PDFs in A4 and US Letter, with no account or email address."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "New or already in the tree",
@@ -832,7 +860,8 @@
     "anerIsOpenSourceUnder": "Aner is <link>open source</link> under the MIT licence.",
     "moveYourTree": "Move your tree",
     "freeArchives": "Free archives",
-    "anerOrMyheritage": "Aner or MyHeritage"
+    "anerOrMyheritage": "Aner or MyHeritage",
+    "blankChartsToPrint": "Blank charts to print"
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Another family tree, not a record"

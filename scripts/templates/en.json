@@ -1,0 +1,30 @@
+{
+  "titles": {
+    "ancestors4": "Blank ancestor chart, 4 generations",
+    "ancestors5": "Blank ancestor chart, 5 generations",
+    "fan": "Blank fan chart, 5 generations",
+    "family": "Blank family group sheet"
+  },
+  "ancestorChart": "Ancestor chart",
+  "fanChart": "Fan chart",
+  "familyGroupSheet": "Family group sheet",
+  "chart": "Chart no.",
+  "continues": "Person 1 is person no.",
+  "onChart": "on chart no.",
+  "filledInBy": "Filled in by",
+  "date": "Date",
+  "name": "Name",
+  "born": "Born",
+  "place": "Place",
+  "married": "Married",
+  "died": "Died",
+  "years": "Years",
+  "occupation": "Occupation",
+  "parents": "Parents",
+  "father": "Father",
+  "mother": "Mother",
+  "children": "Children",
+  "marriedTo": "Married to",
+  "sources": "Where the details come from",
+  "credit": "Free from aner.app"
+}

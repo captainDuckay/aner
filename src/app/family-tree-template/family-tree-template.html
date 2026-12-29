@@ -1,0 +1,52 @@
+<app-reading
+  [heading]="'familyTreeTemplate.freeTemplatesToPrint' | translate"
+  [introduction]="'familyTreeTemplate.blankChartsToFillIn' | translate"
+>
+  <ul class="templates">
+    @for (template of templates(); track template.name) {
+      <li>
+        <a class="sheet" tabindex="-1" aria-hidden="true" [href]="template.file + '.pdf'">
+          <img
+            [src]="'template-' + template.name + '.webp' | picturePath"
+            [width]="template.isUpright ? 635 : 898"
+            [height]="template.isUpright ? 898 : 635"
+            [loading]="$index < 2 ? 'eager' : 'lazy'"
+            alt=""
+          />
+        </a>
+        <h2>{{ template.title | translate }}</h2>
+        <p>{{ template.use | translate }}</p>
+        <p class="files">
+          <a [href]="template.file + '.pdf'">{{ 'familyTreeTemplate.pdfA4' | translate }}</a>
+          @if (hasLetter()) {
+            <a [href]="template.file + '-letter.pdf'">
+              {{ 'familyTreeTemplate.pdfLetter' | translate }}
+            </a>
+          }
+        </p>
+      </li>
+    }
+  </ul>
+  <p>{{ 'familyTreeTemplate.printAsManyAsYouLike' | translate }}</p>
+
+  <h2>{{ 'familyTreeTemplate.howToFillInAncestorChart' | translate }}</h2>
+  <ol>
+    <li>{{ 'familyTreeTemplate.beginWithYourself' | translate }}</li>
+    <li>{{ 'familyTreeTemplate.howTheNumbersWork' | translate }}</li>
+    <li>{{ 'familyTreeTemplate.surnameAtBirth' | translate }}</li>
+    <li>{{ 'familyTreeTemplate.monthInLetters' | translate }}</li>
+    <li>{{ 'familyTreeTemplate.pencilFirst' | translate }}</li>
+    <li>{{ 'familyTreeTemplate.nextSheet' | translate }}</li>
+  </ol>
+  <p
+    app-phrase="familyTreeTemplate.whereToFindTheRest"
+    [links]="{ link: 'free-archives/' | pagePath }"
+  ></p>
+
+  <h2>{{ 'familyTreeTemplate.orLetItDrawItself' | translate }}</h2>
+  <p
+    app-phrase="familyTreeTemplate.typeTheNamesInstead"
+    [links]="{ link: '#/start' | pagePath, link2: 'gedcom-viewer/' | pagePath }"
+  ></p>
+  <img appScreenshot="family-book" [alt]="'familyTreeTemplate.firstPageOfFamilyBook' | translate" />
+</app-reading>

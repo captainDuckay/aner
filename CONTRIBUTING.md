@@ -72,6 +72,7 @@ To add a language:
 3. Add it to the list in the script in `src/index.html`, which chooses the language before anything is drawn.
 4. Translate the example family in `public/examples/`. A test checks that it is the same family.
 5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README.
+6. Translate the blank charts in `scripts/templates/`, name their files in `src/app/family-tree-template/constants.ts`, and run `node scripts/make-templates.ts`.
 
 The pages in the new language are then built under `/de/`, linked from the others, and listed in the sitemap.
 

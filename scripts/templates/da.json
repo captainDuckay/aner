@@ -1,0 +1,30 @@
+{
+  "titles": {
+    "ancestors4": "Tom anetavle, 4 generationer",
+    "ancestors5": "Tom anetavle, 5 generationer",
+    "fan": "Tom anevifte, 5 generationer",
+    "family": "Tomt familieskema"
+  },
+  "ancestorChart": "Anetavle",
+  "fanChart": "Anevifte",
+  "familyGroupSheet": "Familieskema",
+  "chart": "Tavle nr.",
+  "continues": "Person 1 er person nr.",
+  "onChart": "på tavle nr.",
+  "filledInBy": "Udfyldt af",
+  "date": "Dato",
+  "name": "Navn",
+  "born": "Født",
+  "place": "Sted",
+  "married": "Gift",
+  "died": "Død",
+  "years": "År",
+  "occupation": "Erhverv",
+  "parents": "Forældre",
+  "father": "Far",
+  "mother": "Mor",
+  "children": "Børn",
+  "marriedTo": "Gift med",
+  "sources": "Hvor oplysningerne kommer fra",
+  "credit": "Gratis fra aner.app"
+}

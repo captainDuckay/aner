@@ -23,18 +23,30 @@ test('every page in the sitemap can be read, linked to and followed', async ({ p
     await expect(page.locator('meta[name=description]')).toHaveCount(1);
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width, path).toBe(phone.width);
-    const own = await page
-      .locator('a')
-      .evaluateAll((all) =>
-        (all as HTMLAnchorElement[])
-          .filter(({ origin }) => origin === location.origin)
-          .map(({ pathname }) => pathname),
-      );
+    const own = await page.locator('a').evaluateAll((all) =>
+      (all as HTMLAnchorElement[])
+        .filter(({ origin }) => origin === location.origin)
+        .map(({ pathname }) => pathname)
+        .filter((pathname) => !pathname.endsWith('.pdf')),
+    );
     own.forEach((link) => links.add(link));
   }
 
   expect(titles.size).toBe(paths.length);
   expect([...links].filter((link) => !paths.includes(link))).toEqual([]);
+});
+
+test('every blank chart can be downloaded', async ({ page, request }) => {
+  for (const path of ['/family-tree-template/', '/da/family-tree-template/']) {
+    await page.goto(path);
+    const files = await page
+      .locator('.files a')
+      .evaluateAll((all) => (all as HTMLAnchorElement[]).map(({ href }) => href));
+    expect(files.length).toBeGreaterThanOrEqual(4);
+    for (const file of files) {
+      expect((await (await request.get(file)).body()).toString('latin1', 0, 5)).toBe('%PDF-');
+    }
+  }
 });
 
 test('the pages to read contain no code', async ({ request }) => {

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { FamilyTreeTemplate } from '../family-tree-template/family-tree-template';
 import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
 import { MoveYourTree } from '../move-your-tree/move-your-tree';
@@ -20,6 +21,14 @@ export const readingRoutes: Routes = [
     title: 'reading.exportYourFamilyTreeFrom',
     data: {
       description: 'reading.howToGetYourFamily',
+    },
+  },
+  {
+    path: 'family-tree-template',
+    component: FamilyTreeTemplate,
+    title: 'reading.familyTreeTemplatesPdf',
+    data: {
+      description: 'reading.blankAncestorChartsFor',
     },
   },
   {

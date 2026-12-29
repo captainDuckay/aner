@@ -377,6 +377,32 @@
     "bornShort": "f. {born}",
     "marriedName": "{marriedName} (navn som gift)"
   },
+  "familyTreeTemplate": {
+    "freeTemplatesToPrint": "Gratis skabeloner til stamtræ og anetavle",
+    "blankChartsToFillIn": "Tomme anetavler med fire eller fem generationer, en vifte og et skema til én familie. De er PDF-filer, og du skal ikke oprette dig nogen steder.",
+    "ancestorChart4Generations": "Anetavle, 4 generationer",
+    "roomForPlaces": "Dig og 14 aner, med plads til datoer og steder. Den bedste at begynde med.",
+    "ancestorChart5Generations": "Anetavle, 5 generationer",
+    "asFarBackAsOneSheetGoes": "Dig og 30 aner, så langt tilbage som ét ark papir rækker. Den sidste kolonne har plads til navne og årstal.",
+    "fanChart5Generations": "Anevifte, 5 generationer",
+    "oneToHangUp": "Dig i midten og 30 aner omkring dig, med en farve til hver bedsteforælder. Den til at hænge op på væggen.",
+    "familyGroupSheet": "Familieskema",
+    "oneCoupleAndTheirChildren": "Et par og op til otte børn, med plads til at skrive, hvor oplysningerne kommer fra.",
+    "pdfA4": "PDF, A4",
+    "pdfLetter": "PDF, US Letter",
+    "printAsManyAsYouLike": "Print, kopiér og del lige så mange, du vil, også til en skoleklasse, et kursus eller en familiefest.",
+    "howToFillInAncestorChart": "Sådan udfylder du en anetavle",
+    "beginWithYourself": "Begynd med dig selv, eller med dit barn, som nummer 1.",
+    "howTheNumbersWork": "En far har altid det dobbelte af sit barns nummer, og en mor har ét mere. Forældrene til nummer 5 er 10 og 11.",
+    "surnameAtBirth": "Skriv hver kvinde med det efternavn, hun blev født med. Det er det navn, du skal søge efter.",
+    "monthInLetters": "Skriv måneden med bogstaver, som i 4. mar. 1871. Så er der ingen, der bytter om på dag og måned.",
+    "pencilFirst": "Brug blyant, indtil du selv har set kilden.",
+    "nextSheet": "Når en tavle er fuld, giver du den et nummer. Begynd en ny med den sidste person som nummer 1, og skriv nederst, hvilken tavle personen kommer fra.",
+    "whereToFindTheRest": "Er der stadig et tomt felt? Se, <link>hvor du finder kirkebøger, folketællinger og borgerlige registre</link>, land for land.",
+    "orLetItDrawItself": "Eller lad tavlen tegne sig selv",
+    "typeTheNamesInstead": "<link>Skriv navnene i Aner</link>, eller <link2>åbn en GEDCOM-fil</link2>, så tegner anetavlen, viften og en hel slægtsbog sig selv, klar til at printe. Det er gratis og uden konto, og det, du skriver, bliver på din enhed.",
+    "firstPageOfFamilyBook": "Den første side af en slægtsbog med en vifte af anerne"
+  },
   "fanChart": {
     "colourBy": "Farvelæg efter",
     "familyLines": "Slægtslinjer",
@@ -771,7 +797,9 @@
     "howToGetYourFamily": "Sådan får du dit slægtstræ ud af MyHeritage, Ancestry, Geni, Findmypast og FamilySearch som en GEDCOM-fil, hvad der følger med, og hvad du selv skal gemme.",
     "freeGenealogyArchivesCountryBy": "Gratis arkiver til slægtsforskning, land for land",
     "whereToFindChurchBooks": "Her finder du kirkebøger, folketællinger og borgerlige registre gratis i 16 lande, og sådan begynder du, når du kun har et navn.",
-    "anerIsFreeOpenSource": "Aner er et gratis slægtstræ med åben kildekode, uden konto og uden grænse for antallet af personer. Se, hvad det kan i stedet for MyHeritage, og hvad det ikke kan."
+    "anerIsFreeOpenSource": "Aner er et gratis slægtstræ med åben kildekode, uden konto og uden grænse for antallet af personer. Se, hvad det kan i stedet for MyHeritage, og hvad det ikke kan.",
+    "familyTreeTemplatesPdf": "Skabelon til stamtræ: gratis anetavler til print (PDF)",
+    "blankAncestorChartsFor": "Tomme anetavler med 4 og 5 generationer, en anevifte og et familieskema. Gratis PDF-filer til print, uden konto og uden e-mail."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "Ny eller allerede i træet",
@@ -832,7 +860,8 @@
     "anerIsOpenSourceUnder": "Aner har <link>åben kildekode</link> under MIT-licensen.",
     "moveYourTree": "Flyt dit træ",
     "freeArchives": "Gratis arkiver",
-    "anerOrMyheritage": "Aner eller MyHeritage"
+    "anerOrMyheritage": "Aner eller MyHeritage",
+    "blankChartsToPrint": "Tomme anetavler til print"
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde"
