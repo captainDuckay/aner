@@ -46,6 +46,9 @@ const personIn = (records: GedcomRecords, id: string) => {
 
 const start = createTree({ givenName: 'Anna', surname: 'Holm', sex: 'female' }, new Date());
 
+const asVersion7 = (records: GedcomRecords): GedcomRecords =>
+  parseRecords(writeGedcom(records).replace('VERS 5.5.1', 'VERS 7.0'));
+
 describe('createTree', () => {
   it('makes a file that starts with one person', () => {
     expect(readStartPersonId(start)).toBe('I1');
@@ -217,6 +220,17 @@ describe('saving an event with a source that has no name', () => {
   });
 });
 
+describe('people beside the family', () => {
+  it('writes a godparent the way each version of the format does', () => {
+    const older = addRelative(start, link('I1', 'associate'), named('Karen'));
+    expect(writeGedcom(older)).toContain('1 ASSO @I2@\n2 RELA Godparent\n');
+    const newer = addRelative(asVersion7(start), link('I1', 'associate'), named('Karen'));
+    expect(writeGedcom(newer)).toContain('1 ASSO @I2@\n2 ROLE GODP\n');
+    expect(buildFamilyTree(newer).families.size).toBe(0);
+    expect(personIn(removePerson(newer, 'I2'), 'I1').associates).toEqual([]);
+  });
+});
+
 describe('setParentKinds', () => {
   const family = addRelative(
     addRelative(start, link('I1', 'mother'), named('Mother')),
@@ -232,6 +246,11 @@ describe('setParentKinds', () => {
       mother: 'adopted',
     });
     expect(writeGedcom(adopted)).toContain('1 FAMC @F1@\n2 PEDI adopted\n');
+    const newer = setParentKinds(asVersion7(family), target, {
+      father: 'foster',
+      mother: 'foster',
+    });
+    expect(writeGedcom(newer)).toContain('2 PEDI FOSTER\n');
     const mixed = setParentKinds(adopted, target, { father: 'step', mother: 'birth' });
     expect(parentKindsOf(personIn(mixed, 'I1'))).toEqual({ father: 'step', mother: 'birth' });
     expect(writeGedcom(mixed)).not.toContain('PEDI');

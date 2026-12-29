@@ -15,6 +15,7 @@ const relationLabels: readonly { readonly relation: Relation; readonly label: Tr
   { relation: 'partner', label: 'common.partner' },
   { relation: 'child', label: 'common.child' },
   { relation: 'sibling', label: 'common.sibling' },
+  { relation: 'associate', label: 'addRelatives.godparentOrWitness' },
 ];
 
 @Component({

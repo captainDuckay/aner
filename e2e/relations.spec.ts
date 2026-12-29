@@ -15,6 +15,23 @@ test('a child can be adopted, and the tree shows it', async ({ page }) => {
   await expect(page.locator('path.not-by-birth')).toHaveCount(1);
 });
 
+test('a godparent can be added, and leads back to the godchild', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('link', { name: 'People', exact: true }).click();
+  await page.getByRole('row', { name: /^Clara Linden/ }).click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  const profile = page.locator('app-person-profile');
+  await profile.getByRole('button', { name: 'Godparent or witness' }).click();
+  await page.getByLabel('First names').fill('Ellen');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+
+  const family = profile.locator('app-relatives');
+  await expect(family).toContainText('Godparent');
+  await family.getByRole('link', { name: /Ellen/ }).click();
+  await expect(page.getByRole('heading', { name: 'Ellen', level: 1 })).toBeVisible();
+  await expect(family.getByRole('link', { name: /Godchild\s*Clara Linden/ })).toBeVisible();
+});
+
 test('two people can be compared, whoever the tree is about', async ({ page }) => {
   await openExample(page);
   await page.getByRole('link', { name: 'People', exact: true }).click();

@@ -171,7 +171,8 @@
     "afterFirstVisitSiteOpens": "Efter det første besøg åbner siden uden forbindelse, også på læsesalen i et arkiv."
   },
   "addRelatives": {
-    "addToFamily": "Tilføj til familien"
+    "addToFamily": "Tilføj til familien",
+    "godparentOrWitness": "Fadder eller vidne"
   },
   "anniversaries": {
     "turns": "fylder {age}",
@@ -531,7 +532,25 @@
     "stepParent": "Stedforælder",
     "wasAdoptedBy": "{name} blev adopteret af {parents}.",
     "grewUpAsFosterChild": "{name} voksede op som plejebarn hos {parents}.",
-    "grewUpAsStepchild": "{name} voksede op som stedbarn hos {parents}."
+    "grewUpAsStepchild": "{name} voksede op som stedbarn hos {parents}.",
+    "batMitzvah": "Bat mitzvah",
+    "divorceFiled": "Skilsmisse begæret",
+    "description": "Beskrivelse",
+    "firstCommunion": "Første altergang",
+    "marriageContract": "Ægtepagt",
+    "marriageSettlement": "Ægteskabsaftale",
+    "numberOfChildren": "Antal børn",
+    "property": "Ejendom",
+    "militaryService": "Militærtjeneste",
+    "separation": "Separation",
+    "godfather": "Fadder",
+    "godmother": "Fadder",
+    "godparent": "Fadder",
+    "witness": "Vidne",
+    "friend": "Ven",
+    "neighbour": "Nabo",
+    "godchild": "Gudbarn",
+    "wasWitnessFor": "Var vidne for"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Gratis skabeloner til stamtræ og anetavle",
@@ -675,7 +694,8 @@
     "ageInYears": "{age} år",
     "lessThanDay": "under et døgn",
     "lessThanYear": "under et år",
-    "old": ", {age} gammel"
+    "old": ", {age} gammel",
+    "relativeBaptised": "{role} døbt"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Skub til siden for at se, hvem der levede",
@@ -1069,7 +1089,9 @@
     "someoneElse": "En anden",
     "isNowConnected": "{relative} er nu knyttet til familien",
     "added": "Tilføjet: {person}",
-    "aPerson": "en person"
+    "aPerson": "en person",
+    "addSomeoneAround": "Tilføj en, der var til stede for {name}",
+    "role": "Rolle"
   },
   "relativePicker": {
     "findPerson": "Find personen",
@@ -1091,7 +1113,8 @@
     "stepchild": "Stedbarn",
     "otherParents": "Andre forældre",
     "howBelongs": "Hvordan {person} hører til her",
-    "connectionChanged": "Forbindelsen er ændret"
+    "connectionChanged": "Forbindelsen er ændret",
+    "others": "Andre personer"
   },
   "saveStatus": {
     "saveWithPhotos": "Gem med billeder",

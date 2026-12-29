@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
-import { buildFamilyTree, parentKindsOf, siblingsOf } from './functions';
+import {
+  associatedWith,
+  buildFamilyTree,
+  describeAssociate,
+  parentKindsOf,
+  siblingsOf,
+} from './functions';
 
 const readPerson = (lines: string) => {
   const tree = buildFamilyTree(parseRecords(`0 @I1@ INDI\n1 NAME Jens /Holm/\n${lines}`));
@@ -112,6 +118,38 @@ describe('family links', () => {
     );
     expect(tree.people.get('I1')?.parentFamilyIds).toEqual(['F1']);
     expect(tree.people.get('I2')?.partnerFamilyIds).toEqual(['F1']);
+  });
+});
+
+describe('names and people beside the family', () => {
+  it('knows the titles and other names, but does not repeat what the name already says', () => {
+    const person = readPerson('2 NPFX Sir\n2 NSFX [Captain]\n1 ALIA Jens Smed\n1 ALIA @I9@');
+    expect(person.otherNames).toEqual(['Sir Jens Holm, Captain', 'Jens Smed']);
+    const king = buildFamilyTree(
+      parseRecords('0 @I1@ INDI\n1 NAME Malcolm // King of Scotland\n2 NSFX King of Scotland'),
+    );
+    expect([...king.people.values()][0].otherNames).toEqual([]);
+  });
+
+  it('finds godparents and witnesses, whatever the program calls them', () => {
+    const tree = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 NAME Anna //\n1 ASSO @I2@\n2 RELA Godmother\n1 ASSO @I3@\n2 RELA Carried the child\n1 ASSO @I9@\n2 RELA Friend',
+          '1 MARR\n2 ASSO @I3@\n3 ROLE WITN',
+          '0 @I2@ INDI\n1 NAME Karen //\n1 SEX F',
+          '0 @I3@ INDI\n1 NAME Bo //',
+        ].join('\n'),
+      ),
+    );
+    const [anna, karen] = tree.people.values();
+    expect(
+      anna.associates.map((associate) => {
+        const other = tree.people.get(associate.personId);
+        return other && `${describeAssociate(other, associate)}: ${other.name}`;
+      }),
+    ).toEqual(['Godmother: Karen', 'Carried the child: Bo', 'Witness: Bo']);
+    expect(associatedWith(tree, karen).map(({ person }) => person.name)).toEqual(['Anna']);
   });
 });
 

@@ -171,7 +171,8 @@
     "afterFirstVisitSiteOpens": "After the first visit the site opens without a connection, also in the reading room of an archive."
   },
   "addRelatives": {
-    "addToFamily": "Add to the family"
+    "addToFamily": "Add to the family",
+    "godparentOrWitness": "Godparent or witness"
   },
   "anniversaries": {
     "turns": "turns {age}",
@@ -531,7 +532,25 @@
     "stepParent": "Step-parent",
     "wasAdoptedBy": "{name} was adopted by {parents}.",
     "grewUpAsFosterChild": "{name} grew up as a foster child of {parents}.",
-    "grewUpAsStepchild": "{name} grew up as a stepchild of {parents}."
+    "grewUpAsStepchild": "{name} grew up as a stepchild of {parents}.",
+    "batMitzvah": "Bat mitzvah",
+    "divorceFiled": "Divorce filed",
+    "description": "Description",
+    "firstCommunion": "First communion",
+    "marriageContract": "Marriage contract",
+    "marriageSettlement": "Marriage settlement",
+    "numberOfChildren": "Number of children",
+    "property": "Property",
+    "militaryService": "Military service",
+    "separation": "Separation",
+    "godfather": "Godfather",
+    "godmother": "Godmother",
+    "godparent": "Godparent",
+    "witness": "Witness",
+    "friend": "Friend",
+    "neighbour": "Neighbour",
+    "godchild": "Godchild",
+    "wasWitnessFor": "Was a witness for"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Free family tree templates to print",
@@ -675,7 +694,8 @@
     "ageInYears": "{age}",
     "lessThanDay": "less than a day",
     "lessThanYear": "less than a year",
-    "old": ", {age} old"
+    "old": ", {age} old",
+    "relativeBaptised": "{role} baptised"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Slide sideways to see who was alive",
@@ -1069,7 +1089,9 @@
     "someoneElse": "Someone else",
     "isNowConnected": "{relative} is now connected",
     "added": "Added {person}",
-    "aPerson": "a person"
+    "aPerson": "a person",
+    "addSomeoneAround": "Add someone who was there for {name}",
+    "role": "Role"
   },
   "relativePicker": {
     "findPerson": "Find the person",
@@ -1091,7 +1113,8 @@
     "stepchild": "Stepchild",
     "otherParents": "Other parents",
     "howBelongs": "How {person} belongs here",
-    "connectionChanged": "Connection changed"
+    "connectionChanged": "Connection changed",
+    "others": "Other people"
   },
   "saveStatus": {
     "saveWithPhotos": "Save with photos",

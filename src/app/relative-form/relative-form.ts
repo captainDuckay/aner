@@ -4,6 +4,7 @@ import { EditorActions } from '../editor-actions/editor-actions';
 import { Editor } from '../editor/editor';
 import { partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
+import { AssociateRole } from '../family-tree/types';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { PersonFields } from '../person-fields/person-fields';
@@ -14,6 +15,7 @@ import { addRelative, canBeRelative, linkRelative, newPersonId } from '../tree-e
 import { RelativeLink } from '../tree-editing/models';
 import { Relation } from '../tree-editing/types';
 import { TreeStore } from '../tree-store/tree-store';
+import { associateRoleNames } from './constants';
 import { familiesWithoutPartner, namesOfChildren, suggestDraft, titleFor } from './functions';
 
 const newFamily = 'new';
@@ -60,6 +62,7 @@ export class RelativeForm {
   readonly #link = linkedSignal(() => ({
     familyId: this.familyId() ?? this.#person()?.partnerFamilyIds[0] ?? newFamily,
     isParentToo: true,
+    role: 'godparent' as AssociateRole,
   }));
   protected readonly link = form(this.#link);
 
@@ -71,13 +74,16 @@ export class RelativeForm {
   });
   protected readonly fields = form(this.#draft);
 
+  protected readonly roles = associateRoleNames;
   protected readonly picksExisting = signal(false);
   protected readonly candidates = computed(() => {
     const [tree, person] = [this.#document.tree(), this.#person()];
     if (!tree || !person) return [];
     return [...tree.people.values()].filter(canBeRelative(tree, person, this.relation()));
   });
-  protected readonly canRepeat = computed(() => ['child', 'sibling'].includes(this.relation()));
+  protected readonly canRepeat = computed(() =>
+    ['child', 'sibling', 'associate'].includes(this.relation()),
+  );
   protected readonly isBlank = computed(() => {
     const { givenName, surname, birthDate, birthPlace } = this.#draft();
     return ![givenName, surname, birthDate, birthPlace].some((value) => value.trim());
@@ -86,9 +92,7 @@ export class RelativeForm {
   protected save(event: Event): void {
     event.preventDefault();
     if (this.picksExisting() || this.isBlank()) return;
-    const id = this.#add();
-    this.#editor.close();
-    this.#store.show(id);
+    this.#finish(this.#add());
   }
 
   protected saveAndRepeat(): void {
@@ -105,8 +109,13 @@ export class RelativeForm {
       translate('relativeForm.isNowConnected', { relative: relative.name }),
       (records) => linkRelative(records, this.#describeLink(), relative.id),
     );
+    this.#finish(relative.id);
+  }
+
+  // A godparent is seldom part of the family that is on the screen, so the view stays.
+  #finish(id: string): void {
     this.#editor.close();
-    this.#store.show(relative.id);
+    if (this.relation() !== 'associate') this.#store.show(id);
   }
 
   #add(): string {
@@ -122,16 +131,17 @@ export class RelativeForm {
   }
 
   #describeLink(): RelativeLink {
-    const { familyId, isParentToo } = this.#link();
+    const { familyId, isParentToo, role } = this.#link();
     const [tree, person, relation] = [this.#document.tree(), this.#person(), this.relation()];
     const families: Readonly<Record<Relation, string | undefined>> = {
       father: person?.parentFamilyIds[0],
       mother: person?.parentFamilyIds[0],
       sibling: person?.parentFamilyIds[0],
       child: familyId === newFamily ? undefined : familyId,
+      associate: undefined,
       partner:
         tree && person && isParentToo ? familiesWithoutPartner(tree, person)[0]?.id : undefined,
     };
-    return { personId: this.personId(), relation, familyId: families[relation] };
+    return { personId: this.personId(), relation, familyId: families[relation], role };
   }
 }

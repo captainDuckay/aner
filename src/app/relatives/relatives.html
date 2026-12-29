@@ -1,7 +1,7 @@
 @for (group of groups(); track group.key) {
   <section>
     <h3>{{ group.title }}</h3>
-    @for (relative of group.people; track relative.person.id) {
+    @for (relative of group.people; track relative.key) {
       <div class="relative">
         <app-person-link
           [person]="relative.person"
@@ -11,17 +11,17 @@
         @if (canDisconnect() && relative.bond; as bond) {
           <select
             [attr.aria-label]="'relatives.howBelongs' | translate: { person: relative.person.name }"
-            (change)="changeKind(relative, kindField.value)"
+            (change)="changeKind(bond, kindField.value)"
             #kindField
           >
             @for (option of kinds; track option.kind) {
               <option [value]="option.kind" [selected]="option.kind === bond.kinds[bond.slot]">
-                {{ option.label }}
+                {{ option.label | translate }}
               </option>
             }
           </select>
         }
-        @if (canDisconnect()) {
+        @if (canDisconnect() && relative.detach) {
           <button
             type="button"
             [attr.aria-label]="'relatives.disconnect' | translate: { person: relative.person.name }"

@@ -3,7 +3,7 @@ import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
 import { titleOfCitation } from '../family-tree/functions';
 import { FamilyTree, ParentKinds, Person } from '../family-tree/models';
-import { Sex } from '../family-tree/types';
+import { AssociateRole, Sex } from '../family-tree/types';
 import {
   childWithTag,
   childrenWithTag,
@@ -19,7 +19,14 @@ import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { searchedTag } from '../searches/constants';
-import { dismissedTag, emptyPerson, idPrefixes, parentKindWords, pedigreeWords } from './constants';
+import {
+  associateRoles,
+  dismissedTag,
+  emptyPerson,
+  idPrefixes,
+  parentKindWords,
+  pedigreeWords,
+} from './constants';
 import {
   ChildLink,
   CitationDraft,
@@ -296,11 +303,30 @@ const ensurePartnerFamily = (
   };
 };
 
+const isVersion7 = (records: GedcomRecords): boolean => {
+  const head = records.find(({ tag }) => tag === 'HEAD');
+  return valueOf(childWithTag(head, 'GEDC'), 'VERS').startsWith('7');
+};
+
+const linkAssociate = (
+  records: GedcomRecords,
+  personId: string,
+  associateId: string,
+  role: AssociateRole,
+): GedcomRecords => {
+  const { code, word } = associateRoles[role];
+  const kind = isVersion7(records) ? createRecord('ROLE', code) : createRecord('RELA', word);
+  return changeRecord(records, personId, (person) =>
+    addChild(person, createRecord('ASSO', pointerTo(associateId), [kind])),
+  );
+};
+
 export const linkRelative = (
   records: GedcomRecords,
-  { personId, relation, familyId }: RelativeLink,
+  { personId, relation, familyId, role = 'godparent' }: RelativeLink,
   relativeId: string,
 ): GedcomRecords => {
+  if (relation === 'associate') return linkAssociate(records, personId, relativeId, role);
   const slot = parentSlots[relation];
   if (slot) {
     const family = ensureParentFamily(records, personId, familyId);
@@ -394,7 +420,6 @@ export const setParentKinds = (
 ): GedcomRecords => {
   const kinds = [father, mother].filter((kind) => kind !== undefined);
   const word = kinds.every((kind) => kind === kinds[0]) ? pedigreeWords[kinds[0]] : '';
-  const version = valueOf(childWithTag(findRecord(records, 'HEAD'), 'GEDC'), 'VERS');
   const withFamily = changeRecord(records, familyId, (family) =>
     changeLinks(family, 'CHIL', childId, (link) =>
       setChildValue(
@@ -406,7 +431,7 @@ export const setParentKinds = (
   );
   return changeRecord(withFamily, childId, (child) =>
     changeLinks(child, 'FAMC', familyId, (link) =>
-      setChildValue(link, 'PEDI', version.startsWith('7') ? word.toUpperCase() : word),
+      setChildValue(link, 'PEDI', isVersion7(records) ? word.toUpperCase() : word),
     ),
   );
 };
@@ -706,6 +731,10 @@ export const canBeRelative = (
   person: Person,
   relation: Relation,
 ): ((candidate: Person) => boolean) => {
+  if (relation === 'associate') {
+    const known = new Set([person.id, ...person.associates.map(({ personId }) => personId)]);
+    return ({ id }) => !known.has(id);
+  }
   const close = relativesWithin(tree, person);
   const isStranger = ({ id }: Person) => id !== person.id && !close.has(id);
   if (relation === 'partner') return isStranger;

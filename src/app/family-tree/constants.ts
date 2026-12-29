@@ -1,6 +1,6 @@
 import { TranslationKey } from '../language/types';
 import { ParentKinds } from './models';
-import { Evidence, ParentKind, Sex } from './types';
+import { AssociateRole, Evidence, ParentKind, Sex } from './types';
 
 export const longestLikelyLifeYears = 110;
 
@@ -14,6 +14,7 @@ export const eventLabels: Readonly<Record<string, TranslationKey>> = {
   BARM: 'familyTree.barMitzvah',
   BIRT: 'familyTree.birth',
   BLES: 'familyTree.blessing',
+  BASM: 'familyTree.batMitzvah',
   BURI: 'familyTree.burial',
   CENS: 'familyTree.census',
   CHR: 'familyTree.baptism',
@@ -22,26 +23,35 @@ export const eventLabels: Readonly<Record<string, TranslationKey>> = {
   CREM: 'familyTree.cremation',
   DEAT: 'familyTree.death',
   DIV: 'familyTree.divorce',
+  DIVF: 'familyTree.divorceFiled',
+  DSCR: 'familyTree.description',
   EDUC: 'familyTree.education',
   EMIG: 'familyTree.emigration',
   ENGA: 'familyTree.engagement',
   EVEN: 'common.event',
   FACT: 'familyTree.fact',
+  FCOM: 'familyTree.firstCommunion',
   GRAD: 'familyTree.graduation',
   IMMI: 'familyTree.immigration',
   MARB: 'familyTree.banns',
+  MARC: 'familyTree.marriageContract',
   MARL: 'familyTree.marriageLicence',
   MARR: 'familyTree.marriage',
+  MARS: 'familyTree.marriageSettlement',
   NATI: 'common.nationality',
   NATU: 'familyTree.naturalisation',
+  NCHI: 'familyTree.numberOfChildren',
   OCCU: 'common.occupation',
   ORDN: 'familyTree.ordination',
   PROB: 'familyTree.probate',
+  PROP: 'familyTree.property',
   RELI: 'common.religion',
   RESI: 'familyTree.residence',
   RETI: 'familyTree.retirement',
   TITL: 'common.title',
   WILL: 'familyTree.will',
+  _MILT: 'familyTree.militaryService',
+  _SEPR: 'familyTree.separation',
   'MYHERITAGE:REL_OTHER': 'familyTree.relationship',
   'MYHERITAGE:REL_PARTNERS': 'familyTree.partners',
   'MYHERITAGE:REL_UNKNOWN': 'familyTree.relationship',
@@ -102,4 +112,50 @@ export const upbringings: Readonly<Record<Exclude<ParentKind, 'birth'>, Translat
   adopted: 'familyTree.wasAdoptedBy',
   foster: 'familyTree.grewUpAsFosterChild',
   step: 'familyTree.grewUpAsStepchild',
+};
+
+// GEDCOM 7 has codes, and older files have whatever word the program or the person chose.
+export const associateWords: Readonly<Record<string, AssociateRole>> = {
+  godp: 'godparent',
+  godparent: 'godparent',
+  godfather: 'godparent',
+  godmother: 'godparent',
+  sponsor: 'godparent',
+  fadder: 'godparent',
+  witn: 'witness',
+  witness: 'witness',
+  vidne: 'witness',
+  friend: 'friend',
+  nghbr: 'neighbour',
+  neighbour: 'neighbour',
+  neighbor: 'neighbour',
+};
+
+export const associateLabels: Readonly<
+  Record<AssociateRole, Readonly<Record<Sex, TranslationKey>>>
+> = {
+  godparent: {
+    male: 'familyTree.godfather',
+    female: 'familyTree.godmother',
+    unknown: 'familyTree.godparent',
+  },
+  witness: {
+    male: 'familyTree.witness',
+    female: 'familyTree.witness',
+    unknown: 'familyTree.witness',
+  },
+  friend: { male: 'familyTree.friend', female: 'familyTree.friend', unknown: 'familyTree.friend' },
+  neighbour: {
+    male: 'familyTree.neighbour',
+    female: 'familyTree.neighbour',
+    unknown: 'familyTree.neighbour',
+  },
+};
+
+// The same tie, seen from the other end.
+export const associateLabelsBack: Readonly<Record<AssociateRole, TranslationKey>> = {
+  godparent: 'familyTree.godchild',
+  witness: 'familyTree.wasWitnessFor',
+  friend: 'familyTree.friend',
+  neighbour: 'familyTree.neighbour',
 };

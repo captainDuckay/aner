@@ -1,4 +1,4 @@
-import { Sex } from '../family-tree/types';
+import { AssociateRole, Sex } from '../family-tree/types';
 import { Relation } from './types';
 
 export interface PersonDraft {
@@ -43,4 +43,5 @@ export interface RelativeLink {
   readonly personId: string;
   readonly relation: Relation;
   readonly familyId: string | undefined;
+  readonly role?: AssociateRole;
 }

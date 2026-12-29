@@ -1,4 +1,4 @@
-import { ParentKind } from '../family-tree/types';
+import { AssociateRole, ParentKind } from '../family-tree/types';
 import { EventDraft, PersonDraft } from './models';
 
 export const emptyPerson: PersonDraft = {
@@ -77,4 +77,13 @@ export const pedigreeWords: Readonly<Record<ParentKind, string>> = {
   adopted: 'adopted',
   foster: 'foster',
   step: '',
+};
+
+export const associateRoles: Readonly<
+  Record<AssociateRole, { readonly code: string; readonly word: string }>
+> = {
+  godparent: { code: 'GODP', word: 'Godparent' },
+  witness: { code: 'WITN', word: 'Witness' },
+  friend: { code: 'FRIEND', word: 'Friend' },
+  neighbour: { code: 'NGHBR', word: 'Neighbour' },
 };

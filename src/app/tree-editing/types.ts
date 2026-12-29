@@ -1,5 +1,5 @@
 import { GedcomRecords } from '../gedcom/types';
 
-export type Relation = 'father' | 'mother' | 'partner' | 'child' | 'sibling';
+export type Relation = 'father' | 'mother' | 'partner' | 'child' | 'sibling' | 'associate';
 
 export type RecordChange = (records: GedcomRecords) => GedcomRecords;

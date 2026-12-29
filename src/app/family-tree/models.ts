@@ -1,5 +1,5 @@
 import { GedcomDate } from '../dates/models';
-import { Evidence, ParentKind, Sex } from './types';
+import { AssociateRole, Evidence, ParentKind, Sex } from './types';
 
 export interface Note {
   readonly index: number;
@@ -47,6 +47,13 @@ export interface LifeEvent {
   readonly partnerId: string | undefined;
 }
 
+export interface Associate {
+  readonly personId: string;
+  readonly index: number | undefined;
+  readonly role: AssociateRole | undefined;
+  readonly text: string;
+}
+
 export interface Crop {
   readonly left: number;
   readonly top: number;
@@ -89,6 +96,7 @@ export interface Person {
   readonly givenName: string;
   readonly surname: string;
   readonly otherNames: readonly string[];
+  readonly associates: readonly Associate[];
   readonly sex: Sex;
   readonly events: readonly LifeEvent[];
   readonly birth: LifeEvent | undefined;

@@ -26,6 +26,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
 - **How you are related:** from a cousin or a great-aunt up to the ancestors you share and down again, with what each person on the way is to you. Or how any two people in the tree are related, by blood or through a marriage.
 - **Adoption, foster and step families:** say how a child belongs to each parent. The tree shows it with a dashed line, the life story puts it into words, and birth parents and adoptive parents can both be there.
+- **Godparents and witnesses:** add the people who stood by, such as the godparents at a baptism. They are often relatives, and lead you further. Each of them gets a page, with the godchild on it.
 - **Pictures:** save any chart as a picture for the family chat, or print it. It is drawn on your own device.
 - **Family book:** every ancestor's life and sources, generation by generation, with a fan on the cover and an index of names. Or everyone who descends from a couple, numbered the way genealogists do it, for the next family reunion. Print it or save it as a PDF.
 - **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.

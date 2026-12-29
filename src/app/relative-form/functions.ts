@@ -11,6 +11,7 @@ const titles: Readonly<Record<Relation, (name: string) => string>> = {
   partner: (name) => translate('relativeForm.addPartnerOf', { name }),
   child: (name) => translate('relativeForm.addChildOf', { name }),
   sibling: (name) => translate('relativeForm.addBrotherOrSisterOf', { name }),
+  associate: (name) => translate('relativeForm.addSomeoneAround', { name }),
 };
 
 export const titleFor = (person: Person, relation: Relation): string =>
@@ -30,6 +31,7 @@ export const suggestDraft = (
     father: person.surname,
     mother: '',
     partner: '',
+    associate: '',
     sibling: person.surname,
     child: surnameOfFather(tree, familyId) || (person.sex === 'male' ? person.surname : ''),
   };

@@ -2,4 +2,6 @@ export type Sex = 'male' | 'female' | 'unknown';
 
 export type ParentKind = 'birth' | 'adopted' | 'foster' | 'step';
 
+export type AssociateRole = 'godparent' | 'witness' | 'friend' | 'neighbour';
+
 export type Evidence = 'cited' | 'noted' | 'copied' | 'none';

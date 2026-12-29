@@ -2,6 +2,7 @@ import { readDay } from '../dates/functions';
 import { GedcomDate } from '../dates/models';
 import { DateForm } from '../dates/types';
 import {
+  associatedWith,
   describeParent,
   describeUpbringing,
   kindOfParent,
@@ -132,6 +133,19 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
   return [
     ...deathOf(father, kinds.father),
     ...deathOf(mother, kinds.mother),
+    ...associatedWith(tree, person)
+      .filter(({ associate }) => associate.role === 'godparent')
+      .flatMap(({ person: child }) => {
+        const baptism = child.events.find(({ tag }) => tag === 'CHR' || tag === 'BAPM');
+        const role = translate('familyTree.godchild');
+        return moment(
+          child,
+          baptism ?? child.birth,
+          baptism
+            ? translate('lifeStory.relativeBaptised', { role })
+            : translate('lifeStory.relativeBorn', { role }),
+        );
+      }),
     ...siblingsOf(tree, person).flatMap((sibling) => {
       const role = bySex(
         sibling.sex,

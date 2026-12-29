@@ -25,6 +25,16 @@
     </select>
   </label>
 }
+@if (relation() === 'associate') {
+  <label class="field">
+    {{ 'relativeForm.role' | translate }}
+    <select [formField]="link.role">
+      @for (option of roles; track option.role) {
+        <option [value]="option.role">{{ option.label | translate }}</option>
+      }
+    </select>
+  </label>
+}
 @if (loneChildren()) {
   <label class="check">
     <input type="checkbox" [formField]="link.isParentToo" />

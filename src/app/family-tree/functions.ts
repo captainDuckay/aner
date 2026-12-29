@@ -14,6 +14,9 @@ import { currentLanguage, translate } from '../language/functions';
 import { isSearch, readSearches } from '../searches/functions';
 import { normaliseForSearch } from '../text/functions';
 import {
+  associateLabels,
+  associateLabelsBack,
+  associateWords,
   birthTags,
   bothByBirth,
   deathTags,
@@ -24,6 +27,7 @@ import {
   upbringings,
 } from './constants';
 import {
+  Associate,
   Citation,
   Crop,
   Family,
@@ -360,6 +364,45 @@ const formatName = (value: string): string =>
     .replaceAll(' ,', ',')
     .trim();
 
+// Titles are often written beside the name, sometimes in brackets.
+const readFullName = (nameRecord: GedcomRecord | undefined): string => {
+  const name = formatName(nameRecord?.value ?? '');
+  const [prefix, suffix] = ['NPFX', 'NSFX'].map((tag) => {
+    const title = valueOf(nameRecord, tag)
+      .replace(/[[\]()<>/]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return name.toLowerCase().includes(title.toLowerCase()) ? '' : title;
+  });
+  const start = [prefix, name].filter(Boolean).join(' ');
+  return prefix || suffix ? [start, suffix].filter(Boolean).join(', ') : '';
+};
+
+const readAssociate = (record: GedcomRecord, index: number | undefined): Associate => {
+  const text = toPlainText(
+    valueOf(childWithTag(record, 'ROLE'), 'PHRASE') ||
+      valueOf(record, 'RELA') ||
+      valueOf(record, 'ROLE'),
+  )
+    .split('@')[0]
+    .trim();
+  return {
+    personId: referencedId(record.value),
+    index,
+    role: associateWords[text.toLowerCase()],
+    text,
+  };
+};
+
+const readAssociates = (person: GedcomRecord, index: RecordIndex): readonly Associate[] =>
+  person.children
+    .flatMap((child, position) =>
+      child.tag === 'ASSO'
+        ? [readAssociate(child, position)]
+        : childrenWithTag(child, 'ASSO').map((record) => readAssociate(record, undefined)),
+    )
+    .filter(({ personId }) => index.has(personId));
+
 const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks): Person => {
   const id = record.id ?? '';
   const [nameRecord, ...otherNameRecords] = childrenWithTag(record, 'NAME');
@@ -392,10 +435,14 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const citations = readCitations(record, index);
   const marriedName = valueOf(nameRecord, '_MARNM');
   const otherNames = [
+    readFullName(nameRecord),
     ...otherNameRecords.map(({ value }) => formatName(value)),
+    ...childrenWithTag(record, 'ALIA')
+      .filter(({ value }) => !value.startsWith('@'))
+      .map(({ value }) => formatName(toPlainText(value))),
     ...(marriedName ? [translate('familyTree.marriedName', { marriedName })] : []),
-    ...['NICK', '_AKA'].map((tag) => valueOf(nameRecord, tag)).filter(Boolean),
-  ];
+    ...['NICK', '_AKA'].map((tag) => valueOf(nameRecord, tag)),
+  ].filter(Boolean);
 
   const parentFamilyIds = orderFamilies(
     links.parentFamilyIds.get(id),
@@ -409,6 +456,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
     givenName: surname ? formatName((nameRecord?.value ?? '').replace(/\/[^/]*\//, '')) : name,
     surname,
     otherNames,
+    associates: readAssociates(record, index),
     sex: readSex(record),
     events,
     birth,
@@ -566,6 +614,22 @@ export const describeUpbringing = (
   parents: string,
   kind: Exclude<ParentKind, 'birth'>,
 ): string => translate(upbringings[kind], { name, parents });
+
+export const describeAssociate = ({ sex }: Person, { role, text }: Associate): string =>
+  role ? translate(associateLabels[role][sex]) : text;
+
+export const describeAssociateBack = ({ role, text }: Associate): string =>
+  role ? translate(associateLabelsBack[role]) : text;
+
+export const associatedWith = (
+  tree: FamilyTree,
+  { id }: Person,
+): readonly { readonly person: Person; readonly associate: Associate }[] =>
+  [...tree.people.values()].flatMap((person) =>
+    person.associates
+      .filter(({ personId }) => personId === id)
+      .map((associate) => ({ person, associate })),
+  );
 
 export const partnersOf = (tree: FamilyTree, person: Person): readonly Person[] =>
   peopleWithIds(
