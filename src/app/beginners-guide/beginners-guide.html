@@ -47,7 +47,7 @@
   <h2>{{ 'beginnersGuide.whenYouGetStuck' | translate }}</h2>
   <ul>
     @for (way of waysOn; track way) {
-      <li>{{ way | translate }}</li>
+      <li [app-phrase]="way" [links]="{ link: 'nordic-surnames/' | pagePath }"></li>
     }
   </ul>
 
