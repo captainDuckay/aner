@@ -23,7 +23,15 @@ import {
   wheelZoomRate,
   zoomStep,
 } from './constants';
-import { describeGesture, fitView, pinch, revealPoint, startView, zoomAt } from './functions';
+import {
+  describeGesture,
+  fitView,
+  isSameSize,
+  pinch,
+  revealPoint,
+  startView,
+  zoomAt,
+} from './functions';
 import { Bounds, Gesture, Point, Size, View } from './models';
 
 @Component({
@@ -73,7 +81,7 @@ export class PanZoom {
 
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly #view = signal<View>({ x: 0, y: 0, scale: 1 });
-  readonly #viewport = signal<Size | undefined>(undefined);
+  readonly #viewport = signal<Size | undefined>(undefined, { equal: isSameSize });
   readonly #isMeasured = computed(() => this.#viewport() !== undefined);
   readonly #paper = document.createElement('style');
   readonly #pointers = new Map<number, Point>();
@@ -81,13 +89,13 @@ export class PanZoom {
   #dragStart: { readonly pointer: Point; readonly view: View } | undefined;
 
   constructor() {
-    const observer = new ResizeObserver(() =>
-      this.#viewport.set({
-        width: this.#element.clientWidth,
-        height: this.#element.clientHeight,
-      }),
-    );
-    afterNextRender(() => observer.observe(this.#element));
+    const observer = new ResizeObserver(() => this.#measure());
+    afterNextRender({
+      read: () => {
+        this.#measure();
+        observer.observe(this.#element);
+      },
+    });
     inject(DestroyRef).onDestroy(() => observer.disconnect());
 
     effect(() => {
@@ -198,6 +206,11 @@ export class PanZoom {
     if (!action) return;
     event.preventDefault();
     action();
+  }
+
+  #measure(): void {
+    const { clientWidth: width, clientHeight: height } = this.#element;
+    this.#viewport.set({ width, height });
   }
 
   #startDrag(): void {

@@ -12,6 +12,9 @@ const clampScale = (scale: number): number => Math.min(Math.max(scale, minScale)
 
 const centre = (start: number, length: number, room: number): number => (room - length) / 2 - start;
 
+export const isSameSize = (one: Size | undefined, other: Size | undefined): boolean =>
+  one?.width === other?.width && one?.height === other?.height;
+
 export const fitView = (bounds: Bounds, viewport: Size): View => {
   const freeHeight = viewport.height - legendHeightPx;
   const scale = clampScale(
