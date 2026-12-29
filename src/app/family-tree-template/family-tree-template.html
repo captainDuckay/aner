@@ -47,7 +47,11 @@
   <h2>{{ 'familyTreeTemplate.orLetItDrawItself' | translate }}</h2>
   <p
     app-phrase="familyTreeTemplate.typeTheNamesInstead"
-    [links]="{ link: '#/start' | pagePath, link2: 'gedcom-viewer/' | pagePath }"
+    [links]="{
+      link: '#/start' | pagePath,
+      link2: 'gedcom-viewer/' | pagePath,
+      link3: 'print-family-tree/' | pagePath,
+    }"
   ></p>
   <img appScreenshot="family-book" [alt]="'familyTreeTemplate.firstPageOfFamilyBook' | translate" />
 </app-reading>

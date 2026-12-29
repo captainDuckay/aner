@@ -344,7 +344,7 @@
     "dnaIsAnAverage": "The numbers are averages. Siblings share about a half and first cousins about an eighth. The further out you go, the more chance decides, and distant cousins can be related without sharing anything a test can find.",
     "halfRelations": "They assume that you share a couple. If you share only one ancestor, as half-siblings and their descendants do, it is half as much.",
     "letTheTreeWorkItOut": "Let the tree work it out",
-    "everyPersonShowsIt": "<link>Open your family tree in Aner</link>, and every person shows what they are to you, however far out they are. It is free, there is no account, and the file stays on your device.",
+    "everyPersonShowsIt": "<link>Open your family tree in Aner</link>, and every person shows what they are to you, however far out they are. You can also choose any two people, and see how they are related. It is free, there is no account, and the file stays on your device.",
     "printTheChart": "The chart on one sheet:"
   },
   "dateField": {
@@ -544,7 +544,7 @@
     "nextSheet": "When a chart is full, give it a number. Begin a new one with the last person as number 1, and note at the bottom which chart that person comes from.",
     "whereToFindTheRest": "Is a box still empty? See <link>where to find church books, censuses and civil records</link>, country by country.",
     "orLetItDrawItself": "Or let the chart draw itself",
-    "typeTheNamesInstead": "<link>Type the names in Aner</link>, or <link2>open a GEDCOM file</link2>, and the chart, the fan and a whole family book draw themselves, ready to print. It is free, there is no account, and what you write stays on your device.",
+    "typeTheNamesInstead": "<link>Type the names in Aner</link>, or <link2>open a GEDCOM file</link2>, and the chart, the fan and a whole family book draw themselves, ready to <link3>print in any size</link3>. It is free, there is no account, and what you write stays on your device.",
     "firstPageOfFamilyBook": "The first page of a family book, with a fan of the ancestors"
   },
   "fanChart": {
