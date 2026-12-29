@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync, renameSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  globSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  rmdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
 const site = join(import.meta.dirname, '../dist/aner/browser');
@@ -32,7 +40,7 @@ const listTreeFiles = (): readonly string[] => {
   return files.filter((file) => outputs[file]?.entryPoint !== 'src/main.ts');
 };
 
-const listLanguageFiles = (): Readonly<Record<string, string>> =>
+const listLanguageFiles = (): Record<string, string> =>
   Object.fromEntries(
     languages.flatMap((language) =>
       Object.keys(outputs)
@@ -41,12 +49,44 @@ const listLanguageFiles = (): Readonly<Record<string, string>> =>
     ),
   );
 
+const scriptFiles = globSync('{main,chunk}-*.js', { cwd: site });
+
+// The pages to read are finished HTML, so the app has no use for their texts.
+// The name follows the content, since browsers keep a file for as long as its name stays.
+const keepAppTexts = async (file: string): Promise<string> => {
+  const scripts = scriptFiles
+    .filter((script) => existsSync(join(site, script)))
+    .map((script) => ({ script, code: readFileSync(join(site, script), 'utf8') }));
+  const { default: texts } = (await import(join(site, file))) as {
+    readonly default: Readonly<Record<string, unknown>>;
+  };
+  const isUsed = (group: string) =>
+    scripts.some(({ code }) => new RegExp(`["'\`]${group}\\.`).test(code));
+  const used = Object.entries(texts).filter(([group]) => isUsed(group));
+  const content = `export default ${JSON.stringify(Object.fromEntries(used))};`;
+  const name = `chunk-${createHash('sha256').update(content).digest('hex').slice(0, 8)}.js`;
+
+  rmSync(join(site, file));
+  writeFileSync(join(site, name), content);
+  for (const { script, code } of scripts) {
+    if (script !== file && code.includes(file)) {
+      writeFileSync(join(site, script), code.replaceAll(file, name));
+    }
+  }
+  return name;
+};
+
+const languageFiles = listLanguageFiles();
+for (const language of languages) {
+  languageFiles[language] = await keepAppTexts(languageFiles[language]);
+}
+
 const withoutBrackets = (value: unknown): string => JSON.stringify(value).slice(1, -1);
 
 const namePreloads = (html: string): string =>
   html
     .replace('/* tree files */', () => withoutBrackets(listTreeFiles()))
-    .replace('/* language files */', () => withoutBrackets(listLanguageFiles()));
+    .replace('/* language files */', () => withoutBrackets(languageFiles));
 
 const inlineStyles = (html: string): string =>
   html.replace(
