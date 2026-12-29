@@ -1,0 +1,19 @@
+name: An idea
+description: Something Aner should do, or do better.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Aner stays free, private and personal. Ideas that need an account, a server, tracking or matching with other people's trees do not fit, however useful they are.
+  - type: textarea
+    id: journey
+    attributes:
+      label: What are you trying to find out or make?
+      placeholder: I want to show my grandchildren where the family came from.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Aner help?

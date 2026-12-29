@@ -1,0 +1,42 @@
+name: Something does not work
+description: A page that fails, a file that does not open, or a fact that is shown wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach your family tree, or a piece of it.** Everyone can read what is written here, and the file holds details of living people. Invent a few lines instead, or describe them.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      placeholder: I opened a file, chose a person and pressed Life story. The page was empty.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: program
+    attributes:
+      label: Which program or service made the file?
+      placeholder: Family Tree Maker 2019, MyHeritage, Gramps
+  - type: input
+    id: browser
+    attributes:
+      label: Which browser and device?
+      placeholder: Safari on an iPhone
+  - type: textarea
+    id: lines
+    attributes:
+      label: Lines from the file, with invented names
+      description: Only if the problem is about what the file says.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Privacy
+      options:
+        - label: There are no real details of living people in this report or in its pictures.
+          required: true
