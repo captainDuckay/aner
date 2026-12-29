@@ -1,18 +1,23 @@
-export const principles: readonly { readonly title: string; readonly text: string }[] = [
+import { TranslationKey } from '../language/types';
+
+export const principles: readonly {
+  readonly title: TranslationKey;
+  readonly text: TranslationKey;
+}[] = [
   {
-    title: 'Your file stays yours',
-    text: 'The tree is read and kept in your own browser. It is never sent anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it keeps.',
+    title: 'about.yourFileStaysYours',
+    text: 'about.treeIsReadAndKept',
   },
   {
-    title: 'Nothing to sign up for',
-    text: 'There is no account, no subscription and no limit on how many people you add.',
+    title: 'about.nothingToSignUpFor',
+    text: 'about.thereIsNoAccountNo',
   },
   {
-    title: 'You can always leave',
-    text: 'Everything is kept as GEDCOM, the format all family tree programs read. Details this site does not show are kept in the file too.',
+    title: 'about.youCanAlwaysLeave',
+    text: 'about.everythingIsKeptAsGedcom',
   },
   {
-    title: 'It works offline',
-    text: 'After the first visit the site opens without a connection, also in the reading room of an archive.',
+    title: 'about.itWorksOffline',
+    text: 'about.afterFirstVisitSiteOpens',
   },
 ];

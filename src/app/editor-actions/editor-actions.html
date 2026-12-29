@@ -1,6 +1,10 @@
 @if (removeLabel()) {
   <button type="button" class="remove" (click)="remove.emit()">{{ removeLabel() }}</button>
 }
-<button type="button" class="button" (click)="editor.close()">Cancel</button>
+<button type="button" class="button" (click)="editor.close()">
+  {{ 'editorActions.cancel' | translate }}
+</button>
 <ng-content />
-<button type="submit" class="button is-primary" [disabled]="isBlank()">{{ saveLabel() }}</button>
+<button type="submit" class="button is-primary" [disabled]="isBlank()">
+  {{ saveLabel() ?? ('editorActions.save' | translate) }}
+</button>

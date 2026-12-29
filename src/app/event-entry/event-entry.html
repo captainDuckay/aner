@@ -1,15 +1,21 @@
-<div class="date">{{ event().date?.text ?? 'No date' }}</div>
+@if (event().date; as date) {
+  <div class="date">{{ date.text }}</div>
+} @else {
+  <div class="date">{{ 'eventEntry.noDate' | translate }}</div>
+}
 <div class="content">
   <h3>
     {{ event().label }}
     @if (partner(); as partner) {
-      <span class="partner"> with <a [routerLink]="partner.link">{{ partner.name }}</a> </span>
+      <span class="partner">
+        {{ 'eventEntry.with' | translate }} <a [routerLink]="partner.link">{{ partner.name }}</a>
+      </span>
     }
     <button
       type="button"
       class="edit no-print"
-      [attr.aria-label]="'Edit ' + event().label.toLowerCase()"
-      title="Edit"
+      [attr.aria-label]="'eventEntry.edit' | translate: { event: event().label.toLowerCase() }"
+      [title]="'common.edit' | translate"
       (click)="edit()"
     >
       <msr-edit-icon />

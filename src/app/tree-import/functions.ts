@@ -1,5 +1,6 @@
 import { readGedcom, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import { readStartPersonId } from '../tree-editing/functions';
 import { zipSignature } from './constants';
 import { ImportProblem, ReadTree } from './models';
@@ -8,12 +9,12 @@ const findImportProblem = (fileName: string, records: GedcomRecords): ImportProb
   if (records.some(({ tag }) => tag === 'INDI')) return undefined;
   return records.some(({ tag }) => tag === 'HEAD')
     ? {
-        title: `There are no people in ${fileName}`,
-        advice: 'The export may have stopped halfway. Try to export it again.',
+        title: translate('treeImport.thereAreNoPeopleIn', { file: fileName }),
+        advice: translate('treeImport.exportMayHaveStoppedHalfway'),
       }
     : {
-        title: `${fileName} is not a GEDCOM file`,
-        advice: 'Family tree programs can export one. Look for “Export to GEDCOM”.',
+        title: translate('treeImport.isNotGedcomFile', { file: fileName }),
+        advice: translate('treeImport.familyTreeProgramsCanExport'),
       };
 };
 
@@ -34,8 +35,8 @@ const readPackage = async (file: File): Promise<ReadTree | ImportProblem> => {
   const unpacked = await unpackTree(file);
   if (!unpacked) {
     return {
-      title: `There is no family tree in ${file.name}`,
-      advice: 'Look for a file that ends in .ged, or export the tree again.',
+      title: translate('treeImport.thereIsNoFamilyTree', { file: file.name }),
+      advice: translate('treeImport.lookForFileThatEnds'),
     };
   }
   const read = readTree(file.name, unpacked.data);

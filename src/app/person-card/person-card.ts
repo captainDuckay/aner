@@ -1,12 +1,13 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { Person } from '../family-tree/models';
+import { Translate } from '../language/translate';
 import { Photo } from '../photo/photo';
 import { Photos } from '../photos/photos';
 
 @Component({
   selector: 'button[app-person-card]',
-  imports: [EvidenceMark, Photo],
+  imports: [EvidenceMark, Photo, Translate],
   templateUrl: './person-card.html',
   styleUrl: './person-card.scss',
   host: {

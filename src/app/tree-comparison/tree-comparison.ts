@@ -5,9 +5,10 @@ import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
+import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
-import { PhotoArchive } from '../photo-archive/photo-archive';
 import { PhotoSource, StoredPhoto } from '../photo-archive/models';
+import { PhotoArchive } from '../photo-archive/photo-archive';
 import { listFiles, nameNewFile } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { titleFromFileName } from '../tree-archive/functions';
@@ -123,8 +124,8 @@ export class TreeComparison {
       else this.#other.set(result);
     } catch {
       this.#problem.set({
-        title: `${name} could not be opened`,
-        advice: 'Check that it is still there, and try again.',
+        title: translate('treeComparison.couldNotBeOpened', { name }),
+        advice: translate('treeComparison.checkThatItIsStill'),
       });
     } finally {
       this.#isReading.set(false);
@@ -175,7 +176,7 @@ export class TreeComparison {
     try {
       if (photos.length > 0) await this.#photos.keep(photos);
     } catch {
-      this.#notices.show('This browser has no room for the photos. Nothing was added.');
+      this.#notices.show(translate('treeComparison.thisBrowserHasNoRoom'));
       return;
     }
     this.#document.edit(description, change);

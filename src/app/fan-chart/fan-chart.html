@@ -1,22 +1,22 @@
 <app-chart-toolbar class="no-print" view="fan">
-  <div class="switch" role="group" aria-label="Colour by">
+  <div class="switch" role="group" [attr.aria-label]="'fanChart.colourBy' | translate">
     <button
       type="button"
       [attr.aria-pressed]="!showsEvidence()"
       (click)="settings.fanColouring.set('line')"
     >
-      Family lines
+      {{ 'fanChart.familyLines' | translate }}
     </button>
     <button
       type="button"
       [attr.aria-pressed]="showsEvidence()"
       (click)="settings.fanColouring.set('evidence')"
     >
-      Sources
+      {{ 'fanChart.sources' | translate }}
     </button>
   </div>
   <app-number-stepper
-    label="Generations"
+    [label]="'common.generations' | translate"
     [max]="maxGenerations"
     [value]="generations()"
     (valueChange)="settings.setGenerations('fan', $event)"
@@ -71,7 +71,7 @@
       <app-line-legend />
     }
     @if (fan.segments.length === 0) {
-      <p class="empty">No parents are recorded for this person. Select them to add one.</p>
+      <p class="empty">{{ 'fanChart.noParentsAreRecordedFor' | translate }}</p>
     }
   </div>
 }

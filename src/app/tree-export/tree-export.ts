@@ -1,15 +1,18 @@
 import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
-import { gedcomFileTypes, gedcomType, packageFileTypes } from '../file-access/constants';
+import { gedcomType } from '../file-access/constants';
 import {
   askPermission,
   findFilePickers,
+  gedcomFileTypes,
   isCancelled,
   isPermitted,
   offerDownload,
+  packageFileTypes,
   writeToFile,
 } from '../file-access/functions';
 import { writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import { hideLiving } from '../living/functions';
 import { Notices } from '../notices/notices';
 import { Photos } from '../photos/photos';
@@ -64,7 +67,7 @@ export class TreeExport {
     try {
       const handle = await findFilePickers()?.showSaveFilePicker({
         suggestedName: this.#fileName(this.#extension()),
-        types: this.hasPhotos() ? packageFileTypes : gedcomFileTypes,
+        types: this.hasPhotos() ? packageFileTypes() : gedcomFileTypes(),
       });
       if (handle) await this.#writeTo(handle);
     } catch (error) {
@@ -76,15 +79,18 @@ export class TreeExport {
     const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
     offerDownload(name, await this.#createFile(includesPhotos));
     this.#document.markKept({ includesPhotos });
-    this.#notices.show('Downloaded. Keep the file somewhere safe.');
+    this.#notices.show(translate('treeExport.downloadedKeepFileSomewhereSafe'));
   }
 
   downloadWithoutLiving(): void {
     const tree = this.#document.tree();
     if (!tree) return;
     const records = hideLiving(this.#document.records(), tree, new Date());
-    offerDownload(this.#fileName('.ged', ' without living people'), this.#toFile(records));
-    this.#notices.show('Downloaded a copy without details about living people.');
+    offerDownload(
+      this.#fileName('.ged', translate('treeExport.withoutLivingPeople')),
+      this.#toFile(records),
+    );
+    this.#notices.show(translate('treeExport.downloadedCopyWithoutDetailsAbout'));
   }
 
   async useNewerFile(): Promise<void> {
@@ -94,13 +100,13 @@ export class TreeExport {
     const read = await readFile(file);
     this.#newerFile.set(undefined);
     if ('advice' in read) {
-      this.#notices.show(`${read.title}. The version here is unchanged.`);
+      this.#notices.show(translate('treeExport.versionHereIsUnchanged', { change: read.title }));
       return;
     }
     if (isPackage(file.name)) await this.#photos.replaceWith(read.photos);
     const records = keepStartPerson(read.content.records, this.#document.records());
     this.#document.replaceWith(records, { ...linked, modifiedAt: file.lastModified });
-    this.#notices.show(`${file.name} was changed by another program. This is the new version.`);
+    this.#notices.show(translate('treeExport.wasChangedByAnotherProgram', { file: file.name }));
   }
 
   async keepMine(): Promise<void> {
@@ -126,7 +132,7 @@ export class TreeExport {
       file: { handle, modifiedAt: file.lastModified },
       includesPhotos,
     });
-    this.#notices.show(`Saved to ${handle.name}`);
+    this.#notices.show(translate('treeExport.savedTo', { file: handle.name }));
   }
 
   async #createFile(includesPhotos: boolean): Promise<Blob> {

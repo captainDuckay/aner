@@ -11,55 +11,60 @@ export const workspaceRoutes: Routes = [
       {
         path: 'welcome',
         loadComponent: () => import('../welcome/welcome').then(({ Welcome }) => Welcome),
-        title: 'Who is this tree about?',
+        title: 'common.whoIsThisTreeAbout',
       },
-      { path: 'ancestors/:id', component: TreeChart, data: { kind: 'ancestors' }, title: 'Tree' },
+      {
+        path: 'ancestors/:id',
+        component: TreeChart,
+        data: { kind: 'ancestors' },
+        title: 'common.tree',
+      },
       {
         path: 'hourglass/:id',
         component: TreeChart,
         data: { kind: 'hourglass' },
-        title: 'Hourglass',
+        title: 'workspace.hourglass',
       },
       {
         path: 'descendants/:id',
         component: TreeChart,
         data: { kind: 'descendants' },
-        title: 'Descendants',
+        title: 'common.descendants',
       },
       {
         path: 'fan/:id',
         loadComponent: () => import('../fan-chart/fan-chart').then(({ FanChart }) => FanChart),
-        title: 'Fan',
+        title: 'common.fan',
       },
       {
         path: 'timeline/:id',
         loadComponent: () =>
           import('../lifeline-chart/lifeline-chart').then(({ LifelineChart }) => LifelineChart),
-        title: 'Timeline',
+        title: 'common.timeline',
       },
       {
         path: 'people/:id',
         loadComponent: () =>
           import('../people-table/people-table').then(({ PeopleTable }) => PeopleTable),
-        title: 'People',
+        title: 'common.people',
       },
       {
         path: 'next/:id',
         loadComponent: () =>
           import('../next-steps-page/next-steps-page').then(({ NextSteps }) => NextSteps),
-        title: 'Next steps',
+        title: 'common.nextSteps',
       },
       {
         path: 'compare/:id',
         loadComponent: () =>
           import('../compare-page/compare-page').then(({ ComparePage }) => ComparePage),
-        title: 'Compare',
+        title: 'workspace.compare',
       },
       {
         path: 'person/:id',
         loadComponent: () =>
           import('../person-profile/person-profile').then(({ PersonProfile }) => PersonProfile),
-        title: 'Life',
+        title: 'common.life',
       },
     ],
   },

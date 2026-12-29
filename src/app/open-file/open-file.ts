@@ -1,5 +1,6 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { MsrFileOpenIconComponent } from '@captains-chest/material-symbols-rounded-icons/file-open';
+import { Translate } from '../language/translate';
 import { TreeImport } from '../tree-import/tree-import';
 
 interface DroppedItem extends DataTransferItem {
@@ -12,7 +13,7 @@ const isFileHandle = (
 
 @Component({
   selector: 'app-open-file',
-  imports: [MsrFileOpenIconComponent],
+  imports: [MsrFileOpenIconComponent, Translate],
   templateUrl: './open-file.html',
   styleUrl: './open-file.scss',
   host: {

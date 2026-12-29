@@ -19,6 +19,10 @@ There is no API, because there is no server. A person has to choose the file in 
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
 
+## In Danish
+
+- [Forside](https://aner.app/da/): the same site in Danish. Every page above has a Danish version under `/da/`.
+
 ## Source
 
 - [Source code](https://github.com/captainDuckay/aner): Angular, MIT licence

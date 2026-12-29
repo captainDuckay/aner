@@ -1,7 +1,12 @@
 <p>
-  Another program changed {{ export.linkedFileName() }}, and you have changes here too. Which
-  version do you want to keep?
+  {{ 'newerFile.anotherProgramChangedAndYou' | translate: { linkedFileName: export.linkedFileName() } }}
 </p>
-<button type="button" class="button" (click)="compare()">See what differs</button>
-<button type="button" class="button" (click)="export.useNewerFile()">The one in the file</button>
-<button type="button" class="button is-primary" (click)="export.keepMine()">The one here</button>
+<button type="button" class="button" (click)="compare()">
+  {{ 'newerFile.seeWhatDiffers' | translate }}
+</button>
+<button type="button" class="button" (click)="export.useNewerFile()">
+  {{ 'newerFile.oneInFile' | translate }}
+</button>
+<button type="button" class="button is-primary" (click)="export.keepMine()">
+  {{ 'newerFile.oneHere' | translate }}
+</button>

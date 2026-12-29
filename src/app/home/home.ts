@@ -1,12 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { About } from '../about/about';
 import { Introduction } from '../introduction/introduction';
+import { LanguageLinks } from '../language-links/language-links';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { YourTrees } from '../your-trees/your-trees';
 
 @Component({
   selector: 'app-home',
-  imports: [About, Introduction, YourTrees],
+  imports: [About, Introduction, LanguageLinks, YourTrees],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

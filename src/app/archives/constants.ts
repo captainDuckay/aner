@@ -4,241 +4,242 @@ export const worldwideArchives: readonly Archive[] = [
   {
     name: 'FamilySearch',
     url: 'https://www.familysearch.org',
-    holds: 'Church books and censuses from most countries. Free, with an account.',
+    holds: 'archives.churchBooksAndCensusesFrom',
   },
 ];
 
 export const countries: readonly Country[] = [
   {
-    name: 'Denmark',
+    name: 'archives.denmark',
     placeNames: ['denmark', 'danmark', 'danemark'],
     regionEnding: ' amt',
     archives: [
       {
         name: 'Danish National Archives',
         url: 'https://en.rigsarkivet.dk',
-        holds: 'Scanned church books and censuses.',
+        inLanguage: { da: { name: 'Rigsarkivet', url: 'https://www.rigsarkivet.dk' } },
+        holds: 'archives.scannedChurchBooksAndCensuses',
       },
       {
         name: 'Danish Family Search',
         url: 'https://www.danishfamilysearch.dk',
-        holds: 'Searchable censuses, with links to the church books of each parish.',
+        holds: 'archives.searchableCensusesWithLinksTo',
       },
       {
         name: 'Link-Lives',
         url: 'https://link-lives.dk',
-        holds: 'The same person followed from census to census and to the burial.',
+        holds: 'archives.samePersonFollowedFromCensus',
       },
     ],
   },
   {
-    name: 'Norway',
+    name: 'archives.norway',
     placeNames: ['norway', 'norge', 'norwegen', 'noreg'],
     archives: [
       {
         name: 'Digitalarkivet',
         url: 'https://www.digitalarkivet.no',
-        holds: 'Church books, censuses and emigrant lists.',
+        holds: 'archives.churchBooksCensusesAndEmigrant',
       },
     ],
   },
   {
-    name: 'Sweden',
+    name: 'archives.sweden',
     placeNames: ['sweden', 'sverige', 'schweden'],
     archives: [
       {
         name: 'Riksarkivet',
         url: 'https://sok.riksarkivet.se',
-        holds: 'Household books, church books and censuses.',
+        holds: 'archives.householdBooksChurchBooksAnd',
       },
     ],
   },
   {
-    name: 'Iceland',
+    name: 'archives.iceland',
     placeNames: ['iceland', 'island', 'ísland'],
     archives: [
       {
         name: 'Manntal',
         url: 'https://manntal.skjalasafn.is',
-        holds: 'Icelandic censuses from 1703.',
+        holds: 'archives.icelandicCensusesFrom1703',
       },
     ],
   },
   {
-    name: 'Germany',
+    name: 'archives.germany',
     placeNames: ['germany', 'deutschland', 'tyskland', 'preussen', 'prussia', 'schleswig-holstein'],
     archives: [
       {
         name: 'Matricula',
         url: 'https://data.matricula-online.eu',
-        holds: 'Scanned church books, mostly Catholic.',
+        holds: 'archives.scannedChurchBooksMostlyCatholic',
       },
       {
         name: 'CompGen',
         url: 'https://www.compgen.de',
-        holds: 'Local family books, address books and place names.',
+        holds: 'archives.localFamilyBooksAddressBooks',
       },
     ],
   },
   {
-    name: 'Austria',
+    name: 'archives.austria',
     placeNames: ['austria', 'österreich', 'østrig'],
     archives: [
       {
         name: 'Matricula',
         url: 'https://data.matricula-online.eu',
-        holds: 'Scanned church books from most dioceses.',
+        holds: 'archives.scannedChurchBooksFromMost',
       },
     ],
   },
   {
-    name: 'Netherlands',
+    name: 'archives.netherlands',
     placeNames: ['netherlands', 'nederland', 'holland'],
     archives: [
       {
         name: 'Open Archives',
         url: 'https://www.openarchieven.nl',
-        holds: 'Births, marriages and deaths from Dutch and Belgian archives.',
+        holds: 'archives.birthsMarriagesAndDeathsFrom',
       },
       {
         name: 'WieWasWie',
         url: 'https://www.wiewaswie.nl',
-        holds: 'Civil records and church books.',
+        holds: 'archives.civilRecordsAndChurchBooks',
       },
     ],
   },
   {
-    name: 'Belgium',
+    name: 'archives.belgium',
     placeNames: ['belgium', 'belgie', 'belgique'],
     archives: [
       {
         name: 'State Archives of Belgium',
         url: 'https://agatha.arch.be/en/',
-        holds: 'Church books and civil records.',
+        holds: 'archives.churchBooksAndCivilRecords',
       },
     ],
   },
   {
-    name: 'France',
+    name: 'archives.france',
     placeNames: ['france', 'frankrig', 'frankreich'],
     archives: [
       {
         name: 'FranceArchives',
         url: 'https://francearchives.gouv.fr',
-        holds: 'The way to the church and civil records of each département.',
+        holds: 'archives.wayToChurchAndCivil',
       },
     ],
   },
   {
-    name: 'Italy',
+    name: 'archives.italy',
     placeNames: ['italy', 'italia', 'italien'],
     archives: [
       {
         name: 'Antenati',
         url: 'https://antenati.cultura.gov.it',
-        holds: 'Civil records from the state archives.',
+        holds: 'archives.civilRecordsFromStateArchives',
       },
     ],
   },
   {
-    name: 'Poland',
+    name: 'archives.poland',
     placeNames: ['poland', 'polska', 'polen'],
     archives: [
       {
         name: 'Geneteka',
         url: 'https://geneteka.genealodzy.pl',
-        holds: 'An index of parish and civil records, made by volunteers.',
+        holds: 'archives.indexOfParishAndCivil',
       },
     ],
   },
   {
-    name: 'England and Wales',
+    name: 'archives.englandAndWales',
     placeNames: ['england', 'wales', 'united kingdom', 'uk', 'great britain'],
     archives: [
       {
         name: 'FreeBMD',
         url: 'https://www.freebmd.org.uk',
-        holds: 'Births, marriages and deaths from 1837.',
+        holds: 'archives.birthsMarriagesAndDeathsFrom1837',
       },
       {
         name: 'FreeREG',
         url: 'https://www.freereg.org.uk',
-        holds: 'Baptisms, marriages and burials from parish registers.',
+        holds: 'archives.baptismsMarriagesAndBurialsFrom',
       },
       {
         name: 'FreeCEN',
         url: 'https://www.freecen.org.uk',
-        holds: 'Censuses from the 1800s.',
+        holds: 'archives.censusesFrom1800s',
       },
     ],
   },
   {
-    name: 'Ireland',
+    name: 'archives.ireland',
     placeNames: ['ireland', 'eire', 'irland'],
     archives: [
       {
         name: 'IrishGenealogy.ie',
         url: 'https://www.irishgenealogy.ie',
-        holds: 'Civil records and church records.',
+        holds: 'archives.civilRecordsAndChurchRecords',
       },
       {
         name: 'National Archives of Ireland',
         url: 'https://nationalarchives.ie',
-        holds: 'The censuses of 1901 and 1911.',
+        holds: 'archives.censusesOf1901And1911',
       },
     ],
   },
   {
-    name: 'United States',
+    name: 'archives.unitedStates',
     placeNames: ['united states', 'usa', 'u.s.a.', 'united states of america', 'us'],
     archives: [
       {
         name: 'National Archives',
         url: 'https://www.archives.gov/research/genealogy',
-        holds: 'Where to find censuses, military and immigration records.',
+        holds: 'archives.whereToFindCensusesMilitary',
       },
       {
         name: 'Statue of Liberty and Ellis Island',
         url: 'https://www.statueofliberty.org/arrival-search/',
-        holds: 'Passengers who arrived in New York.',
+        holds: 'archives.passengersWhoArrivedInNew',
       },
       {
         name: 'Chronicling America',
         url: 'https://www.loc.gov/collections/chronicling-america/',
-        holds: 'Old newspapers, with obituaries and notices.',
+        holds: 'archives.oldNewspapersWithObituariesAnd',
       },
     ],
   },
   {
-    name: 'Canada',
+    name: 'archives.canada',
     placeNames: ['canada'],
     archives: [
       {
         name: 'Library and Archives Canada',
         url: 'https://library-archives.canada.ca',
-        holds: 'Censuses, immigration and military records.',
+        holds: 'archives.censusesImmigrationAndMilitaryRecords',
       },
     ],
   },
   {
-    name: 'Australia',
+    name: 'archives.australia',
     placeNames: ['australia', 'australien'],
     archives: [
       {
         name: 'Trove',
         url: 'https://trove.nla.gov.au',
-        holds: 'Newspapers with family notices and obituaries.',
+        holds: 'archives.newspapersWithFamilyNoticesAnd',
       },
     ],
   },
   {
-    name: 'New Zealand',
+    name: 'archives.newZealand',
     placeNames: ['new zealand'],
     archives: [
       {
         name: 'Papers Past',
         url: 'https://paperspast.natlib.govt.nz',
-        holds: 'Newspapers with family notices and obituaries.',
+        holds: 'archives.newspapersWithFamilyNoticesAnd',
       },
     ],
   },

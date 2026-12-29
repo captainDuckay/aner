@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { FanSegment as FanSegmentModel } from '../fan-layout/models';
+import { translate } from '../language/functions';
 
 @Component({
   selector: 'g[app-fan-segment]',
@@ -36,6 +37,6 @@ export class FanSegment {
   );
   protected readonly description = computed(() => {
     const { person } = this.segment();
-    return person ? `${person.name} ${person.lifespan}`.trim() : 'Not known';
+    return person ? `${person.name} ${person.lifespan}`.trim() : translate('common.notKnown');
   });
 }

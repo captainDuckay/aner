@@ -1,18 +1,21 @@
-<h1>People</h1>
+<h1>{{ 'common.people' | translate }}</h1>
 <form (submit)="$event.preventDefault()">
   <input
     type="text"
-    aria-label="Filter by name, year or birthplace"
-    placeholder="Filter by name, year or birthplace"
+    [attr.aria-label]="'peopleTable.filterByNameYearOr' | translate"
+    [placeholder]="'peopleTable.filterByNameYearOr' | translate"
     [formField]="filter.text"
   />
-  <select aria-label="Evidence" [formField]="filter.evidence">
-    <option value="">Any evidence</option>
+  <select [attr.aria-label]="'peopleTable.evidence' | translate" [formField]="filter.evidence">
+    <option value="">{{ 'peopleTable.anyEvidence' | translate }}</option>
     @for (option of evidenceOptions; track option.level) {
-      <option [value]="option.level">{{ option.label }}</option>
+      <option [value]="option.level">{{ option.label | translate }}</option>
     }
   </select>
-  <label><input type="checkbox" [formField]="filter.onlyAncestors" /> Direct ancestors only</label>
+  <label
+    ><input type="checkbox" [formField]="filter.onlyAncestors" />
+    {{ 'peopleTable.directAncestorsOnly' | translate }}</label
+  >
   <output>{{ count() }}</output>
 </form>
 
@@ -27,7 +30,7 @@
             [attr.aria-sort]="sortState(column.column)"
           >
             <button type="button" (click)="sortBy(column.column)">
-              {{ column.label }}
+              {{ column.label | translate }}
               @switch (sortState(column.column)) {
                 @case ('ascending') {
                   <msr-arrow-upward-icon />
@@ -61,6 +64,6 @@
     }
   </table>
   @if (rows().length === 0) {
-    <p>No one matches. Try fewer words, or change the evidence filter.</p>
+    <p>{{ 'peopleTable.noOneMatchesTryFewer' | translate }}</p>
   }
 </div>

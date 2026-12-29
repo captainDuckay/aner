@@ -1,12 +1,12 @@
 <app-tree-menu />
-<nav app-main-nav class="top-nav" aria-label="Views"></nav>
+<nav app-main-nav class="top-nav" [attr.aria-label]="'common.views' | translate"></nav>
 <app-person-search />
 @if (document.canUndo() || document.canRedo()) {
   <div class="history">
     <button
       type="button"
-      aria-label="Undo"
-      title="Undo"
+      [attr.aria-label]="'common.undo' | translate"
+      [title]="'common.undo' | translate"
       [disabled]="!document.canUndo()"
       (click)="document.undo()"
     >
@@ -14,8 +14,8 @@
     </button>
     <button
       type="button"
-      aria-label="Redo"
-      title="Redo"
+      [attr.aria-label]="'common.redo' | translate"
+      [title]="'common.redo' | translate"
       [disabled]="!document.canRedo()"
       (click)="document.redo()"
     >

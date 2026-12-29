@@ -1,5 +1,7 @@
+import { TranslationKey } from '../language/types';
+
 export interface ComparisonRow {
-  readonly subject: string;
-  readonly aner: string;
-  readonly myheritage: string;
+  readonly subject: TranslationKey;
+  readonly aner: TranslationKey;
+  readonly myheritage: TranslationKey;
 }

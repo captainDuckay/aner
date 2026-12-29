@@ -1,14 +1,16 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Branch } from '../comparison/models';
-import { countOf, joinInWords } from '../text/functions';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
+import { joinInWords } from '../text/functions';
 import { TreeComparison } from '../tree-comparison/tree-comparison';
 import { TreeStore } from '../tree-store/tree-store';
 import { mostNames, mostNamesInButton } from './constants';
 
 @Component({
   selector: 'li[app-branch-entry]',
-  imports: [RouterLink],
+  imports: [RouterLink, Translate],
   templateUrl: './branch-entry.html',
   styleUrl: './branch-entry.scss',
 })
@@ -39,18 +41,22 @@ export class BranchEntry {
     if (people.length === 0) return '';
     const names = people.slice(0, mostNames).map(({ name }) => name);
     const rest = people.length - names.length;
-    return joinInWords(rest > 0 ? [...names, countOf(rest, 'other')] : names);
+    return joinInWords(rest > 0 ? [...names, translate('counts.others', { count: rest })] : names);
   });
   protected readonly addAllLabel = computed(() => {
     const { people } = this.branch();
-    return people.length === 1 ? 'Add' : `Add all ${people.length}`;
+    return people.length === 1
+      ? translate('common.add')
+      : translate('common.addAll', { count: people.length });
   });
   protected readonly addNearestLabel = computed(() => {
     const nearest = this.#nearest();
     if (nearest.length === this.branch().people.length) return '';
     return nearest.length <= mostNamesInButton
-      ? `Only ${joinInWords(nearest.map(({ givenName }) => givenName))}`
-      : `Only the closest ${nearest.length}`;
+      ? translate('branchEntry.only', {
+          names: joinInWords(nearest.map(({ givenName }) => givenName)),
+        })
+      : translate('branchEntry.onlyClosest', { count: nearest.length });
   });
 
   protected addAll(): void {
@@ -64,8 +70,8 @@ export class BranchEntry {
   #add(people: Branch['people']): void {
     const description =
       people.length === 1
-        ? `Added ${people[0].name}`
-        : `Added ${countOf(people.length, 'person', 'people')}`;
+        ? translate('common.added', { what: people[0].name })
+        : translate('common.added', { what: translate('counts.people', { count: people.length }) });
     void this.#comparison.takePeople(
       description,
       people.map(({ id }) => id),

@@ -1,7 +1,8 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { MsrSearchIconComponent } from '@captains-chest/material-symbols-rounded-icons/search';
+import { Translate } from '../language/translate';
 import { normaliseForSearch } from '../text/functions';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -9,7 +10,15 @@ const maxResults = 10;
 
 @Component({
   selector: 'app-person-search',
-  imports: [Combobox, ComboboxPopup, ComboboxWidget, Listbox, MsrSearchIconComponent, Option],
+  imports: [
+    Combobox,
+    ComboboxPopup,
+    ComboboxWidget,
+    Listbox,
+    MsrSearchIconComponent,
+    Option,
+    Translate,
+  ],
   templateUrl: './person-search.html',
   styleUrl: './person-search.scss',
   host: {

@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { countries } from '../archives/constants';
 import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
 import { MoveYourTree } from '../move-your-tree/move-your-tree';
@@ -10,42 +9,39 @@ export const readingRoutes: Routes = [
   {
     path: 'gedcom-viewer',
     component: GedcomViewer,
-    title: 'GEDCOM viewer: open a .ged file without uploading it',
+    title: 'reading.gedcomViewerOpenGedFile',
     data: {
-      description:
-        'Open a GEDCOM file in your browser and see it as a tree, a fan and a timeline. Free, with no account, and the file never leaves your device.',
+      description: 'reading.openGedcomFileInYour',
     },
   },
   {
     path: 'move-your-tree',
     component: MoveYourTree,
-    title: 'Export your family tree from MyHeritage, Ancestry and others',
+    title: 'reading.exportYourFamilyTreeFrom',
     data: {
-      description:
-        'How to get your family tree out of MyHeritage, Ancestry, Geni, Findmypast and FamilySearch as a GEDCOM file, what comes along, and what you must save yourself.',
+      description: 'reading.howToGetYourFamily',
     },
   },
   {
     path: 'free-archives',
     component: FreeArchives,
-    title: 'Free genealogy archives, country by country',
+    title: 'reading.freeGenealogyArchivesCountryBy',
     data: {
-      description: `Where to find church books, censuses and civil records for free, in ${countries.length} countries, and how to begin when all you have is a name.`,
+      description: 'reading.whereToFindChurchBooks',
     },
   },
   {
     path: 'myheritage-alternative',
     component: MyheritageAlternative,
-    title: 'A free alternative to MyHeritage, for the tree itself',
+    title: 'common.freeAlternativeToMyheritageFor',
     data: {
-      description:
-        'Aner is a free, open source family tree with no account and no limit on people. See what it does instead of MyHeritage, and what it does not.',
+      description: 'reading.anerIsFreeOpenSource',
     },
   },
   {
     path: '404',
     component: NotFound,
-    title: 'This page does not exist',
+    title: 'common.thisPageDoesNotExist',
     data: { isUnlisted: true },
   },
 ];

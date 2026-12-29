@@ -14,6 +14,8 @@ import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-ic
 import { MsrFitScreenIconComponent } from '@captains-chest/material-symbols-rounded-icons/fit-screen';
 import { MsrPrintIconComponent } from '@captains-chest/material-symbols-rounded-icons/print';
 import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import {
   dragThresholdPx,
   keyboardPanPx,
@@ -31,13 +33,14 @@ import { Bounds, Gesture, Point, Size, View } from './models';
     MsrFitScreenIconComponent,
     MsrPrintIconComponent,
     MsrRemoveIconComponent,
+    Translate,
   ],
   templateUrl: './pan-zoom.html',
   styleUrl: './pan-zoom.scss',
   host: {
     tabindex: '0',
     role: 'group',
-    'aria-label': 'Chart. Drag to move, pinch or press plus and minus to zoom, 0 to fit.',
+    '[attr.aria-label]': 'label()',
     '(wheel)': 'onWheel($event)',
     '(pointerdown)': 'onPointerDown($event)',
     '(pointermove)': 'onPointerMove($event)',
@@ -60,6 +63,7 @@ export class PanZoom {
   readonly targetKey = input<string>();
   readonly smallestStartScale = input(smallestReadableScale);
 
+  protected readonly label = computed(() => translate('panZoom.chartDragToMovePinch'));
   protected readonly isGliding = signal(false);
   protected readonly transform = computed(() => {
     const { x, y, scale } = this.#view();

@@ -1,4 +1,7 @@
-<header><a href="./">Aner</a></header>
+<header>
+  <a [href]="'' | pagePath">Aner</a>
+  <nav app-language-links [page]="page"></nav>
+</header>
 
 <main>
   <h1>{{ heading() }}</h1>

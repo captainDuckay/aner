@@ -1,17 +1,19 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
+import { Translate } from '../language/translate';
 import { LifelineRow } from '../lifeline-row/lifeline-row';
 import { drawLifelines, isAliveIn } from '../lifelines/functions';
 import { LineLegend } from '../line-legend/line-legend';
 import { Point } from '../pan-zoom/models';
 import { PersonLink } from '../person-link/person-link';
+import { Phrase } from '../phrase/phrase';
 import { TreeStore } from '../tree-store/tree-store';
 
 const shortestSlidePx = 8;
 
 @Component({
   selector: 'app-lifeline-chart',
-  imports: [ChartToolbar, LifelineRow, LineLegend, PersonLink],
+  imports: [ChartToolbar, LifelineRow, LineLegend, PersonLink, Phrase, Translate],
   templateUrl: './lifeline-chart.html',
   styleUrl: './lifeline-chart.scss',
 })

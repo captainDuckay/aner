@@ -1,5 +1,6 @@
 import { usesVersion7 } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import { SavedTree } from './models';
 
 export const hasUnkeptChanges = ({ changedAt, keptAt }: SavedTree): boolean => changedAt > keptAt;
@@ -13,7 +14,7 @@ export const titleFromFileName = (fileName: string): string => {
     .replace(/^\d{4}-\d{2}-\d{2}[-_ ]?/, '')
     .replace(/[-_]+/g, ' ')
     .trim();
-  return label ? label.charAt(0).toUpperCase() + label.slice(1) : 'Family tree';
+  return label ? label.charAt(0).toUpperCase() + label.slice(1) : translate('common.familyTree');
 };
 
 export const fileNameFor = (title: string, extension = '.ged'): string => {
@@ -21,7 +22,7 @@ export const fileNameFor = (title: string, extension = '.ged'): string => {
     .replace(/[\\/:*?"<>|]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return `${name || 'Family tree'}${extension}`;
+  return `${name || translate('common.familyTree')}${extension}`;
 };
 
 export const isPackage = (fileName: string): boolean => /\.(?:gdz|zip)$/i.test(fileName);

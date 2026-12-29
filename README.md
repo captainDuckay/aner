@@ -28,6 +28,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Comparing:** open a file someone in the family sent you beside your own tree. See which people and details it has that you lack, where the two disagree, and take over what you believe, with the sources behind it.
 - **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
 - **Sharing:** download the whole tree, or a copy without details about living people.
+- **English and Danish:** switch in the menu of the tree, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Offline:** after the first visit it works without a connection.
 - **Quick:** the front page is finished HTML, and a file with 30,000 people opens in about a second on a laptop.
 
@@ -54,11 +55,9 @@ pnpm start       # http://localhost:4200
 
 `pnpm build` puts the finished site in `dist/aner/browser`. It is plain files with relative links, so it can be served from any static host or folder. The host must use HTTPS for offline use and saving to work.
 
-## Not there yet
+## Helping
 
-- Other languages than English.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help. Adding a free archive for your country is a good first change.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a free archive for your country, or translating Aner to your language, is a good first change.
 
 ## Licence
 

@@ -8,6 +8,8 @@ import { AddRelatives } from '../add-relatives/add-relatives';
 import { Editor } from '../editor/editor';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { LifeEvent, Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { Photo } from '../photo/photo';
 import { Photos } from '../photos/photos';
 import { Relatives } from '../relatives/relatives';
@@ -27,14 +29,16 @@ const isDefined = (event: LifeEvent | undefined): event is LifeEvent => event !=
     Photo,
     Relatives,
     RouterLink,
+    Translate,
   ],
   templateUrl: './person-summary.html',
   styleUrl: './person-summary.scss',
-  host: { 'aria-label': 'Selected person' },
+  host: { '[attr.aria-label]': 'label()' },
 })
 export class PersonSummary {
   readonly person = input.required<Person>();
 
+  protected readonly label = computed(() => translate('personSummary.selectedPerson'));
   readonly #photos = inject(Photos);
   protected readonly store = inject(TreeStore);
   protected readonly editor = inject(Editor);
@@ -49,9 +53,9 @@ export class PersonSummary {
     return [
       ...[birth, death].filter(isDefined).map(({ label, date, place }) => ({
         label,
-        value: [date?.text, place].filter(Boolean).join(', ') || 'Date not known',
+        value: [date?.text, place].filter(Boolean).join(', ') || translate('common.dateNotKnown'),
       })),
-      ...(occupation ? [{ label: 'Occupation', value: occupation }] : []),
+      ...(occupation ? [{ label: translate('common.occupation'), value: occupation }] : []),
     ];
   });
 }

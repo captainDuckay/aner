@@ -7,6 +7,8 @@ import { ChartSettings } from '../chart-settings/chart-settings';
 import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
 import { Editor } from '../editor/editor';
 import { Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { LineLegend } from '../line-legend/line-legend';
 import { NumberStepper } from '../number-stepper/number-stepper';
 import { Point } from '../pan-zoom/models';
@@ -30,6 +32,7 @@ const noKeys: ReadonlySet<string> = new Set();
     MsrSwapVertIconComponent,
     NumberStepper,
     PanZoom,
+    Translate,
   ],
   templateUrl: './tree-chart.html',
   styleUrl: './tree-chart.scss',
@@ -44,6 +47,11 @@ export class TreeChart {
 
   protected readonly generations = computed(() => this.settings.generations()[this.kind()]);
   protected readonly orientation = computed(() => this.settings.orientations()[this.kind()]);
+  protected readonly turnLabel = computed(() =>
+    this.orientation() === 'horizontal'
+      ? translate('treeChart.turnUpright')
+      : translate('treeChart.turnSideways'),
+  );
   protected readonly cardSize = computed(() => cardSizes[this.orientation()]);
   protected readonly anchor = computed(() => chartAnchors[this.kind()][this.orientation()]);
   protected readonly viewKey = computed(() =>

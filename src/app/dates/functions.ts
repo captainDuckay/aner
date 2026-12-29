@@ -1,10 +1,12 @@
+import { translate } from '../language/functions';
 import { normaliseForSearch } from '../text/functions';
-import { monthLabels, monthNames, qualifierWords, yearsAroundAbout } from './constants';
+import { monthCodes, monthLabels, monthNames, qualifierWords, yearsAroundAbout } from './constants';
 import { GedcomDate, WrittenDate } from './models';
-import { DateSpan } from './types';
+import { DateForm, DateSpan } from './types';
 
 interface SingleDate {
   readonly text: string;
+  readonly form: DateForm;
   readonly year: number;
   readonly sortValue: number;
   readonly span: DateSpan;
@@ -14,29 +16,32 @@ const daysPerMonthSlot = 32;
 const lastDayInSlot = 31;
 const shortestMonthName = 3;
 const undated: Omit<GedcomDate, 'text' | 'shortText'> = {
+  form: 'phrase',
   year: undefined,
   sortValue: Number.POSITIVE_INFINITY,
   span: undefined,
 };
 
 const positionOf = (year: number, month: number, day: number): number =>
-  year + (month + day / daysPerMonthSlot) / monthLabels.length;
+  year + (month + day / daysPerMonthSlot) / monthCodes.length;
+
+const describeDate = (day: number, month: string, year: string): string => {
+  if (day) return translate('dates.dayMonthYear', { day, month, year });
+  return month ? translate('dates.text', { month, year }) : year;
+};
 
 const parseSingleDate = (value: string): SingleDate | undefined => {
   const match = /^(?:(\d{1,2}) )?(?:([A-Z]{3}) )?(\d{3,4})(?:\/\d{2,4})?$/i.exec(value.trim());
   if (!match) return undefined;
   const [, day, monthName, yearText] = match;
-  const month = monthName
-    ? monthLabels.findIndex((label) => label.toLowerCase() === monthName.toLowerCase())
-    : 0;
+  const month = monthName ? monthCodes.indexOf(monthName.toUpperCase()) : 0;
   if (month < 0 || (day && !monthName)) return undefined;
   const year = Number(yearText);
   const sortValue = positionOf(year, month, Number(day ?? 0));
-  const lastMonth = monthName ? month : monthLabels.length - 1;
+  const lastMonth = monthName ? month : monthCodes.length - 1;
   return {
-    text: [day && String(Number(day)), monthName && monthLabels[month], yearText]
-      .filter(Boolean)
-      .join(' '),
+    text: describeDate(Number(day ?? 0), monthName ? translate(monthLabels[month]) : '', yearText),
+    form: day ? 'day' : monthName ? 'month' : 'year',
     year,
     sortValue,
     span: [sortValue, day ? sortValue : positionOf(year, lastMonth, lastDayInSlot)],
@@ -44,14 +49,14 @@ const parseSingleDate = (value: string): SingleDate | undefined => {
 };
 
 interface DatePrefix {
-  readonly long: string;
-  readonly short: string;
-  widen(span: DateSpan): DateSpan;
+  readonly long: (date: string) => string;
+  readonly short?: (year: string) => string;
+  readonly widen: (span: DateSpan) => DateSpan;
 }
 
 const about: DatePrefix = {
-  long: 'about ',
-  short: 'c. ',
+  long: (date) => translate('dates.about', { date }),
+  short: (year) => translate('dates.aboutShort', { year }),
   widen: ([start, end]) => [start - yearsAroundAbout, end + yearsAroundAbout],
 };
 const untilThen = ([, end]: DateSpan): DateSpan => [Number.NEGATIVE_INFINITY, end];
@@ -62,10 +67,10 @@ const datePrefixes: Readonly<Record<string, DatePrefix>> = {
   CAL: about,
   EST: about,
   INT: about,
-  BEF: { long: 'before ', short: 'before ', widen: untilThen },
-  AFT: { long: 'after ', short: 'after ', widen: sinceThen },
-  FROM: { long: 'from ', short: 'from ', widen: sinceThen },
-  TO: { long: 'until ', short: 'until ', widen: untilThen },
+  BEF: { long: (date) => translate('dates.before', { date }), widen: untilThen },
+  AFT: { long: (date) => translate('dates.after', { date }), widen: sinceThen },
+  FROM: { long: (date) => translate('dates.from', { date }), widen: sinceThen },
+  TO: { long: (date) => translate('dates.until', { date }), widen: untilThen },
 };
 
 const parseCalendarDate = (raw: string): GedcomDate => {
@@ -79,8 +84,9 @@ const parseCalendarDate = (raw: string): GedcomDate => {
       ...from,
       text:
         start.toUpperCase() === 'FROM'
-          ? `from ${from.text} to ${to.text}`
+          ? translate('dates.fromTo', { start: from.text, end: to.text })
           : `${from.text} – ${to.text}`,
+      form: start.toUpperCase() === 'FROM' ? 'qualified' : 'between',
       shortText: from.year === to.year ? String(from.year) : `${from.year}–${to.year}`,
       span: [from.span[0], to.span[1]],
     };
@@ -92,8 +98,9 @@ const parseCalendarDate = (raw: string): GedcomDate => {
   if (qualified) {
     return {
       ...qualified,
-      text: prefix.long + qualified.text,
-      shortText: prefix.short + qualified.year,
+      text: prefix.long(qualified.text),
+      shortText: (prefix.short ?? prefix.long)(String(qualified.year)),
+      form: 'qualified',
       span: prefix.widen(qualified.span),
     };
   }
@@ -103,7 +110,8 @@ const parseCalendarDate = (raw: string): GedcomDate => {
   return year
     ? {
         text,
-        shortText: `c. ${year}`,
+        shortText: about.short?.(year) ?? year,
+        form: 'phrase',
         year: Number(year),
         sortValue: Number(year),
         span: about.widen([Number(year), Number(year) + 1]),
@@ -117,7 +125,9 @@ export const parseDate = (value: string): GedcomDate | undefined => {
   const raw = value.trim();
   if (!raw) return undefined;
   const date = parseCalendarDate(raw.replace(calendarPattern, '').trim());
-  return /JULIAN/i.test(raw) ? { ...date, text: `${date.text} (Julian)` } : date;
+  return /JULIAN/i.test(raw)
+    ? { ...date, text: translate('dates.julian', { date: date.text }) }
+    : date;
 };
 
 const findMonth = (word: string): number =>
@@ -130,8 +140,8 @@ const daysInMonth = (year: number, month: number): number =>
 
 const writeParts = (year: string, month?: number, day?: string): string | undefined => {
   if (month === undefined) return year;
-  if (month < 0 || month >= monthLabels.length) return undefined;
-  const label = monthLabels[month].toUpperCase();
+  if (month < 0 || month >= monthCodes.length) return undefined;
+  const label = monthCodes[month];
   if (day === undefined) return `${label} ${year}`;
   const isRealDay = Number(day) >= 1 && Number(day) <= daysInMonth(Number(year), month);
   return isRealDay ? `${Number(day)} ${label} ${year}` : undefined;

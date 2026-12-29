@@ -3,11 +3,12 @@ import { ArchiveLinks } from '../archive-links/archive-links';
 import { mostCommonCountry } from '../archives/functions';
 import { GenerationProgress } from '../generation-progress/generation-progress';
 import { ancestorsOf } from '../kinship/functions';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { stepKindExplanations, stepKindLabels, stepKinds } from '../next-steps/constants';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
 import { StepKind } from '../next-steps/types';
 import { StepEntry } from '../step-entry/step-entry';
-import { countOf } from '../text/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { restoreSteps } from '../tree-editing/functions';
 import { TreeStore } from '../tree-store/tree-store';
@@ -16,7 +17,7 @@ const stepsPerPage = 12;
 
 @Component({
   selector: 'app-next-steps',
-  imports: [ArchiveLinks, GenerationProgress, StepEntry],
+  imports: [ArchiveLinks, GenerationProgress, StepEntry, Translate],
   templateUrl: './next-steps-page.html',
   styleUrl: './next-steps-page.scss',
 })
@@ -34,9 +35,14 @@ export class NextSteps {
     const oldest = known
       .filter(({ person }) => person.birth?.date?.year !== undefined)
       .sort((a, b) => (a.person.birth?.date?.year ?? 0) - (b.person.birth?.date?.year ?? 0))[0];
-    const count = `You know ${countOf(known.length, 'ancestor')}`;
+    const ancestors = translate('counts.ancestors', { count: known.length });
+    const count = translate('nextStepsPage.youKnow', { ancestors });
     return oldest
-      ? `${count}. The earliest is ${oldest.person.name}, born ${oldest.person.birth?.date?.text}.`
+      ? translate('nextStepsPage.earliestIsBorn', {
+          count,
+          person: oldest.person.name,
+          birth: oldest.person.birth?.date?.text,
+        })
       : `${count}.`;
   });
 
@@ -65,7 +71,7 @@ export class NextSteps {
   });
   protected readonly explanation = computed(() => {
     const kind = this.kind();
-    return kind ? stepKindExplanations[kind] : '';
+    return kind ? translate(stepKindExplanations[kind]) : '';
   });
 
   protected readonly limit = linkedSignal({
@@ -90,6 +96,6 @@ export class NextSteps {
   }
 
   protected restore(): void {
-    this.#document.edit('All hidden steps are back', restoreSteps);
+    this.#document.edit(translate('nextStepsPage.allHiddenStepsAreBack'), restoreSteps);
   }
 }

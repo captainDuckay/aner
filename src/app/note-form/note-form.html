@@ -1,11 +1,15 @@
-<h2>{{ isNew() ? 'Write a note' : 'Edit the note' }}</h2>
+@if (isNew()) {
+  <h2>{{ 'common.writeNote' | translate }}</h2>
+} @else {
+  <h2>{{ 'noteForm.editNote' | translate }}</h2>
+}
 <label class="field">
-  What do you want to remember?
+  {{ 'noteForm.whatDoYouWantTo' | translate }}
   <textarea rows="8" autofocus [formField]="fields.text"></textarea>
 </label>
 <footer
   app-editor-actions
-  [removeLabel]="isNew() ? '' : 'Remove note'"
+  [removeLabel]="removeLabel()"
   [isBlank]="isNew() && !fields.text().value().trim()"
   (remove)="remove()"
 ></footer>

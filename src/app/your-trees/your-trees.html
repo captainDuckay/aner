@@ -1,4 +1,8 @@
-<h1>{{ trees().length === 1 ? 'Your tree' : 'Your trees' }}</h1>
+@if (trees().length === 1) {
+  <h1>{{ 'yourTrees.yourTree' | translate }}</h1>
+} @else {
+  <h1>{{ 'yourTrees.yourTrees' | translate }}</h1>
+}
 <ul>
   @for (tree of trees(); track tree.id) {
     <li app-saved-tree [tree]="tree"></li>

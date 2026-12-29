@@ -1,9 +1,19 @@
 <header>
   @if (portrait(); as portrait) {
-    <img app-photo [media]="portrait" [isSmall]="true" [alt]="'Photo of ' + person().name" />
+    <img
+      app-photo
+      [media]="portrait"
+      [isSmall]="true"
+      [alt]="'common.photoOf' | translate: { person: person().name }"
+    />
   }
   <h2>{{ person().name }}</h2>
-  <button type="button" title="Close (Esc)" aria-label="Close" (click)="store.select(undefined)">
+  <button
+    type="button"
+    [title]="'common.closeEsc' | translate"
+    [attr.aria-label]="'common.close' | translate"
+    (click)="store.select(undefined)"
+  >
     <msr-close-icon />
   </button>
   <p>
@@ -17,17 +27,17 @@
 
 <div class="actions">
   <a class="button is-primary" [routerLink]="profileLink()">
-    <msr-person-icon aria-hidden="true" /> Life story
+    <msr-person-icon aria-hidden="true" /> {{ 'personSummary.lifeStory' | translate }}
   </a>
   <button
     type="button"
     class="button"
     (click)="editor.open({ kind: 'person', personId: person().id })"
   >
-    <msr-edit-icon aria-hidden="true" /> Edit
+    <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
   </button>
   <a class="button" [routerLink]="centreLink()" queryParamsHandling="preserve">
-    <msr-center-focus-strong-icon aria-hidden="true" /> Centre
+    <msr-center-focus-strong-icon aria-hidden="true" /> {{ 'personSummary.centre' | translate }}
   </a>
 </div>
 

@@ -3,6 +3,8 @@ import { FormField, form } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { MsrArrowBackIconComponent } from '@captains-chest/material-symbols-rounded-icons/arrow-back';
 import { DateField } from '../date-field/date-field';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { emptyPerson } from '../tree-editing/constants';
 import { addRelative, createTree } from '../tree-editing/functions';
 import { describeTree } from '../tree-import/functions';
@@ -10,7 +12,7 @@ import { TreeImport } from '../tree-import/tree-import';
 
 @Component({
   selector: 'app-start-tree',
-  imports: [DateField, FormField, MsrArrowBackIconComponent, RouterLink],
+  imports: [DateField, FormField, MsrArrowBackIconComponent, RouterLink, Translate],
   templateUrl: './start-tree.html',
   styleUrl: './start-tree.scss',
 })
@@ -53,6 +55,6 @@ export class StartTree {
         : current;
     }, own);
     const family = person.surname.trim() || person.givenName.trim();
-    await this.#import.start(`The ${family} family`, describeTree(records));
+    await this.#import.start(translate('startTree.theFamily', { family }), describeTree(records));
   }
 }

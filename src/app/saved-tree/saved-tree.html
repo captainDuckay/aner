@@ -1,28 +1,33 @@
 @if (isAsking()) {
   <p>
-    Remove <strong>{{ tree().title }}</strong> from this browser?
-    {{
-      isOnlyHere()
-        ? 'It has changes you have not downloaded. They will be gone.'
-        : 'Your own file is not touched.'
-    }}
+    <span app-phrase="savedTree.removeFromThisBrowser" [values]="{ tree: tree().title }"></span
+    >&ngsp;
+    @if (isOnlyHere()) {
+      <span>{{ 'savedTree.itHasChangesYouHave' | translate }}</span>
+    } @else {
+      <span>{{ 'savedTree.yourOwnFileIsNot' | translate }}</span>
+    }
   </p>
   <div class="answers">
-    <button type="button" class="button is-danger" (click)="remove()">Remove</button>
-    <button type="button" class="button" (click)="isAsking.set(false)">Keep</button>
+    <button type="button" class="button is-danger" (click)="remove()">
+      {{ 'common.remove' | translate }}
+    </button>
+    <button type="button" class="button" (click)="isAsking.set(false)">
+      {{ 'savedTree.keep' | translate }}
+    </button>
   </div>
 } @else {
   <a [routerLink]="['/tree', tree().id]">
     <strong>{{ tree().title }}</strong>
-    <span>{{ people() }}, changed {{ changedOn() }}</span>
+    <span>{{ 'savedTree.changed' | translate: { people: people(), changedOn: changedOn() } }}</span>
     @if (isOnlyHere()) {
-      <span class="warning">Changes only in this browser</span>
+      <span class="warning">{{ 'savedTree.changesOnlyInThisBrowser' | translate }}</span>
     }
   </a>
   <button
     type="button"
     class="remove"
-    [attr.aria-label]="'Remove ' + tree().title"
+    [attr.aria-label]="'savedTree.remove' | translate: { tree: tree().title }"
     (click)="isAsking.set(true)"
   >
     <msr-delete-icon />

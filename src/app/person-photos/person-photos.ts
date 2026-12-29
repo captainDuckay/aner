@@ -4,13 +4,14 @@ import { MsrDraftIconComponent } from '@captains-chest/material-symbols-rounded-
 import { Media, Person } from '../family-tree/models';
 import { chooseFiles } from '../file-access/functions';
 import { FindPhotos } from '../find-photos/find-photos';
-import { Photo } from '../photo/photo';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { PhotoImport } from '../photo-import/photo-import';
 import { PhotoViewer } from '../photo-viewer/photo-viewer';
+import { Photo } from '../photo/photo';
 import { addableTypes } from '../photos/constants';
 import { baseNameOf, isOnline, isPicture } from '../photos/functions';
 import { Photos } from '../photos/photos';
-import { countOf } from '../text/functions';
 
 @Component({
   selector: 'section[app-person-photos]',
@@ -20,6 +21,7 @@ import { countOf } from '../text/functions';
     MsrDraftIconComponent,
     Photo,
     PhotoViewer,
+    Translate,
   ],
   templateUrl: './person-photos.html',
   styleUrl: './person-photos.scss',
@@ -56,11 +58,11 @@ export class PersonPhotos {
     const count = this.person().media.filter(
       (media) => isPicture(media) && !isOnline(media.file) && !this.#isHere(media),
     ).length;
-    return count > 0 ? countOf(count, 'more photo', 'more photos') : '';
+    return count > 0 ? translate('counts.morePhotos', { count }) : '';
   });
 
   protected describe({ title }: Media): string {
-    return title || `Photo of ${this.person().name}`;
+    return title || translate('common.photoOf', { person: this.person().name });
   }
 
   protected async choose(): Promise<void> {

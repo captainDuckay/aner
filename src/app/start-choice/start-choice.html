@@ -1,6 +1,10 @@
 <span class="name">{{ person().name }}</span>
 <span class="facts">
   {{ person().lifespan }}
-  <span>{{ isCurrent() ? 'Starts here now' : remark() }}</span>
+  @if (isCurrent()) {
+    <span>{{ 'startChoice.startsHereNow' | translate }}</span>
+  } @else {
+    <span>{{ remark() }}</span>
+  }
 </span>
 <msr-chevron-right-icon aria-hidden="true" />

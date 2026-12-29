@@ -2,9 +2,10 @@ import { Component, computed, inject, linkedSignal, signal } from '@angular/core
 import { BranchEntry } from '../branch-entry/branch-entry';
 import { CompareChoices } from '../compare-choices/compare-choices';
 import { Difference, PersonDifferences as PersonDifferencesModel } from '../comparison/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { PersonDifferences } from '../person-differences/person-differences';
 import { PersonLink } from '../person-link/person-link';
-import { countOf } from '../text/functions';
 import { TreeComparison } from '../tree-comparison/tree-comparison';
 import {
   comparePartExplanations,
@@ -25,7 +26,7 @@ const keepOnly = (
 
 @Component({
   selector: 'app-compare-page',
-  imports: [BranchEntry, CompareChoices, PersonDifferences, PersonLink],
+  imports: [BranchEntry, CompareChoices, PersonDifferences, PersonLink, Translate],
   templateUrl: './compare-page.html',
   styleUrl: './compare-page.scss',
 })
@@ -37,11 +38,11 @@ export class ComparePage {
     const matched = this.comparison()?.pairs.people.size ?? 0;
     const unconnected = this.comparison()?.unconnected.length ?? 0;
     if (matched === 0) {
-      return 'Nobody in this file looks like anyone in your tree, so there is nothing to compare.';
+      return translate('comparePage.nobodyInThisFileLooks');
     }
-    const shared = `${countOf(matched, 'person is', 'people are')} in both.`;
+    const shared = translate('counts.peopleInBoth', { count: matched });
     return unconnected > 0
-      ? `${shared} ${countOf(unconnected, 'person in the file is', 'people in the file are')} not related to any of them, and left out here.`
+      ? `${shared} ${translate('counts.peopleLeftOut', { count: unconnected })}`
       : shared;
   });
 
@@ -80,7 +81,7 @@ export class ComparePage {
   });
   protected readonly explanation = computed(() => {
     const part = this.part();
-    return part ? comparePartExplanations[part] : '';
+    return part ? translate(comparePartExplanations[part]) : '';
   });
 
   protected readonly limit = linkedSignal({
@@ -102,8 +103,11 @@ export class ComparePage {
     const part = this.part();
     const count = this.parts().find((option) => option.part === part)?.count ?? 0;
     if (count < 2) return '';
-    if (part === 'people') return `Add all ${countOf(count, 'person', 'people')}`;
-    return part === 'details' ? `Add all ${countOf(count, 'detail')}` : '';
+    if (part === 'people')
+      return translate('comparePage.addAll', { what: translate('counts.people', { count }) });
+    return part === 'details'
+      ? translate('comparePage.addAll', { what: translate('counts.details', { count }) })
+      : '';
   });
 
   protected show(part: ComparePart): void {
@@ -118,10 +122,18 @@ export class ComparePage {
     const { people, details } = this.#entries();
     if (this.part() === 'people') {
       const ids = people.flatMap((branch) => branch.people.map(({ id }) => id));
-      void this.service.takePeople(`Added ${countOf(ids.length, 'person', 'people')}`, ids);
+      void this.service.takePeople(
+        translate('common.added', { what: translate('counts.people', { count: ids.length }) }),
+        ids,
+      );
     } else {
       const differences = details.flatMap((entry) => entry.differences);
-      void this.service.take(`Added ${countOf(differences.length, 'detail')}`, differences);
+      void this.service.take(
+        translate('common.added', {
+          what: translate('counts.details', { count: differences.length }),
+        }),
+        differences,
+      );
     }
   }
 }

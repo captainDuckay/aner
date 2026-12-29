@@ -1,10 +1,10 @@
 <label class="field">
-  {{ label() }}
+  {{ label() ?? ('placeField.place' | translate) }}
   <input
     #input
     type="text"
     autocomplete="off"
-    placeholder="Parish, county, country"
+    [placeholder]="'placeField.parishCountyCountry' | translate"
     [value]="value()"
     [attr.list]="listId"
     (input)="value.set(input.value)"

@@ -1,9 +1,9 @@
-<summary>{{ guide().service }} <msr-expand-more-icon aria-hidden="true" /></summary>
+<summary>{{ guide().service | translate }} <msr-expand-more-icon aria-hidden="true" /></summary>
 <ol>
   @for (step of guide().steps; track step) {
-    <li>{{ step }}</li>
+    <li>{{ step | translate }}</li>
   }
 </ol>
-@if (guide().remark) {
-  <p>{{ guide().remark }}</p>
+@if (guide().remark; as remark) {
+  <p>{{ remark | translate }}</p>
 }

@@ -1,7 +1,7 @@
 <span class="label">{{ label() }}</span>
 <button
   type="button"
-  [attr.aria-label]="'Fewer ' + label().toLowerCase()"
+  [attr.aria-label]="'numberStepper.fewer' | translate: { label: label().toLowerCase() }"
   [disabled]="value() <= min()"
   (click)="change(-1)"
 >
@@ -10,7 +10,7 @@
 <output>{{ value() }}</output>
 <button
   type="button"
-  [attr.aria-label]="'More ' + label().toLowerCase()"
+  [attr.aria-label]="'numberStepper.more' | translate: { label: label().toLowerCase() }"
   [disabled]="value() >= max()"
   (click)="change(1)"
 >

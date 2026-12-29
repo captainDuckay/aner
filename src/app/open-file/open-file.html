@@ -1,10 +1,16 @@
 <button type="button" [disabled]="import.isReading()" (click)="choose()">
   <msr-file-open-icon aria-hidden="true" />
   <span>
-    <strong>{{ import.isReading() ? 'Reading the file…' : 'Open a GEDCOM file' }}</strong>
-    <small class="drop-hint">{{
-      isOver() ? 'Let go to open it' : 'or drop it anywhere on this page'
-    }}</small>
+    @if (import.isReading()) {
+      <strong>{{ 'common.readingFile' | translate }}</strong>
+    } @else {
+      <strong>{{ 'common.openGedcomFile' | translate }}</strong>
+    }
+    @if (isOver()) {
+      <small class="drop-hint">{{ 'openFile.letGoToOpenIt' | translate }}</small>
+    } @else {
+      <small class="drop-hint">{{ 'openFile.orDropItAnywhereOn' | translate }}</small>
+    }
   </span>
 </button>
 <input #input type="file" accept=".ged,.gedcom,.gdz,.zip" hidden (change)="openChosen(input)" />

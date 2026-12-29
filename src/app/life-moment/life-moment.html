@@ -1,7 +1,9 @@
 <div class="date">{{ moment().event.date?.text }}</div>
-<p>
+<div>
   {{ moment().title }}, <a [routerLink]="link()">{{ moment().relative?.name }}</a>
   @if (moment().age) {
-    &ngsp;<span class="age">at age {{ moment().age }}</span>
+    <p>
+      {{ 'lifeMoment.wasAge' | translate: { name: person().givenName, age: moment().age } }}
+    </p>
   }
-</p>
+</div>

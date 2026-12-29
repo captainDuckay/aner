@@ -1,5 +1,10 @@
-import { unknownName } from '../family-tree/constants';
-import { parentsOf, partnersOf, peopleWithIds, siblingsOf } from '../family-tree/functions';
+import {
+  parentsOf,
+  partnersOf,
+  peopleWithIds,
+  siblingsOf,
+  unknownName,
+} from '../family-tree/functions';
 import { Family, FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { normaliseForSearch } from '../text/functions';
 import { mostPartners, mostYearsApart, mostYearsBetweenNamesakes, pointsNeeded } from './constants';
@@ -51,7 +56,7 @@ const shareWord = (first: readonly string[], second: readonly string[]): boolean
   first.some((word) => second.includes(word));
 
 const givenSoundsOf = (person: Person): readonly string[] =>
-  person.givenName === unknownName ? [] : soundsIn(person.givenName);
+  person.givenName === unknownName() ? [] : soundsIn(person.givenName);
 
 const yearsBetween = (
   first: LifeEvent | undefined,
@@ -152,7 +157,7 @@ const measureLikeness = (
 const groupByName = (tree: FamilyTree): ReadonlyMap<string, readonly Person[]> => {
   const groups = new Map<string, Person[]>();
   for (const person of tree.people.values()) {
-    if (person.name === unknownName) continue;
+    if (person.name === unknownName()) continue;
     const name = soundsIn(person.name).join(' ');
     const group = groups.get(name);
     if (group) group.push(person);

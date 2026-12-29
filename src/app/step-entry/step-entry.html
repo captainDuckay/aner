@@ -14,13 +14,13 @@
   @if (hasAction()) {
     <button type="button" class="button" (click)="act()">{{ actionLabel() }}</button>
   } @else {
-    <a class="button" [routerLink]="profileLink()">Look at it</a>
+    <a class="button" [routerLink]="profileLink()">{{ 'stepEntry.lookAtIt' | translate }}</a>
   }
   <button
     type="button"
     class="hide"
-    aria-label="Hide this step"
-    title="Hide this step"
+    [attr.aria-label]="'stepEntry.hideThisStep' | translate"
+    [title]="'stepEntry.hideThisStep' | translate"
     (click)="dismiss()"
   >
     <msr-visibility-off-icon />

@@ -3,8 +3,8 @@ import { RouterLink } from '@angular/router';
 import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-rounded-icons/account-tree';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
-import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
+import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
 import { MsrHubIconComponent } from '@captains-chest/material-symbols-rounded-icons/hub';
 import { AddRelatives } from '../add-relatives/add-relatives';
 import { Editor } from '../editor/editor';
@@ -12,6 +12,8 @@ import { EventEntry } from '../event-entry/event-entry';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { partnershipsOf } from '../family-tree/functions';
 import { lineOfDescent } from '../kinship/functions';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { LifeMoment } from '../life-moment/life-moment';
 import { listMoments, tellLife } from '../life-story/functions';
 import { PersonPhotos } from '../person-photos/person-photos';
@@ -30,10 +32,10 @@ import { TreeStore } from '../tree-store/tree-store';
     EventEntry,
     EvidenceMark,
     LifeMoment,
-    MsrAddIconComponent,
-    MsrEditIconComponent,
     MsrAccountTreeIconComponent,
+    MsrAddIconComponent,
     MsrChevronRightIconComponent,
+    MsrEditIconComponent,
     MsrFamilyHistoryIconComponent,
     MsrHubIconComponent,
     PersonPhotos,
@@ -42,6 +44,7 @@ import { TreeStore } from '../tree-store/tree-store';
     RichText,
     RouterLink,
     SourceNote,
+    Translate,
   ],
   templateUrl: './person-profile.html',
   styleUrl: './person-profile.scss',
@@ -99,7 +102,12 @@ export class PersonProfile {
       .filter(({ family }) => family.notes.length + family.citations.length > 0)
       .map(({ family, partner }) => ({
         family,
-        title: partner ? `About ${person.givenName} and ${partner.givenName}` : 'About the family',
+        title: partner
+          ? translate('personProfile.aboutAnd', {
+              person: person.givenName,
+              partner: partner.givenName,
+            })
+          : translate('personProfile.aboutFamily'),
       }));
   });
   protected readonly links = computed(() => ({

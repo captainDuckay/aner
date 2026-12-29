@@ -1,6 +1,6 @@
-<h2>Rename the tree</h2>
+<h2>{{ 'titleForm.renameTree' | translate }}</h2>
 <label class="field">
-  Name
+  {{ 'common.name' | translate }}
   <input type="text" autocomplete="off" autofocus [formField]="fields.title" />
 </label>
 <footer app-editor-actions [isBlank]="!fields.title().value().trim()"></footer>

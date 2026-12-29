@@ -5,6 +5,7 @@ import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf, describeGeneration } from '../kinship/functions';
 import { Ancestor } from '../kinship/models';
+import { translate } from '../language/functions';
 import { normaliseForSearch } from '../text/functions';
 import { dismissedTag } from '../tree-editing/constants';
 import {
@@ -29,14 +30,16 @@ const yearOf = (event: LifeEvent | undefined): number | undefined => event?.date
 const isSet = <T>(value: T | undefined | false | ''): value is T => Boolean(value);
 
 const describeBirthHint = (person: Person): string => {
-  const year = person.birth?.date?.shortText;
+  const year = person.birth?.date?.year;
   const place = person.birth?.place;
-  if (!year && !place)
-    return 'Find when and where they were born first. A baptism names the parents.';
-  const where = [place && `in ${place}`, year && `around ${year.replace('c. ', '')}`]
+  if (!year && !place) return translate('nextSteps.findWhenAndWhereThey');
+  const where = [
+    place && translate('nextSteps.inPlace', { place }),
+    year && translate('nextSteps.around', { year }),
+  ]
     .filter(isSet)
     .join(' ');
-  return `Look for the baptism ${where}. It usually names both parents.`;
+  return translate('nextSteps.lookForBaptismItUsually', { where });
 };
 
 const findMissingParents = (tree: FamilyTree, person: Person): readonly Finding[] => {
@@ -46,7 +49,7 @@ const findMissingParents = (tree: FamilyTree, person: Person): readonly Finding[
     return [
       {
         name: 'parents',
-        title: `Who were the parents of ${person.name}?`,
+        title: translate('nextSteps.whoWereParentsOf', { person: person.name }),
         reason,
         missingParent: 'mother',
       },
@@ -58,8 +61,10 @@ const findMissingParents = (tree: FamilyTree, person: Person): readonly Finding[
   return [
     {
       name: missingParent,
-      title: `Who was the ${missingParent} of ${person.name}?`,
-      reason: `${known?.name} is known. ${reason}`,
+      title: father
+        ? translate('nextSteps.whoWasMotherOf', { person: person.name })
+        : translate('nextSteps.whoWasFatherOf', { person: person.name }),
+      reason: translate('nextSteps.isKnown', { known: known?.name, reason }),
       missingParent,
     },
   ];
@@ -71,18 +76,18 @@ const findMissingDates = (person: Person): readonly Finding[] => {
   return [
     !hasBirth && {
       name: 'birth',
-      title: `When was ${person.name} born?`,
+      title: translate('nextSteps.whenWasBorn', { person: person.name }),
       reason: hasDeath
-        ? 'The burial record often gives an age, which leads to the year of birth.'
-        : 'A census gives an age, and from there you can find the baptism.',
+        ? translate('nextSteps.burialRecordOftenGivesAge')
+        : translate('nextSteps.censusGivesAgeAndFrom'),
       eventIndex: person.birth?.index,
     },
     hasBirth &&
       !hasDeath &&
       person.isDeceased && {
         name: 'death',
-        title: `When did ${person.name} die?`,
-        reason: `Born ${person.birth?.date?.text}, and no death is recorded. Follow them through the censuses until they are gone.`,
+        title: translate('nextSteps.whenDidDie', { person: person.name }),
+        reason: translate('nextSteps.bornAndNoDeathIs', { birth: person.birth?.date?.text }),
         eventIndex: person.death?.index,
       },
   ].filter(isSet);
@@ -93,11 +98,11 @@ const findMissingSource = (person: Person): readonly Finding[] =>
     ? [
         {
           name: 'source',
-          title: `Where do the facts about ${person.name} come from?`,
+          title: translate('nextSteps.whereDoFactsAboutCome', { person: person.name }),
           reason:
             person.evidence === 'copied'
-              ? 'The only sources are other people’s trees. Find the record they are based on.'
-              : 'Write down the record, the person who told you, or the paper you have at home.',
+              ? translate('nextSteps.onlySourcesAreOtherPeoples')
+              : translate('nextSteps.writeDownRecordPersonWho'),
         },
       ]
     : [];
@@ -116,19 +121,32 @@ const findLifeConflicts = (person: Person): readonly Finding[] => {
     died !== undefined &&
       died < born && {
         name: 'death-before-birth',
-        title: `${person.name} died before being born`,
-        reason: `Born ${person.birth?.date?.text}, died ${person.death?.date?.text}.`,
+        title: translate('nextSteps.diedBeforeBeingBorn', { person: person.name }),
+        reason: translate('nextSteps.bornDied', {
+          birth: person.birth?.date?.text,
+          death: person.death?.date?.text,
+        }),
       },
     died !== undefined &&
       died - born > longestLifeYears && {
         name: 'very-old',
-        title: `${person.name} would have lived to ${died - born}`,
-        reason: `Born ${person.birth?.date?.text}, died ${person.death?.date?.text}. These may be two people with the same name.`,
+        title: translate('nextSteps.wouldHaveLivedTo', { person: person.name, age: died - born }),
+        reason: translate('nextSteps.bornDiedTheseMayBe', {
+          birth: person.birth?.date?.text,
+          death: person.death?.date?.text,
+        }),
       },
     strayEvent && {
       name: `after-death-${strayEvent.tag}`,
-      title: `${strayEvent.label} after ${person.name} died`,
-      reason: `The ${strayEvent.label.toLowerCase()} is dated ${strayEvent.date?.text}, but the death is ${person.death?.date?.text}.`,
+      title: translate('nextSteps.eventAfterDeath', {
+        event: strayEvent.label,
+        person: person.name,
+      }),
+      reason: translate('nextSteps.isDatedButDeathIs', {
+        event: strayEvent.label.toLowerCase(),
+        eventDate: strayEvent.date?.text,
+        death: person.death?.date?.text,
+      }),
       eventIndex: strayEvent.index,
     },
   ].filter(isSet);
@@ -148,24 +166,36 @@ const findChildConflict = (
       name: `young-${child.id}`,
       title:
         age < 0
-          ? `${parent.name} is younger than their child ${child.name}`
-          : `${parent.name} was ${age} when ${child.name} was born`,
-      reason: `Born ${parent.birth?.date?.text}, and the child ${child.birth?.date?.text}.`,
+          ? translate('nextSteps.isYoungerThanTheirChild', {
+              parent: parent.name,
+              child: child.name,
+            })
+          : translate('nextSteps.wasWhenWasBorn', { parent: parent.name, age, child: child.name }),
+      reason: translate('nextSteps.bornAndChild', {
+        birth: parent.birth?.date?.text,
+        childBorn: child.birth?.date?.text,
+      }),
     };
   }
   if (age !== undefined && age > oldest) {
     return {
       name: `old-${child.id}`,
-      title: `${parent.name} was ${age} when ${child.name} was born`,
-      reason: `Born ${parent.birth?.date?.text}, and the child ${child.birth?.date?.text}. A generation may be missing.`,
+      title: translate('nextSteps.wasWhenWasBorn', { parent: parent.name, age, child: child.name }),
+      reason: translate('nextSteps.bornAndChildGenerationMay', {
+        birth: parent.birth?.date?.text,
+        childBorn: child.birth?.date?.text,
+      }),
     };
   }
   const slack = isMother ? 0 : fewestYearsToBirthAfterFathersDeath;
   return died !== undefined && childBorn > died + slack
     ? {
         name: `posthumous-${child.id}`,
-        title: `${child.name} was born after ${parent.name} died`,
-        reason: `The death is ${parent.death?.date?.text}, the birth ${child.birth?.date?.text}.`,
+        title: translate('nextSteps.wasBornAfterDied', { child: child.name, parent: parent.name }),
+        reason: translate('nextSteps.deathIsBirth', {
+          death: parent.death?.date?.text,
+          childBorn: child.birth?.date?.text,
+        }),
       }
     : undefined;
 };
@@ -182,8 +212,14 @@ const findFamilyConflicts = (tree: FamilyTree, person: Person): readonly Finding
   return [
     early && {
       name: 'early-marriage',
-      title: `${person.name} married at ${(yearOf(early) ?? 0) - (born ?? 0)}`,
-      reason: `Born ${person.birth?.date?.text}, married ${early.date?.text}.`,
+      title: translate('nextSteps.marriedAt', {
+        person: person.name,
+        age: (yearOf(early) ?? 0) - (born ?? 0),
+      }),
+      reason: translate('nextSteps.bornMarried', {
+        birth: person.birth?.date?.text,
+        married: early.date?.text,
+      }),
     },
     ...partnershipsOf(tree, person).flatMap(({ family, children }) =>
       children.map((child) => findChildConflict(person, child, family.motherId === person.id)),
@@ -244,8 +280,8 @@ export const findNextSteps = (
         person,
       )({
         name: `twin-${other.id}`,
-        title: `${person.name} is in the tree twice`,
-        reason: `Two people have this name and were born ${person.birth?.date?.text}.`,
+        title: translate('nextSteps.isInTreeTwice', { person: person.name }),
+        reason: translate('nextSteps.twoPeopleHaveThisName', { birth: person.birth?.date?.text }),
       }),
     ),
   ].sort((a, b) => a.generation - b.generation);

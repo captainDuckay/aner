@@ -1,6 +1,10 @@
-<h2>{{ isNew() ? 'Add something that happened' : 'Edit the event' }}</h2>
+@if (isNew()) {
+  <h2>{{ 'common.addSomethingThatHappened' | translate }}</h2>
+} @else {
+  <h2>{{ 'eventForm.editEvent' | translate }}</h2>
+}
 <label class="field">
-  What
+  {{ 'eventForm.what' | translate }}
   <select [formField]="fields.choice">
     @for (choice of choices(); track choice.value) {
       <option [value]="choice.value">{{ choice.label }}</option>
@@ -9,11 +13,11 @@
 </label>
 @if (isCustom()) {
   <label class="field">
-    Call it
+    {{ 'eventForm.callIt' | translate }}
     <input
       type="text"
       autocomplete="off"
-      placeholder="Moved to the city"
+      [placeholder]="'eventForm.movedToCity' | translate"
       [formField]="fields.customLabel"
     />
   </label>
@@ -25,15 +29,15 @@
   </label>
 }
 <div class="pair">
-  <app-date-field label="When" [formField]="fields.date" />
-  <app-place-field label="Where" [formField]="fields.place" />
+  <app-date-field [label]="'eventForm.when' | translate" [formField]="fields.date" />
+  <app-place-field [label]="'eventForm.where' | translate" [formField]="fields.place" />
 </div>
 <label class="field">
-  Note
+  {{ 'common.note' | translate }}
   <textarea rows="3" [formField]="fields.note"></textarea>
 </label>
 <section>
-  <h3>How do you know?</h3>
+  <h3>{{ 'eventForm.howDoYouKnow' | translate }}</h3>
   <ul>
     @for (citation of fields.citations; track $index) {
       <li
@@ -45,11 +49,7 @@
     }
   </ul>
   <button type="button" class="button" (click)="addCitation()">
-    <msr-add-icon /> Add a source
+    <msr-add-icon /> {{ 'common.addSource' | translate }}
   </button>
 </section>
-<footer
-  app-editor-actions
-  [removeLabel]="isNew() ? '' : 'Remove event'"
-  (remove)="remove()"
-></footer>
+<footer app-editor-actions [removeLabel]="removeLabel()" (remove)="remove()"></footer>

@@ -1,30 +1,44 @@
+import { DateForm } from '../dates/types';
 import { parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
-import { countOf, joinInWords } from '../text/functions';
+import { bySex } from '../kinship-words/functions';
+import { translate } from '../language/functions';
+import { TranslationKey } from '../language/types';
+import { joinInWords } from '../text/functions';
 import { LifeMoment } from './models';
 
-const pronouns: Readonly<Record<Sex, { subject: string; possessive: string; was: string }>> = {
-  male: { subject: 'He', possessive: 'His', was: 'was' },
-  female: { subject: 'She', possessive: 'Her', was: 'was' },
-  unknown: { subject: 'They', possessive: 'Their', was: 'were' },
+const pronouns: Readonly<
+  Record<Sex, { subject: TranslationKey; possessive: TranslationKey; was: TranslationKey }>
+> = {
+  male: { subject: 'lifeStory.he', possessive: 'lifeStory.his', was: 'lifeStory.was' },
+  female: { subject: 'lifeStory.she', possessive: 'lifeStory.her', was: 'lifeStory.was' },
+  unknown: {
+    subject: 'lifeStory.they',
+    possessive: 'lifeStory.their',
+    was: 'lifeStory.were',
+  },
 };
 
-const ordinals = [
-  'first',
-  'second',
-  'third',
-  'fourth',
-  'fifth',
-  'sixth',
-  'seventh',
-  'eighth',
-  'ninth',
-  'tenth',
+const ordinals: readonly TranslationKey[] = [
+  'lifeStory.first',
+  'lifeStory.second',
+  'lifeStory.third',
+  'lifeStory.fourth',
+  'lifeStory.fifth',
+  'lifeStory.sixth',
+  'lifeStory.seventh',
+  'lifeStory.eighth',
+  'lifeStory.ninth',
+  'lifeStory.tenth',
 ];
 
-const isExact = (event: LifeEvent | undefined): boolean =>
-  /^\d{1,2} /.test(event?.date?.text ?? '');
+const pronounsFor = ({ sex }: Person) => {
+  const { subject, possessive, was } = pronouns[sex];
+  return { subject: translate(subject), possessive: translate(possessive), was: translate(was) };
+};
+
+const isExact = (event: LifeEvent | undefined): boolean => event?.date?.form === 'day';
 
 export const ageAt = (person: Person, event: LifeEvent | undefined): number | undefined => {
   const [birth, date] = [person.birth?.date, event?.date];
@@ -38,7 +52,8 @@ const describeAge = (person: Person, event: LifeEvent): string => {
   const age = ageAt(person, event);
   if (age === undefined || event === person.birth) return '';
   const isRounded = !(isExact(person.birth) && isExact(event));
-  return `${isRounded ? 'about ' : ''}${age === 0 ? 'under 1' : age}`;
+  const years = age === 0 ? translate('lifeStory.underOneYear') : String(age);
+  return isRounded ? translate('lifeStory.about', { years }) : years;
 };
 
 const isWithinLife = (person: Person, event: LifeEvent | undefined): event is LifeEvent => {
@@ -50,9 +65,6 @@ const isWithinLife = (person: Person, event: LifeEvent | undefined): event is Li
     (died === undefined || when.sortValue <= died)
   );
 };
-
-const bySex = (sex: Sex, male: string, female: string, unknown: string): string =>
-  ({ male, female, unknown })[sex];
 
 const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[] => {
   const moment = (relative: Person, event: LifeEvent | undefined, title: string) =>
@@ -72,23 +84,44 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
   return [
     ...[father, mother].flatMap((parent) =>
       parent
-        ? moment(parent, parent.death, `${bySex(parent.sex, 'Father', 'Mother', 'Parent')} died`)
+        ? moment(
+            parent,
+            parent.death,
+            translate('lifeStory.relativeDied', {
+              role: bySex(
+                parent.sex,
+                translate('common.father'),
+                translate('common.mother'),
+                translate('common.parent'),
+              ),
+            }),
+          )
         : [],
     ),
     ...siblingsOf(tree, person).flatMap((sibling) => {
-      const role = bySex(sibling.sex, 'Brother', 'Sister', 'Sibling');
+      const role = bySex(
+        sibling.sex,
+        translate('common.brother'),
+        translate('common.sister'),
+        translate('common.sibling'),
+      );
       return [
-        ...moment(sibling, sibling.birth, `${role} born`),
-        ...moment(sibling, sibling.death, `${role} died`),
+        ...moment(sibling, sibling.birth, translate('lifeStory.relativeBorn', { role })),
+        ...moment(sibling, sibling.death, translate('lifeStory.relativeDied', { role })),
       ];
     }),
     ...partnerships.flatMap(({ partner, children }) => [
-      ...(partner ? moment(partner, partner.death, 'Partner died') : []),
+      ...(partner ? moment(partner, partner.death, translate('lifeStory.partnerDied')) : []),
       ...children.flatMap((child) => {
-        const role = bySex(child.sex, 'Son', 'Daughter', 'Child');
+        const role = bySex(
+          child.sex,
+          translate('common.son'),
+          translate('common.daughter'),
+          translate('common.child'),
+        );
         return [
-          ...moment(child, child.birth, `${role} born`),
-          ...moment(child, child.death, `${role} died`),
+          ...moment(child, child.birth, translate('lifeStory.relativeBorn', { role })),
+          ...moment(child, child.death, translate('lifeStory.relativeDied', { role })),
         ];
       }),
     ]),
@@ -117,16 +150,23 @@ export const listMoments = (tree: FamilyTree, person: Person): readonly LifeMome
   }, own);
 };
 
-const describeWhen = (event: LifeEvent | undefined): string => {
-  const text = event?.date?.text;
-  if (!text) return '';
-  if (/^\d{1,2} /.test(text)) return ` on ${text}`;
-  if (/^(about|before|after|from|until) /.test(text)) return ` ${text}`;
-  return text.includes(' – ') ? ` between ${text.replace(' – ', ' and ')}` : ` in ${text}`;
+const whenByForm: Readonly<Record<DateForm, (date: string) => string>> = {
+  day: (date) => translate('lifeStory.onDate', { date }),
+  month: (date) => translate('lifeStory.inYear', { date }),
+  year: (date) => translate('lifeStory.inYear', { date }),
+  qualified: (date) => ` ${date}`,
+  between: (date) => {
+    const [start, end] = date.split(' – ');
+    return translate('lifeStory.betweenDates', { start, end });
+  },
+  phrase: (date) => ` (${date})`,
 };
 
+const describeWhen = (event: LifeEvent | undefined): string =>
+  event?.date?.text ? whenByForm[event.date.form](event.date.text) : '';
+
 const describeWhere = (event: LifeEvent | undefined): string =>
-  event?.place ? ` in ${event.place.split(',')[0].trim()}` : '';
+  event?.place ? translate('lifeStory.inPlace', { place: event.place.split(',')[0].trim() }) : '';
 
 const tellBirth = (tree: FamilyTree, person: Person): string => {
   const { birth, givenName } = person;
@@ -134,8 +174,15 @@ const tellBirth = (tree: FamilyTree, person: Person): string => {
   const parents = joinInWords([father, mother].flatMap((parent) => (parent ? [parent.name] : [])));
   const known = `${describeWhen(birth)}${describeWhere(birth)}`;
   if (!known && !parents) return '';
-  const verb = birth?.tag === 'BIRT' || !birth ? 'born' : 'baptised';
-  return `${givenName} was ${verb}${known}${parents ? `, the child of ${parents}` : ''}.`;
+  const verb =
+    birth?.tag === 'BIRT' || !birth ? translate('lifeStory.born') : translate('lifeStory.baptised');
+  const childOf = parents && translate('lifeStory.childOf', { parents });
+  return translate('lifeStory.birth', {
+    name: givenName,
+    bornOrBaptised: verb,
+    whenAndWhere: known,
+    childOf,
+  });
 };
 
 const tellSiblings = (tree: FamilyTree, person: Person): string => {
@@ -145,32 +192,50 @@ const tellSiblings = (tree: FamilyTree, person: Person): string => {
   const older = siblings.filter(
     ({ birth }) => (birth?.date?.sortValue ?? 0) < (person.birth?.date?.sortValue ?? 0),
   ).length;
-  const { subject, was } = pronouns[person.sex];
+  const { subject, was } = pronounsFor(person);
   const place = ordinals[older];
-  return place ? `${subject} ${was} the ${place} of ${all.length} known children.` : '';
+  return place
+    ? translate('lifeStory.placeAmongSiblings', {
+        subject,
+        was,
+        place: translate(place),
+        count: all.length,
+      })
+    : '';
 };
 
 const tellPartnership = (person: Person, { family, partner, children }: Partnership): string => {
-  const { subject } = pronouns[person.sex];
+  const { subject } = pronounsFor(person);
   const marriage = family.events.find(({ tag }) => tag === 'MARR');
   const age = marriage && ageAt(person, marriage);
-  const count = countOf(children.length, 'child', 'children');
-  if (!partner) return children.length > 0 ? `${subject} had ${count}.` : '';
+  const count = translate('counts.children', { count: children.length });
+  if (!partner)
+    return children.length > 0 ? translate('lifeStory.hadChildren', { subject, count }) : '';
   if (marriage) {
-    const aged = age === undefined ? '' : `, aged ${age}`;
-    const family = children.length > 0 ? ` They had ${count}.` : '';
-    return `${subject} married ${partner.name}${describeWhen(marriage)}${aged}.${family}`;
+    const aged = age === undefined ? '' : translate('lifeStory.aged', { age });
+    const family = children.length > 0 ? translate('lifeStory.theyHad', { count }) : '';
+    return translate('lifeStory.marriage', {
+      subject,
+      partner: partner.name,
+      when: describeWhen(marriage),
+      aged,
+      family,
+    });
   }
-  return children.length > 0 ? `${subject} had ${count} with ${partner.name}.` : '';
+  return children.length > 0
+    ? translate('lifeStory.hadChildrenWith', { subject, count, partner: partner.name })
+    : '';
 };
 
 const tellDeath = (person: Person): string => {
-  const { subject, was } = pronouns[person.sex];
+  const { subject, was } = pronounsFor(person);
   const { death } = person;
   if (!death || (!death.date && !death.place)) return '';
   const age = ageAt(person, death);
-  const verb = death.tag === 'DEAT' ? 'died' : `${was} buried`;
-  return `${subject} ${verb}${describeWhen(death)}${describeWhere(death)}${age === undefined ? '' : `, at the age of ${age}`}.`;
+  const verb =
+    death.tag === 'DEAT' ? translate('lifeStory.died') : translate('lifeStory.wasBuried', { was });
+  const aged = age === undefined ? '' : translate('lifeStory.atAgeOf', { age });
+  return `${subject} ${verb}${describeWhen(death)}${describeWhere(death)}${aged}.`;
 };
 
 export const tellLife = (tree: FamilyTree, person: Person): string =>
@@ -178,7 +243,10 @@ export const tellLife = (tree: FamilyTree, person: Person): string =>
     tellBirth(tree, person),
     tellSiblings(tree, person),
     person.occupation
-      ? `${pronouns[person.sex].possessive} occupation is recorded as ${person.occupation}.`
+      ? translate('lifeStory.occupation', {
+          possessive: pronounsFor(person).possessive,
+          occupation: person.occupation,
+        })
       : '',
     ...partnershipsOf(tree, person).map((partnership) => tellPartnership(person, partnership)),
     tellDeath(person),

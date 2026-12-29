@@ -1,12 +1,14 @@
 <article>
-  <h1>Who is this tree about?</h1>
-  <p>
-    {{ summary() }} Choose the person everything should start from, usually yourself or your child.
-    You can change it later.
-  </p>
+  <h1>{{ 'common.whoIsThisTreeAbout' | translate }}</h1>
+  <p>{{ 'welcome.choosePersonEverythingShouldStart' | translate: { summary: summary() } }}</p>
   <label class="field">
-    Find someone else
-    <input type="search" autocomplete="off" placeholder="Name or year" [formField]="search.query" />
+    {{ 'welcome.findSomeoneElse' | translate }}
+    <input
+      type="search"
+      autocomplete="off"
+      [placeholder]="'common.nameOrYear' | translate"
+      [formField]="search.query"
+    />
   </label>
   <ul>
     @for (choice of choices(); track choice.person.id) {
@@ -20,7 +22,7 @@
         ></button>
       </li>
     } @empty {
-      <li class="none">No one by that name in this tree.</li>
+      <li class="none">{{ 'common.noOneByThatName' | translate }}</li>
     }
   </ul>
 </article>

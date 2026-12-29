@@ -3,23 +3,26 @@ import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-ic
 import { Editor } from '../editor/editor';
 import { parentsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
+import { TranslationKey } from '../language/types';
 import { Relation } from '../tree-editing/types';
 import { TreeStore } from '../tree-store/tree-store';
 
-const relationLabels: readonly { readonly relation: Relation; readonly label: string }[] = [
-  { relation: 'father', label: 'Father' },
-  { relation: 'mother', label: 'Mother' },
-  { relation: 'partner', label: 'Partner' },
-  { relation: 'child', label: 'Child' },
-  { relation: 'sibling', label: 'Sibling' },
+const relationLabels: readonly { readonly relation: Relation; readonly label: TranslationKey }[] = [
+  { relation: 'father', label: 'common.father' },
+  { relation: 'mother', label: 'common.mother' },
+  { relation: 'partner', label: 'common.partner' },
+  { relation: 'child', label: 'common.child' },
+  { relation: 'sibling', label: 'common.sibling' },
 ];
 
 @Component({
   selector: 'app-add-relatives',
-  imports: [MsrAddIconComponent],
+  imports: [Translate, MsrAddIconComponent],
   templateUrl: './add-relatives.html',
   styleUrl: './add-relatives.scss',
-  host: { role: 'group', 'aria-label': 'Add to the family' },
+  host: { role: 'group', '[attr.aria-label]': 'label()' },
 })
 export class AddRelatives {
   readonly person = input.required<Person>();
@@ -27,6 +30,7 @@ export class AddRelatives {
   readonly #editor = inject(Editor);
   readonly #store = inject(TreeStore);
 
+  protected readonly label = computed(() => translate('addRelatives.addToFamily'));
   protected readonly options = computed(() => {
     const tree = this.#store.tree();
     const { father, mother } = tree

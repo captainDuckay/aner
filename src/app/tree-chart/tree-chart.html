@@ -1,26 +1,22 @@
 <app-chart-toolbar class="no-print" [view]="kind()">
   @if (personOutsideChart(); as person) {
     <button type="button" class="button" (click)="centreOn(person)">
-      {{ person.givenName }} is not in this chart. Centre on them
+      {{ 'treeChart.isNotInThisChart' | translate: { person: person.givenName } }}
     </button>
   }
   <app-number-stepper
-    label="Generations"
+    [label]="'common.generations' | translate"
     [max]="maxGenerations"
     [value]="generations()"
     (valueChange)="settings.setGenerations(kind(), $event)"
   />
-  <button
-    type="button"
-    class="button turn"
-    [title]="orientation() === 'horizontal' ? 'Turn upright' : 'Turn sideways'"
-    (click)="settings.turn(kind())"
-  >
+  <button type="button" class="button turn" [title]="turnLabel()" (click)="settings.turn(kind())">
     @if (orientation() === 'horizontal') {
-      <msr-swap-vert-icon aria-hidden="true" /><span>Turn upright</span>
+      <msr-swap-vert-icon aria-hidden="true" />
     } @else {
-      <msr-swap-horiz-icon aria-hidden="true" /><span>Turn sideways</span>
+      <msr-swap-horiz-icon aria-hidden="true" />
     }
+    <span>{{ turnLabel() }}</span>
   </button>
 </app-chart-toolbar>
 
@@ -54,7 +50,7 @@
       <app-line-legend />
     }
     @if (chart.cards.length === 1) {
-      <p class="empty">No children are recorded for this person. Select the card to add one.</p>
+      <p class="empty">{{ 'treeChart.noChildrenAreRecordedFor' | translate }}</p>
     }
   </div>
 }

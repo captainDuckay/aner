@@ -5,6 +5,7 @@ import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-ro
 import { MsrGroupIconComponent } from '@captains-chest/material-symbols-rounded-icons/group';
 import { MsrSignpostIconComponent } from '@captains-chest/material-symbols-rounded-icons/signpost';
 import { MsrTimelineIconComponent } from '@captains-chest/material-symbols-rounded-icons/timeline';
+import { translate } from '../language/functions';
 import { chartViews } from '../tree-route/constants';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
@@ -29,25 +30,25 @@ export class MainNav {
     const focus = this.#store.focus();
     return [
       {
-        label: 'Tree',
+        label: translate('common.tree'),
         icon: MsrAccountTreeIconComponent,
         view: this.#chartView(),
         isActive: chartViews.includes(current),
       },
       {
-        label: 'Timeline',
+        label: translate('common.timeline'),
         icon: MsrTimelineIconComponent,
         view: 'timeline',
         isActive: current === 'timeline',
       },
       {
-        label: 'People',
+        label: translate('common.people'),
         icon: MsrGroupIconComponent,
         view: 'people',
         isActive: current === 'people',
       },
       {
-        label: 'Next steps',
+        label: translate('common.nextSteps'),
         icon: MsrSignpostIconComponent,
         view: 'next',
         isActive: current === 'next',

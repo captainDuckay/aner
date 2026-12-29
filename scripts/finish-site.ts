@@ -1,11 +1,15 @@
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, renameSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
 const site = join(import.meta.dirname, '../dist/aner/browser');
 const treeSource = 'src/app/workspace/workspace.routes.ts';
-const frontPage = 'index.html';
-const notFoundPage = '404.html';
+const languages = globSync('*.json', { cwd: join(import.meta.dirname, '../src/translations') }).map(
+  (file) => file.replace('.json', ''),
+);
+const languageFolders = languages.map((language) => (language === 'en' ? '' : `${language}/`));
+const frontPages = languageFolders.map((folder) => `${folder}index.html`);
+const notFoundPages = languageFolders.map((folder) => `${folder}404`);
 
 const [mainFont] = globSync('media/familjen-grotesk-latin-wght-normal-*.woff2', { cwd: site });
 
@@ -28,8 +32,21 @@ const listTreeFiles = (): readonly string[] => {
   return files.filter((file) => outputs[file]?.entryPoint !== 'src/main.ts');
 };
 
+const listLanguageFiles = (): Readonly<Record<string, string>> =>
+  Object.fromEntries(
+    languages.flatMap((language) =>
+      Object.keys(outputs)
+        .filter((file) => outputs[file]?.entryPoint === `src/translations/${language}.json`)
+        .map((file) => [language, file]),
+    ),
+  );
+
+const withoutBrackets = (value: unknown): string => JSON.stringify(value).slice(1, -1);
+
 const namePreloads = (html: string): string =>
-  html.replace('/* tree files */', () => JSON.stringify(listTreeFiles()).slice(1, -1));
+  html
+    .replace('/* tree files */', () => withoutBrackets(listTreeFiles()))
+    .replace('/* language files */', () => withoutBrackets(listLanguageFiles()));
 
 const inlineStyles = (html: string): string =>
   html.replace(
@@ -62,13 +79,15 @@ const linkFrom = (page: string, html: string): string => {
 
 const finish = (page: string, html: string): string => {
   const styled = inlineStyles(html);
-  if (page === frontPage) return linkFrom(page, allowInlineScripts(namePreloads(styled)));
-  if (page === notFoundPage) return removeScripts(styled);
+  if (frontPages.includes(page)) return linkFrom(page, allowInlineScripts(namePreloads(styled)));
+  if (page.endsWith('404.html')) return removeScripts(styled);
   return linkFrom(page, removeScripts(styled));
 };
 
-renameSync(join(site, '404/index.html'), join(site, notFoundPage));
-rmSync(join(site, '404'), { recursive: true });
+for (const page of notFoundPages) {
+  renameSync(join(site, page, 'index.html'), join(site, `${page}.html`));
+  rmdirSync(join(site, page));
+}
 rmSync(join(site, 'index.csr.html'));
 
 const pages = globSync('**/*.html', { cwd: site });
@@ -88,13 +107,17 @@ const savedForOffline = [
 
 const offlineFiles = globSync(savedForOffline, { cwd: site }).sort();
 const version = createHash('sha256');
-for (const file of [frontPage, ...offlineFiles]) version.update(readFileSync(join(site, file)));
+for (const file of [...frontPages, ...offlineFiles]) version.update(readFileSync(join(site, file)));
 
 writeFileSync(
   join(site, 'offline.js'),
   readFileSync(join(import.meta.dirname, '../src/offline.js'), 'utf8')
     .replace('/* version */', version.digest('hex').slice(0, 12))
-    .replace('/* files */', () => ['./', ...offlineFiles].map((file) => `'${file}'`).join(', ')),
+    .replace('/* files */', () =>
+      [...languageFolders.map((folder) => folder || './'), ...offlineFiles]
+        .map((file) => `'${file}'`)
+        .join(', '),
+    ),
 );
 
 const addresses = pages

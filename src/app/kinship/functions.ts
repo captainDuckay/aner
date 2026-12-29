@@ -1,10 +1,14 @@
 import { parentsOf, partnersOf, peopleWithIds } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
-import { capitalise } from '../text/functions';
-import { familyLineLabels, familyLines } from './constants';
+import { kinshipWordsIn } from '../kinship-words/constants';
+import { BloodRelation } from '../kinship-words/models';
+import { currentLanguage } from '../language/functions';
+import { familyLines } from './constants';
 import { Ancestor } from './models';
 import { FamilyLine, RelationFinder } from './types';
+
+const kinshipWords = () => kinshipWordsIn[currentLanguage()];
 
 export const lineOf = (path: string): FamilyLine | undefined =>
   familyLines.find((line) => path.startsWith(line));
@@ -37,64 +41,11 @@ export const ancestorsOf = (tree: FamilyTree, start: Person): readonly Ancestor[
   return found;
 };
 
-const bySex = (sex: Sex, male: string, female: string, unknown: string): string =>
-  ({ male, female, unknown })[sex];
+export const describeAncestor = (sex: Sex, path: string): string =>
+  kinshipWords().describeAncestor(sex, path);
 
-const greats = (count: number): string => {
-  if (count <= 0) return '';
-  return count === 1 ? 'great-' : `${count}× great-`;
-};
-
-const ordinal = (value: number): string => {
-  const suffixes: Readonly<Record<number, string>> = { 1: 'st', 2: 'nd', 3: 'rd' };
-  const isTeen = value % 100 >= 11 && value % 100 <= 13;
-  return `${value}${(!isTeen && suffixes[value % 10]) || 'th'}`;
-};
-
-const describeRemoval = (times: number): string => {
-  const words: Readonly<Record<number, string>> = {
-    0: '',
-    1: ' once removed',
-    2: ' twice removed',
-  };
-  return words[times] ?? ` ${times} times removed`;
-};
-
-export const describeAncestor = (sex: Sex, path: string): string => {
-  const line = familyLines.find((candidate) => candidate === path);
-  if (line) return familyLineLabels[line];
-  if (path.length === 1) return bySex(sex, 'Father', 'Mother', 'Parent');
-  return capitalise(
-    greats(path.length - 2) + bySex(sex, 'grandfather', 'grandmother', 'grandparent'),
-  );
-};
-
-export const describeGeneration = (generation: number): string => {
-  if (generation === 0) return 'Start person';
-  if (generation === 1) return 'Parents';
-  return capitalise(`${greats(generation - 2)}grandparents`);
-};
-
-const describeBloodRelation = (sex: Sex, up: number, down: number): string => {
-  if (up === 0) {
-    return down === 1
-      ? bySex(sex, 'Son', 'Daughter', 'Child')
-      : capitalise(greats(down - 2) + bySex(sex, 'grandson', 'granddaughter', 'grandchild'));
-  }
-  if (up === 1 && down === 1) return bySex(sex, 'Brother', 'Sister', 'Sibling');
-  if (up === 1) {
-    return capitalise(greats(down - 2) + bySex(sex, 'nephew', 'niece', 'nephew or niece'));
-  }
-  if (down === 1) {
-    return capitalise(greats(up - 2) + bySex(sex, 'uncle', 'aunt', 'uncle or aunt'));
-  }
-  return `${ordinal(Math.min(up, down) - 1)} cousin${describeRemoval(Math.abs(up - down))}`;
-};
-
-interface BloodRelation {
-  readonly up: number;
-  readonly down: number;
-}
+export const describeGeneration = (generation: number): string =>
+  generation === 0 ? kinshipWords().startPerson : kinshipWords().describeGeneration(generation);
 
 const childrenOf = (tree: FamilyTree, person: Person): readonly Person[] =>
   peopleWithIds(
@@ -112,13 +63,15 @@ const findBloodRelations = (
   const queues: { readonly person: Person; readonly relation: BloodRelation }[][] = [];
   const enqueue = (person: Person, relation: BloodRelation) =>
     (queues[relation.up + relation.down] ??= []).push({ person, relation });
-  for (const { person, generation } of ancestors) enqueue(person, { up: generation, down: 0 });
+  for (const { person, generation, path } of ancestors) {
+    enqueue(person, { up: generation, down: 0, side: path.charAt(0) });
+  }
 
   for (let distance = 0; distance < queues.length; distance++) {
     for (const { person, relation } of queues[distance] ?? []) {
       if (relations.has(person.id)) continue;
       relations.set(person.id, relation);
-      const next = { up: relation.up, down: relation.down + 1 };
+      const next = { ...relation, down: relation.down + 1 };
       for (const child of childrenOf(tree, person)) {
         if (!relations.has(child.id)) enqueue(child, next);
       }
@@ -136,17 +89,17 @@ export const createRelationFinder = (tree: FamilyTree, start: Person): RelationF
   const relations = findBloodRelations(tree, ancestors);
 
   return (person) => {
-    if (person.id === start.id) return 'Start person';
+    if (person.id === start.id) return kinshipWords().startPerson;
     const path = paths.get(person.id);
     if (path) return describeAncestor(person.sex, path);
     const blood = relations.get(person.id);
     if (blood) {
       return isHalfSibling(start, person, blood)
-        ? `Half-${bySex(person.sex, 'brother', 'sister', 'sibling')}`
-        : describeBloodRelation(person.sex, blood.up, blood.down);
+        ? kinshipWords().describeHalfSibling(person.sex)
+        : kinshipWords().describeRelative(person.sex, blood);
     }
     const related = partnersOf(tree, person).find(({ id }) => relations.has(id));
-    return related ? `Partner of ${related.name}` : '';
+    return related ? kinshipWords().describePartner(related.name) : '';
   };
 };
 

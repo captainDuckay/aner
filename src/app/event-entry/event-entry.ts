@@ -3,13 +3,15 @@ import { RouterLink } from '@angular/router';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { Editor } from '../editor/editor';
 import { LifeEvent } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { RichText } from '../rich-text/rich-text';
 import { SourceNote } from '../source-note/source-note';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'li[app-event-entry]',
-  imports: [MsrEditIconComponent, RichText, RouterLink, SourceNote],
+  imports: [MsrEditIconComponent, RichText, RouterLink, SourceNote, Translate],
   templateUrl: './event-entry.html',
   styleUrl: './event-entry.scss',
 })
@@ -28,10 +30,15 @@ export class EventEntry {
   protected readonly facts = computed(() => {
     const { place, address, age: recordedAge, cause } = this.event();
     const hasRecordedAge = recordedAge && recordedAge !== '0';
-    const age = hasRecordedAge ? recordedAge.replace(/^About /, 'about ') : this.age();
-    return [place, address, age ? `Age ${age}` : '', cause ? `Cause: ${cause}` : ''].filter(
-      Boolean,
-    );
+    const [, roundedAge] = /^About (.+)$/.exec(recordedAge) ?? [];
+    const writtenAge = roundedAge ? translate('eventEntry.about', { roundedAge }) : recordedAge;
+    const age = hasRecordedAge ? writtenAge : this.age();
+    return [
+      place,
+      address,
+      age ? translate('eventEntry.age', { age }) : '',
+      cause ? translate('eventEntry.cause', { cause }) : '',
+    ].filter(Boolean);
   });
 
   protected edit(): void {

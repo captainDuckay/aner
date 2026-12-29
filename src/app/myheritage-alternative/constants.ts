@@ -2,36 +2,48 @@ import { ComparisonRow } from './models';
 
 export const comparison: readonly ComparisonRow[] = [
   {
-    subject: 'People in the tree',
-    aner: 'No limit',
-    myheritage: '250 on the free plan. Above that you can look, but not add anyone.',
-  },
-  { subject: 'Account', aner: 'None', myheritage: 'Needed' },
-  {
-    subject: 'Where the tree is',
-    aner: 'In your browser, and in a file you save',
-    myheritage: 'On their servers',
+    subject: 'myheritageAlternative.peopleInTree',
+    aner: 'myheritageAlternative.noLimit',
+    myheritage: 'myheritageAlternative.250OnFreePlanAbove',
   },
   {
-    subject: 'Matches with other trees',
-    aner: 'None, on purpose',
-    myheritage: 'Yes, some of them only with a subscription',
+    subject: 'myheritageAlternative.account',
+    aner: 'myheritageAlternative.none',
+    myheritage: 'myheritageAlternative.needed',
   },
   {
-    subject: 'Search in records',
-    aner: 'Links to free archives',
-    myheritage: 'Yes, mostly with a subscription',
-  },
-  { subject: 'DNA tests', aner: 'No', myheritage: 'Yes' },
-  {
-    subject: 'Photos',
-    aner: 'No limit but the room on your device',
-    myheritage: '500 MB on the free plan',
+    subject: 'myheritageAlternative.whereTreeIs',
+    aner: 'myheritageAlternative.inYourBrowserAndIn',
+    myheritage: 'myheritageAlternative.onTheirServers',
   },
   {
-    subject: 'Without a connection',
-    aner: 'Works after the first visit',
-    myheritage: 'Only in their program for computers',
+    subject: 'myheritageAlternative.matchesWithOtherTrees',
+    aner: 'myheritageAlternative.noneOnPurpose',
+    myheritage: 'myheritageAlternative.yesSomeOfThemOnly',
   },
-  { subject: 'Source code', aner: 'Open, MIT licence', myheritage: 'Closed' },
+  {
+    subject: 'myheritageAlternative.searchInRecords',
+    aner: 'myheritageAlternative.linksToFreeArchives',
+    myheritage: 'myheritageAlternative.yesMostlyWithSubscription',
+  },
+  {
+    subject: 'myheritageAlternative.dnaTests',
+    aner: 'myheritageAlternative.no',
+    myheritage: 'myheritageAlternative.yes',
+  },
+  {
+    subject: 'common.photos',
+    aner: 'myheritageAlternative.noLimitButRoomOn',
+    myheritage: 'myheritageAlternative.500MbOnFreePlan',
+  },
+  {
+    subject: 'myheritageAlternative.withoutConnection',
+    aner: 'myheritageAlternative.worksAfterFirstVisit',
+    myheritage: 'myheritageAlternative.onlyInTheirProgramFor',
+  },
+  {
+    subject: 'myheritageAlternative.sourceCode',
+    aner: 'myheritageAlternative.openMitLicence',
+    myheritage: 'myheritageAlternative.closed',
+  },
 ];

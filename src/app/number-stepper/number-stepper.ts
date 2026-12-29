@@ -1,10 +1,11 @@
 import { Component, input, model } from '@angular/core';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
 import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
+import { Translate } from '../language/translate';
 
 @Component({
   selector: 'app-number-stepper',
-  imports: [MsrAddIconComponent, MsrRemoveIconComponent],
+  imports: [MsrAddIconComponent, MsrRemoveIconComponent, Translate],
   templateUrl: './number-stepper.html',
   styleUrl: './number-stepper.scss',
   host: { role: 'group', '[attr.aria-label]': 'label()' },

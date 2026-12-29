@@ -1,81 +1,59 @@
 <app-reading
-  heading="Take your family tree with you"
-  introduction="Most services let you save your tree as a GEDCOM file, which other programs can open. Here is where to find it, and what does not come along."
+  [heading]="'moveYourTree.takeYourFamilyTreeWith' | translate"
+  [introduction]="'moveYourTree.mostServicesLetYouSave' | translate"
 >
   <ul class="services">
     @for (guide of guides; track guide.anchor) {
       <li>
-        <a [href]="'move-your-tree/#' + guide.anchor">{{ guide.service }}</a>
+        <a [href]="'move-your-tree/#' + guide.anchor | pagePath">{{ guide.service | translate }}</a>
       </li>
     }
-    <li><a href="move-your-tree/#familysearch">FamilySearch</a></li>
+    <li>
+      <a [href]="'move-your-tree/#familysearch' | pagePath">{{
+        'moveYourTree.familysearch' | translate
+      }}</a>
+    </li>
   </ul>
 
   @for (guide of guides; track guide.anchor) {
-    <h2 [id]="guide.anchor">{{ guide.service }}</h2>
+    <h2 [id]="guide.anchor">{{ guide.service | translate }}</h2>
     <ol>
       @for (step of guide.steps; track step) {
-        <li>{{ step }}</li>
+        <li>{{ step | translate }}</li>
       }
     </ol>
-    @if (guide.remark) {
-      <p class="remark">{{ guide.remark }}</p>
+    @if (guide.remark; as remark) {
+      <p class="remark">{{ remark | translate }}</p>
     }
   }
 
-  <h2 id="familysearch">FamilySearch</h2>
-  <p>
-    Family Tree on FamilySearch is one tree that everybody shares, and it no longer has a GEDCOM
-    download of its own. A program on your computer can copy your part of it and save that as a
-    file:
-  </p>
+  <h2 id="familysearch">{{ 'moveYourTree.familysearch' | translate }}</h2>
+  <p>{{ 'moveYourTree.familyTreeOnFamilysearchIs' | translate }}</p>
   <ol>
-    <li>Get a program that works with FamilySearch, such as RootsMagic or Ancestral Quest.</li>
-    <li>In the program, sign in to FamilySearch and choose how many generations to copy.</li>
-    <li>Look in the File menu for Export, and choose GEDCOM.</li>
+    <li>{{ 'moveYourTree.getProgramThatWorksWith' | translate }}</li>
+    <li>{{ 'moveYourTree.inProgramSignInTo' | translate }}</li>
+    <li>{{ 'common.lookInFileMenuFor' | translate }}</li>
   </ol>
-  <p class="remark">
-    Sources may be left behind, so compare a few people before you rely on the copy.
-  </p>
+  <p class="remark">{{ 'moveYourTree.sourcesMayBeLeftBehind' | translate }}</p>
 
-  <h2 id="photos">Bring the photos</h2>
+  <h2 id="photos">{{ 'moveYourTree.bringPhotos' | translate }}</h2>
   <ol>
-    <li>
-      Download them. On MyHeritage, open an album under Photos and choose Download album. A program
-      on your computer has them in a folder already.
-    </li>
-    <li>
-      Open your tree in Aner. If the file mentions photos, the menu beside its name says how many.
-    </li>
-    <li>
-      Choose <strong>Find missing photos</strong> there, and pick the folder. Aner puts each photo
-      on the right person when the names match. Albums that are still zipped are searched too.
-    </li>
-    <li>Add the rest on the page of each person. You can drop them straight onto the page.</li>
-    <li>Save. The tree and the photos are now in one file.</li>
+    <li>{{ 'moveYourTree.downloadThemOnMyheritageOpen' | translate }}</li>
+    <li>{{ 'moveYourTree.openYourTreeInAner' | translate }}</li>
+    <li app-phrase="moveYourTree.chooseFindMissingPhotosThere"></li>
+    <li>{{ 'moveYourTree.addRestOnPageOf' | translate }}</li>
+    <li>{{ 'moveYourTree.saveTreeAndPhotosAre' | translate }}</li>
   </ol>
 
-  <h2>Before you close an account</h2>
+  <h2>{{ 'moveYourTree.beforeYouCloseAccount' | translate }}</h2>
   <ol>
-    <li>
-      <a href="./">Open the file in Aner</a> and look at the number of people beside the name of the
-      tree. Is it the number you expect?
-    </li>
-    <li>Look up three or four people you know well. Are dates, places and notes there?</li>
-    <li>
-      Download your photos and scanned documents, because a GEDCOM file does not contain them.
-    </li>
-    <li>
-      Save records you found on the site. The file may name the record, but the page can be closed
-      to you when the subscription ends.
-    </li>
-    <li>Keep the file in two places, such as your computer and a USB stick.</li>
+    <li app-phrase="moveYourTree.openFileInAnerAnd" [links]="{ link: '' | pagePath }"></li>
+    <li>{{ 'moveYourTree.lookUpThreeOrFour' | translate }}</li>
+    <li>{{ 'moveYourTree.downloadYourPhotosAndScanned' | translate }}</li>
+    <li>{{ 'moveYourTree.saveRecordsYouFoundOn' | translate }}</li>
+    <li>{{ 'moveYourTree.keepFileInTwoPlaces' | translate }}</li>
   </ol>
 
-  <h2>Afterwards</h2>
-  <p>
-    The file is yours. You can keep working on it in Aner, in a program on your computer, or upload
-    it somewhere else later. If living relatives are in it, share the copy without details about
-    living people, which you find in the menu beside the name of the tree.
-  </p>
+  <h2>{{ 'moveYourTree.afterwards' | translate }}</h2>
+  <p>{{ 'moveYourTree.fileIsYoursYouCan' | translate }}</p>
 </app-reading>

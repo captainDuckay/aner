@@ -1,39 +1,28 @@
 <app-reading
-  heading="Free archives, country by country"
-  introduction="In many countries, church books and censuses can be read for free, straight from the archives. These are good places to begin."
+  [heading]="'freeArchives.freeArchivesCountryByCountry' | translate"
+  [introduction]="'freeArchives.inManyCountriesChurchBooks' | translate"
 >
-  <h2>How to begin</h2>
+  <h2>{{ 'freeArchives.howToBegin' | translate }}</h2>
   <ol>
-    <li>Write down what the family already knows. Names, places and rough years are enough.</li>
-    <li>
-      Start with the last person you are sure of, and work backwards one generation at a time.
-    </li>
-    <li>
-      Find the place before you search. Church books and censuses are kept by parish or town, so the
-      place is often worth more than the name.
-    </li>
-    <li>
-      Read the page itself when you can, and not only the index. Indexes are full of misread names.
-    </li>
-    <li>Note where you found each fact. You will want to go back.</li>
+    <li>{{ 'freeArchives.writeDownWhatFamilyAlready' | translate }}</li>
+    <li>{{ 'freeArchives.startWithLastPersonYou' | translate }}</li>
+    <li>{{ 'freeArchives.findPlaceBeforeYouSearch' | translate }}</li>
+    <li>{{ 'freeArchives.readPageItselfWhenYou' | translate }}</li>
+    <li>{{ 'freeArchives.noteWhereYouFoundEach' | translate }}</li>
   </ol>
-  <p>
-    When your tree is open in Aner, <strong>Next steps</strong> shows who is missing parents, and
-    links to the archives for the country they came from.
-  </p>
+  <p app-phrase="freeArchives.whenYourTreeIsOpen"></p>
 
-  <h2>All countries</h2>
+  <h2>{{ 'freeArchives.allCountries' | translate }}</h2>
   <app-archive-links [hasWorldwide]="true" />
 
   @for (country of countries; track country.name) {
-    <h2>{{ country.name }}</h2>
+    <h2>{{ country.name | translate }}</h2>
     <app-archive-links [country]="country" />
   }
 
-  <h2>Is a good archive missing?</h2>
-  <p>
-    Tell us about it, or add it yourself, in
-    <a href="https://github.com/captainDuckay/aner/blob/main/CONTRIBUTING.md">the source code</a>.
-    It must be free to read, and run by an archive or by volunteers.
-  </p>
+  <h2>{{ 'freeArchives.isGoodArchiveMissing' | translate }}</h2>
+  <p
+    app-phrase="freeArchives.tellUsAboutItOr"
+    [links]="{ link: 'https://github.com/captainDuckay/aner/blob/main/CONTRIBUTING.md' }"
+  ></p>
 </app-reading>

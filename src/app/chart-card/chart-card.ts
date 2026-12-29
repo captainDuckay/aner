@@ -3,6 +3,8 @@ import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-ic
 import { MsrPersonAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/person-add';
 import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
 import { Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { PersonCard } from '../person-card/person-card';
 import {
   CardSize,
@@ -12,13 +14,22 @@ import {
 } from '../tree-layout/models';
 
 const describeToggle = ({ isOpen, addsParents, hiddenCount }: CardToggle): string => {
-  if (addsParents) return isOpen ? 'Hide the empty places' : 'Add parents';
-  return isOpen ? 'Hide this branch' : `Show ${hiddenCount} more`;
+  if (addsParents)
+    return isOpen ? translate('chartCard.hideEmptyPlaces') : translate('chartCard.addParents');
+  return isOpen
+    ? translate('chartCard.hideThisBranch')
+    : translate('chartCard.showMore', { hiddenCount });
 };
 
 @Component({
   selector: 'app-chart-card',
-  imports: [MsrAddIconComponent, MsrPersonAddIconComponent, MsrRemoveIconComponent, PersonCard],
+  imports: [
+    MsrAddIconComponent,
+    MsrPersonAddIconComponent,
+    MsrRemoveIconComponent,
+    PersonCard,
+    Translate,
+  ],
   templateUrl: './chart-card.html',
   styleUrl: './chart-card.scss',
   host: {

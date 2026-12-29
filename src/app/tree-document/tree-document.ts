@@ -11,6 +11,7 @@ import {
 import { buildFamilyTree } from '../family-tree/functions';
 import { areSameRecords, parseRecords, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
 import { hasUnkeptChanges, hasUnkeptPhotos } from '../tree-archive/functions';
 import { LinkedFile, OpenedTree, SavedTree } from '../tree-archive/models';
@@ -84,7 +85,7 @@ export class TreeDocument {
     const next = change(history.present);
     if (areSameRecords(next, history.present)) return;
     this.#move(advance(history, next));
-    this.#notices.show(description, 'Undo', () => this.undo());
+    this.#notices.show(description, translate('common.undo'), () => this.undo());
   }
 
   prefer(description: string, change: RecordChange): void {
@@ -100,7 +101,9 @@ export class TreeDocument {
     const history = this.#history();
     if (!history || !this.canUndo()) return;
     this.#move(stepBack(history));
-    this.#notices.show('Undone', 'Redo', () => this.redo());
+    this.#notices.show(translate('treeDocument.undone'), translate('common.redo'), () =>
+      this.redo(),
+    );
   }
 
   redo(): void {

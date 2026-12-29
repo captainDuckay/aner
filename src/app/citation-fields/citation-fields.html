@@ -1,9 +1,9 @@
 <label class="field">
-  Source
+  {{ 'common.source' | translate }}
   <input
     type="text"
     autocomplete="off"
-    placeholder="Church book, census, a letter, a person"
+    [placeholder]="'citationFields.churchBookCensusLetterPerson' | translate"
     [attr.list]="'sources-' + position()"
     [formField]="fields().title"
   />
@@ -14,9 +14,14 @@
   }
 </datalist>
 <label class="field">
-  Page, entry or link
+  {{ 'citationFields.pageEntryOrLink' | translate }}
   <input type="text" autocomplete="off" [formField]="fields().page" />
 </label>
-<button type="button" aria-label="Remove this source" title="Remove" (click)="remove.emit()">
+<button
+  type="button"
+  [attr.aria-label]="'citationFields.removeThisSource' | translate"
+  [title]="'common.remove' | translate"
+  (click)="remove.emit()"
+>
   <msr-close-icon />
 </button>

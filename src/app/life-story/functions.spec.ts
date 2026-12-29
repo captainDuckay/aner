@@ -1,21 +1,23 @@
-import { describe, expect, it } from 'vite-plus/test';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
+import danish from '../../translations/da.json';
+import english from '../../translations/en.json';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords } from '../gedcom/functions';
+import { showTranslations } from '../language/functions';
 import { listMoments, tellLife } from './functions';
 
-const tree = buildFamilyTree(
-  parseRecords(
-    [
-      '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 12 MAR 1845\n2 PLAC Ribe, Denmark\n1 DEAT\n2 DATE 1 MAR 1912\n1 FAMC @F1@\n1 FAMS @F2@',
-      '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 DEAT\n2 DATE 1850\n1 FAMS @F1@',
-      '0 @I3@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 BIRT\n2 DATE 1841\n1 FAMC @F1@',
-      '0 @I4@ INDI\n1 NAME Carl /Lund/\n1 SEX M\n1 FAMS @F2@',
-      '0 @I5@ INDI\n1 NAME Eva /Lund/\n1 SEX F\n1 BIRT\n2 DATE 1872\n1 FAMC @F2@',
-      '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I3@\n1 CHIL @I1@',
-      '0 @F2@ FAM\n1 HUSB @I4@\n1 WIFE @I1@\n1 CHIL @I5@\n1 MARR\n2 DATE 1870',
-    ].join('\n'),
-  ),
+const records = parseRecords(
+  [
+    '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 12 MAR 1845\n2 PLAC Ribe, Denmark\n1 DEAT\n2 DATE 1 MAR 1912\n1 FAMC @F1@\n1 FAMS @F2@',
+    '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 DEAT\n2 DATE 1850\n1 FAMS @F1@',
+    '0 @I3@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 BIRT\n2 DATE 1841\n1 FAMC @F1@',
+    '0 @I4@ INDI\n1 NAME Carl /Lund/\n1 SEX M\n1 FAMS @F2@',
+    '0 @I5@ INDI\n1 NAME Eva /Lund/\n1 SEX F\n1 BIRT\n2 DATE 1872\n1 FAMC @F2@',
+    '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I3@\n1 CHIL @I1@',
+    '0 @F2@ FAM\n1 HUSB @I4@\n1 WIFE @I1@\n1 CHIL @I5@\n1 MARR\n2 DATE 1870',
+  ].join('\n'),
 );
+const tree = buildFamilyTree(records);
 
 const personAt = (id: string) => {
   const person = tree.people.get(id);
@@ -35,6 +37,22 @@ describe('tellLife', () => {
 
   it('says nothing about what is not known', () => {
     expect(tellLife(tree, personAt('I2'))).toBe('He had 2 children. He died in 1850.');
+  });
+});
+
+describe('tellLife in Danish', () => {
+  afterEach(() => showTranslations('en', english));
+
+  it('tells the same life in Danish', () => {
+    showTranslations('da', danish);
+    const danishTree = buildFamilyTree(records);
+    const anna = danishTree.people.get('I1');
+    expect(anna && tellLife(danishTree, anna)).toBe(
+      'Anna blev født den 12. marts 1845 i Ribe som barn af Hans Holm. ' +
+        'Hun var det andet af 2 kendte børn. ' +
+        'Hun blev gift med Carl Lund i 1870, 25 år gammel. De fik 1 barn. ' +
+        'Hun døde den 1. marts 1912, 66 år gammel.',
+    );
   });
 });
 

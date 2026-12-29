@@ -1,0 +1,916 @@
+{
+  "common": {
+    "views": "Views",
+    "goToFrontPage": "Go to the front page",
+    "whoIsThisTreeAbout": "Who is this tree about?",
+    "nameOrYear": "Name or year",
+    "noOneByThatName": "No one by that name in this tree.",
+    "compareWithAnotherTree": "Compare with another tree",
+    "undo": "Undo",
+    "redo": "Redo",
+    "generations": "Generations",
+    "name": "Name",
+    "remove": "Remove",
+    "add": "Add",
+    "close": "Close",
+    "closeEsc": "Close (Esc)",
+    "photoOf": "Photo of {person}",
+    "edit": "Edit",
+    "people": "People",
+    "ancestors": "Ancestors",
+    "fan": "Fan",
+    "bothWays": "Both ways",
+    "life": "Life",
+    "addSomethingThatHappened": "Add something that happened",
+    "writeNote": "Write a note",
+    "photos": "Photos",
+    "sex": "Sex",
+    "born": "Born",
+    "birthplace": "Birthplace",
+    "died": "Died",
+    "addAll": "Add all {count}",
+    "readingFile": "Reading the file…",
+    "openGedcomFile": "Open a GEDCOM file",
+    "thisPageDoesNotExist": "This page does not exist",
+    "showMoreLeft": "Show more ({hiddenCount} left)",
+    "freeAlternativeToMyheritageFor": "A free alternative to MyHeritage, for the tree itself",
+    "lookInFileMenuFor": "Look in the File menu for Export, and choose GEDCOM.",
+    "note": "Note",
+    "addSource": "Add a source",
+    "source": "Source",
+    "addFather": "Add father",
+    "addMother": "Add mother",
+    "tree": "Tree",
+    "descendants": "Descendants",
+    "timeline": "Timeline",
+    "nextSteps": "Next steps",
+    "untitledSource": "Untitled source",
+    "familyTree": "Family tree",
+    "father": "Father",
+    "mother": "Mother",
+    "parent": "Parent",
+    "partner": "Partner",
+    "notKnown": "Not known",
+    "photo": "Photo",
+    "dateNotKnown": "Date not known",
+    "occupation": "Occupation",
+    "noSource": "No source",
+    "brother": "Brother",
+    "sister": "Sister",
+    "sibling": "Sibling",
+    "son": "Son",
+    "daughter": "Daughter",
+    "child": "Child",
+    "event": "Event",
+    "nationality": "Nationality",
+    "religion": "Religion",
+    "title": "Title",
+    "added": "Added {what}"
+  },
+  "counts": {
+    "people": {
+      "one": "{count} person",
+      "other": "{count} people"
+    },
+    "ancestors": {
+      "one": "{count} ancestor",
+      "other": "{count} ancestors"
+    },
+    "generations": {
+      "one": "{count} generation",
+      "other": "{count} generations"
+    },
+    "families": {
+      "one": "{count} family",
+      "other": "{count} families"
+    },
+    "children": {
+      "one": "{count} child",
+      "other": "{count} children"
+    },
+    "details": {
+      "one": "{count} detail",
+      "other": "{count} details"
+    },
+    "missingPhotos": {
+      "one": "{count} missing photo",
+      "other": "{count} missing photos"
+    },
+    "morePhotos": {
+      "one": "{count} more photo",
+      "other": "{count} more photos"
+    },
+    "others": {
+      "one": "{count} other",
+      "other": "{count} others"
+    },
+    "peopleInBoth": {
+      "one": "{count} person is in both.",
+      "other": "{count} people are in both."
+    },
+    "peopleLeftOut": {
+      "one": "{count} person in the file is not related to any of them, and left out here.",
+      "other": "{count} people in the file are not related to any of them, and left out here."
+    },
+    "photos": {
+      "one": "{count} photo",
+      "other": "{count} photos"
+    }
+  },
+  "about": {
+    "bringYourTreeFromAnother": "Bring your tree from another service",
+    "theyAllLetYouTake": "They all let you take your tree with you, as a file that ends in <code>.ged</code>. Menus move around now and then, so look for the word GEDCOM.",
+    "whatComesAlongAndWhat": "What comes along, and what does not",
+    "yourFileStaysYours": "Your file stays yours",
+    "treeIsReadAndKept": "The tree is read and kept in your own browser. It is never sent anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it keeps.",
+    "nothingToSignUpFor": "Nothing to sign up for",
+    "thereIsNoAccountNo": "There is no account, no subscription and no limit on how many people you add.",
+    "youCanAlwaysLeave": "You can always leave",
+    "everythingIsKeptAsGedcom": "Everything is kept as GEDCOM, the format all family tree programs read. Details this site does not show are kept in the file too.",
+    "itWorksOffline": "It works offline",
+    "afterFirstVisitSiteOpens": "After the first visit the site opens without a connection, also in the reading room of an archive."
+  },
+  "addRelatives": {
+    "addToFamily": "Add to the family"
+  },
+  "app": {
+    "freeFamilyTreeInYour": "Free family tree in your browser, without an account",
+    "startTree": "Start a tree"
+  },
+  "archiveLinks": {
+    "opensInNewTab": "opens in a new tab"
+  },
+  "archives": {
+    "churchBooksAndCensusesFrom": "Church books and censuses from most countries. Free, with an account.",
+    "denmark": "Denmark",
+    "scannedChurchBooksAndCensuses": "Scanned church books and censuses.",
+    "searchableCensusesWithLinksTo": "Searchable censuses, with links to the church books of each parish.",
+    "samePersonFollowedFromCensus": "The same person followed from census to census and to the burial.",
+    "norway": "Norway",
+    "churchBooksCensusesAndEmigrant": "Church books, censuses and emigrant lists.",
+    "sweden": "Sweden",
+    "householdBooksChurchBooksAnd": "Household books, church books and censuses.",
+    "iceland": "Iceland",
+    "icelandicCensusesFrom1703": "Icelandic censuses from 1703.",
+    "germany": "Germany",
+    "scannedChurchBooksMostlyCatholic": "Scanned church books, mostly Catholic.",
+    "localFamilyBooksAddressBooks": "Local family books, address books and place names.",
+    "austria": "Austria",
+    "scannedChurchBooksFromMost": "Scanned church books from most dioceses.",
+    "netherlands": "Netherlands",
+    "birthsMarriagesAndDeathsFrom": "Births, marriages and deaths from Dutch and Belgian archives.",
+    "civilRecordsAndChurchBooks": "Civil records and church books.",
+    "belgium": "Belgium",
+    "churchBooksAndCivilRecords": "Church books and civil records.",
+    "france": "France",
+    "wayToChurchAndCivil": "The way to the church and civil records of each département.",
+    "italy": "Italy",
+    "civilRecordsFromStateArchives": "Civil records from the state archives.",
+    "poland": "Poland",
+    "indexOfParishAndCivil": "An index of parish and civil records, made by volunteers.",
+    "englandAndWales": "England and Wales",
+    "birthsMarriagesAndDeathsFrom1837": "Births, marriages and deaths from 1837.",
+    "baptismsMarriagesAndBurialsFrom": "Baptisms, marriages and burials from parish registers.",
+    "censusesFrom1800s": "Censuses from the 1800s.",
+    "ireland": "Ireland",
+    "civilRecordsAndChurchRecords": "Civil records and church records.",
+    "censusesOf1901And1911": "The censuses of 1901 and 1911.",
+    "unitedStates": "United States",
+    "whereToFindCensusesMilitary": "Where to find censuses, military and immigration records.",
+    "passengersWhoArrivedInNew": "Passengers who arrived in New York.",
+    "oldNewspapersWithObituariesAnd": "Old newspapers, with obituaries and notices.",
+    "canada": "Canada",
+    "censusesImmigrationAndMilitaryRecords": "Censuses, immigration and military records.",
+    "australia": "Australia",
+    "newspapersWithFamilyNoticesAnd": "Newspapers with family notices and obituaries.",
+    "newZealand": "New Zealand"
+  },
+  "branchEntry": {
+    "relationOf": "{relation} of",
+    "throughThem": "Through them: {others}",
+    "only": "Only {names}",
+    "onlyClosest": "Only the closest {count}"
+  },
+  "chartCard": {
+    "hideEmptyPlaces": "Hide the empty places",
+    "addParents": "Add parents",
+    "hideThisBranch": "Hide this branch",
+    "showMore": "Show {hiddenCount} more"
+  },
+  "chartSwitch": {
+    "kindOfChart": "Kind of chart"
+  },
+  "chartToolbar": {
+    "backTo": "Back to {person}"
+  },
+  "citationFields": {
+    "churchBookCensusLetterPerson": "Church book, census, a letter, a person",
+    "pageEntryOrLink": "Page, entry or link",
+    "removeThisSource": "Remove this source"
+  },
+  "compareChoices": {
+    "hasSomeoneInFamilySent": "Has someone in the family sent you their tree, or do you have a newer file from another program? Open it here, and see what it knows that you do not. Nothing is added before you say so, and the file does not leave this device.",
+    "chooseFile": "Choose a file",
+    "orOneOfYourOther": "Or one of your other trees"
+  },
+  "comparePage": {
+    "comparedWith": "Compared with {service}",
+    "compareWithAnother": "Compare with another",
+    "whatToLookAt": "What to look at",
+    "thereIsNothingInThis": "There is nothing in this file that your tree does not already have.",
+    "nobodyInThisFileLooks": "Nobody in this file looks like anyone in your tree, so there is nothing to compare.",
+    "addAll": "Add all {what}",
+    "newPeople": "New people",
+    "newDetails": "New details",
+    "disagreements": "Disagreements",
+    "onlyInYours": "Only in yours",
+    "peopleOtherFileKnowsWho": "People the other file knows, who are related to someone in your tree.",
+    "thingsOtherFileKnowsOr": "Things the other file knows, or knows more exactly, about people you both have.",
+    "youCannotBothBeRight": "You cannot both be right. Look for the source before you change yours.",
+    "nobodyInOtherFileLooks": "Nobody in the other file looks like them. There is nothing to do here."
+  },
+  "comparison": {
+    "male": "male",
+    "female": "female",
+    "notKnown": "not known",
+    "remarkOnEvent": "{kind} on the {subject}",
+    "placeOfEvent": "Place of {theirs}"
+  },
+  "dateField": {
+    "12March1845OrAbout": "12 March 1845, or about 1845",
+    "date": "Date",
+    "keptExactlyAsYouWrote": "Kept exactly as you wrote it",
+    "readAs": "Read as {text}"
+  },
+  "dates": {
+    "jan": "Jan",
+    "feb": "Feb",
+    "mar": "Mar",
+    "apr": "Apr",
+    "may": "May",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Oct",
+    "nov": "Nov",
+    "dec": "Dec",
+    "dayMonthYear": "{day} {month} {year}",
+    "text": "{month} {year}",
+    "about": "about {date}",
+    "aboutShort": "c. {year}",
+    "before": "before {date}",
+    "after": "after {date}",
+    "from": "from {date}",
+    "until": "until {date}",
+    "fromTo": "from {start} to {end}",
+    "julian": "{date} (Julian)"
+  },
+  "editorActions": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "eventEntry": {
+    "noDate": "No date",
+    "with": "with",
+    "edit": "Edit {event}",
+    "about": "about {roundedAge}",
+    "age": "Age {age}",
+    "cause": "Cause: {cause}"
+  },
+  "eventForm": {
+    "editEvent": "Edit the event",
+    "what": "What",
+    "callIt": "Call it",
+    "movedToCity": "Moved to the city",
+    "when": "When",
+    "where": "Where",
+    "howDoYouKnow": "How do you know?",
+    "removeEvent": "Remove event",
+    "saved": "Saved: {label}",
+    "removed": "Removed: {label}",
+    "somethingElse": "Something else",
+    "with": "{event} with {partner}",
+    "schoolOrSubject": "School or subject",
+    "details": "Details"
+  },
+  "exportGuide": {
+    "myheritage": "MyHeritage",
+    "ancestry": "Ancestry",
+    "geni": "Geni",
+    "findmypast": "Findmypast",
+    "openMenuFamilyTreeAnd": "Open the menu Family tree and choose Manage trees.",
+    "findYourTreeAndChoose": "Find your tree and choose Export to GEDCOM.",
+    "chooseBeginExportAndWait": "Choose Begin the export, and wait for the download link. It also comes by email.",
+    "photosAreOnlyIncludedAs": "Photos are only included as links, and the links may stop working later. Download your albums too, and Aner can put the photos back on the right people.",
+    "openYourTreeAndGo": "Open your tree and go to Tree settings.",
+    "underManageYourTreeChoose": "Under Manage your tree, choose Export tree, and wait until it is ready.",
+    "chooseDownloadYourGedcomFile": "Choose Download your GEDCOM file.",
+    "onlyOwnerOfTreeCan": "Only the owner of the tree can do this, and it works without a membership. Photos and record images are not included.",
+    "openMenuFamilyAndChoose": "Open the menu Family and choose Share your tree.",
+    "chooseGedcomExport": "Choose GEDCOM Export.",
+    "chooseBloodRelativesAncestorsDescendants": "Choose blood relatives, ancestors, descendants or the whole forest, and then Export GEDCOM file.",
+    "geniIsOneSharedTree": "Geni is one shared tree. The file holds at most four times as many people as you have added yourself, and at most 5,000 without a paid account.",
+    "openFamilyTreeAndChoose": "Open Family tree and choose View all trees.",
+    "findExportIconAtRight": "Find the export icon at the right of the tree, between the settings and the bin.",
+    "chooseDownloadTreeWhenFile": "Choose Download tree when the file is ready.",
+    "programOnYourComputer": "A program on your computer",
+    "ifItAsksForCharacter": "If it asks for a character set, choose UTF-8."
+  },
+  "familyTree": {
+    "nameUnknown": "Name unknown",
+    "adoption": "Adoption",
+    "annulment": "Annulment",
+    "baptism": "Baptism",
+    "barMitzvah": "Bar mitzvah",
+    "birth": "Birth",
+    "blessing": "Blessing",
+    "burial": "Burial",
+    "census": "Census",
+    "adultBaptism": "Adult baptism",
+    "confirmation": "Confirmation",
+    "cremation": "Cremation",
+    "death": "Death",
+    "divorce": "Divorce",
+    "education": "Education",
+    "emigration": "Emigration",
+    "engagement": "Engagement",
+    "fact": "Fact",
+    "graduation": "Graduation",
+    "immigration": "Immigration",
+    "banns": "Banns",
+    "marriageLicence": "Marriage licence",
+    "marriage": "Marriage",
+    "naturalisation": "Naturalisation",
+    "ordination": "Ordination",
+    "probate": "Probate",
+    "residence": "Residence",
+    "retirement": "Retirement",
+    "will": "Will",
+    "relationship": "Relationship",
+    "partners": "Partners",
+    "sourceCited": "Source cited",
+    "sourceInNote": "Source in a note",
+    "onlyOtherTrees": "Only other trees",
+    "atLeastOneRecordIs": "At least one record is attached as a real source citation.",
+    "sourceIsWrittenInNote": "A source is written in a note, but not attached as a citation.",
+    "onlyCitationsPointToOther": "The only citations point to other people’s family trees.",
+    "nothingInThisFileSays": "Nothing in this file says where the facts come from.",
+    "baptisedShort": "bap. {birth}",
+    "buriedShort": "bur. {death}",
+    "datesUnknown": "Dates unknown",
+    "bornShort": "b. {born}",
+    "marriedName": "{marriedName} (married name)"
+  },
+  "fanChart": {
+    "colourBy": "Colour by",
+    "familyLines": "Family lines",
+    "sources": "Sources",
+    "noParentsAreRecordedFor": "No parents are recorded for this person. Select them to add one."
+  },
+  "fanPreview": {
+    "inventedLindenFamilyOpenIt": "The invented Linden family. Open it to look around"
+  },
+  "fileAccess": {
+    "gedcomFamilyTree": "GEDCOM family tree",
+    "familyTreeWithPhotos": "Family tree with photos"
+  },
+  "findPhotos": {
+    "find": "Find {photos}"
+  },
+  "freeArchives": {
+    "freeArchivesCountryByCountry": "Free archives, country by country",
+    "inManyCountriesChurchBooks": "In many countries, church books and censuses can be read for free, straight from the archives. These are good places to begin.",
+    "howToBegin": "How to begin",
+    "writeDownWhatFamilyAlready": "Write down what the family already knows. Names, places and rough years are enough.",
+    "startWithLastPersonYou": "Start with the last person you are sure of, and work backwards one generation at a time.",
+    "findPlaceBeforeYouSearch": "Find the place before you search. Church books and censuses are kept by parish or town, so the place is often worth more than the name.",
+    "readPageItselfWhenYou": "Read the page itself when you can, and not only the index. Indexes are full of misread names.",
+    "noteWhereYouFoundEach": "Note where you found each fact. You will want to go back.",
+    "whenYourTreeIsOpen": "When your tree is open in Aner, <strong>Next steps</strong> shows who is missing parents, and links to the archives for the country they came from.",
+    "allCountries": "All countries",
+    "isGoodArchiveMissing": "Is a good archive missing?",
+    "tellUsAboutItOr": "Tell us about it, or add it yourself, in <link>the source code</link>. It must be free to read, and run by an archive or by volunteers."
+  },
+  "gedcomViewer": {
+    "openGedcomFileInYour": "Open a GEDCOM file in your browser",
+    "anerShowsGedFileAs": "Aner shows a .ged file as a family tree you can move around in. The file is read by your own browser and is never uploaded.",
+    "chooseYourFile": "Choose your file",
+    "familyTreeWithPersonIn": "A family tree with a person in the middle, ancestors above and descendants below",
+    "whatGedcomFileIs": "What a GEDCOM file is",
+    "gedcomIsFormatFamilyTree": "GEDCOM is the format family tree programs use to hand a tree to each other. FamilySearch made it in 1984, and nearly every program and website can still read and write it. It is a plain text file that ends in <strong>.ged</strong>, with one line for each fact: names, dates, places, who is married to whom, where a fact comes from, and notes.",
+    "picturesAreNotInsideFile": "Pictures are not inside the file. At most it says where a picture is, on a website or in a folder on one computer. Aner can find them in a folder and keep them together with the tree.",
+    "whatYouCanSeeAnd": "What you can see and do",
+    "ancestorsDescendantsOrBothIn": "Ancestors, descendants, or both in one tree, and a fan with up to seven generations.",
+    "timelineThatShowsWhoWas": "A timeline that shows who was alive at the same time.",
+    "pageForEachPersonWith": "A page for each person, with their life in order and the source behind each event.",
+    "whichParentsAreMissingWhich": "Which parents are missing, which dates cannot be right, and where to look next.",
+    "changesAddPeopleCorrectDates": "Changes: add people, correct dates, and save the file again.",
+    "photosOfEachPersonSaved": "Photos of each person, saved together with the tree in one file.",
+    "copyWithoutDetailsAboutLiving": "A copy without details about living people, for sharing with the family.",
+    "fanChartWhereEachRing": "A fan chart where each ring is one generation further back",
+    "howToCheckThatNothing": "How to check that nothing is sent",
+    "openFrontPageTurnOff": "Open <link>the front page</link>, turn off your connection, and then open your file. It still works, because everything happens on your device. The site also tells the browser to refuse requests to any other address, and <link2>the code is open</link2> for anyone to read.",
+    "whichFilesWork": "Which files work",
+    "versions5555": "Versions 5.5, 5.5.1 and 7.0, from any program or service. Old files where letters such as æ, ö and é have turned into nonsense elsewhere are often read correctly here, because Aner looks at how the text was stored. Details that Aner does not show are kept, and are still there when you save.",
+    "gdzOrZipFileHolds": "A <strong>.gdz</strong> or <strong>.zip</strong> file holds a tree and its photos together. Open it as it is, and the photos come along.",
+    "ifYouDoNotHave": "If you do not have a file yet",
+    "yourTreeMayBeOn": "Your tree may be on a website or in a program. See <link>how to get it out</link>, or <link2>start a new tree with yourself</link2>."
+  },
+  "generationProgress": {
+    "of": "{known} of {possible}"
+  },
+  "introduction": {
+    "yourFamilyTreeKeptBy": "Your family tree, kept by you",
+    "openTreeYouAlreadyHave": "Open the tree you already have, or start with yourself. It is free, there is no account, and your family never leaves this device."
+  },
+  "languageLinks": {
+    "otherLanguages": "Other languages"
+  },
+  "lifeMoment": {
+    "wasAge": "{name} was {age}"
+  },
+  "lifeStory": {
+    "he": "He",
+    "his": "His",
+    "was": "was",
+    "she": "She",
+    "her": "Her",
+    "they": "They",
+    "their": "Their",
+    "were": "were",
+    "first": "first",
+    "second": "second",
+    "third": "third",
+    "fourth": "fourth",
+    "fifth": "fifth",
+    "sixth": "sixth",
+    "seventh": "seventh",
+    "eighth": "eighth",
+    "ninth": "ninth",
+    "tenth": "tenth",
+    "underOneYear": "under 1",
+    "about": "about {years}",
+    "relativeDied": "{role} died",
+    "relativeBorn": "{role} born",
+    "partnerDied": "Partner died",
+    "onDate": " on {date}",
+    "inYear": " in {date}",
+    "betweenDates": " between {start} and {end}",
+    "born": "born",
+    "baptised": "baptised",
+    "childOf": ", the child of {parents}",
+    "birth": "{name} was {bornOrBaptised}{whenAndWhere}{childOf}.",
+    "placeAmongSiblings": "{subject} {was} the {place} of {count} known children.",
+    "hadChildren": "{subject} had {count}.",
+    "aged": ", aged {age}",
+    "theyHad": " They had {count}.",
+    "marriage": "{subject} married {partner}{when}{aged}.{family}",
+    "hadChildrenWith": "{subject} had {count} with {partner}.",
+    "died": "died",
+    "wasBuried": "{was} buried",
+    "atAgeOf": ", at the age of {age}",
+    "occupation": "{possessive} occupation is recorded as {occupation}.",
+    "inPlace": " in {place}"
+  },
+  "lifelineChart": {
+    "slideSidewaysToSeeWho": "Slide sideways to see who was alive",
+    "noDatesKnown": "No dates known",
+    "aliveInYear": "<strong>{year}</strong> {count} alive",
+    "pointAtYear": "Point at a year to see who was alive"
+  },
+  "lifelineRow": {
+    "born": "Born {startYear}",
+    "firstSeen": "First seen {startYear}",
+    "lastSeen": "{start}, last seen {endYear}",
+    "died": "{start}, died {endYear}"
+  },
+  "living": {
+    "living": "Living"
+  },
+  "moveYourTree": {
+    "takeYourFamilyTreeWith": "Take your family tree with you",
+    "mostServicesLetYouSave": "Most services let you save your tree as a GEDCOM file, which other programs can open. Here is where to find it, and what does not come along.",
+    "familysearch": "FamilySearch",
+    "familyTreeOnFamilysearchIs": "Family Tree on FamilySearch is one tree that everybody shares, and it no longer has a GEDCOM download of its own. A program on your computer can copy your part of it and save that as a file:",
+    "getProgramThatWorksWith": "Get a program that works with FamilySearch, such as RootsMagic or Ancestral Quest.",
+    "inProgramSignInTo": "In the program, sign in to FamilySearch and choose how many generations to copy.",
+    "sourcesMayBeLeftBehind": "Sources may be left behind, so compare a few people before you rely on the copy.",
+    "bringPhotos": "Bring the photos",
+    "downloadThemOnMyheritageOpen": "Download them. On MyHeritage, open an album under Photos and choose Download album. A program on your computer has them in a folder already.",
+    "openYourTreeInAner": "Open your tree in Aner. If the file mentions photos, the menu beside its name says how many.",
+    "chooseFindMissingPhotosThere": "Choose <strong>Find missing photos</strong> there, and pick the folder. Aner puts each photo on the right person when the names match. Albums that are still zipped are searched too.",
+    "addRestOnPageOf": "Add the rest on the page of each person. You can drop them straight onto the page.",
+    "saveTreeAndPhotosAre": "Save. The tree and the photos are now in one file.",
+    "beforeYouCloseAccount": "Before you close an account",
+    "openFileInAnerAnd": "<link>Open the file in Aner</link> and look at the number of people beside the name of the tree. Is it the number you expect?",
+    "lookUpThreeOrFour": "Look up three or four people you know well. Are dates, places and notes there?",
+    "downloadYourPhotosAndScanned": "Download your photos and scanned documents, because a GEDCOM file does not contain them.",
+    "saveRecordsYouFoundOn": "Save records you found on the site. The file may name the record, but the page can be closed to you when the subscription ends.",
+    "keepFileInTwoPlaces": "Keep the file in two places, such as your computer and a USB stick.",
+    "afterwards": "Afterwards",
+    "fileIsYoursYouCan": "The file is yours. You can keep working on it in Aner, in a program on your computer, or upload it somewhere else later. If living relatives are in it, share the copy without details about living people, which you find in the menu beside the name of the tree."
+  },
+  "myheritageAlternative": {
+    "myheritageIsTreeSearchEngine": "MyHeritage is a tree, a search engine and a DNA test in one subscription. Aner is only the tree, and it is free.",
+    "aner": "Aner",
+    "myheritage": "MyHeritage",
+    "checkedInDecember2026Against": "Checked in December 2026 against <link>MyHeritage's description of its free plan</link>. MyHeritage is a trademark of its owner, and has nothing to do with Aner.",
+    "whenAnerIsBetterChoice": "When Aner is the better choice",
+    "yourTreeIsLargerThan": "Your tree is larger than the free plan, and you do not want to pay to add a cousin.",
+    "youWantToFindThings": "You want to find things out yourself, and not be handed matches from strangers' trees.",
+    "youDoNotWantYour": "You do not want your family, and least of all the living, on somebody else's server.",
+    "youWantYourTreeAnd": "You want your tree and your photos in one file that belongs to you.",
+    "youAlreadyHaveGedcomFile": "You already have a GEDCOM file and only want to look at it.",
+    "whenMyheritageIsBetterChoice": "When MyHeritage is the better choice",
+    "youWantToSearchBillions": "You want to search billions of records in one place, and not one archive at a time.",
+    "youHaveTakenDnaTest": "You have taken a DNA test and want to see who you match.",
+    "severalPeopleMustWorkOn": "Several people must work on the same tree at the same time.",
+    "youWantFacesRecognisedOr": "You want faces recognised, or old photos coloured and repaired by a computer.",
+    "youCanAlsoUseBoth": "You can also use both. Keep the tree itself in a file of your own, and pay for a month of record search when you have a list of things to look up.",
+    "howToMove": "How to move",
+    "myheritageLetsYouSaveYour": "MyHeritage lets you save your tree as a file, also from the free plan. Follow <link>these steps</link>, and then <link2>open the file here</link2>. Nothing on MyHeritage changes, so you can try it first.",
+    "peopleInTree": "People in the tree",
+    "noLimit": "No limit",
+    "250OnFreePlanAbove": "250 on the free plan. Above that you can look, but not add anyone.",
+    "account": "Account",
+    "none": "None",
+    "needed": "Needed",
+    "whereTreeIs": "Where the tree is",
+    "inYourBrowserAndIn": "In your browser, and in a file you save",
+    "onTheirServers": "On their servers",
+    "matchesWithOtherTrees": "Matches with other trees",
+    "noneOnPurpose": "None, on purpose",
+    "yesSomeOfThemOnly": "Yes, some of them only with a subscription",
+    "searchInRecords": "Search in records",
+    "linksToFreeArchives": "Links to free archives",
+    "yesMostlyWithSubscription": "Yes, mostly with a subscription",
+    "dnaTests": "DNA tests",
+    "no": "No",
+    "yes": "Yes",
+    "noLimitButRoomOn": "No limit but the room on your device",
+    "500MbOnFreePlan": "500 MB on the free plan",
+    "withoutConnection": "Without a connection",
+    "worksAfterFirstVisit": "Works after the first visit",
+    "onlyInTheirProgramFor": "Only in their program for computers",
+    "sourceCode": "Source code",
+    "openMitLicence": "Open, MIT licence",
+    "closed": "Closed"
+  },
+  "newerFile": {
+    "anotherProgramChangedAndYou": "Another program changed {linkedFileName}, and you have changes here too. Which version do you want to keep?",
+    "seeWhatDiffers": "See what differs",
+    "oneInFile": "The one in the file",
+    "oneHere": "The one here"
+  },
+  "nextSteps": {
+    "looksWrong": "Looks wrong",
+    "missingParents": "Missing parents",
+    "missingDates": "Missing dates",
+    "factsThatDoNotFit": "Facts that do not fit together. One of them is probably about somebody else.",
+    "endsOfYourLineFind": "The ends of your line. Find a parent here and the tree grows one generation.",
+    "peopleYouKnowByName": "People you know by name, without knowing when they lived.",
+    "factsNobodyCouldCheckLater": "Facts nobody could check later, because nothing says where they come from.",
+    "findWhenAndWhereThey": "Find when and where they were born first. A baptism names the parents.",
+    "around": "around {year}",
+    "lookForBaptismItUsually": "Look for the baptism {where}. It usually names both parents.",
+    "whoWereParentsOf": "Who were the parents of {person}?",
+    "whoWasMotherOf": "Who was the mother of {person}?",
+    "whoWasFatherOf": "Who was the father of {person}?",
+    "isKnown": "{known} is known. {reason}",
+    "whenWasBorn": "When was {person} born?",
+    "burialRecordOftenGivesAge": "The burial record often gives an age, which leads to the year of birth.",
+    "censusGivesAgeAndFrom": "A census gives an age, and from there you can find the baptism.",
+    "whenDidDie": "When did {person} die?",
+    "bornAndNoDeathIs": "Born {birth}, and no death is recorded. Follow them through the censuses until they are gone.",
+    "whereDoFactsAboutCome": "Where do the facts about {person} come from?",
+    "onlySourcesAreOtherPeoples": "The only sources are other people’s trees. Find the record they are based on.",
+    "writeDownRecordPersonWho": "Write down the record, the person who told you, or the paper you have at home.",
+    "diedBeforeBeingBorn": "{person} died before being born",
+    "bornDied": "Born {birth}, died {death}.",
+    "wouldHaveLivedTo": "{person} would have lived to {age}",
+    "bornDiedTheseMayBe": "Born {birth}, died {death}. These may be two people with the same name.",
+    "eventAfterDeath": "{event} after {person} died",
+    "isDatedButDeathIs": "The {event} is dated {eventDate}, but the death is {death}.",
+    "isYoungerThanTheirChild": "{parent} is younger than their child {child}",
+    "wasWhenWasBorn": "{parent} was {age} when {child} was born",
+    "bornAndChild": "Born {birth}, and the child {childBorn}.",
+    "bornAndChildGenerationMay": "Born {birth}, and the child {childBorn}. A generation may be missing.",
+    "wasBornAfterDied": "{child} was born after {parent} died",
+    "deathIsBirth": "The death is {death}, the birth {childBorn}.",
+    "marriedAt": "{person} married at {age}",
+    "bornMarried": "Born {birth}, married {married}.",
+    "isInTreeTwice": "{person} is in the tree twice",
+    "twoPeopleHaveThisName": "Two people have this name and were born {birth}.",
+    "inPlace": "in {place}"
+  },
+  "nextStepsPage": {
+    "howFarYouHaveCome": "How far you have come",
+    "whatToDoNext": "What to do next",
+    "kindOfStep": "Kind of step",
+    "nothingStandsOutRightNow": "Nothing stands out right now. Add another person, or ask the oldest in your family what they remember.",
+    "freePlacesToLook": "Free places to look",
+    "youKnow": "You know {ancestors}",
+    "earliestIsBorn": "{count}. The earliest is {person}, born {birth}.",
+    "allHiddenStepsAreBack": "All hidden steps are back",
+    "youHaveHidden": "You have hidden {count}.",
+    "showThemAgain": "Show them again"
+  },
+  "notFound": {
+    "addressMayBeMistypedOr": "The address may be mistyped, or the page may have moved. Trees you have opened are still in your browser."
+  },
+  "noteForm": {
+    "editNote": "Edit the note",
+    "whatDoYouWantTo": "What do you want to remember?",
+    "removeNote": "Remove note",
+    "savedNote": "Saved the note",
+    "removedNote": "Removed the note"
+  },
+  "numberStepper": {
+    "fewer": "Fewer {label}",
+    "more": "More {label}"
+  },
+  "openChoices": {
+    "startFromScratch": "Start from scratch",
+    "tryExample": "Try an example"
+  },
+  "openFile": {
+    "letGoToOpenIt": "Let go to open it",
+    "orDropItAnywhereOn": "or drop it anywhere on this page"
+  },
+  "panZoom": {
+    "zoomOutHint": "Zoom out (−)",
+    "zoomOut": "Zoom out",
+    "zoomInHint": "Zoom in (+)",
+    "zoomIn": "Zoom in",
+    "showEverything0": "Show everything (0)",
+    "showEverything": "Show everything",
+    "printOrSaveAsPdf": "Print, or save as PDF",
+    "chartDragToMovePinch": "Chart. Drag to move, pinch or press plus and minus to zoom, 0 to fit."
+  },
+  "peopleTable": {
+    "filterByNameYearOr": "Filter by name, year or birthplace",
+    "evidence": "Evidence",
+    "anyEvidence": "Any evidence",
+    "directAncestorsOnly": "Direct ancestors only",
+    "noOneMatchesTryFewer": "No one matches. Try fewer words, or change the evidence filter.",
+    "relation": "Relation",
+    "of": "{shown} of {people}"
+  },
+  "personCard": {
+    "thisPersonAppearsMoreThan": "This person appears more than once in the chart",
+    "repeated": "repeated"
+  },
+  "personDifferences": {
+    "knownButNotWhenOr": "Known, but not when or where",
+    "youHave": "You have: {mine}",
+    "use": "Use {label}: {theirs}",
+    "useThis": "Use this",
+    "add": "Add {label}: {theirs}",
+    "keep": "Keep {label}: {mine}",
+    "keepMine": "Keep mine",
+    "changed": "Changed {name}"
+  },
+  "personFields": {
+    "firstNames": "First names",
+    "surnameAtBirth": "Surname at birth",
+    "thisPersonHasDied": "This person has died",
+    "placeOfDeath": "Place of death",
+    "female": "Female",
+    "male": "Male"
+  },
+  "personForm": {
+    "editPerson": "Edit person",
+    "removeFromTree": "Remove from the tree",
+    "saved": "Saved {person}",
+    "thePerson": "the person",
+    "thePersonInSentence": "The person",
+    "wasRemovedFromTree": "{name} was removed from the tree"
+  },
+  "personPhotos": {
+    "addPhotos": "Add photos",
+    "letGoToAddIt": "Let go to add it",
+    "choosePhotoOrDropIt": "Choose a photo, or drop it here",
+    "fileMentionsKeptInFolder": "The file mentions {missing}, kept in a folder on a computer."
+  },
+  "personProfile": {
+    "lineOfDescent": "Line of descent",
+    "howTheyAreRelated": "How they are related",
+    "showWhatHappenedInFamily": "Show what happened in the family",
+    "nothingIsRecordedYetStart": "Nothing is recorded yet. Start with where they were born.",
+    "family": "Family",
+    "done": "Done",
+    "fixConnections": "Fix connections",
+    "notes": "Notes",
+    "whatDidTheyLookLike": "What did they look like? What do people remember about them?",
+    "sourcesAboutPerson": "Sources about the person",
+    "otherNames": "Other names",
+    "aboutAnd": "About {person} and {partner}",
+    "aboutFamily": "About the family"
+  },
+  "personSearch": {
+    "findPerson": "Find a person",
+    "typeNameOrYear": "Type a name or a year."
+  },
+  "personSummary": {
+    "lifeStory": "Life story",
+    "centre": "Centre",
+    "selectedPerson": "Selected person"
+  },
+  "photoImport": {
+    "thisBrowserCannotShowSave": "This browser cannot show {files}. Save it as a JPEG and try again.",
+    "noneOfPhotosWereThere": "None of the photos were there. Try the folder your other program saved them in.",
+    "foundOf": "Found {count} of {photos}",
+    "thisBrowserHasNoRoom": "This browser has no room for these photos. Nothing was added."
+  },
+  "photoViewer": {
+    "caption": "Caption",
+    "whoIsInItWhere": "Who is in it, where and when?",
+    "previousPhoto": "Previous photo",
+    "of": "{position} of {count}",
+    "nextPhoto": "Next photo",
+    "mainPhoto": "Main photo",
+    "useAsMainPhoto": "Use as main photo",
+    "showWholePhoto": "Show the whole photo",
+    "showPhotoInFullSize": "Show the photo in full size",
+    "savedCaption": "Saved the caption",
+    "changedMainPhoto": "Changed the main photo",
+    "removedPhoto": "Removed the photo"
+  },
+  "placeField": {
+    "parishCountyCountry": "Parish, county, country",
+    "place": "Place"
+  },
+  "prerender": {
+    "freeFamilyTreeThatStays": "A free family tree that stays with you. Open a GEDCOM file or start from scratch, with no account. Nothing leaves your device.",
+    "yourFamilyTreeKeptBy": "Your family tree, kept by you. A fan of ancestors.",
+    "requiresJavascript": "Requires JavaScript"
+  },
+  "reading": {
+    "gedcomViewerOpenGedFile": "GEDCOM viewer: open a .ged file without uploading it",
+    "openGedcomFileInYour": "Open a GEDCOM file in your browser and see it as a tree, a fan and a timeline. Free, with no account, and the file never leaves your device.",
+    "exportYourFamilyTreeFrom": "Export your family tree from MyHeritage, Ancestry and others",
+    "howToGetYourFamily": "How to get your family tree out of MyHeritage, Ancestry, Geni, Findmypast and FamilySearch as a GEDCOM file, what comes along, and what you must save yourself.",
+    "freeGenealogyArchivesCountryBy": "Free genealogy archives, country by country",
+    "whereToFindChurchBooks": "Where to find church books, censuses and civil records for free, in 16 countries, and how to begin when all you have is a name.",
+    "anerIsFreeOpenSource": "Aner is a free, open source family tree with no account and no limit on people. See what it does instead of MyHeritage, and what it does not."
+  },
+  "relativeForm": {
+    "newOrAlreadyInTree": "New or already in the tree",
+    "newPerson": "New person",
+    "alreadyInTree": "Already in the tree",
+    "otherParent": "The other parent",
+    "alsoParentOf": "Also a parent of {loneChildren}",
+    "chooseSomeoneAbove": "Choose someone above",
+    "addThenOneMore": "Add, then one more",
+    "addFatherOf": "Add the father of {name}",
+    "addMotherOf": "Add the mother of {name}",
+    "addPartnerOf": "Add a partner of {name}",
+    "addChildOf": "Add a child of {name}",
+    "addBrotherOrSisterOf": "Add a brother or sister of {name}",
+    "someoneElse": "Someone else",
+    "isNowConnected": "{relative} is now connected",
+    "added": "Added {person}",
+    "aPerson": "a person"
+  },
+  "relativePicker": {
+    "findPerson": "Find the person",
+    "noOneByThatName": "No one by that name can be connected here."
+  },
+  "relatives": {
+    "notFamilyDisconnectWithoutRemoving": "Not family? Disconnect, without removing them from the tree",
+    "disconnect": "Disconnect {person}",
+    "noRelativesAreRecordedYet": "No relatives are recorded yet.",
+    "married": "Married {date}",
+    "parents": "Parents",
+    "childrenWith": "Children with {partner}",
+    "children": "Children",
+    "siblings": "Siblings",
+    "isNoLongerConnectedHere": "{person} is no longer connected here, but still in the tree"
+  },
+  "saveStatus": {
+    "saveWithPhotos": "Save with photos",
+    "saveFile": "Save file",
+    "sameAs": "Same as {file}",
+    "saved": "Saved",
+    "yourLastDownload": "your last download",
+    "notStored": "Not stored",
+    "photosOnlyHere": "Photos only here",
+    "onlyInThisBrowser": "Only in this browser",
+    "thisBrowserCouldNotStore": "This browser could not store your latest changes. Save the file now, before you close the page.",
+    "yourChangesAreStoredIn": "Your changes are stored in this browser. Browsers can clear what they store, so save the file when you are done."
+  },
+  "savedTree": {
+    "removeFromThisBrowser": "Remove <strong>{tree}</strong> from this browser?",
+    "itHasChangesYouHave": "It has changes you have not downloaded. They will be gone.",
+    "yourOwnFileIsNot": "Your own file is not touched.",
+    "keep": "Keep",
+    "changed": "{people}, changed {changedOn}",
+    "changesOnlyInThisBrowser": "Changes only in this browser",
+    "remove": "Remove {tree}"
+  },
+  "siteFooter": {
+    "moreToRead": "More to read",
+    "anerIsOpenSourceUnder": "Aner is <link>open source</link> under the MIT licence.",
+    "moveYourTree": "Move your tree",
+    "freeArchives": "Free archives",
+    "anerOrMyheritage": "Aner or MyHeritage"
+  },
+  "sourceNote": {
+    "anotherFamilyTreeNotRecord": "Another family tree, not a record"
+  },
+  "startChoice": {
+    "startsHereNow": "Starts here now"
+  },
+  "startTree": {
+    "back": "Back",
+    "startWithYourself": "Start with yourself",
+    "writeWhatYouKnowYou": "Write what you know. You can fill in the rest as you go, and there is always an empty place in the tree waiting for the next person.",
+    "yourFirstNames": "Your first names",
+    "yourSurnameAtBirth": "Your surname at birth",
+    "whenWereYouBorn": "When were you born?",
+    "where": "Where?",
+    "townCountyCountry": "Town, county, country",
+    "yourMothersFullName": "Your mother’s full name",
+    "yourFathersFullName": "Your father’s full name",
+    "showMyTree": "Show my tree",
+    "theFamily": "The {family} family"
+  },
+  "stepEntry": {
+    "lookAtIt": "Look at it",
+    "hideThisStep": "Hide this step",
+    "addDate": "Add the date",
+    "hidden": "Hidden"
+  },
+  "text": {
+    "endOfList": "{first} and {last}"
+  },
+  "titleForm": {
+    "renameTree": "Rename the tree"
+  },
+  "treeChart": {
+    "isNotInThisChart": "{person} is not in this chart. Centre on them",
+    "noChildrenAreRecordedFor": "No children are recorded for this person. Select the card to add one.",
+    "turnUpright": "Turn upright",
+    "turnSideways": "Turn sideways"
+  },
+  "treeComparison": {
+    "couldNotBeOpened": "{name} could not be opened",
+    "checkThatItIsStill": "Check that it is still there, and try again.",
+    "thisBrowserHasNoRoom": "This browser has no room for the photos. Nothing was added."
+  },
+  "treeDocument": {
+    "undone": "Undone"
+  },
+  "treeExport": {
+    "downloadedKeepFileSomewhereSafe": "Downloaded. Keep the file somewhere safe.",
+    "withoutLivingPeople": " without living people",
+    "downloadedCopyWithoutDetailsAbout": "Downloaded a copy without details about living people.",
+    "versionHereIsUnchanged": "{change}. The version here is unchanged.",
+    "wasChangedByAnotherProgram": "{file} was changed by another program. This is the new version.",
+    "savedTo": "Saved to {file}"
+  },
+  "treeImport": {
+    "exampleLindenFamily": "Example: the Linden family",
+    "thereAreNoPeopleIn": "There are no people in {file}",
+    "exportMayHaveStoppedHalfway": "The export may have stopped halfway. Try to export it again.",
+    "isNotGedcomFile": "{file} is not a GEDCOM file",
+    "familyTreeProgramsCanExport": "Family tree programs can export one. Look for “Export to GEDCOM”.",
+    "thereIsNoFamilyTree": "There is no family tree in {file}",
+    "lookForFileThatEnds": "Look for a file that ends in .ged, or export the tree again.",
+    "couldNotBeOpened": "{file} could not be opened",
+    "checkThatFileIsStill": "Check that the file is still there, and that this browser may store data."
+  },
+  "treeMenu": {
+    "allYourTrees": "All your trees",
+    "rename": "Rename",
+    "chooseWhoItStartsFrom": "Choose who it starts from",
+    "saveAsFileOnThis": "Save as a file on this computer",
+    "downloadWholeTree": "Download the whole tree",
+    "downloadWithoutPhotos": "Download without photos",
+    "downloadWithoutLivingPeople": "Download without living people"
+  },
+  "welcome": {
+    "choosePersonEverythingShouldStart": "{summary} Choose the person everything should start from, usually yourself or your child. You can change it later.",
+    "findSomeoneElse": "Find someone else",
+    "noAncestorsInFile": "No ancestors in the file",
+    "reach": "{ancestors} in {generations}",
+    "bornBetween": ", born from {first} to {last}",
+    "in": "{people} in {families}{bornBetween}.",
+    "treeNowStartsFrom": "The tree now starts from {person}"
+  },
+  "workspace": {
+    "thisPersonIsNotIn": "This person is not in the tree",
+    "theyMayHaveBeenRemoved": "They may have been removed, or got another number in a newer file.",
+    "goToStartPerson": "Go to the start person",
+    "thisTreeIsNotIn": "This tree is not in this browser",
+    "treesAreOnlyKeptOn": "Trees are only kept on the device where you opened them. If you have the file, open it again.",
+    "openingTree": "Opening the tree…",
+    "hourglass": "Hourglass",
+    "compare": "Compare"
+  },
+  "yourTrees": {
+    "yourTree": "Your tree",
+    "yourTrees": "Your trees"
+  }
+}

@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { keepInView } from '../keep-in-view/functions';
+import { translate } from '../language/functions';
 import { Lifeline } from '../lifelines/models';
 
 @Component({
@@ -21,9 +22,13 @@ export class LifelineRow {
 
   protected readonly description = computed(() => {
     const { startYear, endYear, isStartKnown, isEndKnown } = this.lifeline();
-    const start = isStartKnown ? `Born ${startYear}` : `First seen ${startYear}`;
-    if (!isEndKnown) return `${start}, last seen ${endYear}`;
-    return this.lifeline().person.isDeceased ? `${start}, died ${endYear}` : start;
+    const start = isStartKnown
+      ? translate('lifelineRow.born', { startYear })
+      : translate('lifelineRow.firstSeen', { startYear });
+    if (!isEndKnown) return translate('lifelineRow.lastSeen', { start, endYear });
+    return this.lifeline().person.isDeceased
+      ? translate('lifelineRow.died', { start, endYear })
+      : start;
   });
 
   constructor() {

@@ -1,11 +1,16 @@
 <label class="field">
-  Find the person
-  <input type="search" autocomplete="off" placeholder="Name or year" [formField]="search.query" />
+  {{ 'relativePicker.findPerson' | translate }}
+  <input
+    type="search"
+    autocomplete="off"
+    [placeholder]="'common.nameOrYear' | translate"
+    [formField]="search.query"
+  />
 </label>
 <ul>
   @for (person of results(); track person.id) {
     <li><button app-start-choice [person]="person" (click)="pick.emit(person)"></button></li>
   } @empty {
-    <li class="none">No one by that name can be connected here.</li>
+    <li class="none">{{ 'relativePicker.noOneByThatName' | translate }}</li>
   }
 </ul>

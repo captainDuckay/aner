@@ -1,3 +1,3 @@
-export const exampleFile = 'examples/linden-family.ged';
-export const exampleTitle = 'Example: the Linden family';
+export const exampleName = 'linden-family.ged';
+export const exampleFile = `examples/${exampleName}`;
 export const zipSignature = 'PK';

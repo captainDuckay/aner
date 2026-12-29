@@ -4,7 +4,7 @@
       <li>
         <h3>{{ link.person.name }} <span class="years">{{ link.person.lifespan }}</span></h3>
         <p>
-          {{ link.relation }} of
+          {{ 'branchEntry.relationOf' | translate: { relation: link.relation } }}
           <a [routerLink]="link.address">{{ link.relative.name }}</a>
           @if (link.kinship) {
             <span class="kinship">({{ link.kinship }})</span>
@@ -14,7 +14,7 @@
     }
   </ul>
   @if (others()) {
-    <p class="others">Through them: {{ others() }}</p>
+    <p class="others">{{ 'branchEntry.throughThem' | translate: { others: others() } }}</p>
   }
 </div>
 <div class="actions">

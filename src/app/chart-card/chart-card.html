@@ -11,7 +11,12 @@
   ></button>
 } @else if (card().missing; as missing) {
   <button type="button" class="missing" (click)="fill.emit(missing)">
-    <msr-person-add-icon aria-hidden="true" /> Add {{ missing.relation }}
+    <msr-person-add-icon aria-hidden="true" />
+    @if (missing.relation === 'father') {
+      <span>{{ 'common.addFather' | translate }}</span>
+    } @else {
+      <span>{{ 'common.addMother' | translate }}</span>
+    }
   </button>
 }
 

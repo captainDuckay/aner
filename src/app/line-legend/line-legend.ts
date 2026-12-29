@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { familyLineLabels, familyLines } from '../kinship/constants';
-import { grandparentsByLine } from '../kinship/functions';
+import { familyLines } from '../kinship/constants';
+import { describeAncestor, grandparentsByLine } from '../kinship/functions';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
@@ -17,7 +17,7 @@ export class LineLegend {
     const grandparents = grandparentsByLine(tree, focus);
     return familyLines.flatMap((line) => {
       const person = grandparents.get(line);
-      return person ? [{ line, person, label: familyLineLabels[line] }] : [];
+      return person ? [{ line, person, label: describeAncestor(person.sex, line) }] : [];
     });
   });
 }

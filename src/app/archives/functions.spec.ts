@@ -3,10 +3,10 @@ import { countryOfPlace } from './functions';
 
 describe('countryOfPlace', () => {
   it.each([
-    ['Ribe, Danmark', 'Denmark'],
-    ['Hvidbjerg, Thisted Amt', 'Denmark'],
-    ['Leeds, Yorkshire, England', 'England and Wales'],
-    ['Chicago, Illinois, USA', 'United States'],
+    ['Ribe, Danmark', 'archives.denmark'],
+    ['Hvidbjerg, Thisted Amt', 'archives.denmark'],
+    ['Leeds, Yorkshire, England', 'archives.englandAndWales'],
+    ['Chicago, Illinois, USA', 'archives.unitedStates'],
     ['Long Island, New York', undefined],
     ['Somewhere', undefined],
   ])('places %s in %s', (place, name) => {

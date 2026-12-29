@@ -1,20 +1,22 @@
 @if (comparison()) {
   <article>
     <header>
-      <h1>Compared with {{ service.title() }}</h1>
+      <h1>{{ 'comparePage.comparedWith' | translate: { service: service.title() } }}</h1>
       <p>{{ summary() }}</p>
-      <button type="button" class="button" (click)="service.close()">Compare with another</button>
+      <button type="button" class="button" (click)="service.close()">
+        {{ 'comparePage.compareWithAnother' | translate }}
+      </button>
     </header>
 
     @if (parts().length > 0) {
-      <div class="switch" role="group" aria-label="What to look at">
+      <div class="switch" role="group" [attr.aria-label]="'comparePage.whatToLookAt' | translate">
         @for (option of parts(); track option.part) {
           <button
             type="button"
             [attr.aria-pressed]="option.part === part()"
             (click)="show(option.part)"
           >
-            {{ option.label }} <span class="count">{{ option.count }}</span>
+            {{ option.label | translate }} <span class="count">{{ option.count }}</span>
           </button>
         }
       </div>
@@ -50,11 +52,11 @@
       </ul>
       @if (hiddenCount() > 0) {
         <button type="button" class="button more" (click)="showMore()">
-          Show more ({{ hiddenCount() }} left)
+          {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
         </button>
       }
     } @else if (comparison()?.pairs?.people?.size) {
-      <p class="same">There is nothing in this file that your tree does not already have.</p>
+      <p class="same">{{ 'comparePage.thereIsNothingInThis' | translate }}</p>
     }
   </article>
 } @else {

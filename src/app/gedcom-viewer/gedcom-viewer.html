@@ -1,71 +1,54 @@
 <app-reading
-  heading="Open a GEDCOM file in your browser"
-  introduction="Aner shows a .ged file as a family tree you can move around in. The file is read by your own browser and is never uploaded."
+  [heading]="'gedcomViewer.openGedcomFileInYour' | translate"
+  [introduction]="'gedcomViewer.anerShowsGedFileAs' | translate"
 >
-  <a class="button is-primary" href="./">Choose your file</a>
+  <a class="button is-primary" [href]="'' | pagePath">{{
+    'gedcomViewer.chooseYourFile' | translate
+  }}</a>
 
   <img
     src="pictures/tree.webp"
     width="1200"
     height="750"
     fetchpriority="high"
-    alt="A family tree with a person in the middle, ancestors above and descendants below"
+    [alt]="'gedcomViewer.familyTreeWithPersonIn' | translate"
   />
 
-  <h2>What a GEDCOM file is</h2>
-  <p>
-    GEDCOM is the format family tree programs use to hand a tree to each other. FamilySearch made it
-    in 1984, and nearly every program and website can still read and write it. It is a plain text
-    file that ends in <strong>.ged</strong>, with one line for each fact: names, dates, places, who
-    is married to whom, where a fact comes from, and notes.
-  </p>
-  <p>
-    Pictures are not inside the file. At most it says where a picture is, on a website or in a
-    folder on one computer. Aner can find them in a folder and keep them together with the tree.
-  </p>
+  <h2>{{ 'gedcomViewer.whatGedcomFileIs' | translate }}</h2>
+  <p app-phrase="gedcomViewer.gedcomIsFormatFamilyTree"></p>
+  <p>{{ 'gedcomViewer.picturesAreNotInsideFile' | translate }}</p>
 
-  <h2>What you can see and do</h2>
+  <h2>{{ 'gedcomViewer.whatYouCanSeeAnd' | translate }}</h2>
   <ul>
-    <li>Ancestors, descendants, or both in one tree, and a fan with up to seven generations.</li>
-    <li>A timeline that shows who was alive at the same time.</li>
-    <li>A page for each person, with their life in order and the source behind each event.</li>
-    <li>Which parents are missing, which dates cannot be right, and where to look next.</li>
-    <li>Changes: add people, correct dates, and save the file again.</li>
-    <li>Photos of each person, saved together with the tree in one file.</li>
-    <li>A copy without details about living people, for sharing with the family.</li>
+    <li>{{ 'gedcomViewer.ancestorsDescendantsOrBothIn' | translate }}</li>
+    <li>{{ 'gedcomViewer.timelineThatShowsWhoWas' | translate }}</li>
+    <li>{{ 'gedcomViewer.pageForEachPersonWith' | translate }}</li>
+    <li>{{ 'gedcomViewer.whichParentsAreMissingWhich' | translate }}</li>
+    <li>{{ 'gedcomViewer.changesAddPeopleCorrectDates' | translate }}</li>
+    <li>{{ 'gedcomViewer.photosOfEachPersonSaved' | translate }}</li>
+    <li>{{ 'gedcomViewer.copyWithoutDetailsAboutLiving' | translate }}</li>
   </ul>
   <img
     src="pictures/fan.webp"
     width="1200"
     height="750"
     loading="lazy"
-    alt="A fan chart where each ring is one generation further back"
+    [alt]="'gedcomViewer.fanChartWhereEachRing' | translate"
   />
 
-  <h2>How to check that nothing is sent</h2>
-  <p>
-    Open <a href="./">the front page</a>, turn off your connection, and then open your file. It
-    still works, because everything happens on your device. The site also tells the browser to
-    refuse requests to any other address, and
-    <a href="https://github.com/captainDuckay/aner">the code is open</a> for anyone to read.
-  </p>
+  <h2>{{ 'gedcomViewer.howToCheckThatNothing' | translate }}</h2>
+  <p
+    app-phrase="gedcomViewer.openFrontPageTurnOff"
+    [links]="{ link: ('' | pagePath), link2: 'https://github.com/captainDuckay/aner' }"
+  ></p>
 
-  <h2>Which files work</h2>
-  <p>
-    Versions 5.5, 5.5.1 and 7.0, from any program or service. Old files where letters such as æ, ö
-    and é have turned into nonsense elsewhere are often read correctly here, because Aner looks at
-    how the text was stored. Details that Aner does not show are kept, and are still there when you
-    save.
-  </p>
-  <p>
-    A <strong>.gdz</strong> or <strong>.zip</strong> file holds a tree and its photos together. Open
-    it as it is, and the photos come along.
-  </p>
+  <h2>{{ 'gedcomViewer.whichFilesWork' | translate }}</h2>
+  <p>{{ 'gedcomViewer.versions5555' | translate }}</p>
+  <p app-phrase="gedcomViewer.gdzOrZipFileHolds"></p>
 
-  <h2>If you do not have a file yet</h2>
-  <p>
-    Your tree may be on a website or in a program. See
-    <a href="move-your-tree/">how to get it out</a>, or
-    <a href="./#/start">start a new tree with yourself</a>.
-  </p>
+  <h2>{{ 'gedcomViewer.ifYouDoNotHave' | translate }}</h2>
+  <p
+    app-phrase="gedcomViewer.yourTreeMayBeOn"
+    [links]="{ link: 'move-your-tree/' | pagePath, link2: '#/start' | pagePath }"
+  ></p>
 </app-reading>

@@ -3,6 +3,7 @@ import { FamilyTree, Person } from '../family-tree/models';
 import { childWithTag, childrenWithTag, createRecord, referencedId } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import {
   createHead,
   createSubmitter,
@@ -50,13 +51,16 @@ export const findLivingIds = (tree: FamilyTree, currentYear: number): ReadonlySe
   );
 };
 
-const hidePerson = (record: GedcomRecord, person: Person | undefined): GedcomRecord => ({
-  ...record,
-  children: [
-    createRecord('NAME', person?.surname ? `Living /${person.surname}/` : 'Living'),
-    ...record.children.filter(({ tag }) => keptTags.includes(tag)),
-  ],
-});
+const hidePerson = (record: GedcomRecord, person: Person | undefined): GedcomRecord => {
+  const name = translate('living.living');
+  return {
+    ...record,
+    children: [
+      createRecord('NAME', person?.surname ? `${name} /${person.surname}/` : name),
+      ...record.children.filter(({ tag }) => keptTags.includes(tag)),
+    ],
+  };
+};
 
 const alwaysKeptTags = ['INDI', 'FAM', 'TRLR'];
 

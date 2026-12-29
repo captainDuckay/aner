@@ -1,6 +1,8 @@
+import { TranslationKey } from '../language/types';
+
 export interface ExportGuideText {
-  readonly service: string;
+  readonly service: TranslationKey;
   readonly anchor: string;
-  readonly steps: readonly string[];
-  readonly remark: string;
+  readonly steps: readonly TranslationKey[];
+  readonly remark?: TranslationKey;
 }

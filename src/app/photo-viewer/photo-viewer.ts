@@ -14,6 +14,8 @@ import { MsrArrowForwardIconComponent } from '@captains-chest/material-symbols-r
 import { MsrCheckIconComponent } from '@captains-chest/material-symbols-rounded-icons/check';
 import { MsrCloseIconComponent } from '@captains-chest/material-symbols-rounded-icons/close';
 import { Media, Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { captionPhoto, preferPhoto, removePhoto } from '../photo-editing/functions';
 import { Photo } from '../photo/photo';
 import { Photos } from '../photos/photos';
@@ -28,11 +30,12 @@ import { TreeDocument } from '../tree-document/tree-document';
     MsrCheckIconComponent,
     MsrCloseIconComponent,
     Photo,
+    Translate,
   ],
   templateUrl: './photo-viewer.html',
   styleUrl: './photo-viewer.scss',
   host: {
-    'aria-label': 'Photo',
+    '[attr.aria-label]': 'label()',
     '(close)': 'leave()',
     '(keydown.arrowLeft)': 'step(-1, $event)',
     '(keydown.arrowRight)': 'step(1, $event)',
@@ -46,10 +49,19 @@ export class PhotoViewer {
   readonly #document = inject(TreeDocument);
   readonly #photos = inject(Photos);
 
+  protected readonly label = computed(() => translate('common.photo'));
   protected readonly position = computed(() =>
     this.pictures().findIndex(({ key }) => key === this.openKey()),
   );
   protected readonly media = computed<Media | undefined>(() => this.pictures()[this.position()]);
+  protected readonly description = computed(
+    () => this.media()?.title || translate('common.photoOf', { person: this.person().name }),
+  );
+  protected readonly sizeLabel = computed(() =>
+    this.isLarge()
+      ? translate('photoViewer.showWholePhoto')
+      : translate('photoViewer.showPhotoInFullSize'),
+  );
   protected readonly isMain = computed(
     () => this.#photos.portraitOf(this.person())?.key === this.openKey(),
   );
@@ -82,7 +94,7 @@ export class PhotoViewer {
     const [media, caption] = [this.media(), this.draft().caption.trim()];
     if (media?.index === undefined || caption === media.title) return;
     const { ownerId, index } = media;
-    this.#document.edit('Saved the caption', (records) =>
+    this.#document.edit(translate('photoViewer.savedCaption'), (records) =>
       captionPhoto(records, ownerId, index, caption),
     );
   }
@@ -91,7 +103,7 @@ export class PhotoViewer {
     const media = this.media();
     if (media?.index === undefined) return;
     const { ownerId, index, file } = media;
-    this.#document.edit('Changed the main photo', (records) =>
+    this.#document.edit(translate('photoViewer.changedMainPhoto'), (records) =>
       preferPhoto(records, ownerId, index),
     );
     this.openKey.set(this.#photos.portraitOf(this.person())?.key ?? this.#keyOf(file));
@@ -101,7 +113,9 @@ export class PhotoViewer {
     const media = this.media();
     if (media?.index === undefined) return;
     const { ownerId, index } = media;
-    this.#document.edit('Removed the photo', (records) => removePhoto(records, ownerId, index));
+    this.#document.edit(translate('photoViewer.removedPhoto'), (records) =>
+      removePhoto(records, ownerId, index),
+    );
     this.openKey.set(undefined);
   }
 

@@ -1,25 +1,21 @@
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
+import { translate } from '../language/functions';
 import { joinInWords } from '../text/functions';
 import { emptyPerson } from '../tree-editing/constants';
 import { PersonDraft } from '../tree-editing/models';
 import { Relation } from '../tree-editing/types';
 
-const relationNouns: Readonly<Record<Relation, string>> = {
-  father: 'father',
-  mother: 'mother',
-  partner: 'partner',
-  child: 'child',
-  sibling: 'brother or sister',
+const titles: Readonly<Record<Relation, (name: string) => string>> = {
+  father: (name) => translate('relativeForm.addFatherOf', { name }),
+  mother: (name) => translate('relativeForm.addMotherOf', { name }),
+  partner: (name) => translate('relativeForm.addPartnerOf', { name }),
+  child: (name) => translate('relativeForm.addChildOf', { name }),
+  sibling: (name) => translate('relativeForm.addBrotherOrSisterOf', { name }),
 };
 
-export const titleFor = (person: Person, relation: Relation): string => {
-  const noun = relationNouns[relation];
-  const name = person.givenName || person.name;
-  return relation === 'father' || relation === 'mother'
-    ? `Add the ${noun} of ${name}`
-    : `Add a ${noun} of ${name}`;
-};
+export const titleFor = (person: Person, relation: Relation): string =>
+  titles[relation](person.givenName || person.name);
 
 const surnameOfFather = (tree: FamilyTree, familyId: string | undefined): string =>
   tree.people.get(tree.families.get(familyId ?? '')?.fatherId ?? '')?.surname ?? '';

@@ -1,8 +1,8 @@
 import { Component, Injector, computed, inject } from '@angular/core';
 import { MsrFolderMatchIconComponent } from '@captains-chest/material-symbols-rounded-icons/folder-match';
 import { chooseFiles } from '../file-access/functions';
+import { translate } from '../language/functions';
 import { Photos } from '../photos/photos';
-import { countOf } from '../text/functions';
 
 @Component({
   selector: 'button[app-find-photos]',
@@ -14,8 +14,10 @@ export class FindPhotos {
   readonly #injector = inject(Injector);
   readonly #photos = inject(Photos);
 
-  protected readonly label = computed(
-    () => `Find ${countOf(this.#photos.missing().length, 'missing photo', 'missing photos')}`,
+  protected readonly label = computed(() =>
+    translate('findPhotos.find', {
+      photos: translate('counts.missingPhotos', { count: this.#photos.missing().length }),
+    }),
   );
 
   protected async find(): Promise<void> {

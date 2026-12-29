@@ -1,16 +1,33 @@
-export const monthLabels: readonly string[] = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+import { TranslationKey } from '../language/types';
+
+export const monthCodes: readonly string[] = [
+  'JAN',
+  'FEB',
+  'MAR',
+  'APR',
+  'MAY',
+  'JUN',
+  'JUL',
+  'AUG',
+  'SEP',
+  'OCT',
+  'NOV',
+  'DEC',
+];
+
+export const monthLabels: readonly TranslationKey[] = [
+  'dates.jan',
+  'dates.feb',
+  'dates.mar',
+  'dates.apr',
+  'dates.may',
+  'dates.jun',
+  'dates.jul',
+  'dates.aug',
+  'dates.sep',
+  'dates.oct',
+  'dates.nov',
+  'dates.dec',
 ];
 
 export const monthNames: readonly (readonly string[])[] = [

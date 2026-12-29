@@ -1,12 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { treeFileTypes } from '../file-access/constants';
-import { findFilePickers, isCancelled } from '../file-access/functions';
+import { findFilePickers, isCancelled, treeFileTypes } from '../file-access/functions';
+import { translate } from '../language/functions';
 import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
-import { exampleFile, exampleTitle } from './constants';
+import { exampleFile, exampleName } from './constants';
 import { ImportProblem, ReadTree } from './models';
 
 const loadReader = () => import('./functions');
@@ -27,7 +27,7 @@ export class TreeImport {
   async pick(): Promise<void> {
     try {
       const [handle] =
-        (await findFilePickers()?.showOpenFilePicker({ types: treeFileTypes })) ?? [];
+        (await findFilePickers()?.showOpenFilePicker({ types: treeFileTypes() })) ?? [];
       if (handle) await this.open(await handle.getFile(), handle);
     } catch (error) {
       if (!isCancelled(error)) throw error;
@@ -57,8 +57,8 @@ export class TreeImport {
       await this.#router.navigateByUrl(address);
     } catch {
       this.#problem.set({
-        title: `${file.name} could not be opened`,
-        advice: 'Check that the file is still there, and that this browser may store data.',
+        title: translate('treeImport.couldNotBeOpened', { file: file.name }),
+        advice: translate('treeImport.checkThatFileIsStill'),
       });
     } finally {
       this.#isReading.set(false);
@@ -66,12 +66,15 @@ export class TreeImport {
   }
 
   async openExample(): Promise<string> {
-    const saved = (await this.#archive.list()).find(({ title }) => title === exampleTitle);
+    const exampleTitle = translate('treeImport.exampleLindenFamily');
+    const saved = (await this.#archive.list()).find(
+      ({ title, fileName }) => fileName === exampleName || title === exampleTitle,
+    );
     if (saved) return `/tree/${saved.id}`;
     const [{ readTree }, response] = await Promise.all([loadReader(), fetch(exampleFile)]);
     const read = readTree(exampleFile, await response.arrayBuffer());
     if ('advice' in read) throw new Error(read.title);
-    return this.#keep(read, { title: exampleTitle, fileName: '', file: undefined });
+    return this.#keep(read, { title: exampleTitle, fileName: exampleName, file: undefined });
   }
 
   async start(title: string, tree: ReadTree): Promise<void> {

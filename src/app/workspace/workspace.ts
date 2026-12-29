@@ -1,7 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { Editor } from '../editor/editor';
 import { EditorDialog } from '../editor-dialog/editor-dialog';
+import { Editor } from '../editor/editor';
+import { Translate } from '../language/translate';
 import { MainNav } from '../main-nav/main-nav';
 import { NewerFile } from '../newer-file/newer-file';
 import { PersonSummary } from '../person-summary/person-summary';
@@ -20,7 +21,16 @@ const hasOpenPopover = (): boolean => document.querySelector(':popover-open') !=
 
 @Component({
   selector: 'app-workspace',
-  imports: [EditorDialog, MainNav, NewerFile, PersonSummary, RouterLink, RouterOutlet, TreeHeader],
+  imports: [
+    EditorDialog,
+    MainNav,
+    NewerFile,
+    PersonSummary,
+    RouterLink,
+    RouterOutlet,
+    Translate,
+    TreeHeader,
+  ],
   templateUrl: './workspace.html',
   styleUrl: './workspace.scss',
   host: { '(document:keydown)': 'onShortcut($event)' },

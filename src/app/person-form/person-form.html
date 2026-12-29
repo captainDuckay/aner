@@ -1,3 +1,7 @@
-<h2>Edit person</h2>
+<h2>{{ 'personForm.editPerson' | translate }}</h2>
 <app-person-fields [fields]="fields" />
-<footer app-editor-actions removeLabel="Remove from the tree" (remove)="remove()"></footer>
+<footer
+  app-editor-actions
+  [removeLabel]="'personForm.removeFromTree' | translate"
+  (remove)="remove()"
+></footer>

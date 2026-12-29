@@ -4,6 +4,8 @@ import { MsrArrowDownwardIconComponent } from '@captains-chest/material-symbols-
 import { MsrArrowUpwardIconComponent } from '@captains-chest/material-symbols-rounded-icons/arrow-upward';
 import { evidenceLabels, evidenceLevels } from '../family-tree/constants';
 import { ancestorsOf } from '../kinship/functions';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { PeopleRow } from '../people-row/people-row';
 import { TreeStore } from '../tree-store/tree-store';
 import { peopleColumns } from './constants';
@@ -16,7 +18,13 @@ const typicalRowHeightPx = 40;
 
 @Component({
   selector: 'app-people-table',
-  imports: [FormField, MsrArrowDownwardIconComponent, MsrArrowUpwardIconComponent, PeopleRow],
+  imports: [
+    FormField,
+    MsrArrowDownwardIconComponent,
+    MsrArrowUpwardIconComponent,
+    PeopleRow,
+    Translate,
+  ],
   templateUrl: './people-table.html',
   styleUrl: './people-table.scss',
 })
@@ -52,7 +60,12 @@ export class PeopleTable {
   );
   protected readonly count = computed(() => {
     const [shown, total] = [this.rows().length, this.#rows().length];
-    return shown === total ? `${total} people` : `${shown} of ${total} people`;
+    return shown === total
+      ? translate('counts.people', { count: total })
+      : translate('peopleTable.of', {
+          shown,
+          people: translate('counts.people', { count: total }),
+        });
   });
 
   protected sortBy(column: SortColumn): void {

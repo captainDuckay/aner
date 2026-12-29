@@ -1,4 +1,6 @@
-import { FilePickerWindow, PermissionRequest, PermittedHandle } from './models';
+import { translate } from '../language/functions';
+import { gedcomType, packageTypes } from './constants';
+import { FilePickerWindow, FileTypeFilter, PermissionRequest, PermittedHandle } from './models';
 
 export const findFilePickers = (): FilePickerWindow | undefined =>
   'showOpenFilePicker' in globalThis ? (globalThis as unknown as FilePickerWindow) : undefined;
@@ -51,3 +53,18 @@ export const chooseFiles = (
     input.oncancel = () => resolve([]);
     input.click();
   });
+
+export const gedcomFileTypes = (): readonly FileTypeFilter[] => [
+  { description: translate('fileAccess.gedcomFamilyTree'), accept: { [gedcomType]: ['.ged'] } },
+];
+
+export const treeFileTypes = (): readonly FileTypeFilter[] => [
+  {
+    description: translate('common.familyTree'),
+    accept: { [gedcomType]: ['.ged', '.gedcom'], ...packageTypes },
+  },
+];
+
+export const packageFileTypes = (): readonly FileTypeFilter[] => [
+  { description: translate('fileAccess.familyTreeWithPhotos'), accept: packageTypes },
+];

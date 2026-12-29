@@ -1,19 +1,23 @@
 <h2>{{ title() }}</h2>
 
 @if (candidates().length > 0) {
-  <div class="switch" role="group" aria-label="New or already in the tree">
+  <div
+    class="switch"
+    role="group"
+    [attr.aria-label]="'relativeForm.newOrAlreadyInTree' | translate"
+  >
     <button type="button" [attr.aria-pressed]="!picksExisting()" (click)="picksExisting.set(false)">
-      New person
+      {{ 'relativeForm.newPerson' | translate }}
     </button>
     <button type="button" [attr.aria-pressed]="picksExisting()" (click)="picksExisting.set(true)">
-      Already in the tree
+      {{ 'relativeForm.alreadyInTree' | translate }}
     </button>
   </div>
 }
 
 @if (families().length > 1) {
   <label class="field">
-    The other parent
+    {{ 'relativeForm.otherParent' | translate }}
     <select [formField]="link.familyId">
       @for (family of families(); track family.id) {
         <option [value]="family.id">{{ family.label }}</option>
@@ -23,19 +27,24 @@
 }
 @if (loneChildren()) {
   <label class="check">
-    <input type="checkbox" [formField]="link.isParentToo" /> Also a parent of {{ loneChildren() }}
+    <input type="checkbox" [formField]="link.isParentToo" />
+    {{ 'relativeForm.alsoParentOf' | translate: { loneChildren: loneChildren() } }}
   </label>
 }
 
 @if (picksExisting()) {
   <app-relative-picker [people]="candidates()" (pick)="pick($event)" />
-  <footer app-editor-actions [isBlank]="true" saveLabel="Choose someone above"></footer>
+  <footer
+    app-editor-actions
+    [isBlank]="true"
+    [saveLabel]="'relativeForm.chooseSomeoneAbove' | translate"
+  ></footer>
 } @else {
   <app-person-fields [fields]="fields" />
-  <footer app-editor-actions saveLabel="Add" [isBlank]="isBlank()">
+  <footer app-editor-actions [saveLabel]="'common.add' | translate" [isBlank]="isBlank()">
     @if (canRepeat()) {
       <button type="button" class="button" [disabled]="isBlank()" (click)="saveAndRepeat()">
-        Add, then one more
+        {{ 'relativeForm.addThenOneMore' | translate }}
       </button>
     }
   </footer>

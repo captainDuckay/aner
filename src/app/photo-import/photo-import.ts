@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
+import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
 import { PhotoSource, StoredPhoto } from '../photo-archive/models';
 import { addPhotos } from '../photo-editing/functions';
 import { matchFiles, nameNewFile, typeOf } from '../photos/functions';
 import { Photos } from '../photos/photos';
-import { countOf } from '../text/functions';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { checksumOf, readZip } from '../zip/functions';
@@ -68,14 +68,17 @@ export class PhotoImport {
     const isKept = await this.#keep(added.map(({ source }) => source));
     if (!isKept) return;
     if (added.length > 0) {
-      this.#document.edit(`Added ${countOf(added.length, 'photo', 'photos')}`, (records) =>
-        addPhotos(records, ownerId, added),
+      this.#document.edit(
+        translate('common.added', {
+          what: translate('counts.photos', { count: added.length }),
+        }),
+        (records) => addPhotos(records, ownerId, added),
       );
       this.#document.markPhotosChanged();
     }
     if (unreadable.length > 0) {
       this.#notices.show(
-        `This browser cannot show ${unreadable.join(', ')}. Save it as a JPEG and try again.`,
+        translate('photoImport.thisBrowserCannotShowSave', { files: unreadable.join(', ') }),
       );
     }
   }
@@ -91,8 +94,11 @@ export class PhotoImport {
     if (!(await this.#keep(sources))) return;
     this.#notices.show(
       sources.length === 0
-        ? 'None of the photos were there. Try the folder your other program saved them in.'
-        : `Found ${sources.length} of ${countOf(missing.length, 'photo', 'photos')}`,
+        ? translate('photoImport.noneOfPhotosWereThere')
+        : translate('photoImport.foundOf', {
+            count: sources.length,
+            photos: translate('counts.photos', { count: missing.length }),
+          }),
     );
   }
 
@@ -101,7 +107,7 @@ export class PhotoImport {
       if (sources.length > 0) await this.#photos.keep(sources);
       return true;
     } catch {
-      this.#notices.show('This browser has no room for these photos. Nothing was added.');
+      this.#notices.show(translate('photoImport.thisBrowserHasNoRoom'));
       return false;
     }
   }

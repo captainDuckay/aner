@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { Citation } from '../family-tree/models';
+import { translate } from '../language/functions';
 import { RichText } from '../rich-text/rich-text';
 
 @Component({
@@ -14,6 +15,6 @@ export class SourceNote {
 
   protected readonly origin = computed(() => {
     const { publisher, isCopiedFromTree } = this.citation();
-    return isCopiedFromTree ? 'Another family tree, not a record' : publisher;
+    return isCopiedFromTree ? translate('sourceNote.anotherFamilyTreeNotRecord') : publisher;
   });
 }

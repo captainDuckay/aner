@@ -55,6 +55,24 @@ These rules keep it that way:
 
 Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
 
+## Languages
+
+Every text lives in one file for each language: [`src/translations/en.json`](src/translations/en.json) and [`src/translations/da.json`](src/translations/da.json). The `Translator` service loads the one that is needed, and changes the language on the spot.
+
+- In a template: `{{ 'treeMenu.rename' | translate }}`. In code: `translate('treeMenu.rename')`. Call it inside a function or a `computed`, never in a constant, so the text follows the language.
+- A text with something to fill in has the name in braces: `"Photo of {person}"`.
+- A text that counts has two forms, `one` and `other`, and takes a `count`.
+- A text with a link or marked words has the marks in it, `"Read <link>how</link>."`, and is shown with `app-phrase`.
+- A misspelt name does not compile, and a test checks that all languages have the same texts.
+
+To add a language:
+
+1. Copy `en.json` to a file named with the language code, such as `de.json`, and translate it.
+2. Add the code to `Language` in `src/app/language/types.ts`. The compiler then points to every list that needs the language, including the words for relatives in `kinship-words/`.
+3. Add it to the list in the script in `src/index.html`, which chooses the language before anything is drawn.
+
+The pages in the new language are then built under `/de/`, linked from the others, and listed in the sitemap.
+
 ## Publishing aner.app
 
 Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. The [Publish workflow](.github/workflows/publish.yml) does the rest:

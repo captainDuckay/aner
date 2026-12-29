@@ -1,7 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { MsrLinkOffIconComponent } from '@captains-chest/material-symbols-rounded-icons/link-off';
 import { parentsOf, partnershipsOf, siblingsOf } from '../family-tree/functions';
 import { Partnership, Person } from '../family-tree/models';
-import { MsrLinkOffIconComponent } from '@captains-chest/material-symbols-rounded-icons/link-off';
+import { Sex } from '../family-tree/types';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
+import { TranslationKey } from '../language/types';
 import { PersonLink } from '../person-link/person-link';
 import { TreeDocument } from '../tree-document/tree-document';
 import { unlinkRelative } from '../tree-editing/functions';
@@ -22,12 +26,18 @@ interface RelativeGroup {
 
 const describeMarriage = ({ family }: Partnership): string => {
   const marriage = family.events.find(({ tag }) => tag === 'MARR');
-  return marriage?.date ? `Married ${marriage.date.text}` : '';
+  return marriage?.date ? translate('relatives.married', { date: marriage.date.text }) : '';
+};
+
+const parentRoles: Readonly<Record<Sex, TranslationKey>> = {
+  male: 'common.father',
+  female: 'common.mother',
+  unknown: 'common.parent',
 };
 
 @Component({
   selector: 'app-relatives',
-  imports: [MsrLinkOffIconComponent, PersonLink],
+  imports: [MsrLinkOffIconComponent, PersonLink, Translate],
   templateUrl: './relatives.html',
   styleUrl: './relatives.scss',
 })
@@ -47,7 +57,7 @@ export class Relatives {
     const parentFamilyId = person.parentFamilyIds[0];
     const parent = (relative: Person) => ({
       person: relative,
-      role: { male: 'Father', female: 'Mother', unknown: 'Parent' }[relative.sex],
+      role: translate(parentRoles[relative.sex]),
       familyId: parentFamilyId,
       leaverId: relative.id,
     });
@@ -62,13 +72,13 @@ export class Relatives {
     return [
       {
         key: 'parents',
-        title: 'Parents',
+        title: translate('relatives.parents'),
         people: [father, mother].flatMap((relative) => (relative ? [parent(relative)] : [])),
       },
       ...partnerships.flatMap((partnership) => [
         {
           key: `${partnership.family.id}-partner`,
-          title: 'Partner',
+          title: translate('common.partner'),
           people: partnership.partner
             ? [
                 {
@@ -84,14 +94,14 @@ export class Relatives {
           key: `${partnership.family.id}-children`,
           title:
             partnerships.length > 1 && partnership.partner
-              ? `Children with ${partnership.partner.givenName}`
-              : 'Children',
+              ? translate('relatives.childrenWith', { partner: partnership.partner.givenName })
+              : translate('relatives.children'),
           people: partnership.children.map(child(partnership.family.id)),
         },
       ]),
       {
         key: 'siblings',
-        title: 'Siblings',
+        title: translate('relatives.siblings'),
         people: siblingsOf(tree, person).map(child(parentFamilyId)),
       },
     ].filter(({ people }) => people.length > 0);
@@ -100,7 +110,7 @@ export class Relatives {
   protected disconnect({ person, familyId, leaverId }: Relative): void {
     if (!familyId) return;
     this.#document.edit(
-      `${person.name} is no longer connected here, but still in the tree`,
+      translate('relatives.isNoLongerConnectedHere', { person: person.name }),
       (records) => unlinkRelative(records, familyId, leaverId),
     );
   }

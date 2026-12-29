@@ -14,13 +14,28 @@
     <meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)" />
     <script>
-      const isAtTree = location.hash.length > 2;
+      const root = document.documentElement;
+      const isAtTree = location.hash.startsWith('#/') && location.hash.length > 2;
+      const isChosen = root.lang !== 'en' || location.hash === '#en';
       try {
-        if (isAtTree || localStorage.getItem('aner-returning')) {
-          document.documentElement.className = 'is-opening';
-        }
+        if (isChosen) localStorage.setItem('aner-language', root.lang);
+        if (isAtTree || localStorage.getItem('aner-returning')) root.className = 'is-opening';
       } catch {}
-      for (const file of isAtTree ? [/* tree files */] : []) {
+      if (!isChosen) {
+        let language = navigator.language.slice(0, 2);
+        try {
+          language = localStorage.getItem('aner-language') ?? language;
+        } catch {}
+        if (['da'].includes(language)) {
+          if (isAtTree) root.lang = language;
+          else {
+            root.className = 'is-opening';
+            location.replace(`${language}/`);
+          }
+        }
+      }
+      const files = [{/* language files */}[root.lang], ...(isAtTree ? [/* tree files */] : [])];
+      for (const file of files) {
         document.head.append(
           Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file }),
         );

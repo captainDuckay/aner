@@ -3,13 +3,14 @@
     [href]="archive.url"
     target="_blank"
     rel="noopener noreferrer"
-    [title]="isCompact() ? archive.holds : ''"
+    [title]="isCompact() ? (archive.holds | translate) : ''"
   >
     <span class="name">
-      {{ archive.name }} <msr-open-in-new-icon ariaLabel="opens in a new tab" />
+      {{ archive.name }}
+      <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
     </span>
     @if (!isCompact()) {
-      <span class="holds">{{ archive.holds }}</span>
+      <span class="holds">{{ archive.holds | translate }}</span>
     }
   </a>
 }

@@ -4,6 +4,8 @@ import { EditorActions } from '../editor-actions/editor-actions';
 import { Editor } from '../editor/editor';
 import { partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { PersonFields } from '../person-fields/person-fields';
 import { RelativePicker } from '../relative-picker/relative-picker';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -18,7 +20,7 @@ const newFamily = 'new';
 
 @Component({
   selector: 'form[app-relative-form]',
-  imports: [EditorActions, FormField, PersonFields, RelativePicker],
+  imports: [EditorActions, FormField, PersonFields, RelativePicker, Translate],
   templateUrl: './relative-form.html',
   styleUrl: './relative-form.scss',
   host: { class: 'editor-form', novalidate: '', '(submit)': 'save($event)' },
@@ -44,9 +46,9 @@ export class RelativeForm {
     return [
       ...partnershipsOf(tree, person).map(({ family, partner }) => ({
         id: family.id,
-        label: partner?.name ?? 'Not known',
+        label: partner?.name ?? translate('common.notKnown'),
       })),
-      { id: newFamily, label: 'Someone else' },
+      { id: newFamily, label: translate('relativeForm.someoneElse') },
     ];
   });
   protected readonly loneChildren = computed(() => {
@@ -98,8 +100,9 @@ export class RelativeForm {
   }
 
   protected pick(relative: Person): void {
-    this.#document.edit(`${relative.name} is now connected`, (records) =>
-      linkRelative(records, this.#describeLink(), relative.id),
+    this.#document.edit(
+      translate('relativeForm.isNowConnected', { relative: relative.name }),
+      (records) => linkRelative(records, this.#describeLink(), relative.id),
     );
     this.#editor.close();
     this.#store.show(relative.id);
@@ -108,8 +111,11 @@ export class RelativeForm {
   #add(): string {
     const [draft, link] = [this.#draft(), this.#describeLink()];
     const id = newPersonId(this.#document.records());
-    this.#document.edit(`Added ${draft.givenName.trim() || 'a person'}`, (records) =>
-      addRelative(records, link, draft),
+    this.#document.edit(
+      translate('relativeForm.added', {
+        person: draft.givenName.trim() || translate('relativeForm.aPerson'),
+      }),
+      (records) => addRelative(records, link, draft),
     );
     return id;
   }

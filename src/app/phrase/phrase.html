@@ -1,0 +1,11 @@
+@for (part of parts(); track $index) {
+  @if (links()[part.mark]; as address) {
+    <a [href]="address">{{ part.text }}</a>
+  } @else if (part.mark === 'strong') {
+    <strong>{{ part.text }}</strong>
+  } @else if (part.mark === 'code') {
+    <code>{{ part.text }}</code>
+  } @else {
+    <ng-container>{{ part.text }}</ng-container>
+  }
+}

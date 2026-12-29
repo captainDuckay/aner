@@ -1,3 +1,4 @@
+import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
 import { FamilyTree, Person } from '../family-tree/models';
@@ -14,6 +15,7 @@ import {
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
+import { translate } from '../language/functions';
 import { dismissedTag, emptyPerson } from './constants';
 import { CitationDraft, EventDraft, PersonDraft, RelativeLink } from './models';
 import { Relation } from './types';
@@ -21,21 +23,6 @@ import { Relation } from './types';
 const programName = 'ANER';
 const noteTags = ['NOTE', 'SNOTE'];
 const sexCodes: Readonly<Record<Sex, string>> = { male: 'M', female: 'F', unknown: 'U' };
-const monthCodes = [
-  'JAN',
-  'FEB',
-  'MAR',
-  'APR',
-  'MAY',
-  'JUN',
-  'JUL',
-  'AUG',
-  'SEP',
-  'OCT',
-  'NOV',
-  'DEC',
-];
-
 export const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
   ...record,
   children,
@@ -414,7 +401,9 @@ export const saveNote = (
 
 const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string => {
   const source = findRecord(records, referencedId(citation.value));
-  return toPlainText(source ? valueOf(source, 'TITL') || 'Untitled source' : citation.value);
+  return toPlainText(
+    source ? valueOf(source, 'TITL') || translate('common.untitledSource') : citation.value,
+  );
 };
 
 export const readEventDraft = (

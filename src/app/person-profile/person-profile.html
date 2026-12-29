@@ -3,7 +3,12 @@
     <header>
       @if (portrait(); as portrait) {
         <button type="button" class="portrait" (click)="openPhotoKey.set(portrait.key)">
-          <img app-photo [media]="portrait" [isSmall]="true" [alt]="'Photo of ' + person.name" />
+          <img
+            app-photo
+            [media]="portrait"
+            [isSmall]="true"
+            [alt]="'common.photoOf' | translate: { person: person.name }"
+          />
         </button>
       }
       <h1>{{ person.name }}</h1>
@@ -23,21 +28,23 @@
           class="button is-primary"
           (click)="editor.open({ kind: 'person', personId: person.id })"
         >
-          <msr-edit-icon aria-hidden="true" /> Edit
+          <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
         </button>
         <a class="button" [routerLink]="links().ancestors">
-          <msr-account-tree-icon aria-hidden="true" /> Ancestors
+          <msr-account-tree-icon aria-hidden="true" /> {{ 'common.ancestors' | translate }}
         </a>
-        <a class="button" [routerLink]="links().fan"> <msr-hub-icon aria-hidden="true" /> Fan </a>
+        <a class="button" [routerLink]="links().fan">
+          <msr-hub-icon aria-hidden="true" /> {{ 'common.fan' | translate }}
+        </a>
         <a class="button" [routerLink]="links().hourglass">
-          <msr-family-history-icon aria-hidden="true" /> Both ways
+          <msr-family-history-icon aria-hidden="true" /> {{ 'common.bothWays' | translate }}
         </a>
       </div>
     </header>
 
     @if (descent().length > 1) {
-      <nav aria-label="Line of descent">
-        <h2>How they are related</h2>
+      <nav [attr.aria-label]="'personProfile.lineOfDescent' | translate">
+        <h2>{{ 'personProfile.howTheyAreRelated' | translate }}</h2>
         <ol>
           @for (step of descent(); track step.person.id) {
             <li>
@@ -56,7 +63,7 @@
     <div class="columns">
       <section class="life">
         <div class="heading">
-          <h2>Life</h2>
+          <h2>{{ 'common.life' | translate }}</h2>
           @if (hasFamilyMoments()) {
             <label class="no-print">
               <input
@@ -64,14 +71,14 @@
                 [checked]="showsFamily()"
                 (change)="showsFamily.set(!showsFamily())"
               />
-              Show what happened in the family
+              {{ 'personProfile.showWhatHappenedInFamily' | translate }}
             </label>
           }
         </div>
         <ol>
           @for (moment of moments(); track moment.key) {
             @if (moment.relative) {
-              <li app-life-moment [moment]="moment"></li>
+              <li app-life-moment [moment]="moment" [person]="person"></li>
             } @else {
               <li
                 app-event-entry
@@ -81,25 +88,29 @@
               ></li>
             }
           } @empty {
-            <li class="none">Nothing is recorded yet. Start with where they were born.</li>
+            <li class="none">{{ 'personProfile.nothingIsRecordedYetStart' | translate }}</li>
           }
         </ol>
         <button type="button" class="button no-print" (click)="addEvent(person.id)">
-          <msr-add-icon aria-hidden="true" /> Add something that happened
+          <msr-add-icon aria-hidden="true" /> {{ 'common.addSomethingThatHappened' | translate }}
         </button>
       </section>
 
       <div class="side">
         <section>
           <div class="heading">
-            <h2>Family</h2>
+            <h2>{{ 'personProfile.family' | translate }}</h2>
             <button
               type="button"
               class="quiet no-print"
               [attr.aria-pressed]="isConnecting()"
               (click)="isConnecting.set(!isConnecting())"
             >
-              {{ isConnecting() ? 'Done' : 'Fix connections' }}
+              @if (isConnecting()) {
+                <span>{{ 'personProfile.done' | translate }}</span>
+              } @else {
+                <span>{{ 'personProfile.fixConnections' | translate }}</span>
+              }
             </button>
           </div>
           <app-relatives [person]="person" [opensProfile]="true" [canDisconnect]="isConnecting()" />
@@ -108,13 +119,13 @@
         <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>
         <section [class.no-print]="person.notes.length === 0">
           <div class="heading">
-            <h2>Notes</h2>
+            <h2>{{ 'personProfile.notes' | translate }}</h2>
             <button
               type="button"
               class="quiet no-print"
               (click)="editor.open({ kind: 'note', ownerId: person.id, index: newNoteIndex })"
             >
-              Write a note
+              {{ 'common.writeNote' | translate }}
             </button>
           </div>
           @for (note of person.notes; track note.index) {
@@ -125,11 +136,11 @@
                 class="quiet no-print"
                 (click)="editor.open({ kind: 'note', ownerId: person.id, index: note.index })"
               >
-                Edit
+                {{ 'common.edit' | translate }}
               </button>
             </p>
           } @empty {
-            <p class="none">What did they look like? What do people remember about them?</p>
+            <p class="none">{{ 'personProfile.whatDidTheyLookLike' | translate }}</p>
           }
         </section>
         @for (couple of couples(); track couple.family.id) {
@@ -145,7 +156,7 @@
         }
         @if (person.citations.length > 0) {
           <section>
-            <h2>Sources about the person</h2>
+            <h2>{{ 'personProfile.sourcesAboutPerson' | translate }}</h2>
             @for (citation of person.citations; track citation.index) {
               <details app-source-note [citation]="citation"></details>
             }
@@ -153,7 +164,7 @@
         }
         @if (person.otherNames.length > 0) {
           <section>
-            <h2>Other names</h2>
+            <h2>{{ 'personProfile.otherNames' | translate }}</h2>
             @for (name of person.otherNames; track $index) {
               <p>{{ name }}</p>
             }

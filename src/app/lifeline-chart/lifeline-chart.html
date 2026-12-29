@@ -1,5 +1,5 @@
 <app-chart-toolbar view="timeline" [hasSwitch]="false">
-  <p class="how">Slide sideways to see who was alive</p>
+  <p class="how">{{ 'lifelineChart.slideSidewaysToSeeWho' | translate }}</p>
   <app-line-legend />
 </app-chart-toolbar>
 
@@ -11,13 +11,15 @@
     (pointerleave)="forgetPointer()"
   >
     <div class="axis">
-      <span class="hint">
-        @if (cursor(); as cursor) {
-          <strong>{{ cursor.year }}</strong> {{ cursor.aliveIds.size }} alive
-        } @else {
-          Point at a year to see who was alive
-        }
-      </span>
+      @if (cursor(); as cursor) {
+        <span
+          class="hint"
+          app-phrase="lifelineChart.aliveInYear"
+          [values]="{ year: cursor.year, count: cursor.aliveIds.size }"
+        ></span>
+      } @else {
+        <span class="hint">{{ 'lifelineChart.pointAtYear' | translate }}</span>
+      }
       <div class="plot" #plot>
         @for (mark of chart.marks; track mark.year) {
           <span class="year" [style.left.%]="mark.left">{{ mark.year }}</span>
@@ -52,7 +54,7 @@
 
     @if (chart.undated.length > 0) {
       <section class="undated">
-        <h2>No dates known</h2>
+        <h2>{{ 'lifelineChart.noDatesKnown' | translate }}</h2>
         <div>
           @for (person of chart.undated; track person.id) {
             <app-person-link [person]="person" />

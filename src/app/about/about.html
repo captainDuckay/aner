@@ -1,23 +1,22 @@
 <section class="principles">
   @for (principle of principles; track principle.title) {
     <div>
-      <h2>{{ principle.title }}</h2>
-      <p>{{ principle.text }}</p>
+      <h2>{{ principle.title | translate }}</h2>
+      <p>{{ principle.text | translate }}</p>
     </div>
   }
 </section>
 
 <section class="guides">
   <div>
-    <h2>Bring your tree from another service</h2>
+    <h2>{{ 'about.bringYourTreeFromAnother' | translate }}</h2>
+    <p app-phrase="about.theyAllLetYouTake"></p>
     <p>
-      They all let you take your tree with you, as a file that ends in <code>.ged</code>. Menus move
-      around now and then, so look for the word GEDCOM.
+      <a [href]="'move-your-tree/' | pagePath">{{ 'about.whatComesAlongAndWhat' | translate }}</a>
     </p>
-    <p><a href="move-your-tree/">What comes along, and what does not</a></p>
   </div>
   <div>
-    @for (guide of guides; track guide.service) {
+    @for (guide of guides; track guide.anchor) {
       <details app-export-guide [guide]="guide"></details>
     }
   </div>

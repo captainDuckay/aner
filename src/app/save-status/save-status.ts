@@ -1,12 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { MsrCheckIconComponent } from '@captains-chest/material-symbols-rounded-icons/check';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
 
 @Component({
   selector: 'app-save-status',
-  imports: [MsrCheckIconComponent, MsrDownloadIconComponent],
+  imports: [MsrCheckIconComponent, MsrDownloadIconComponent, Translate],
   templateUrl: './save-status.html',
   styleUrl: './save-status.scss',
 })
@@ -15,15 +17,20 @@ export class SaveStatus {
   protected readonly export = inject(TreeExport);
 
   protected readonly keptIn = computed(
-    () => this.export.linkedFileName() ?? this.document.entry()?.fileName ?? '',
+    () =>
+      this.export.linkedFileName() ||
+      this.document.entry()?.fileName ||
+      translate('saveStatus.yourLastDownload'),
   );
   protected readonly state = computed(() => {
-    if (this.document.hasSaveFailed()) return 'Not stored';
-    return this.export.onlyLacksPhotos() ? 'Photos only here' : 'Only in this browser';
+    if (this.document.hasSaveFailed()) return translate('saveStatus.notStored');
+    return this.export.onlyLacksPhotos()
+      ? translate('saveStatus.photosOnlyHere')
+      : translate('saveStatus.onlyInThisBrowser');
   });
   protected readonly explanation = computed(() =>
     this.document.hasSaveFailed()
-      ? 'This browser could not store your latest changes. Save the file now, before you close the page.'
-      : 'Your changes are stored in this browser. Browsers can clear what they store, so save the file when you are done.',
+      ? translate('saveStatus.thisBrowserCouldNotStore')
+      : translate('saveStatus.yourChangesAreStoredIn'),
   );
 }

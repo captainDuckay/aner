@@ -1,6 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { Person } from '../family-tree/models';
+import { Translate } from '../language/translate';
 import { StartChoice } from '../start-choice/start-choice';
 import { normaliseForSearch } from '../text/functions';
 
@@ -8,7 +9,7 @@ const mostResults = 6;
 
 @Component({
   selector: 'app-relative-picker',
-  imports: [FormField, StartChoice],
+  imports: [FormField, StartChoice, Translate],
   templateUrl: './relative-picker.html',
   styleUrl: './relative-picker.scss',
 })

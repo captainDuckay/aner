@@ -5,27 +5,30 @@ import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-ro
 import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
 import { MsrHubIconComponent } from '@captains-chest/material-symbols-rounded-icons/hub';
 import { MsrLanIconComponent } from '@captains-chest/material-symbols-rounded-icons/lan';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
 
 const charts = [
-  { view: 'ancestors', label: 'Ancestors', icon: MsrAccountTreeIconComponent },
-  { view: 'fan', label: 'Fan', icon: MsrHubIconComponent },
-  { view: 'hourglass', label: 'Both ways', icon: MsrFamilyHistoryIconComponent },
-  { view: 'descendants', label: 'Descendants', icon: MsrLanIconComponent },
-];
+  { view: 'ancestors', label: 'common.ancestors', icon: MsrAccountTreeIconComponent },
+  { view: 'fan', label: 'common.fan', icon: MsrHubIconComponent },
+  { view: 'hourglass', label: 'common.bothWays', icon: MsrFamilyHistoryIconComponent },
+  { view: 'descendants', label: 'common.descendants', icon: MsrLanIconComponent },
+] as const;
 
 @Component({
   selector: 'nav[app-chart-switch]',
-  imports: [NgComponentOutlet, RouterLink],
+  imports: [Translate, NgComponentOutlet, RouterLink],
   templateUrl: './chart-switch.html',
   styleUrl: './chart-switch.scss',
-  host: { class: 'switch', 'aria-label': 'Kind of chart' },
+  host: { class: 'switch', '[attr.aria-label]': 'label()' },
 })
 export class ChartSwitch {
   readonly #route = inject(TreeRoute);
   readonly #store = inject(TreeStore);
 
+  protected readonly label = computed(() => translate('chartSwitch.kindOfChart'));
   protected readonly items = computed(() =>
     charts.map((chart) => ({
       ...chart,

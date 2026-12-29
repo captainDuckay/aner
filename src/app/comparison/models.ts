@@ -27,6 +27,7 @@ export interface BranchLink {
   readonly person: Person;
   readonly relation: string;
   readonly relative: Person;
+  readonly isParent: boolean;
 }
 
 export interface Branch {

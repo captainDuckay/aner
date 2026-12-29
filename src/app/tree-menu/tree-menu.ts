@@ -8,11 +8,15 @@ import { MsrFlagIconComponent } from '@captains-chest/material-symbols-rounded-i
 import { MsrFolderOpenIconComponent } from '@captains-chest/material-symbols-rounded-icons/folder-open';
 import { MsrSaveIconComponent } from '@captains-chest/material-symbols-rounded-icons/save';
 import { MsrShieldPersonIconComponent } from '@captains-chest/material-symbols-rounded-icons/shield-person';
+import { MsrTranslateIconComponent } from '@captains-chest/material-symbols-rounded-icons/translate';
 import { MsrUnfoldMoreIconComponent } from '@captains-chest/material-symbols-rounded-icons/unfold-more';
 import { Editor } from '../editor/editor';
 import { FindPhotos } from '../find-photos/find-photos';
+import { languageNames } from '../language/constants';
+import { otherLanguages, translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { Photos } from '../photos/photos';
-import { countOf } from '../text/functions';
+import { Translator } from '../translator/translator';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
 import { TreeRoute } from '../tree-route/tree-route';
@@ -30,8 +34,10 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrFolderOpenIconComponent,
     MsrSaveIconComponent,
     MsrShieldPersonIconComponent,
+    MsrTranslateIconComponent,
     MsrUnfoldMoreIconComponent,
     RouterLink,
+    Translate,
   ],
   templateUrl: './tree-menu.html',
   styleUrl: './tree-menu.scss',
@@ -40,9 +46,13 @@ export class TreeMenu {
   protected readonly document = inject(TreeDocument);
   protected readonly export = inject(TreeExport);
   protected readonly editor = inject(Editor);
+  protected readonly translator = inject(Translator);
+
+  protected readonly languages = computed(otherLanguages);
+  protected readonly languageNames = languageNames;
 
   protected readonly people = computed(() =>
-    countOf(this.document.tree()?.people.size ?? 0, 'person', 'people'),
+    translate('counts.people', { count: this.document.tree()?.people.size ?? 0 }),
   );
   protected readonly welcomeLink = computed(() => ['/tree', this.#route.treeId() ?? '', 'welcome']);
   protected readonly compareLink = computed(() => this.#store.linkTo('compare'));

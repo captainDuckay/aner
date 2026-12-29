@@ -11,8 +11,8 @@
         @if (canDisconnect()) {
           <button
             type="button"
-            [attr.aria-label]="'Disconnect ' + relative.person.name"
-            title="Not family? Disconnect, without removing them from the tree"
+            [attr.aria-label]="'relatives.disconnect' | translate: { person: relative.person.name }"
+            [title]="'relatives.notFamilyDisconnectWithoutRemoving' | translate"
             (click)="disconnect(relative)"
           >
             <msr-link-off-icon />
@@ -22,5 +22,5 @@
     }
   </section>
 } @empty {
-  <p>No relatives are recorded yet.</p>
+  <p>{{ 'relatives.noRelativesAreRecordedYet' | translate }}</p>
 }

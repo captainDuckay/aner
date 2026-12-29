@@ -1,0 +1,19 @@
+:host {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+a {
+  margin: -12px;
+  padding: 12px;
+  color: var(--muted);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+}

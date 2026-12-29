@@ -6,7 +6,7 @@ export const homeRoute: Route = {
   path: '',
   pathMatch: 'full',
   component: Home,
-  title: 'Free family tree in your browser, without an account',
+  title: 'app.freeFamilyTreeInYour',
 };
 
 export const routes: Routes = [
@@ -14,7 +14,7 @@ export const routes: Routes = [
   {
     path: 'start',
     loadComponent: () => import('./start-tree/start-tree').then(({ StartTree }) => StartTree),
-    title: 'Start a tree',
+    title: 'app.startTree',
   },
   { path: 'example', canActivate: [openExample], children: [] },
   {

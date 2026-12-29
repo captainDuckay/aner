@@ -3,9 +3,9 @@
     [routerLink]="item.link"
     queryParamsHandling="preserve"
     [attr.aria-current]="item.isActive ? 'page' : null"
-    [title]="item.label"
+    [title]="item.label | translate"
   >
     <ng-container [ngComponentOutlet]="item.icon" />
-    <span>{{ item.label }}</span>
+    <span>{{ item.label | translate }}</span>
   </a>
 }

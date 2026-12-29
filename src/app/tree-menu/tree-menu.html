@@ -7,26 +7,37 @@
 </button>
 
 <div #menu class="menu" id="tree-menu" popover (click)="menu.hidePopover()">
-  <a routerLink="/"><msr-folder-open-icon /> All your trees</a>
-  <button type="button" (click)="editor.open({ kind: 'title' })"><msr-edit-icon /> Rename</button>
-  <a [routerLink]="welcomeLink()"><msr-flag-icon /> Choose who it starts from</a>
-  <a [routerLink]="compareLink()"><msr-compare-arrows-icon /> Compare with another tree</a>
+  <a routerLink="/"><msr-folder-open-icon /> {{ 'treeMenu.allYourTrees' | translate }}</a>
+  <button type="button" (click)="editor.open({ kind: 'title' })">
+    <msr-edit-icon /> {{ 'treeMenu.rename' | translate }}
+  </button>
+  <a [routerLink]="welcomeLink()"
+    ><msr-flag-icon /> {{ 'treeMenu.chooseWhoItStartsFrom' | translate }}</a
+  >
+  @for (language of languages(); track language) {
+    <button type="button" [attr.lang]="language" (click)="translator.choose(language)">
+      <msr-translate-icon /> {{ languageNames[language] }}
+    </button>
+  }
+  <a [routerLink]="compareLink()"
+    ><msr-compare-arrows-icon /> {{ 'common.compareWithAnotherTree' | translate }}</a
+  >
   <hr />
   @if (export.canChooseFile) {
     <button type="button" (click)="export.saveAs()">
-      <msr-save-icon /> Save as a file on this computer
+      <msr-save-icon /> {{ 'treeMenu.saveAsFileOnThis' | translate }}
     </button>
   }
   <button type="button" (click)="export.download()">
-    <msr-download-icon /> Download the whole tree
+    <msr-download-icon /> {{ 'treeMenu.downloadWholeTree' | translate }}
   </button>
   @if (export.hasPhotos()) {
     <button type="button" (click)="export.download(false)">
-      <msr-description-icon /> Download without photos
+      <msr-description-icon /> {{ 'treeMenu.downloadWithoutPhotos' | translate }}
     </button>
   }
   <button type="button" (click)="export.downloadWithoutLiving()">
-    <msr-shield-person-icon /> Download without living people
+    <msr-shield-person-icon /> {{ 'treeMenu.downloadWithoutLivingPeople' | translate }}
   </button>
   @if (missingPhotos()) {
     <hr />

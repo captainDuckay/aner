@@ -1,8 +1,9 @@
 import { evidenceLevels } from '../family-tree/constants';
-import { normaliseForSearch } from '../text/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { ancestorsOf } from '../kinship/functions';
 import { RelationFinder } from '../kinship/types';
+import { currentLanguage, translate } from '../language/functions';
+import { normaliseForSearch } from '../text/functions';
 import { PeopleFilter, PersonRow, Sorting } from './models';
 
 export const buildRows = (
@@ -21,7 +22,7 @@ export const buildRows = (
       person,
       born: person.birth?.date?.text ?? '',
       birthPlace,
-      died: person.death?.date?.text ?? (person.isDeceased ? 'Date not known' : ''),
+      died: person.death?.date?.text ?? (person.isDeceased ? translate('common.dateNotKnown') : ''),
       relation,
       sortKeys: {
         name: person.name,
@@ -60,7 +61,7 @@ export const filterRows = (
 export const sortRows = (
   rows: readonly PersonRow[],
   { column, isDescending }: Sorting,
-  languages: readonly string[] = navigator.languages,
+  languages: readonly string[] = [currentLanguage(), ...navigator.languages],
 ): readonly PersonRow[] => {
   const order = new Intl.Collator([...languages]);
   return [...rows].sort((a, b) => {

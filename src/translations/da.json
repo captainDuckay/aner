@@ -1,0 +1,916 @@
+{
+  "common": {
+    "views": "Visninger",
+    "goToFrontPage": "Gå til forsiden",
+    "whoIsThisTreeAbout": "Hvem handler træet om?",
+    "nameOrYear": "Navn eller årstal",
+    "noOneByThatName": "Der er ingen med det navn i træet.",
+    "compareWithAnotherTree": "Sammenlign med et andet træ",
+    "undo": "Fortryd",
+    "redo": "Gentag",
+    "generations": "Generationer",
+    "name": "Navn",
+    "remove": "Fjern",
+    "add": "Tilføj",
+    "close": "Luk",
+    "closeEsc": "Luk (Esc)",
+    "photoOf": "Billede af {person}",
+    "edit": "Rediger",
+    "people": "Personer",
+    "ancestors": "Aner",
+    "fan": "Vifte",
+    "bothWays": "Begge veje",
+    "life": "Liv",
+    "addSomethingThatHappened": "Tilføj en begivenhed",
+    "writeNote": "Skriv en note",
+    "photos": "Billeder",
+    "sex": "Køn",
+    "born": "Født",
+    "birthplace": "Fødested",
+    "died": "Død",
+    "addAll": "Tilføj alle {count}",
+    "readingFile": "Læser filen…",
+    "openGedcomFile": "Åbn en GEDCOM-fil",
+    "thisPageDoesNotExist": "Siden findes ikke",
+    "showMoreLeft": "Vis flere ({hiddenCount} tilbage)",
+    "freeAlternativeToMyheritageFor": "Et gratis alternativ til MyHeritage, når det gælder selve træet",
+    "lookInFileMenuFor": "Kig i menuen Filer efter Eksporter, og vælg GEDCOM.",
+    "note": "Note",
+    "addSource": "Tilføj en kilde",
+    "source": "Kilde",
+    "addFather": "Tilføj far",
+    "addMother": "Tilføj mor",
+    "tree": "Træ",
+    "descendants": "Efterkommere",
+    "timeline": "Tidslinje",
+    "nextSteps": "Næste skridt",
+    "untitledSource": "Kilde uden titel",
+    "familyTree": "Slægtstræ",
+    "father": "Far",
+    "mother": "Mor",
+    "parent": "Forælder",
+    "partner": "Partner",
+    "notKnown": "Ukendt",
+    "photo": "Billede",
+    "dateNotKnown": "Dato ukendt",
+    "occupation": "Erhverv",
+    "noSource": "Ingen kilde",
+    "brother": "Bror",
+    "sister": "Søster",
+    "sibling": "Søskende",
+    "son": "Søn",
+    "daughter": "Datter",
+    "child": "Barn",
+    "event": "Begivenhed",
+    "nationality": "Nationalitet",
+    "religion": "Religion",
+    "title": "Titel",
+    "added": "Tilføjet: {what}"
+  },
+  "counts": {
+    "people": {
+      "one": "{count} person",
+      "other": "{count} personer"
+    },
+    "ancestors": {
+      "one": "{count} ane",
+      "other": "{count} aner"
+    },
+    "generations": {
+      "one": "{count} generation",
+      "other": "{count} generationer"
+    },
+    "families": {
+      "one": "{count} familie",
+      "other": "{count} familier"
+    },
+    "children": {
+      "one": "{count} barn",
+      "other": "{count} børn"
+    },
+    "details": {
+      "one": "{count} oplysning",
+      "other": "{count} oplysninger"
+    },
+    "missingPhotos": {
+      "one": "{count} manglende billede",
+      "other": "{count} manglende billeder"
+    },
+    "morePhotos": {
+      "one": "{count} billede mere",
+      "other": "{count} billeder mere"
+    },
+    "others": {
+      "one": "{count} anden",
+      "other": "{count} andre"
+    },
+    "peopleInBoth": {
+      "one": "{count} person er i begge.",
+      "other": "{count} personer er i begge."
+    },
+    "peopleLeftOut": {
+      "one": "{count} person i filen er ikke i familie med nogen af dem og er udeladt her.",
+      "other": "{count} personer i filen er ikke i familie med nogen af dem og er udeladt her."
+    },
+    "photos": {
+      "one": "{count} billede",
+      "other": "{count} billeder"
+    }
+  },
+  "about": {
+    "bringYourTreeFromAnother": "Tag dit træ med fra en anden tjeneste",
+    "theyAllLetYouTake": "Alle tjenester lader dig tage dit træ med som en fil, der ender på <code>.ged</code>. Menuerne flytter sig af og til, så kig efter ordet GEDCOM.",
+    "whatComesAlongAndWhat": "Hvad der følger med, og hvad der ikke gør",
+    "yourFileStaysYours": "Din fil bliver ved med at være din",
+    "treeIsReadAndKept": "Træet læses og gemmes i din egen browser. Det sendes aldrig nogen steder hen, så ingen kan sammenligne det med andres eller sælge det. Gem filen, når du er færdig, for en browser kan slette det, den gemmer.",
+    "nothingToSignUpFor": "Ingen tilmelding",
+    "thereIsNoAccountNo": "Der er ingen konto, intet abonnement og ingen grænse for, hvor mange personer du tilføjer.",
+    "youCanAlwaysLeave": "Du kan altid gå igen",
+    "everythingIsKeptAsGedcom": "Alt gemmes som GEDCOM, det format alle slægtsprogrammer kan læse. Oplysninger, som siden ikke viser, bliver også i filen.",
+    "itWorksOffline": "Det virker uden internet",
+    "afterFirstVisitSiteOpens": "Efter det første besøg åbner siden uden forbindelse, også på læsesalen i et arkiv."
+  },
+  "addRelatives": {
+    "addToFamily": "Tilføj til familien"
+  },
+  "app": {
+    "freeFamilyTreeInYour": "Gratis stamtræ i din browser, uden konto",
+    "startTree": "Begynd et træ"
+  },
+  "archiveLinks": {
+    "opensInNewTab": "åbner i en ny fane"
+  },
+  "archives": {
+    "churchBooksAndCensusesFrom": "Kirkebøger og folketællinger fra de fleste lande. Gratis, men med en konto.",
+    "denmark": "Danmark",
+    "scannedChurchBooksAndCensuses": "Skannede kirkebøger og folketællinger.",
+    "searchableCensusesWithLinksTo": "Folketællinger, du kan søge i, med links til kirkebøgerne for hvert sogn.",
+    "samePersonFollowedFromCensus": "Den samme person fulgt fra folketælling til folketælling og frem til begravelsen.",
+    "norway": "Norge",
+    "churchBooksCensusesAndEmigrant": "Kirkebøger, folketællinger og lister over udvandrere.",
+    "sweden": "Sverige",
+    "householdBooksChurchBooksAnd": "Husforhørslængder, kirkebøger og folketællinger.",
+    "iceland": "Island",
+    "icelandicCensusesFrom1703": "Islandske folketællinger fra 1703 og frem.",
+    "germany": "Tyskland",
+    "scannedChurchBooksMostlyCatholic": "Skannede kirkebøger, mest katolske.",
+    "localFamilyBooksAddressBooks": "Lokale slægtsbøger, vejvisere og stednavne.",
+    "austria": "Østrig",
+    "scannedChurchBooksFromMost": "Skannede kirkebøger fra de fleste bispedømmer.",
+    "netherlands": "Holland",
+    "birthsMarriagesAndDeathsFrom": "Fødsler, vielser og dødsfald fra hollandske og belgiske arkiver.",
+    "civilRecordsAndChurchBooks": "Borgerlige registre og kirkebøger.",
+    "belgium": "Belgien",
+    "churchBooksAndCivilRecords": "Kirkebøger og borgerlige registre.",
+    "france": "Frankrig",
+    "wayToChurchAndCivil": "Vejen til kirkebøger og borgerlige registre i hvert département.",
+    "italy": "Italien",
+    "civilRecordsFromStateArchives": "Borgerlige registre fra statsarkiverne.",
+    "poland": "Polen",
+    "indexOfParishAndCivil": "Et register over kirkebøger og borgerlige registre, lavet af frivillige.",
+    "englandAndWales": "England og Wales",
+    "birthsMarriagesAndDeathsFrom1837": "Fødsler, vielser og dødsfald fra 1837 og frem.",
+    "baptismsMarriagesAndBurialsFrom": "Dåb, vielser og begravelser fra kirkebøger.",
+    "censusesFrom1800s": "Folketællinger fra 1800-tallet.",
+    "ireland": "Irland",
+    "civilRecordsAndChurchRecords": "Borgerlige registre og kirkebøger.",
+    "censusesOf1901And1911": "Folketællingerne fra 1901 og 1911.",
+    "unitedStates": "USA",
+    "whereToFindCensusesMilitary": "Hvor du finder folketællinger, militærpapirer og papirer om indvandring.",
+    "passengersWhoArrivedInNew": "Passagerer, der kom til New York.",
+    "oldNewspapersWithObituariesAnd": "Gamle aviser med dødsannoncer og meddelelser.",
+    "canada": "Canada",
+    "censusesImmigrationAndMilitaryRecords": "Folketællinger, indvandring og militærpapirer.",
+    "australia": "Australien",
+    "newspapersWithFamilyNoticesAnd": "Aviser med familienyt og dødsannoncer.",
+    "newZealand": "New Zealand"
+  },
+  "branchEntry": {
+    "relationOf": "{relation} til",
+    "throughThem": "Gennem dem: {others}",
+    "only": "Kun {names}",
+    "onlyClosest": "Kun de {count} nærmeste"
+  },
+  "chartCard": {
+    "hideEmptyPlaces": "Skjul de tomme pladser",
+    "addParents": "Tilføj forældre",
+    "hideThisBranch": "Skjul denne gren",
+    "showMore": "Vis {hiddenCount} mere"
+  },
+  "chartSwitch": {
+    "kindOfChart": "Slags diagram"
+  },
+  "chartToolbar": {
+    "backTo": "Tilbage til {person}"
+  },
+  "citationFields": {
+    "churchBookCensusLetterPerson": "Kirkebog, folketælling, et brev, en person",
+    "pageEntryOrLink": "Side, opslag eller link",
+    "removeThisSource": "Fjern denne kilde"
+  },
+  "compareChoices": {
+    "hasSomeoneInFamilySent": "Har nogen i familien sendt dig deres træ, eller har du en nyere fil fra et andet program? Åbn den her, og se, hvad den ved, som du ikke ved. Intet bliver tilføjet, før du siger til, og filen forlader ikke denne enhed.",
+    "chooseFile": "Vælg en fil",
+    "orOneOfYourOther": "Eller et af dine andre træer"
+  },
+  "comparePage": {
+    "comparedWith": "Sammenlignet med {service}",
+    "compareWithAnother": "Sammenlign med et andet",
+    "whatToLookAt": "Hvad du vil se",
+    "thereIsNothingInThis": "Der er ikke noget i filen, som dit træ ikke allerede har.",
+    "nobodyInThisFileLooks": "Ingen i filen ligner nogen i dit træ, så der er ikke noget at sammenligne.",
+    "addAll": "Tilføj alle {what}",
+    "newPeople": "Nye personer",
+    "newDetails": "Nye oplysninger",
+    "disagreements": "Uenigheder",
+    "onlyInYours": "Kun i dit",
+    "peopleOtherFileKnowsWho": "Personer, den anden fil kender, og som er i familie med nogen i dit træ.",
+    "thingsOtherFileKnowsOr": "Det, den anden fil ved, eller ved mere præcist, om personer, I begge har.",
+    "youCannotBothBeRight": "I kan ikke begge have ret. Find kilden, før du retter i dit eget.",
+    "nobodyInOtherFileLooks": "Ingen i den anden fil ligner dem. Her er ikke noget at gøre."
+  },
+  "comparison": {
+    "male": "mand",
+    "female": "kvinde",
+    "notKnown": "ukendt",
+    "remarkOnEvent": "{kind} til {subject}",
+    "placeOfEvent": "Sted for {theirs}"
+  },
+  "dateField": {
+    "12March1845OrAbout": "12. marts 1845, eller ca. 1845",
+    "date": "Dato",
+    "keptExactlyAsYouWrote": "Gemmes præcis, som du skrev det",
+    "readAs": "Læst som {text}"
+  },
+  "dates": {
+    "jan": "jan.",
+    "feb": "feb.",
+    "mar": "marts",
+    "apr": "april",
+    "may": "maj",
+    "jun": "juni",
+    "jul": "juli",
+    "aug": "aug.",
+    "sep": "sept.",
+    "oct": "okt.",
+    "nov": "nov.",
+    "dec": "dec.",
+    "dayMonthYear": "{day}. {month} {year}",
+    "text": "{month} {year}",
+    "about": "omkring {date}",
+    "aboutShort": "ca. {year}",
+    "before": "før {date}",
+    "after": "efter {date}",
+    "from": "fra {date}",
+    "until": "indtil {date}",
+    "fromTo": "fra {start} til {end}",
+    "julian": "{date} (juliansk)"
+  },
+  "editorActions": {
+    "cancel": "Annuller",
+    "save": "Gem"
+  },
+  "eventEntry": {
+    "noDate": "Ingen dato",
+    "with": "med",
+    "edit": "Rediger {event}",
+    "about": "omkring {roundedAge}",
+    "age": "Alder: {age}",
+    "cause": "Årsag: {cause}"
+  },
+  "eventForm": {
+    "editEvent": "Rediger begivenheden",
+    "what": "Hvad",
+    "callIt": "Kald det",
+    "movedToCity": "Flyttede til byen",
+    "when": "Hvornår",
+    "where": "Hvor",
+    "howDoYouKnow": "Hvor ved du det fra?",
+    "removeEvent": "Fjern begivenhed",
+    "saved": "Gemt: {label}",
+    "removed": "Fjernet: {label}",
+    "somethingElse": "Noget andet",
+    "with": "{event} med {partner}",
+    "schoolOrSubject": "Skole eller fag",
+    "details": "Detaljer"
+  },
+  "exportGuide": {
+    "myheritage": "MyHeritage",
+    "ancestry": "Ancestry",
+    "geni": "Geni",
+    "findmypast": "Findmypast",
+    "openMenuFamilyTreeAnd": "Åbn menuen Slægtstræ, og vælg Administrer træer.",
+    "findYourTreeAndChoose": "Find dit træ, og vælg Eksporter til GEDCOM.",
+    "chooseBeginExportAndWait": "Vælg Start eksport, og vent på linket. Det kommer også på e-mail.",
+    "photosAreOnlyIncludedAs": "Billeder er kun med som links, og linkene kan holde op med at virke. Hent også dine album, så kan Aner sætte billederne på de rigtige personer.",
+    "openYourTreeAndGo": "Åbn dit træ, og gå til træets indstillinger.",
+    "underManageYourTreeChoose": "Vælg Eksporter træ under Administrer dit træ, og vent, til det er klar.",
+    "chooseDownloadYourGedcomFile": "Vælg at hente din GEDCOM-fil.",
+    "onlyOwnerOfTreeCan": "Kun træets ejer kan gøre det, og det virker uden medlemskab. Billeder og skannede kilder er ikke med.",
+    "openMenuFamilyAndChoose": "Åbn menuen Family, og vælg Share your tree.",
+    "chooseGedcomExport": "Vælg GEDCOM Export.",
+    "chooseBloodRelativesAncestorsDescendants": "Vælg slægtninge, aner, efterkommere eller hele skoven, og derefter Export GEDCOM file.",
+    "geniIsOneSharedTree": "Geni er ét fælles træ. Filen rummer højst fire gange så mange personer, som du selv har tilføjet, og højst 5.000 uden en betalt konto.",
+    "openFamilyTreeAndChoose": "Åbn Family tree, og vælg View all trees.",
+    "findExportIconAtRight": "Find ikonet for eksport til højre for træet, mellem indstillingerne og skraldespanden.",
+    "chooseDownloadTreeWhenFile": "Vælg Download tree, når filen er klar.",
+    "programOnYourComputer": "Et program på din computer",
+    "ifItAsksForCharacter": "Spørger det om tegnsæt, så vælg UTF-8."
+  },
+  "familyTree": {
+    "nameUnknown": "Navn ukendt",
+    "adoption": "Adoption",
+    "annulment": "Omstødelse af ægteskab",
+    "baptism": "Dåb",
+    "barMitzvah": "Bar mitzva",
+    "birth": "Fødsel",
+    "blessing": "Velsignelse",
+    "burial": "Begravelse",
+    "census": "Folketælling",
+    "adultBaptism": "Voksendåb",
+    "confirmation": "Konfirmation",
+    "cremation": "Kremering",
+    "death": "Død",
+    "divorce": "Skilsmisse",
+    "education": "Uddannelse",
+    "emigration": "Udvandring",
+    "engagement": "Forlovelse",
+    "fact": "Oplysning",
+    "graduation": "Eksamen",
+    "immigration": "Indvandring",
+    "banns": "Lysning",
+    "marriageLicence": "Vielsesbrev",
+    "marriage": "Vielse",
+    "naturalisation": "Statsborgerskab",
+    "ordination": "Ordination",
+    "probate": "Skifte",
+    "residence": "Bopæl",
+    "retirement": "Pensionering",
+    "will": "Testamente",
+    "relationship": "Forhold",
+    "partners": "Partnere",
+    "sourceCited": "Kilde angivet",
+    "sourceInNote": "Kilde i en note",
+    "onlyOtherTrees": "Kun andres slægtstræer",
+    "atLeastOneRecordIs": "Mindst én kilde er knyttet til som en rigtig kildehenvisning.",
+    "sourceIsWrittenInNote": "Der står en kilde i en note, men den er ikke knyttet til som kildehenvisning.",
+    "onlyCitationsPointToOther": "De eneste kildehenvisninger peger på andres slægtstræer.",
+    "nothingInThisFileSays": "Intet i filen siger, hvor oplysningerne kommer fra.",
+    "baptisedShort": "døbt {birth}",
+    "buriedShort": "begr. {death}",
+    "datesUnknown": "Datoer ukendt",
+    "bornShort": "f. {born}",
+    "marriedName": "{marriedName} (navn som gift)"
+  },
+  "fanChart": {
+    "colourBy": "Farvelæg efter",
+    "familyLines": "Slægtslinjer",
+    "sources": "Kilder",
+    "noParentsAreRecordedFor": "Der er ingen forældre til denne person endnu. Vælg personen for at tilføje en."
+  },
+  "fanPreview": {
+    "inventedLindenFamilyOpenIt": "Den opdigtede familie Linden. Åbn den, og se dig omkring"
+  },
+  "fileAccess": {
+    "gedcomFamilyTree": "GEDCOM-slægtstræ",
+    "familyTreeWithPhotos": "Slægtstræ med billeder"
+  },
+  "findPhotos": {
+    "find": "Find {photos}"
+  },
+  "freeArchives": {
+    "freeArchivesCountryByCountry": "Gratis arkiver, land for land",
+    "inManyCountriesChurchBooks": "I mange lande kan du læse kirkebøger og folketællinger gratis, direkte fra arkiverne. Her er gode steder at begynde.",
+    "howToBegin": "Sådan begynder du",
+    "writeDownWhatFamilyAlready": "Skriv ned, hvad familien allerede ved. Navne, steder og omtrentlige årstal er nok.",
+    "startWithLastPersonYou": "Begynd med den sidste person, du er sikker på, og arbejd dig én generation tilbage ad gangen.",
+    "findPlaceBeforeYouSearch": "Find stedet, før du søger. Kirkebøger og folketællinger er ordnet efter sogn eller by, så stedet er tit mere værd end navnet.",
+    "readPageItselfWhenYou": "Læs selve siden, når du kan, og ikke kun registret. Registre er fulde af fejllæste navne.",
+    "noteWhereYouFoundEach": "Notér, hvor du fandt hver oplysning. Du får brug for at finde tilbage.",
+    "whenYourTreeIsOpen": "Når dit træ er åbent i Aner, viser <strong>Næste skridt</strong>, hvem der mangler forældre, med links til arkiverne i det land, de kom fra.",
+    "allCountries": "Alle lande",
+    "isGoodArchiveMissing": "Mangler der et godt arkiv?",
+    "tellUsAboutItOr": "Fortæl os om det, eller tilføj det selv i <link>kildekoden</link>. Det skal være gratis at læse og drives af et arkiv eller af frivillige."
+  },
+  "gedcomViewer": {
+    "openGedcomFileInYour": "Åbn en GEDCOM-fil i din browser",
+    "anerShowsGedFileAs": "Aner viser en .ged-fil som et slægtstræ, du kan bevæge dig rundt i. Filen læses af din egen browser og bliver aldrig uploadet.",
+    "chooseYourFile": "Vælg din fil",
+    "familyTreeWithPersonIn": "Et slægtstræ med en person i midten, aner øverst og efterkommere nederst",
+    "whatGedcomFileIs": "Hvad en GEDCOM-fil er",
+    "gedcomIsFormatFamilyTree": "GEDCOM er det format, slægtsprogrammer bruger til at give et træ videre til hinanden. FamilySearch lavede det i 1984, og næsten alle programmer og hjemmesider kan stadig læse og skrive det. Det er en almindelig tekstfil, der ender på <strong>.ged</strong>, med en linje for hver oplysning: navne, datoer, steder, hvem der er gift med hvem, hvor en oplysning kommer fra, og noter.",
+    "picturesAreNotInsideFile": "Billeder er ikke inde i filen. Den siger højst, hvor et billede er, på en hjemmeside eller i en mappe på en bestemt computer. Aner kan finde dem i en mappe og gemme dem sammen med træet.",
+    "whatYouCanSeeAnd": "Hvad du kan se og gøre",
+    "ancestorsDescendantsOrBothIn": "Aner, efterkommere eller begge dele i ét træ, og en vifte med op til syv generationer.",
+    "timelineThatShowsWhoWas": "En tidslinje, der viser, hvem der levede samtidig.",
+    "pageForEachPersonWith": "En side for hver person, med livet i rækkefølge og kilden bag hver begivenhed.",
+    "whichParentsAreMissingWhich": "Hvilke forældre der mangler, hvilke datoer der ikke kan passe, og hvor du kan lede videre.",
+    "changesAddPeopleCorrectDates": "Ændringer: tilføj personer, ret datoer, og gem filen igen.",
+    "photosOfEachPersonSaved": "Billeder af hver person, gemt sammen med træet i én fil.",
+    "copyWithoutDetailsAboutLiving": "En kopi uden oplysninger om nulevende, som du kan dele med familien.",
+    "fanChartWhereEachRing": "En viftetavle, hvor hver ring er en generation længere tilbage",
+    "howToCheckThatNothing": "Sådan kan du se, at intet bliver sendt",
+    "openFrontPageTurnOff": "Åbn <link>forsiden</link>, slå din forbindelse fra, og åbn så din fil. Det virker stadig, fordi alt sker på din enhed. Siden beder også browseren om at afvise forespørgsler til alle andre adresser, og <link2>koden er åben</link2>, så enhver kan læse den.",
+    "whichFilesWork": "Hvilke filer der virker",
+    "versions5555": "Version 5.5, 5.5.1 og 7.0, fra ethvert program og enhver tjeneste. Gamle filer, hvor bogstaver som æ, ö og é er blevet til volapyk andre steder, bliver tit læst rigtigt her, fordi Aner ser på, hvordan teksten er gemt. Oplysninger, som Aner ikke viser, bliver bevaret og er der stadig, når du gemmer.",
+    "gdzOrZipFileHolds": "En <strong>.gdz</strong>- eller <strong>.zip</strong>-fil rummer både et træ og dets billeder. Åbn den, som den er, så følger billederne med.",
+    "ifYouDoNotHave": "Hvis du ikke har en fil endnu",
+    "yourTreeMayBeOn": "Dit træ ligger måske på en hjemmeside eller i et program. Se, <link>hvordan du får det ud</link>, eller <link2>begynd et nyt træ med dig selv</link2>."
+  },
+  "generationProgress": {
+    "of": "{known} af {possible}"
+  },
+  "introduction": {
+    "yourFamilyTreeKeptBy": "Dit slægtstræ, i dine hænder",
+    "openTreeYouAlreadyHave": "Åbn det træ, du allerede har, eller begynd med dig selv. Det er gratis, der er ingen konto, og din familie forlader aldrig denne enhed."
+  },
+  "languageLinks": {
+    "otherLanguages": "Andre sprog"
+  },
+  "lifeMoment": {
+    "wasAge": "{name} var {age} år"
+  },
+  "lifeStory": {
+    "he": "Han",
+    "his": "Hans",
+    "was": "var",
+    "she": "Hun",
+    "her": "Hendes",
+    "they": "Vedkommende",
+    "their": "Vedkommendes",
+    "were": "var",
+    "first": "første",
+    "second": "andet",
+    "third": "tredje",
+    "fourth": "fjerde",
+    "fifth": "femte",
+    "sixth": "sjette",
+    "seventh": "syvende",
+    "eighth": "ottende",
+    "ninth": "niende",
+    "tenth": "tiende",
+    "underOneYear": "under 1",
+    "about": "omkring {years}",
+    "relativeDied": "{role} død",
+    "relativeBorn": "{role} født",
+    "partnerDied": "Partner død",
+    "onDate": " den {date}",
+    "inYear": " i {date}",
+    "betweenDates": " mellem {start} og {end}",
+    "born": "født",
+    "baptised": "døbt",
+    "childOf": " som barn af {parents}",
+    "birth": "{name} blev {bornOrBaptised}{whenAndWhere}{childOf}.",
+    "placeAmongSiblings": "{subject} {was} det {place} af {count} kendte børn.",
+    "hadChildren": "{subject} fik {count}.",
+    "aged": ", {age} år gammel",
+    "theyHad": " De fik {count}.",
+    "marriage": "{subject} blev gift med {partner}{when}{aged}.{family}",
+    "hadChildrenWith": "{subject} fik {count} med {partner}.",
+    "died": "døde",
+    "wasBuried": "blev begravet",
+    "atAgeOf": ", {age} år gammel",
+    "occupation": "{possessive} erhverv er angivet som {occupation}.",
+    "inPlace": " i {place}"
+  },
+  "lifelineChart": {
+    "slideSidewaysToSeeWho": "Skub til siden for at se, hvem der levede",
+    "noDatesKnown": "Ingen kendte datoer",
+    "aliveInYear": "<strong>{year}</strong> {count} i live",
+    "pointAtYear": "Peg på et år for at se, hvem der levede"
+  },
+  "lifelineRow": {
+    "born": "Født {startYear}",
+    "firstSeen": "Første gang nævnt {startYear}",
+    "lastSeen": "{start}, sidst nævnt {endYear}",
+    "died": "{start}, død {endYear}"
+  },
+  "living": {
+    "living": "Nulevende"
+  },
+  "moveYourTree": {
+    "takeYourFamilyTreeWith": "Tag dit slægtstræ med dig",
+    "mostServicesLetYouSave": "De fleste tjenester lader dig gemme dit træ som en GEDCOM-fil, som andre programmer kan åbne. Her kan du se, hvor du finder den, og hvad der ikke følger med.",
+    "familysearch": "FamilySearch",
+    "familyTreeOnFamilysearchIs": "Family Tree på FamilySearch er ét træ, som alle deles om, og det kan ikke længere hentes som GEDCOM derfra. Et program på din computer kan kopiere din del af det og gemme den som en fil:",
+    "getProgramThatWorksWith": "Find et program, der arbejder sammen med FamilySearch, for eksempel RootsMagic eller Ancestral Quest.",
+    "inProgramSignInTo": "Log ind på FamilySearch i programmet, og vælg, hvor mange generationer du vil kopiere.",
+    "sourcesMayBeLeftBehind": "Kilderne kommer måske ikke med, så sammenlign et par personer, før du stoler på kopien.",
+    "bringPhotos": "Få billederne med",
+    "downloadThemOnMyheritageOpen": "Hent dem. På MyHeritage åbner du et album under Fotos og vælger at hente hele albummet. Et program på din computer har dem allerede i en mappe.",
+    "openYourTreeInAner": "Åbn dit træ i Aner. Hvis filen nævner billeder, står der i menuen ved træets navn, hvor mange.",
+    "chooseFindMissingPhotosThere": "Vælg <strong>Find manglende billeder</strong> der, og udpeg mappen. Aner sætter hvert billede på den rigtige person, når navnene passer. Album, der stadig er pakket i en zip-fil, bliver også gennemsøgt.",
+    "addRestOnPageOf": "Tilføj resten på hver persons side. Du kan trække dem direkte ind på siden.",
+    "saveTreeAndPhotosAre": "Gem. Træet og billederne er nu i én fil.",
+    "beforeYouCloseAccount": "Før du lukker en konto",
+    "openFileInAnerAnd": "<link>Åbn filen i Aner</link>, og se på antallet af personer ved træets navn. Passer det med, hvad du regner med?",
+    "lookUpThreeOrFour": "Slå tre eller fire personer op, som du kender godt. Er datoer, steder og noter der?",
+    "downloadYourPhotosAndScanned": "Hent dine billeder og skannede dokumenter, for de er ikke med i en GEDCOM-fil.",
+    "saveRecordsYouFoundOn": "Gem de kilder, du har fundet på hjemmesiden. Filen nævner måske kilden, men siden kan være lukket for dig, når abonnementet slutter.",
+    "keepFileInTwoPlaces": "Gem filen to steder, for eksempel på din computer og på et USB-stik.",
+    "afterwards": "Bagefter",
+    "fileIsYoursYouCan": "Filen er din. Du kan arbejde videre med den i Aner eller i et program på din computer, eller lægge den op et andet sted senere. Er der nulevende slægtninge i den, så del kopien uden oplysninger om nulevende. Den finder du i menuen ved træets navn."
+  },
+  "myheritageAlternative": {
+    "myheritageIsTreeSearchEngine": "MyHeritage er et træ, en søgemaskine og en DNA-test i ét abonnement. Aner er kun træet, og det er gratis.",
+    "aner": "Aner",
+    "myheritage": "MyHeritage",
+    "checkedInDecember2026Against": "Kontrolleret i december 2026 mod <link>MyHeritages beskrivelse af deres gratisudgave</link>. MyHeritage er et varemærke, som tilhører sin ejer, og har intet med Aner at gøre.",
+    "whenAnerIsBetterChoice": "Når Aner er det bedste valg",
+    "yourTreeIsLargerThan": "Dit træ er større, end gratisudgaven tillader, og du vil ikke betale for at tilføje en fætter.",
+    "youWantToFindThings": "Du vil selv finde ud af tingene og ikke have serveret match fra fremmedes træer.",
+    "youDoNotWantYour": "Du vil ikke have din familie, og slet ikke de nulevende, liggende på en andens server.",
+    "youWantYourTreeAnd": "Du vil have dit træ og dine billeder i én fil, der er din.",
+    "youAlreadyHaveGedcomFile": "Du har allerede en GEDCOM-fil og vil bare se på den.",
+    "whenMyheritageIsBetterChoice": "Når MyHeritage er det bedste valg",
+    "youWantToSearchBillions": "Du vil søge i milliarder af kilder på ét sted og ikke i ét arkiv ad gangen.",
+    "youHaveTakenDnaTest": "Du har taget en DNA-test og vil se, hvem du matcher.",
+    "severalPeopleMustWorkOn": "Flere personer skal arbejde på det samme træ på samme tid.",
+    "youWantFacesRecognisedOr": "Du vil have ansigter genkendt eller gamle billeder farvelagt og repareret af en computer.",
+    "youCanAlsoUseBoth": "Du kan også bruge begge dele. Hold selve træet i din egen fil, og betal for en måneds søgning, når du har en liste med ting, du vil slå op.",
+    "howToMove": "Sådan flytter du",
+    "myheritageLetsYouSaveYour": "MyHeritage lader dig gemme dit træ som en fil, også i gratisudgaven. Følg <link>disse trin</link>, og <link2>åbn så filen her</link2>. Intet ændrer sig på MyHeritage, så du kan prøve det først.",
+    "peopleInTree": "Personer i træet",
+    "noLimit": "Ingen grænse",
+    "250OnFreePlanAbove": "250 i gratisudgaven. Derover kan du se træet, men ikke tilføje nogen.",
+    "account": "Konto",
+    "none": "Ingen",
+    "needed": "Nødvendig",
+    "whereTreeIs": "Hvor træet er",
+    "inYourBrowserAndIn": "I din browser og i en fil, du gemmer",
+    "onTheirServers": "På deres servere",
+    "matchesWithOtherTrees": "Match med andre træer",
+    "noneOnPurpose": "Ingen, og det er med vilje",
+    "yesSomeOfThemOnly": "Ja, nogle af dem kun med abonnement",
+    "searchInRecords": "Søgning i kilder",
+    "linksToFreeArchives": "Links til gratis arkiver",
+    "yesMostlyWithSubscription": "Ja, mest med abonnement",
+    "dnaTests": "DNA-test",
+    "no": "Nej",
+    "yes": "Ja",
+    "noLimitButRoomOn": "Ingen grænse ud over pladsen på din enhed",
+    "500MbOnFreePlan": "500 MB i gratisudgaven",
+    "withoutConnection": "Uden forbindelse",
+    "worksAfterFirstVisit": "Virker efter det første besøg",
+    "onlyInTheirProgramFor": "Kun i deres program til computere",
+    "sourceCode": "Kildekode",
+    "openMitLicence": "Åben, MIT-licens",
+    "closed": "Lukket"
+  },
+  "newerFile": {
+    "anotherProgramChangedAndYou": "Et andet program har ændret {linkedFileName}, og du har også ændringer her. Hvilken udgave vil du beholde?",
+    "seeWhatDiffers": "Se forskellen",
+    "oneInFile": "Den i filen",
+    "oneHere": "Den her"
+  },
+  "nextSteps": {
+    "looksWrong": "Ser forkert ud",
+    "missingParents": "Mangler forældre",
+    "missingDates": "Mangler datoer",
+    "factsThatDoNotFit": "Oplysninger, der ikke passer sammen. En af dem handler nok om en anden.",
+    "endsOfYourLineFind": "Enderne af din linje. Find en forælder her, og træet vokser med en generation.",
+    "peopleYouKnowByName": "Personer, du kender navnet på uden at vide, hvornår de levede.",
+    "factsNobodyCouldCheckLater": "Oplysninger, ingen kan kontrollere senere, fordi der ikke står, hvor de kommer fra.",
+    "findWhenAndWhereThey": "Find først ud af, hvornår og hvor personen blev født. En dåb nævner forældrene.",
+    "around": "omkring {year}",
+    "lookForBaptismItUsually": "Led efter dåben {where}. Den nævner som regel begge forældre.",
+    "whoWereParentsOf": "Hvem var forældre til {person}?",
+    "whoWasMotherOf": "Hvem var mor til {person}?",
+    "whoWasFatherOf": "Hvem var far til {person}?",
+    "isKnown": "{known} er kendt. {reason}",
+    "whenWasBorn": "Hvornår blev {person} født?",
+    "burialRecordOftenGivesAge": "Der står tit en alder ved begravelsen i kirkebogen, og den fører til fødselsåret.",
+    "censusGivesAgeAndFrom": "Der står en alder i en folketælling, og derfra kan du finde dåben.",
+    "whenDidDie": "Hvornår døde {person}?",
+    "bornAndNoDeathIs": "Født {birth}, men der er ikke noget dødsfald. Følg personen fra folketælling til folketælling, indtil sporet ender.",
+    "whereDoFactsAboutCome": "Hvor kommer oplysningerne om {person} fra?",
+    "onlySourcesAreOtherPeoples": "De eneste kilder er andres slægtstræer. Find den kilde, de bygger på.",
+    "writeDownRecordPersonWho": "Notér kirkebogen, den person, der fortalte dig det, eller det papir, du har derhjemme.",
+    "diedBeforeBeingBorn": "{person} døde før sin fødsel",
+    "bornDied": "Født {birth}, død {death}.",
+    "wouldHaveLivedTo": "{person} ville være blevet {age} år",
+    "bornDiedTheseMayBe": "Født {birth}, død {death}. Det kan være to personer med samme navn.",
+    "eventAfterDeath": "{event}, efter at {person} døde",
+    "isDatedButDeathIs": "Datoen for {event} er {eventDate}, men dødsfaldet er {death}.",
+    "isYoungerThanTheirChild": "{parent} er yngre end sit barn {child}",
+    "wasWhenWasBorn": "{parent} var {age} år, da {child} blev født",
+    "bornAndChild": "Født {birth}, og barnet {childBorn}.",
+    "bornAndChildGenerationMay": "Født {birth}, og barnet {childBorn}. Der mangler måske en generation.",
+    "wasBornAfterDied": "{child} blev født, efter at {parent} døde",
+    "deathIsBirth": "Dødsfaldet er {death}, fødslen {childBorn}.",
+    "marriedAt": "{person} blev gift som {age}-årig",
+    "bornMarried": "Født {birth}, gift {married}.",
+    "isInTreeTwice": "{person} er i træet to gange",
+    "twoPeopleHaveThisName": "To personer har dette navn og er født {birth}.",
+    "inPlace": "i {place}"
+  },
+  "nextStepsPage": {
+    "howFarYouHaveCome": "Så langt er du nået",
+    "whatToDoNext": "Det kan du gøre nu",
+    "kindOfStep": "Slags skridt",
+    "nothingStandsOutRightNow": "Der er ikke noget, der springer i øjnene lige nu. Tilføj en person mere, eller spørg de ældste i familien, hvad de husker.",
+    "freePlacesToLook": "Gratis steder at lede",
+    "youKnow": "Du kender {ancestors}",
+    "earliestIsBorn": "{count}. Den ældste er {person}, født {birth}.",
+    "allHiddenStepsAreBack": "Alle skjulte skridt er tilbage",
+    "youHaveHidden": "Du har skjult {count}.",
+    "showThemAgain": "Vis dem igen"
+  },
+  "notFound": {
+    "addressMayBeMistypedOr": "Adressen er måske skrevet forkert, eller siden er flyttet. De træer, du har åbnet, er stadig i din browser."
+  },
+  "noteForm": {
+    "editNote": "Rediger noten",
+    "whatDoYouWantTo": "Hvad vil du huske?",
+    "removeNote": "Fjern note",
+    "savedNote": "Noten er gemt",
+    "removedNote": "Noten er fjernet"
+  },
+  "numberStepper": {
+    "fewer": "Færre {label}",
+    "more": "Flere {label}"
+  },
+  "openChoices": {
+    "startFromScratch": "Begynd fra bunden",
+    "tryExample": "Prøv et eksempel"
+  },
+  "openFile": {
+    "letGoToOpenIt": "Slip for at åbne den",
+    "orDropItAnywhereOn": "eller træk den ind på siden"
+  },
+  "panZoom": {
+    "zoomOutHint": "Zoom ud (−)",
+    "zoomOut": "Zoom ud",
+    "zoomInHint": "Zoom ind (+)",
+    "zoomIn": "Zoom ind",
+    "showEverything0": "Vis det hele (0)",
+    "showEverything": "Vis det hele",
+    "printOrSaveAsPdf": "Udskriv, eller gem som PDF",
+    "chartDragToMovePinch": "Diagram. Træk for at flytte, knib eller tryk på plus og minus for at zoome, 0 for at se det hele."
+  },
+  "peopleTable": {
+    "filterByNameYearOr": "Søg på navn, årstal eller fødested",
+    "evidence": "Kilder",
+    "anyEvidence": "Med og uden kilder",
+    "directAncestorsOnly": "Kun direkte aner",
+    "noOneMatchesTryFewer": "Ingen passer. Prøv færre ord, eller ret filteret for kilder.",
+    "relation": "Slægtskab",
+    "of": "{shown} af {people}"
+  },
+  "personCard": {
+    "thisPersonAppearsMoreThan": "Personen er med mere end én gang i diagrammet",
+    "repeated": "gentaget"
+  },
+  "personDifferences": {
+    "knownButNotWhenOr": "Kendt, men ikke hvornår eller hvor",
+    "youHave": "Du har: {mine}",
+    "use": "Brug {label}: {theirs}",
+    "useThis": "Brug denne",
+    "add": "Tilføj {label}: {theirs}",
+    "keep": "Behold {label}: {mine}",
+    "keepMine": "Behold min",
+    "changed": "Ændret: {name}"
+  },
+  "personFields": {
+    "firstNames": "Fornavne",
+    "surnameAtBirth": "Efternavn ved fødslen",
+    "thisPersonHasDied": "Personen er død",
+    "placeOfDeath": "Dødssted",
+    "female": "Kvinde",
+    "male": "Mand"
+  },
+  "personForm": {
+    "editPerson": "Rediger person",
+    "removeFromTree": "Fjern fra træet",
+    "saved": "Gemt: {person}",
+    "thePerson": "personen",
+    "thePersonInSentence": "Personen",
+    "wasRemovedFromTree": "{name} er fjernet fra træet"
+  },
+  "personPhotos": {
+    "addPhotos": "Tilføj billeder",
+    "letGoToAddIt": "Slip for at tilføje det",
+    "choosePhotoOrDropIt": "Vælg et billede, eller træk det herind",
+    "fileMentionsKeptInFolder": "Filen nævner {missing}, som ligger i en mappe på en computer."
+  },
+  "personProfile": {
+    "lineOfDescent": "Slægtslinje",
+    "howTheyAreRelated": "Sådan er de i familie",
+    "showWhatHappenedInFamily": "Vis, hvad der skete i familien",
+    "nothingIsRecordedYetStart": "Her er ikke noget endnu. Begynd med fødestedet.",
+    "family": "Familie",
+    "done": "Færdig",
+    "fixConnections": "Ret familiebånd",
+    "notes": "Noter",
+    "whatDidTheyLookLike": "Udseende, vaner, historier. Hvad husker familien?",
+    "sourcesAboutPerson": "Kilder om personen",
+    "otherNames": "Andre navne",
+    "aboutAnd": "Om {person} og {partner}",
+    "aboutFamily": "Om familien"
+  },
+  "personSearch": {
+    "findPerson": "Find en person",
+    "typeNameOrYear": "Skriv et navn eller et årstal."
+  },
+  "personSummary": {
+    "lifeStory": "Livshistorie",
+    "centre": "I midten",
+    "selectedPerson": "Valgt person"
+  },
+  "photoImport": {
+    "thisBrowserCannotShowSave": "Browseren kan ikke vise {files}. Gem det som JPEG, og prøv igen.",
+    "noneOfPhotosWereThere": "Ingen af billederne var der. Prøv den mappe, dit andet program gemte dem i.",
+    "foundOf": "Fandt {count} af {photos}",
+    "thisBrowserHasNoRoom": "Browseren har ikke plads til billederne. Der er ikke tilføjet noget."
+  },
+  "photoViewer": {
+    "caption": "Billedtekst",
+    "whoIsInItWhere": "Hvem er på billedet, hvor og hvornår?",
+    "previousPhoto": "Forrige billede",
+    "of": "{position} af {count}",
+    "nextPhoto": "Næste billede",
+    "mainPhoto": "Hovedbillede",
+    "useAsMainPhoto": "Brug som hovedbillede",
+    "showWholePhoto": "Vis hele billedet",
+    "showPhotoInFullSize": "Vis billedet i fuld størrelse",
+    "savedCaption": "Billedteksten er gemt",
+    "changedMainPhoto": "Hovedbilledet er skiftet",
+    "removedPhoto": "Billedet er fjernet"
+  },
+  "placeField": {
+    "parishCountyCountry": "Sogn, amt, land",
+    "place": "Sted"
+  },
+  "prerender": {
+    "freeFamilyTreeThatStays": "Et gratis slægtstræ, der bliver hos dig. Åbn en GEDCOM-fil, eller begynd et stamtræ fra bunden, uden konto. Intet forlader din enhed.",
+    "yourFamilyTreeKeptBy": "Dit slægtstræ, i dine hænder. En vifte af aner.",
+    "requiresJavascript": "Kræver JavaScript"
+  },
+  "reading": {
+    "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
+    "openGedcomFileInYour": "Åbn en GEDCOM-fil i din browser, og se den som træ, vifte og tidslinje. Gratis, uden konto, og filen forlader aldrig din enhed.",
+    "exportYourFamilyTreeFrom": "Eksporter dit slægtstræ fra MyHeritage, Ancestry og andre",
+    "howToGetYourFamily": "Sådan får du dit slægtstræ ud af MyHeritage, Ancestry, Geni, Findmypast og FamilySearch som en GEDCOM-fil, hvad der følger med, og hvad du selv skal gemme.",
+    "freeGenealogyArchivesCountryBy": "Gratis arkiver til slægtsforskning, land for land",
+    "whereToFindChurchBooks": "Her finder du kirkebøger, folketællinger og borgerlige registre gratis i 16 lande, og sådan begynder du, når du kun har et navn.",
+    "anerIsFreeOpenSource": "Aner er et gratis slægtstræ med åben kildekode, uden konto og uden grænse for antallet af personer. Se, hvad det kan i stedet for MyHeritage, og hvad det ikke kan."
+  },
+  "relativeForm": {
+    "newOrAlreadyInTree": "Ny eller allerede i træet",
+    "newPerson": "Ny person",
+    "alreadyInTree": "Allerede i træet",
+    "otherParent": "Den anden forælder",
+    "alsoParentOf": "Også forælder til {loneChildren}",
+    "chooseSomeoneAbove": "Vælg en ovenfor",
+    "addThenOneMore": "Tilføj, og så en til",
+    "addFatherOf": "Tilføj far til {name}",
+    "addMotherOf": "Tilføj mor til {name}",
+    "addPartnerOf": "Tilføj partner til {name}",
+    "addChildOf": "Tilføj barn til {name}",
+    "addBrotherOrSisterOf": "Tilføj bror eller søster til {name}",
+    "someoneElse": "En anden",
+    "isNowConnected": "{relative} er nu knyttet til familien",
+    "added": "Tilføjet: {person}",
+    "aPerson": "en person"
+  },
+  "relativePicker": {
+    "findPerson": "Find personen",
+    "noOneByThatName": "Ingen med det navn kan knyttes til her."
+  },
+  "relatives": {
+    "notFamilyDisconnectWithoutRemoving": "Ikke familie? Fjern båndet uden at fjerne personen fra træet",
+    "disconnect": "Fjern båndet til {person}",
+    "noRelativesAreRecordedYet": "Der er ingen slægtninge endnu.",
+    "married": "Gift {date}",
+    "parents": "Forældre",
+    "childrenWith": "Børn med {partner}",
+    "children": "Børn",
+    "siblings": "Søskende",
+    "isNoLongerConnectedHere": "{person} er ikke længere knyttet til her, men er stadig i træet"
+  },
+  "saveStatus": {
+    "saveWithPhotos": "Gem med billeder",
+    "saveFile": "Gem fil",
+    "sameAs": "Det samme som {file}",
+    "saved": "Gemt",
+    "yourLastDownload": "den fil, du sidst hentede",
+    "notStored": "Ikke gemt",
+    "photosOnlyHere": "Billeder kun her",
+    "onlyInThisBrowser": "Kun i denne browser",
+    "thisBrowserCouldNotStore": "Browseren kunne ikke gemme dine seneste ændringer. Gem filen nu, før du lukker siden.",
+    "yourChangesAreStoredIn": "Dine ændringer er gemt i denne browser. Browsere kan slette det, de gemmer, så gem filen, når du er færdig."
+  },
+  "savedTree": {
+    "removeFromThisBrowser": "Fjern <strong>{tree}</strong> fra denne browser?",
+    "itHasChangesYouHave": "Der er ændringer, du ikke har hentet. De går tabt.",
+    "yourOwnFileIsNot": "Din egen fil bliver ikke rørt.",
+    "keep": "Behold",
+    "changed": "{people}, ændret {changedOn}",
+    "changesOnlyInThisBrowser": "Ændringer kun i denne browser",
+    "remove": "Fjern {tree}"
+  },
+  "siteFooter": {
+    "moreToRead": "Mere at læse",
+    "anerIsOpenSourceUnder": "Aner har <link>åben kildekode</link> under MIT-licensen.",
+    "moveYourTree": "Flyt dit træ",
+    "freeArchives": "Gratis arkiver",
+    "anerOrMyheritage": "Aner eller MyHeritage"
+  },
+  "sourceNote": {
+    "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde"
+  },
+  "startChoice": {
+    "startsHereNow": "Begynder her nu"
+  },
+  "startTree": {
+    "back": "Tilbage",
+    "startWithYourself": "Begynd med dig selv",
+    "writeWhatYouKnowYou": "Skriv, hvad du ved. Du kan udfylde resten undervejs, og der er altid en tom plads i træet til den næste.",
+    "yourFirstNames": "Dine fornavne",
+    "yourSurnameAtBirth": "Dit efternavn ved fødslen",
+    "whenWereYouBorn": "Hvornår er du født?",
+    "where": "Hvor?",
+    "townCountyCountry": "By, amt, land",
+    "yourMothersFullName": "Din mors fulde navn",
+    "yourFathersFullName": "Din fars fulde navn",
+    "showMyTree": "Vis mit træ",
+    "theFamily": "Familien {family}"
+  },
+  "stepEntry": {
+    "lookAtIt": "Se på det",
+    "hideThisStep": "Skjul dette skridt",
+    "addDate": "Tilføj datoen",
+    "hidden": "Skjult"
+  },
+  "text": {
+    "endOfList": "{first} og {last}"
+  },
+  "titleForm": {
+    "renameTree": "Omdøb træet"
+  },
+  "treeChart": {
+    "isNotInThisChart": "{person} er ikke i dette diagram. Vis personen i midten",
+    "noChildrenAreRecordedFor": "Der er ingen børn af denne person endnu. Vælg kortet for at tilføje et.",
+    "turnUpright": "Vis lodret",
+    "turnSideways": "Vis vandret"
+  },
+  "treeComparison": {
+    "couldNotBeOpened": "{name} kunne ikke åbnes",
+    "checkThatItIsStill": "Se efter, om den stadig er der, og prøv igen.",
+    "thisBrowserHasNoRoom": "Browseren har ikke plads til billederne. Der er ikke tilføjet noget."
+  },
+  "treeDocument": {
+    "undone": "Fortrudt"
+  },
+  "treeExport": {
+    "downloadedKeepFileSomewhereSafe": "Hentet. Gem filen et sikkert sted.",
+    "withoutLivingPeople": " uden nulevende",
+    "downloadedCopyWithoutDetailsAbout": "En kopi uden oplysninger om nulevende er hentet.",
+    "versionHereIsUnchanged": "{change}. Udgaven her er uændret.",
+    "wasChangedByAnotherProgram": "{file} er ændret af et andet program. Det her er den nye udgave.",
+    "savedTo": "Gemt i {file}"
+  },
+  "treeImport": {
+    "exampleLindenFamily": "Eksempel: familien Linden",
+    "thereAreNoPeopleIn": "Der er ingen personer i {file}",
+    "exportMayHaveStoppedHalfway": "Eksporten er måske stoppet halvvejs. Prøv at eksportere igen.",
+    "isNotGedcomFile": "{file} er ikke en GEDCOM-fil",
+    "familyTreeProgramsCanExport": "Slægtsprogrammer kan eksportere en. Kig efter »Eksporter til GEDCOM«.",
+    "thereIsNoFamilyTree": "Der er intet slægtstræ i {file}",
+    "lookForFileThatEnds": "Find en fil, der ender på .ged, eller eksporter træet igen.",
+    "couldNotBeOpened": "{file} kunne ikke åbnes",
+    "checkThatFileIsStill": "Se efter, om filen stadig er der, og om browseren må gemme data."
+  },
+  "treeMenu": {
+    "allYourTrees": "Alle dine træer",
+    "rename": "Omdøb",
+    "chooseWhoItStartsFrom": "Vælg, hvem det begynder med",
+    "saveAsFileOnThis": "Gem som fil på denne computer",
+    "downloadWholeTree": "Hent hele træet",
+    "downloadWithoutPhotos": "Hent uden billeder",
+    "downloadWithoutLivingPeople": "Hent uden nulevende personer"
+  },
+  "welcome": {
+    "choosePersonEverythingShouldStart": "{summary} Vælg den person, det hele skal begynde med. Som regel er det dig selv eller dit barn. Du kan ændre det senere.",
+    "findSomeoneElse": "Find en anden",
+    "noAncestorsInFile": "Ingen aner i filen",
+    "reach": "{ancestors} i {generations}",
+    "bornBetween": ", født fra {first} til {last}",
+    "in": "{people} i {families}{bornBetween}.",
+    "treeNowStartsFrom": "Træet begynder nu med {person}"
+  },
+  "workspace": {
+    "thisPersonIsNotIn": "Personen er ikke i træet",
+    "theyMayHaveBeenRemoved": "Personen er måske fjernet eller har fået et andet nummer i en nyere fil.",
+    "goToStartPerson": "Gå til startpersonen",
+    "thisTreeIsNotIn": "Træet er ikke i denne browser",
+    "treesAreOnlyKeptOn": "Træer gemmes kun på den enhed, hvor du åbnede dem. Har du filen, så åbn den igen.",
+    "openingTree": "Åbner træet…",
+    "hourglass": "Timeglas",
+    "compare": "Sammenlign"
+  },
+  "yourTrees": {
+    "yourTree": "Dit træ",
+    "yourTrees": "Dine træer"
+  }
+}

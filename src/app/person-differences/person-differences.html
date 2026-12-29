@@ -8,7 +8,7 @@
   }
   @if (canAddAll()) {
     <button type="button" class="button" (click)="take(...details().differences)">
-      Add all {{ details().differences.length }}
+      {{ 'common.addAll' | translate: { count: details().differences.length } }}
     </button>
   }
 </header>
@@ -17,32 +17,54 @@
     <li>
       <span class="label">{{ difference.label }}</span>
       <span class="values">
-        <span class="theirs">{{ difference.theirs || 'Known, but not when or where' }}</span>
+        @if (difference.theirs) {
+          <span class="theirs">{{ difference.theirs }}</span>
+        } @else {
+          <span class="theirs">{{ 'personDifferences.knownButNotWhenOr' | translate }}</span>
+        }
         @if (difference.mine) {
-          <span class="mine">You have: {{ difference.mine }}</span>
+          <span class="mine">{{
+            'personDifferences.youHave' | translate: { mine: difference.mine }
+          }}</span>
         }
       </span>
       <span class="actions">
-        @if (difference.from) {
+        @if (difference.from && difference.mine) {
           <button
             type="button"
             class="button"
             [attr.aria-label]="
-              (difference.mine ? 'Use ' : 'Add ') + difference.label + ': ' + difference.theirs
+              'personDifferences.use'
+                | translate: { label: difference.label, theirs: difference.theirs }
             "
             (click)="take(difference)"
           >
-            {{ difference.mine ? 'Use this' : 'Add' }}
+            {{ 'personDifferences.useThis' | translate }}
+          </button>
+        } @else if (difference.from) {
+          <button
+            type="button"
+            class="button"
+            [attr.aria-label]="
+              'personDifferences.add'
+                | translate: { label: difference.label, theirs: difference.theirs }
+            "
+            (click)="take(difference)"
+          >
+            {{ 'common.add' | translate }}
           </button>
         }
         @if (difference.kind === 'disagrees') {
           <button
             type="button"
             class="button"
-            [attr.aria-label]="'Keep ' + difference.label + ': ' + difference.mine"
+            [attr.aria-label]="
+              'personDifferences.keep'
+                | translate: { label: difference.label, mine: difference.mine }
+            "
             (click)="keepMine(difference)"
           >
-            Keep mine
+            {{ 'personDifferences.keepMine' | translate }}
           </button>
         }
       </span>

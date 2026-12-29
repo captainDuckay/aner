@@ -7,6 +7,7 @@ import { Person } from '../family-tree/models';
 import { centreRadius } from '../fan-layout/constants';
 import { drawFan } from '../fan-layout/functions';
 import { FanSegment } from '../fan-segment/fan-segment';
+import { Translate } from '../language/translate';
 import { LineLegend } from '../line-legend/line-legend';
 import { NumberStepper } from '../number-stepper/number-stepper';
 import { PanZoom } from '../pan-zoom/pan-zoom';
@@ -15,7 +16,15 @@ import { fanAnchor, maxFanGenerations, smallestFanScale } from './constants';
 
 @Component({
   selector: 'app-fan-chart',
-  imports: [ChartToolbar, EvidenceLegend, FanSegment, LineLegend, NumberStepper, PanZoom],
+  imports: [
+    ChartToolbar,
+    EvidenceLegend,
+    FanSegment,
+    LineLegend,
+    NumberStepper,
+    PanZoom,
+    Translate,
+  ],
   templateUrl: './fan-chart.html',
   styleUrl: './fan-chart.scss',
 })

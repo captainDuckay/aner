@@ -4,15 +4,17 @@ import { MsrVisibilityOffIconComponent } from '@captains-chest/material-symbols-
 import { ArchiveLinks } from '../archive-links/archive-links';
 import { countryOfPerson } from '../archives/functions';
 import { Editor } from '../editor/editor';
-import { NextStep } from '../next-steps/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
 import { nameOfStep } from '../next-steps/functions';
+import { NextStep } from '../next-steps/models';
 import { TreeDocument } from '../tree-document/tree-document';
 import { dismissStep } from '../tree-editing/functions';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'li[app-step-entry]',
-  imports: [ArchiveLinks, MsrVisibilityOffIconComponent, RouterLink],
+  imports: [ArchiveLinks, MsrVisibilityOffIconComponent, RouterLink, Translate],
   templateUrl: './step-entry.html',
   styleUrl: './step-entry.scss',
 })
@@ -28,8 +30,9 @@ export class StepEntry {
   protected readonly profileLink = computed(() => this.#store.linkTo('person', this.step().person));
   protected readonly actionLabel = computed(() => {
     const { kind, missingParent } = this.step();
-    if (missingParent) return `Add ${missingParent}`;
-    return kind === 'dates' ? 'Add the date' : 'Add a source';
+    if (missingParent === 'mother') return translate('common.addMother');
+    if (missingParent) return translate('common.addFather');
+    return kind === 'dates' ? translate('stepEntry.addDate') : translate('common.addSource');
   });
   protected readonly hasAction = computed(() => this.step().kind !== 'conflict');
 
@@ -53,7 +56,7 @@ export class StepEntry {
 
   protected dismiss(): void {
     const step = this.step();
-    this.#document.edit('Hidden', (records) =>
+    this.#document.edit(translate('stepEntry.hidden'), (records) =>
       dismissStep(records, step.person.id, nameOfStep(step)),
     );
   }

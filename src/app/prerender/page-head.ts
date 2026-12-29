@@ -1,8 +1,12 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
+import { languages, siteAddress } from '../language/constants';
+import { currentLocale, pageAddress, translate } from '../language/functions';
+import { TranslationKey } from '../language/types';
 import { PageTitle } from '../page-title/page-title';
-import { siteAddress, siteDescription } from './constants';
+import { siteDescription } from './constants';
+import { findPage } from './functions';
 
 @Injectable()
 export class PageHead extends PageTitle {
@@ -11,16 +15,16 @@ export class PageHead extends PageTitle {
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     super.updateTitle(snapshot);
-    const page = snapshot.root.firstChild;
-    if (page?.data['isUnlisted']) {
+    const page = findPage(snapshot.root);
+    if (page.data['isUnlisted']) {
       this.#meta.addTag({ name: 'robots', content: 'noindex' });
       return;
     }
 
-    const path = page?.url.map(({ path }) => `${path}/`).join('') ?? '';
-    const address = `${siteAddress}${path}`;
-    const title = page?.title ?? '';
-    const description = page?.data['description'] ?? siteDescription;
+    const path = page.url.map(({ path }) => `${path}/`).join('');
+    const address = pageAddress(path);
+    const title = translate(page.title as TranslationKey);
+    const description = translate(page.data['description'] ?? siteDescription);
     this.#meta.updateTag({ name: 'description', content: description });
     this.#meta.addTags([
       { property: 'og:type', content: 'website' },
@@ -28,32 +32,46 @@ export class PageHead extends PageTitle {
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
       { property: 'og:url', content: address },
+      { property: 'og:locale', content: currentLocale().replace('-', '_') },
       { property: 'og:image', content: `${siteAddress}preview.png` },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'Your family tree, kept by you. A fan of ancestors.' },
+      {
+        property: 'og:image:alt',
+        content: translate('prerender.yourFamilyTreeKeptBy'),
+      },
       { name: 'twitter:card', content: 'summary_large_image' },
     ]);
 
-    const canonical = this.#document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = address;
-    this.#document.head.appendChild(canonical);
-    if (!path) this.#describeSite();
+    this.#addLink('canonical', address);
+    for (const language of languages) {
+      this.#addLink('alternate', pageAddress(path, language), language);
+    }
+    this.#addLink('alternate', pageAddress(path, 'en'), 'x-default');
+    if (!path) this.#describeSite(address);
   }
 
-  #describeSite(): void {
+  #addLink(relation: string, address: string, language?: string): void {
+    const link = this.#document.createElement('link');
+    link.rel = relation;
+    if (language) link.hreflang = language;
+    link.href = address;
+    this.#document.head.appendChild(link);
+  }
+
+  #describeSite(address: string): void {
     const script = this.#document.createElement('script');
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Aner',
-      url: siteAddress,
-      description: siteDescription,
+      url: address,
+      inLanguage: languages,
+      description: translate(siteDescription),
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Any',
-      browserRequirements: 'Requires JavaScript',
+      browserRequirements: translate('prerender.requiresJavascript'),
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
       license: 'https://opensource.org/license/mit',

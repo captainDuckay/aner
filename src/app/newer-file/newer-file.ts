@@ -1,10 +1,12 @@
 import { Component, Injector, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { Translate } from '../language/translate';
 import { TreeExport } from '../tree-export/tree-export';
 import { TreeStore } from '../tree-store/tree-store';
 
 @Component({
   selector: 'app-newer-file',
+  imports: [Translate],
   templateUrl: './newer-file.html',
   styleUrl: './newer-file.scss',
   host: { role: 'alert' },

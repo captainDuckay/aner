@@ -1,11 +1,12 @@
 import { eventLabels } from '../family-tree/constants';
 import { partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { TranslationKey } from '../language/types';
 import { coupleEventTags, customEventTag, personEventTags } from '../tree-editing/constants';
 import { EventChoice } from './models';
 
 const onceOnlyTags = ['BIRT', 'DEAT'];
-const customLabel = 'Something else';
 
 export const joinChoice = (ownerId: string, tag: string): string => `${ownerId}|${tag}`;
 
@@ -14,7 +15,8 @@ export const splitChoice = (choice: string): { readonly ownerId: string; readonl
   return { ownerId, tag };
 };
 
-const labelOf = (tag: string): string => (tag === customEventTag ? customLabel : eventLabels[tag]);
+const labelOf = (tag: string): string =>
+  translate(tag === customEventTag ? 'eventForm.somethingElse' : eventLabels[tag]);
 
 export const listEventChoices = (
   tree: FamilyTree,
@@ -31,7 +33,7 @@ export const listEventChoices = (
     .flatMap(({ family, partner }) =>
       coupleEventTags.map((tag) => ({
         value: joinChoice(family.id, tag),
-        label: `${labelOf(tag)} with ${partner?.name}`,
+        label: translate('eventForm.with', { event: labelOf(tag), partner: partner?.name }),
       })),
     );
   if (currentTag === undefined) return [...own, ...shared];
@@ -42,13 +44,15 @@ export const listEventChoices = (
     : [{ value: current, label: labelOf(currentTag) }, ...choices];
 };
 
-const detailLabels: Readonly<Record<string, string>> = {
-  OCCU: 'Occupation',
-  EDUC: 'School or subject',
-  RELI: 'Religion',
-  TITL: 'Title',
-  NATI: 'Nationality',
+const detailLabels: Readonly<Record<string, TranslationKey>> = {
+  OCCU: 'common.occupation',
+  EDUC: 'eventForm.schoolOrSubject',
+  RELI: 'common.religion',
+  TITL: 'common.title',
+  NATI: 'common.nationality',
 };
 
-export const detailLabelOf = (tag: string, detail: string): string =>
-  detailLabels[tag] ?? (detail ? 'Details' : '');
+export const detailLabelOf = (tag: string, detail: string): string => {
+  const label = detailLabels[tag] ?? (detail ? 'eventForm.details' : undefined);
+  return label ? translate(label) : '';
+};

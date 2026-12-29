@@ -4,6 +4,7 @@ import { buildFamilyTree } from '../family-tree/functions';
 import { drawFan } from '../fan-layout/functions';
 import { FanSegment } from '../fan-segment/fan-segment';
 import { parseRecords } from '../gedcom/functions';
+import { Translate } from '../language/translate';
 import { suggestStartPeople } from '../start-person/functions';
 import { readStartPersonId } from '../tree-editing/functions';
 import { exampleFile } from '../tree-import/constants';
@@ -12,7 +13,7 @@ const previewGenerations = 4;
 
 @Component({
   selector: 'app-fan-preview',
-  imports: [FanSegment, RouterLink],
+  imports: [FanSegment, RouterLink, Translate],
   templateUrl: './fan-preview.html',
   styleUrl: './fan-preview.scss',
 })

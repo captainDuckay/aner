@@ -1,10 +1,10 @@
 <label class="field">
-  {{ label() }}
+  {{ label() ?? ('dateField.date' | translate) }}
   <input
     #input
     type="text"
     autocomplete="off"
-    placeholder="12 March 1845, or about 1845"
+    [placeholder]="'dateField.12March1845OrAbout' | translate"
     [value]="value()"
     [attr.aria-describedby]="hintId"
     (input)="value.set(input.value)"

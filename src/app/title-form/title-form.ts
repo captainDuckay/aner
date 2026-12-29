@@ -2,11 +2,12 @@ import { Component, inject, linkedSignal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { EditorActions } from '../editor-actions/editor-actions';
 import { Editor } from '../editor/editor';
+import { Translate } from '../language/translate';
 import { TreeDocument } from '../tree-document/tree-document';
 
 @Component({
   selector: 'form[app-title-form]',
-  imports: [EditorActions, FormField],
+  imports: [EditorActions, FormField, Translate],
   templateUrl: './title-form.html',
   styleUrl: './title-form.scss',
   host: { class: 'editor-form', novalidate: '', '(submit)': 'save($event)' },

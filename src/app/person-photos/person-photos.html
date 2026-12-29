@@ -1,6 +1,8 @@
 <div class="heading">
-  <h2>Photos</h2>
-  <button type="button" class="quiet no-print" (click)="choose()">Add photos</button>
+  <h2>{{ 'common.photos' | translate }}</h2>
+  <button type="button" class="quiet no-print" (click)="choose()">
+    {{ 'personPhotos.addPhotos' | translate }}
+  </button>
 </div>
 
 @if (pictures().length > 0) {
@@ -16,7 +18,11 @@
 } @else if (person().media.length === 0) {
   <button type="button" class="place no-print" (click)="choose()">
     <msr-add-photo-alternate-icon aria-hidden="true" />
-    {{ isOver() ? 'Let go to add it' : 'Choose a photo, or drop it here' }}
+    @if (isOver()) {
+      <span>{{ 'personPhotos.letGoToAddIt' | translate }}</span>
+    } @else {
+      <span>{{ 'personPhotos.choosePhotoOrDropIt' | translate }}</span>
+    }
   </button>
 }
 
@@ -39,7 +45,7 @@
 
 @if (missing()) {
   <p class="missing no-print">
-    The file mentions {{ missing() }}, kept in a folder on a computer.
+    {{ 'personPhotos.fileMentionsKeptInFolder' | translate: { missing: missing() } }}
     <button app-find-photos class="button"></button>
   </p>
 }

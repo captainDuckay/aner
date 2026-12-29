@@ -1,5 +1,5 @@
 @for (option of options(); track option.relation) {
   <button type="button" class="button" (click)="add(option.relation)">
-    <msr-add-icon aria-hidden="true" /> {{ option.label }}
+    <msr-add-icon aria-hidden="true" /> {{ option.label | translate }}
   </button>
 }

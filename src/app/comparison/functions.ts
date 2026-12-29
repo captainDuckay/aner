@@ -1,7 +1,8 @@
-import { unknownName } from '../family-tree/constants';
-import { peopleWithIds, sortByBirth } from '../family-tree/functions';
+import { peopleWithIds, sortByBirth, unknownName } from '../family-tree/functions';
 import { Citation, Family, FamilyTree, LifeEvent, Note, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
+import { bySex } from '../kinship-words/functions';
+import { translate } from '../language/functions';
 import { pairTrees } from '../matching/functions';
 import { TreePairs } from '../matching/models';
 import { baseNameOf } from '../photos/functions';
@@ -53,24 +54,32 @@ const compareSex = (mine: Sex, theirs: Sex): Agreement => {
   return mine === 'unknown' ? 'missing' : 'disagrees';
 };
 
+const describeSex = (sex: Sex): string =>
+  bySex(
+    sex,
+    translate('comparison.male'),
+    translate('comparison.female'),
+    translate('comparison.notKnown'),
+  );
+
 const compareIdentity = (mine: Person, theirs: Person): readonly Finding[] => {
   const place = { from: { ownerId: theirs.id, path: [] }, toPath: [] };
-  const myName = mine.name === unknownName ? '' : mine.name;
+  const myName = mine.name === unknownName() ? '' : mine.name;
   const isNameKnown = mine.otherNames.some((name) => compareWords(name, theirs.name) === 'same');
   const agreements = [
     {
-      label: 'Name',
+      label: translate('common.name'),
       part: 'NAME',
       mine: myName,
       theirs: theirs.name,
       agreement:
-        theirs.name === unknownName || isNameKnown ? 'same' : compareWords(myName, theirs.name),
+        theirs.name === unknownName() || isNameKnown ? 'same' : compareWords(myName, theirs.name),
     },
     {
-      label: 'Sex',
+      label: translate('common.sex'),
       part: 'SEX',
-      mine: mine.sex === 'unknown' ? '' : mine.sex,
-      theirs: theirs.sex,
+      mine: mine.sex === 'unknown' ? '' : describeSex(mine.sex),
+      theirs: describeSex(theirs.sex),
       agreement: compareSex(mine.sex, theirs.sex),
     },
   ] as const;
@@ -120,7 +129,10 @@ const findNewRemarks = (
   ownerId: string,
   [fromPath, toPath]: readonly [readonly number[], readonly number[]],
 ): readonly Finding[] => {
-  const describe = (kind: string) => (subject ? `${kind} on the ${subject.toLowerCase()}` : kind);
+  const describe = (kind: string) =>
+    subject
+      ? translate('comparison.remarkOnEvent', { kind, subject: subject.toLowerCase() })
+      : kind;
   const add = (label: string, text: string, index: number): Finding => ({
     kind: 'missing',
     label: describe(label),
@@ -132,9 +144,11 @@ const findNewRemarks = (
   });
   return [
     ...findNewCitations(mine.citations, theirs.citations).map((citation) =>
-      add('Source', describeCitation(citation), citation.index),
+      add(translate('common.source'), describeCitation(citation), citation.index),
     ),
-    ...findNewNotes(mine.notes, theirs.notes).map(({ text, index }) => add('Note', text, index)),
+    ...findNewNotes(mine.notes, theirs.notes).map(({ text, index }) =>
+      add(translate('common.note'), text, index),
+    ),
   ];
 };
 
@@ -162,7 +176,7 @@ const compareEvent = (theirs: LifeEvent, mine: LifeEvent | undefined): readonly 
       agreement: compareDates(mine.date, theirs.date),
     },
     {
-      label: `Place of ${theirs.label.toLowerCase()}`,
+      label: translate('comparison.placeOfEvent', { theirs: theirs.label.toLowerCase() }),
       part: 'PLAC',
       mine: mine.place,
       theirs: theirs.place,
@@ -197,7 +211,7 @@ const findNewPhotos = (
       ? [
           {
             kind: 'missing',
-            label: 'Photo',
+            label: translate('common.photo'),
             mine: '',
             theirs: title || baseNameOf(file),
             from: { ownerId, path: [index] },
@@ -241,8 +255,8 @@ const compareParents = (
     if (!their || !my) continue;
     const findings = (
       [
-        ['Father', 'fatherId'],
-        ['Mother', 'motherId'],
+        [translate('common.father'), 'fatherId'],
+        [translate('common.mother'), 'motherId'],
       ] as const
     ).flatMap(([label, slot]): readonly Finding[] => {
       const [theirParent, myParent] = [
@@ -310,11 +324,6 @@ const findDetails = (
   });
 };
 
-const bySex = ({ sex }: Person, male: string, female: string, unknown: string): string =>
-  ({ male, female, unknown })[sex];
-
-const parentLabels = ['Father', 'Mother', 'Parent'];
-
 const familiesOf = (tree: FamilyTree, person: Person): readonly Family[] =>
   [...person.parentFamilyIds, ...person.partnerFamilyIds]
     .map((id) => tree.families.get(id))
@@ -336,23 +345,42 @@ const findLink = (
     )[0];
   const own = families.filter(({ childIds }) => !childIds.includes(person.id));
   const childhood = families.filter(({ childIds }) => childIds.includes(person.id));
-  const candidates: readonly (readonly [string, Person | undefined])[] = [
+  const candidates: readonly (readonly [string, Person | undefined, boolean?])[] = [
     [
-      bySex(person, 'Father', 'Mother', 'Parent'),
+      bySex(
+        person.sex,
+        translate('common.father'),
+        translate('common.mother'),
+        translate('common.parent'),
+      ),
       findKnown(own.flatMap(({ childIds }) => childIds)),
+      true,
     ],
     [
-      bySex(person, 'Son', 'Daughter', 'Child'),
+      bySex(
+        person.sex,
+        translate('common.son'),
+        translate('common.daughter'),
+        translate('common.child'),
+      ),
       findKnown(childhood.flatMap(({ fatherId, motherId }) => [fatherId, motherId])),
     ],
-    ['Partner', findKnown(own.flatMap(({ fatherId, motherId }) => [fatherId, motherId]))],
     [
-      bySex(person, 'Brother', 'Sister', 'Sibling'),
+      translate('common.partner'),
+      findKnown(own.flatMap(({ fatherId, motherId }) => [fatherId, motherId])),
+    ],
+    [
+      bySex(
+        person.sex,
+        translate('common.brother'),
+        translate('common.sister'),
+        translate('common.sibling'),
+      ),
       findKnown(childhood.flatMap(({ childIds }) => childIds)),
     ],
   ];
-  return candidates.flatMap(([relation, relative]) =>
-    relative ? [{ person, relation, relative }] : [],
+  return candidates.flatMap(([relation, relative, isParent = false]) =>
+    relative ? [{ person, relation, relative, isParent }] : [],
   )[0];
 };
 
@@ -392,8 +420,7 @@ const findBranches = (
     const group = collect([person]);
     return group.length > 0 ? [group] : [];
   });
-  const leadsBack = ({ relation, relative }: BranchLink) =>
-    parentLabels.includes(relation) && lineIds.has(relative.id);
+  const leadsBack = ({ isParent, relative }: BranchLink) => isParent && lineIds.has(relative.id);
   return groups.map((group) => {
     const links = sortByBirth(group)
       .map(linkOf)
