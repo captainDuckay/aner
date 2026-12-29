@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
 import { Reading } from '../reading/reading';
-import { authorityUrl, keptInBrowser, processorLinks, responsible } from './constants';
+import { reportUrl } from '../site-footer/constants';
+import { authorityUrl, keptInBrowser, processorLinks } from './constants';
 
 @Component({
   selector: 'app-privacy',
@@ -14,5 +15,5 @@ export class Privacy {
   protected readonly keptInBrowser = keptInBrowser;
   protected readonly processorLinks = processorLinks;
   protected readonly authorityUrl = authorityUrl;
-  protected readonly responsible = responsible;
+  protected readonly reportUrl = reportUrl;
 }

@@ -1,7 +1,5 @@
 import { KeptItem } from './models';
 
-export const responsible = { name: 'NAME TO COME', address: 'ADDRESS TO COME' };
-
 export const keptInBrowser: readonly KeptItem[] = [
   { what: 'privacy.treesAndPhotos', why: 'privacy.goOnWhereYouStopped' },
   { what: 'privacy.choices', why: 'privacy.chooseOnce' },

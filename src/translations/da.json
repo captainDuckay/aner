@@ -1187,8 +1187,8 @@
     "yourRights": "Dine rettigheder",
     "youCanAsk": "Du kan spørge, hvad der vides om dig, og bede om at få det rettet, slettet eller begrænset. Du kan også gøre indsigelse mod, at det bliver brugt. Aner ved ikke, hvem de besøgende er, så der vil sjældent være noget at finde.",
     "youCanComplain": "Du kan også klage til datatilsynet i det land, hvor du bor. I Danmark er det <link>Datatilsynet</link>.",
-    "whoIsResponsible": "Hvem der har ansvaret",
-    "responsiblePerson": "{name} har ansvaret for aner.app. Skriv til <link>{address}</link>.",
+    "whoIsBehind": "Hvem der står bag Aner",
+    "privatePerson": "Aner er lavet og drevet af en privatperson, captainDuckay på GitHub, og ikke af et firma. <link>Skriv der</link>, hvis du har et spørgsmål om dit privatliv. Det, du skriver, er offentligt, så lad være med at skrive noget personligt.",
     "lastChanged": "Senest ændret 29. december 2026."
   },
   "reading": {

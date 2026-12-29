@@ -51,11 +51,7 @@
   <p>{{ 'privacy.youCanAsk' | translate }}</p>
   <p app-phrase="privacy.youCanComplain" [links]="{ link: authorityUrl }"></p>
 
-  <h2>{{ 'privacy.whoIsResponsible' | translate }}</h2>
-  <p
-    app-phrase="privacy.responsiblePerson"
-    [links]="{ link: 'mailto:' + responsible.address }"
-    [values]="responsible"
-  ></p>
+  <h2>{{ 'privacy.whoIsBehind' | translate }}</h2>
+  <p app-phrase="privacy.privatePerson" [links]="{ link: reportUrl }"></p>
   <p class="remark">{{ 'privacy.lastChanged' | translate }}</p>
 </app-reading>

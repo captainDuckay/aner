@@ -1187,8 +1187,8 @@
     "yourRights": "Your rights",
     "youCanAsk": "You can ask what is known about you, and ask to have it corrected, deleted or restricted. You can also object to its use. Aner does not know who its visitors are, so there will seldom be anything to find.",
     "youCanComplain": "You can also complain to the data protection authority where you live. In Denmark that is <link>Datatilsynet</link>.",
-    "whoIsResponsible": "Who is responsible",
-    "responsiblePerson": "{name} is responsible for aner.app. Write to <link>{address}</link>.",
+    "whoIsBehind": "Who is behind Aner",
+    "privatePerson": "Aner is made and run by a private person, captainDuckay on GitHub, and not by a company. <link>Write there</link> if you have a question about your privacy. What you write is public, so leave out anything personal.",
     "lastChanged": "Last changed on 29 December 2026."
   },
   "reading": {
