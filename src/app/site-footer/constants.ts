@@ -1,6 +1,7 @@
 import { TranslationKey } from '../language/types';
 
 export const sourceUrl = 'https://github.com/captainDuckay/aner';
+export const reportUrl = `${sourceUrl}/issues/new/choose`;
 
 export const readingPages: readonly { readonly address: string; readonly title: TranslationKey }[] =
   [

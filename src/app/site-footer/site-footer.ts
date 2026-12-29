@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { PagePath } from '../language/page-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
-import { readingPages, sourceUrl } from './constants';
+import { readingPages, reportUrl, sourceUrl } from './constants';
 
 @Component({
   selector: 'footer[app-site-footer]',
@@ -13,4 +13,5 @@ import { readingPages, sourceUrl } from './constants';
 export class SiteFooter {
   protected readonly pages = readingPages;
   protected readonly sourceUrl = sourceUrl;
+  protected readonly reportUrl = reportUrl;
 }

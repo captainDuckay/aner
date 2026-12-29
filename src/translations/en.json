@@ -1163,7 +1163,8 @@
     "blankChartsToPrint": "Blank charts to print",
     "howToBegin": "How to begin",
     "cousinChart": "Cousin chart",
-    "printYourTree": "Print your tree"
+    "printYourTree": "Print your tree",
+    "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>."
   },
   "sourceEntry": {
     "notUsed": "Not used",

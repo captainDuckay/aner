@@ -1163,7 +1163,8 @@
     "blankChartsToPrint": "Tomme anetavler til print",
     "howToBegin": "Kom i gang",
     "cousinChart": "Slægtskabsskema",
-    "printYourTree": "Udskriv dit træ"
+    "printYourTree": "Udskriv dit træ",
+    "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>."
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",
