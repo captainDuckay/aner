@@ -185,6 +185,48 @@
     "newspapersWithFamilyNoticesAnd": "Aviser med familienyt og dødsannoncer.",
     "newZealand": "New Zealand"
   },
+  "beginnersGuide": {
+    "howToStart": "Sådan kommer du i gang med slægtsforskning",
+    "oneGenerationAtATime": "Begynd med det, familien allerede ved, og gå én generation tilbage ad gangen. Det er den rækkefølge, der sparer dig for mest arbejde.",
+    "writeDownWhatYouKnow": "1. Skriv ned, hvad du ved",
+    "beginWithYourself": "Begynd med dig selv, dine forældre og dine bedsteforældre. Skriv fulde navne, datoer og steder, og kvinder med det efternavn, de blev født med. Lad hullerne stå åbne. De viser dig, hvad du skal lede efter.",
+    "onScreenOrOnPaper": "Du kan <link>gøre det på skærmen</link> eller <link2>printe en tom anetavle</link2> og bruge blyant.",
+    "askTheOldest": "2. Spørg de ældste i familien først",
+    "recordsCanWait": "Kirkebøgerne ligger der også næste år. Stil de her spørgsmål, mens der er nogen til at svare:",
+    "askAboutNames": "Hvad hed dine bedsteforældre, og hvad hed kvinderne, før de blev gift?",
+    "askAboutPlaces": "Hvor boede de, og hvilken kirke hørte de til?",
+    "askAboutWork": "Hvad levede de af?",
+    "askAboutMoves": "Kom nogen fra en anden del af landet eller fra et andet land?",
+    "askAboutPhotos": "Hvem har de gamle billeder, og hvem er personerne på dem?",
+    "writeWhoToldYou": "Skriv, hvem der fortalte det, og hvornår. Det er også en kilde.",
+    "lookAtHome": "3. Led derhjemme",
+    "papersToLookFor": "Led efter fødsels- og dåbsattester, vielsesattester, karakterbøger, dødsannoncer, breve og billeder med noget skrevet på bagsiden. Et navn med en dato og et sogn er nok til at finde den rigtige kirkebog.",
+    "findTheParents": "4. Find den kilde, der nævner forældrene",
+    "fromTheLastYouAreSureOf": "Begynd med den sidste person, du er sikker på, og find fødslen og dåben i kirkebogen. Her står som regel begge forældre. Gør så det samme for hver af dem. Hver slags kilde fortæller sit:",
+    "baptism": "Fødsel og dåb",
+    "baptismTells": "Datoen, sognet og som regel begge forældre. Ofte også fadderne.",
+    "census": "Folketælling",
+    "censusTells": "Alle i husstanden med alder og stilling. Fra 1845 som regel også, hvor de er født.",
+    "marriage": "Vielse",
+    "marriageTells": "Dem begge, hvor de boede, og ofte deres alder og fædre.",
+    "burial": "Død og begravelse",
+    "burialTells": "Datoen og alderen, som fører dig til fødselsåret.",
+    "throughTheCensuses": "Ved du ikke, hvor nogen er født, så gå gennem folketællingerne. Fødestedet og alderen fører dig til den rigtige kirkebog. Rigsarkivet har lagt folketællingerne til og med 1940 og kirkebøgerne til omkring 1960 på nettet, og det er gratis at læse dem.",
+    "whereTheRecordsAre": "Se, <link>hvor du finder dem</link>, også hvis familien kommer fra Norge, Sverige, Tyskland eller et andet land.",
+    "isItTheRightPerson": "5. Vær sikker på, at det er den rigtige",
+    "manyHaveTheSameName": "Det samme navn i det samme sogn er ikke nok, for der kan være ti, der hedder Jens Hansen. Dato, sted og familien omkring dem skal passe, og find helst én kilde mere, der siger det samme.",
+    "otherPeoplesTrees": "Andres stamtræer kan give dig en idé om, hvor du skal lede. De skriver også hinandens fejl af, så find selv kilden, før du tilføjer nogen.",
+    "writeWhereYouFoundIt": "6. Skriv, hvor du fandt det",
+    "placeBookYearPage": "Skriv sogn, kirkebog, årstal, side og nummer hver gang. Så kan du, eller den, der overtager efter dig, finde det igen. I Aner er der plads til en kilde ved hver begivenhed, og listen over personer viser, hvem der har en.",
+    "whenYouGetStuck": "Når du går i stå",
+    "surnamesChange": "Efternavne skifter. Langt op i 1800-tallet kunne et barn af Jens hedde Jensen eller Jensdatter, og nogle fik navn efter gården. Søg hellere på fornavn, sogn og dato.",
+    "tryOtherSpellings": "Prøv andre stavemåder. Kirsten kan stå som Kirstine eller Christine, og Kristen som Christen.",
+    "lookAtSiblings": "Led efter søskende. De har de samme forældre, og deres indførsler kan være lettere at læse.",
+    "lookAtWitnesses": "Se på fadderne og forloverne. De var ofte i familie.",
+    "lookNextDoor": "Led i nabosognet. Folk giftede sig og flyttede over sognegrænsen.",
+    "letAnerKeepTrack": "Lad Aner holde styr på det",
+    "whatAnerDoes": "Aner viser, hvor langt tilbage hver gren går, hvilke forældre der mangler, og hvad der ikke passer sammen. <link>Begynd med dig selv</link>, eller <link2>se et eksempel</link2> først. Det er gratis og uden konto, og din familie forlader aldrig din enhed."
+  },
   "branchEntry": {
     "relationOf": "{relation} til",
     "throughThem": "Gennem dem: {others}",
@@ -818,7 +860,9 @@
     "whereToFindChurchBooks": "Her finder du kirkebøger, folketællinger og borgerlige registre gratis i 16 lande, og sådan begynder du, når du kun har et navn.",
     "anerIsFreeOpenSource": "Aner er et gratis slægtstræ med åben kildekode, uden konto og uden grænse for antallet af personer. Se, hvad det kan i stedet for MyHeritage, og hvad det ikke kan.",
     "familyTreeTemplatesPdf": "Skabelon til stamtræ: gratis anetavler til print (PDF)",
-    "blankAncestorChartsFor": "Tomme anetavler med 4 og 5 generationer, en anevifte og et familieskema. Gratis PDF-filer til print, uden konto og uden e-mail."
+    "blankAncestorChartsFor": "Tomme anetavler med 4 og 5 generationer, en anevifte og et familieskema. Gratis PDF-filer til print, uden konto og uden e-mail.",
+    "howToStartYourFamilyTree": "Slægtsforskning for begyndere: sådan kommer du i gang",
+    "sixStepsForBeginners": "Seks skridt fra det, familien husker, til de kirkebøger og folketællinger, der nævner dine aner: hvad du skal spørge om, hvad kilderne fortæller, og hvad du gør, når du går i stå."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "Ny eller allerede i træet",
@@ -880,7 +924,8 @@
     "moveYourTree": "Flyt dit træ",
     "freeArchives": "Gratis arkiver",
     "anerOrMyheritage": "Aner eller MyHeritage",
-    "blankChartsToPrint": "Tomme anetavler til print"
+    "blankChartsToPrint": "Tomme anetavler til print",
+    "howToBegin": "Kom i gang"
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde"

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { BeginnersGuide } from '../beginners-guide/beginners-guide';
 import { FamilyTreeTemplate } from '../family-tree-template/family-tree-template';
 import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
@@ -7,6 +8,14 @@ import { MyheritageAlternative } from '../myheritage-alternative/myheritage-alte
 import { NotFound } from '../not-found/not-found';
 
 export const readingRoutes: Routes = [
+  {
+    path: 'how-to-start-a-family-tree',
+    component: BeginnersGuide,
+    title: 'reading.howToStartYourFamilyTree',
+    data: {
+      description: 'reading.sixStepsForBeginners',
+    },
+  },
   {
     path: 'gedcom-viewer',
     component: GedcomViewer,

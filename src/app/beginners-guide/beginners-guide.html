@@ -1,0 +1,60 @@
+<app-reading
+  [heading]="'beginnersGuide.howToStart' | translate"
+  [introduction]="'beginnersGuide.oneGenerationAtATime' | translate"
+>
+  <h2>{{ 'beginnersGuide.writeDownWhatYouKnow' | translate }}</h2>
+  <p>{{ 'beginnersGuide.beginWithYourself' | translate }}</p>
+  <p
+    app-phrase="beginnersGuide.onScreenOrOnPaper"
+    [links]="{ link: '#/start' | pagePath, link2: 'family-tree-template/' | pagePath }"
+  ></p>
+
+  <h2>{{ 'beginnersGuide.askTheOldest' | translate }}</h2>
+  <p>{{ 'beginnersGuide.recordsCanWait' | translate }}</p>
+  <ul>
+    @for (question of questions; track question) {
+      <li>{{ question | translate }}</li>
+    }
+  </ul>
+  <p>{{ 'beginnersGuide.writeWhoToldYou' | translate }}</p>
+
+  <h2>{{ 'beginnersGuide.lookAtHome' | translate }}</h2>
+  <p>{{ 'beginnersGuide.papersToLookFor' | translate }}</p>
+
+  <h2>{{ 'beginnersGuide.findTheParents' | translate }}</h2>
+  <p>{{ 'beginnersGuide.fromTheLastYouAreSureOf' | translate }}</p>
+  <dl>
+    @for (record of recordKinds; track record.name) {
+      <div>
+        <dt>{{ record.name | translate }}</dt>
+        <dd>{{ record.tells | translate }}</dd>
+      </div>
+    }
+  </dl>
+  <p>{{ 'beginnersGuide.throughTheCensuses' | translate }}</p>
+  <p
+    app-phrase="beginnersGuide.whereTheRecordsAre"
+    [links]="{ link: 'free-archives/' | pagePath }"
+  ></p>
+
+  <h2>{{ 'beginnersGuide.isItTheRightPerson' | translate }}</h2>
+  <p>{{ 'beginnersGuide.manyHaveTheSameName' | translate }}</p>
+  <p>{{ 'beginnersGuide.otherPeoplesTrees' | translate }}</p>
+
+  <h2>{{ 'beginnersGuide.writeWhereYouFoundIt' | translate }}</h2>
+  <p>{{ 'beginnersGuide.placeBookYearPage' | translate }}</p>
+
+  <h2>{{ 'beginnersGuide.whenYouGetStuck' | translate }}</h2>
+  <ul>
+    @for (way of waysOn; track way) {
+      <li>{{ way | translate }}</li>
+    }
+  </ul>
+
+  <h2>{{ 'beginnersGuide.letAnerKeepTrack' | translate }}</h2>
+  <p
+    app-phrase="beginnersGuide.whatAnerDoes"
+    [links]="{ link: '#/start' | pagePath, link2: '#/example' | pagePath }"
+  ></p>
+  <img appScreenshot="next-steps" [alt]="'freeArchives.howFarEachGenerationIs' | translate" />
+</app-reading>

@@ -185,6 +185,48 @@
     "newspapersWithFamilyNoticesAnd": "Newspapers with family notices and obituaries.",
     "newZealand": "New Zealand"
   },
+  "beginnersGuide": {
+    "howToStart": "How to start your family tree",
+    "oneGenerationAtATime": "Begin with what the family already knows, and go back one generation at a time. This is the order that saves the most work.",
+    "writeDownWhatYouKnow": "1. Write down what you know",
+    "beginWithYourself": "Begin with yourself, your parents and your grandparents. Write full names, dates and places, and women with the surname they were born with. Leave the gaps open. They show you what to look for.",
+    "onScreenOrOnPaper": "You can <link>do it on the screen</link>, or <link2>print a blank chart</link2> and use a pencil.",
+    "askTheOldest": "2. Ask the oldest in the family first",
+    "recordsCanWait": "The records will still be there next year. Ask these while someone can answer:",
+    "askAboutNames": "What were your grandparents called, and what were the women called before they married?",
+    "askAboutPlaces": "Where did they live, and which church did they go to?",
+    "askAboutWork": "What did they do for a living?",
+    "askAboutMoves": "Did anyone come from another part of the country, or from another country?",
+    "askAboutPhotos": "Who has the old photos, and who are the people in them?",
+    "writeWhoToldYou": "Note who told you, and when. That is a source too.",
+    "lookAtHome": "3. Look at home",
+    "papersToLookFor": "Look for certificates of birth, baptism and marriage, school reports, death notices, letters, and photos with something written on the back. A name with a date and a place is enough to find the right book in an archive.",
+    "findTheParents": "4. Find the record that names the parents",
+    "fromTheLastYouAreSureOf": "Start with the last person you are sure of, and look for their baptism or birth. It usually names both parents. Then do the same for each of them. Every kind of record tells you something else:",
+    "baptism": "Baptism or birth",
+    "baptismTells": "The date, the place, and usually both parents.",
+    "census": "Census",
+    "censusTells": "Everyone in the household, with their ages, and often where they were born.",
+    "marriage": "Marriage",
+    "marriageTells": "Both of them, where they lived, and often their ages and fathers.",
+    "burial": "Death or burial",
+    "burialTells": "The date and the age, which leads you to the year of birth.",
+    "throughTheCensuses": "If you do not know where someone was born, go through the censuses. They show the family together, and the age and the birthplace lead you to the right baptism.",
+    "whereTheRecordsAre": "Many of these records are free to read online. See <link>where to find them, country by country</link>.",
+    "isItTheRightPerson": "5. Make sure it is the right person",
+    "manyHaveTheSameName": "The same name in the same parish is not enough, because half of them could be called the same. Let the date, the place and the family around them agree, and find one more record that says so.",
+    "otherPeoplesTrees": "Other people’s trees can give you an idea of where to look. They also copy each other’s mistakes, so find the record before you add anyone.",
+    "writeWhereYouFoundIt": "6. Write where you found it",
+    "placeBookYearPage": "Note the place, the book, the year and the page every time. Then you, or whoever takes over from you, can find it again. In Aner every event has room for its source, and the list of people shows who has one.",
+    "whenYouGetStuck": "When you get stuck",
+    "surnamesChange": "Surnames change. In many places a child was named after its father’s first name, or after the farm. Search for the first name, the place and the date instead.",
+    "tryOtherSpellings": "Try other spellings. The clerk wrote down what they heard.",
+    "lookAtSiblings": "Look for brothers and sisters. They have the same parents, and their records may be easier to read.",
+    "lookAtWitnesses": "Look at the godparents and witnesses. They were often relatives.",
+    "lookNextDoor": "Look in the next parish. People married and moved across the border.",
+    "letAnerKeepTrack": "Let Aner keep track",
+    "whatAnerDoes": "Aner shows how far back each branch goes, which parents are missing, and what does not add up. <link>Start with yourself</link>, or <link2>look at an example</link2> first. It is free, there is no account, and your family never leaves your device."
+  },
   "branchEntry": {
     "relationOf": "{relation} of",
     "throughThem": "Through them: {others}",
@@ -818,7 +860,9 @@
     "whereToFindChurchBooks": "Where to find church books, censuses and civil records for free, in 16 countries, and how to begin when all you have is a name.",
     "anerIsFreeOpenSource": "Aner is a free, open source family tree with no account and no limit on people. See what it does instead of MyHeritage, and what it does not.",
     "familyTreeTemplatesPdf": "Free family tree templates to print (PDF)",
-    "blankAncestorChartsFor": "Blank ancestor charts for 4 and 5 generations, a fan chart and a family group sheet. Free PDFs in A4 and US Letter, with no account or email address."
+    "blankAncestorChartsFor": "Blank ancestor charts for 4 and 5 generations, a fan chart and a family group sheet. Free PDFs in A4 and US Letter, with no account or email address.",
+    "howToStartYourFamilyTree": "How to start your family tree: a guide for beginners",
+    "sixStepsForBeginners": "Six steps from what the family remembers to the records that name your ancestors: what to ask, which record tells what, and what to do when you get stuck."
   },
   "relativeForm": {
     "newOrAlreadyInTree": "New or already in the tree",
@@ -880,7 +924,8 @@
     "moveYourTree": "Move your tree",
     "freeArchives": "Free archives",
     "anerOrMyheritage": "Aner or MyHeritage",
-    "blankChartsToPrint": "Blank charts to print"
+    "blankChartsToPrint": "Blank charts to print",
+    "howToBegin": "How to begin"
   },
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Another family tree, not a record"

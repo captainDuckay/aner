@@ -4,6 +4,7 @@ export const sourceUrl = 'https://github.com/captainDuckay/aner';
 
 export const readingPages: readonly { readonly address: string; readonly title: TranslationKey }[] =
   [
+    { address: 'how-to-start-a-family-tree/', title: 'siteFooter.howToBegin' },
     { address: 'gedcom-viewer/', title: 'common.openGedcomFile' },
     { address: 'move-your-tree/', title: 'siteFooter.moveYourTree' },
     { address: 'family-tree-template/', title: 'siteFooter.blankChartsToPrint' },
