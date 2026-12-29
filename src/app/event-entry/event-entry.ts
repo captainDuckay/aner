@@ -8,6 +8,7 @@ import { Translate } from '../language/translate';
 import { RichText } from '../rich-text/rich-text';
 import { SourceNote } from '../source-note/source-note';
 import { TreeStore } from '../tree-store/tree-store';
+import { describeRecordedAge } from './functions';
 
 @Component({
   selector: 'li[app-event-entry]',
@@ -29,10 +30,7 @@ export class EventEntry {
   });
   protected readonly facts = computed(() => {
     const { place, address, age: recordedAge, cause } = this.event();
-    const hasRecordedAge = recordedAge && recordedAge !== '0';
-    const [, roundedAge] = /^About (.+)$/.exec(recordedAge) ?? [];
-    const writtenAge = roundedAge ? translate('eventEntry.about', { roundedAge }) : recordedAge;
-    const age = hasRecordedAge ? writtenAge : this.age();
+    const age = describeRecordedAge(recordedAge) || this.age();
     return [
       place,
       address,

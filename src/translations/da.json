@@ -150,6 +150,10 @@
     "days": {
       "one": "{count} dag",
       "other": "{count} dage"
+    },
+    "weeks": {
+      "one": "{count} uge",
+      "other": "{count} uger"
     }
   },
   "about": {
@@ -382,9 +386,14 @@
     "noDate": "Ingen dato",
     "with": "med",
     "edit": "Rediger {event}",
-    "about": "omkring {roundedAge}",
+    "about": "omkring {age}",
     "age": "Alder: {age}",
-    "cause": "Årsag: {cause}"
+    "cause": "Årsag: {cause}",
+    "under": "under {age}",
+    "over": "over {age}",
+    "child": "barn",
+    "infant": "spædbarn",
+    "stillborn": "dødfødt"
   },
   "eventForm": {
     "editEvent": "Rediger begivenheden",

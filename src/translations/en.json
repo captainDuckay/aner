@@ -150,6 +150,10 @@
     "days": {
       "one": "{count} day",
       "other": "{count} days"
+    },
+    "weeks": {
+      "one": "{count} week",
+      "other": "{count} weeks"
     }
   },
   "about": {
@@ -382,9 +386,14 @@
     "noDate": "No date",
     "with": "with",
     "edit": "Edit {event}",
-    "about": "about {roundedAge}",
+    "about": "about {age}",
     "age": "Age {age}",
-    "cause": "Cause: {cause}"
+    "cause": "Cause: {cause}",
+    "under": "under {age}",
+    "over": "over {age}",
+    "child": "a child",
+    "infant": "an infant",
+    "stillborn": "stillborn"
   },
   "eventForm": {
     "editEvent": "Edit the event",
