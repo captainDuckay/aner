@@ -6,6 +6,7 @@ import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
 import { MoveYourTree } from '../move-your-tree/move-your-tree';
 import { MyheritageAlternative } from '../myheritage-alternative/myheritage-alternative';
+import { NordicSurnames } from '../nordic-surnames/nordic-surnames';
 import { NotFound } from '../not-found/not-found';
 import { PrintFamilyTree } from '../print-family-tree/print-family-tree';
 
@@ -56,6 +57,14 @@ export const readingRoutes: Routes = [
     title: 'reading.cousinChart',
     data: {
       description: 'reading.whatIsASecondCousin',
+    },
+  },
+  {
+    path: 'nordic-surnames',
+    component: NordicSurnames,
+    title: 'reading.danishAndNordicSurnames',
+    data: {
+      description: 'reading.howPatronymicsWorked',
     },
   },
   {

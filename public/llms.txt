@@ -20,6 +20,7 @@ There is no API, because there is no server. A person has to choose the file in 
 - [Family tree templates](https://aner.app/family-tree-template/): blank ancestor charts, a fan chart and a family group sheet as free PDFs
 - [Print your family tree](https://aner.app/print-family-tree/): which paper a fan or a tree of 4 to 8 generations needs, and how to print it at home or as a poster
 - [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA
+- [Nordic surnames](https://aner.app/nordic-surnames/): how patronymics such as Jensen and Jensdatter worked, how to find the father from them, and when names became fixed in each country
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
 

@@ -1,0 +1,60 @@
+<app-reading
+  [heading]="'nordicSurnames.whatSurnameTells' | translate"
+  [introduction]="'nordicSurnames.fathersFirstName' | translate"
+>
+  <h2>{{ 'nordicSurnames.howNamesWorked' | translate }}</h2>
+  <p>{{ 'nordicSurnames.sonsAndDaughters' | translate }}</p>
+  <table>
+    <tbody>
+      @for (person of namesInOneFamily; track person.name) {
+        <tr>
+          <th scope="row">{{ person.name }}</th>
+          <td>{{ person.reason | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p>{{ 'nordicSurnames.marriedWomen' | translate }}</p>
+
+  <h2>{{ 'nordicSurnames.fromNameToFather' | translate }}</h2>
+  <ol>
+    <li app-phrase="nordicSurnames.takeEndingAway"></li>
+    <li app-phrase="nordicSurnames.allowOtherSpellings"></li>
+    <li app-phrase="nordicSurnames.findBaptism"></li>
+  </ol>
+  <p>{{ 'nordicSurnames.manyWithSameName' | translate }}</p>
+
+  <h2>{{ 'nordicSurnames.whenNamesBecameFixed' | translate }}</h2>
+  <table>
+    <tbody>
+      @for (country of countries; track country.name) {
+        <tr>
+          <th scope="row">{{ country.name | translate }}</th>
+          <td>{{ country.change | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <h2>{{ 'nordicSurnames.farmsAndPlaces' | translate }}</h2>
+  <p>{{ 'nordicSurnames.farmAsAddress' | translate }}</p>
+  <p>{{ 'nordicSurnames.soldiers' | translate }}</p>
+
+  <h2>{{ 'nordicSurnames.firstNamesAreTrailToo' | translate }}</h2>
+  <p>{{ 'nordicSurnames.namedAfterGrandparents' | translate }}</p>
+  <p>{{ 'nordicSurnames.customNotRule' | translate }}</p>
+
+  <h2>{{ 'nordicSurnames.letAnerLook' | translate }}</h2>
+  <p
+    app-phrase="nordicSurnames.anerTellsWho"
+    [links]="{ link: '' | pagePath, link2: '#/start' | pagePath }"
+  ></p>
+  <p
+    app-phrase="nordicSurnames.readMore"
+    [links]="{
+      link: 'how-to-start-a-family-tree/' | pagePath,
+      link2: 'free-archives/' | pagePath,
+      link3: 'https://en.rigsarkivet.dk/guide/danish-names/',
+    }"
+  ></p>
+</app-reading>

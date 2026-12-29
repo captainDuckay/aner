@@ -894,6 +894,42 @@
     "comingUp": "Snart i familien",
     "knownOf": "{known} af {possible}"
   },
+  "nordicSurnames": {
+    "whatSurnameTells": "Hvad et nordisk efternavn fortæller",
+    "fathersFirstName": "Indtil 1800-tallet havde de fleste i Norden ikke noget slægtsnavn. De blev kaldt efter deres far, så et gammelt efternavn fortæller ofte, hvad generationen før hed til fornavn.",
+    "howNamesWorked": "Sådan virkede navnene",
+    "sonsAndDaughters": "En søn fik sin fars fornavn fulgt af “sen”, eller “son” i Sverige. En datter fik det fulgt af “datter”, eller “dotter”. Efternavnet var nyt i hver generation, og søskende kunne hedde noget forskelligt. Her er én familie:",
+    "sonOfNiels": "Søn af en mand, der hed Niels",
+    "sonOfPeder": "Peders søn",
+    "sonOfJens": "Jens’ søn, som hedder Niels ligesom sin oldefar",
+    "daughterOfJens": "Jens’ datter, og søster til Niels Jensen",
+    "marriedWomen": "Kvinder beholdt som regel deres navn, når de blev gift. Hvis Karen Jensdatter blev gift med Hans Olsen, så søg også efter Karen Jensdatter i kilderne efter brylluppet, og skriv hende med det navn i dit træ.",
+    "fromNameToFather": "Fra efternavnet til faren",
+    "takeEndingAway": "<strong>Tag endelsen væk.</strong> Jensdatter og Jensen kommer af Jens, Pedersen af Peder. I Hansen og Nielsen ender selve fornavnet på s: Hans og Niels.",
+    "allowOtherSpellings": "<strong>Regn med andre stavemåder.</strong> Præsten skrev, hvad han hørte. Den samme mand kan hedde Jensen i én kilde og Jenssøn i den næste.",
+    "findBaptism": "<strong>Find dåben.</strong> Med farens fornavn, sognet og året kan du kende det rigtige barn fra andre med samme navn.",
+    "manyWithSameName": "Et fornavn er kun et spor. Der kunne være flere mænd, der hed Jens, i det samme sogn, så tilføj ham ikke, før en kilde nævner ham.",
+    "whenNamesBecameFixed": "Hvornår navnene blev faste",
+    "denmark": "Danmark",
+    "norway": "Norge",
+    "sweden": "Sverige",
+    "finland": "Finland",
+    "iceland": "Island",
+    "fixedInDenmark": "En forordning i 1828 og en lov i 1856 krævede faste navne, men mange fortsatte som før indtil omkring 1870. Er nogen født mellem cirka 1826 og 1870, kan man ikke se på navnet alene, hvilken slags det er.",
+    "fixedInNorway": "De faste navne kom først i byerne. En lov i 1923 gav alle nyfødte et.",
+    "fixedInSweden": "De faste navne bredte sig gennem 1800-tallet, og i 1901 kom der en lov om dem.",
+    "fixedInFinland": "Efternavne blev obligatoriske i 1920.",
+    "stillUsedInIceland": "De fleste bliver stadig kaldt efter deres far eller mor, fulgt af “son” eller “dóttir”.",
+    "farmsAndPlaces": "Navne efter en gård eller et sted",
+    "farmAsAddress": "I Norge blev gården ofte føjet til navnet, og den virkede som en adresse. Da Jon Persson Haugen flyttede til gården Skaar, blev han til Jon Persson Skaar. Et nyt gårdnavn kan være den samme mand.",
+    "soldiers": "Svenske soldater fik deres eget navn, for eksempel Sköld eller Stolt. Et pludseligt, kort efternavn kan betyde, at en mand var soldat.",
+    "firstNamesAreTrailToo": "Fornavne er også et spor",
+    "namedAfterGrandparents": "I Danmark blev børn tit opkaldt efter deres bedsteforældre: den første søn efter sin farfar, den anden efter sin morfar, og døtrene efter farmor og mormor på samme måde. Et barn kunne også blive opkaldt efter en død bror eller søster, eller efter den første mand eller kone, når en af forældrene var blevet gift igen.",
+    "customNotRule": "Det var en skik og ikke en regel. Brug den til at gætte, hvad en bedsteforælder hed, og led så efter kilden.",
+    "letAnerLook": "Lad Aner se dit træ igennem",
+    "anerTellsWho": "<link>Åbn dit træ</link>, eller <link2>begynd med dig selv</link2>. Hvor en far mangler, og efternavnet røber ham, siger Aner det under “Næste skridt”. Det sker på din egen enhed, og intet bliver sendt.",
+    "readMore": "Er du ny i det her? <link>Begynd med guiden til begyndere</link>, og se <link2>hvor kirkebøgerne er</link2>. Rigsarkivet har også <link3>en guide til danske navne</link3>."
+  },
   "notFound": {
     "addressMayBeMistypedOr": "Adressen er måske skrevet forkert, eller siden er flyttet. De træer, du har åbnet, er stadig i din browser."
   },
@@ -1094,7 +1130,9 @@
     "cousinChart": "Hvad er en grandfætter? Slægtskabsskema og beregner",
     "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler.",
     "howToPrintFamilyTree": "Udskriv dit stamtræ: så stort skal papiret være",
-    "howLargeThePaperMustBe": "Se, hvor stort papiret skal være til en anevifte eller et stamtræ med 4 til 8 generationer, og hvordan du udskriver det hjemme eller som plakat. Gratis."
+    "howLargeThePaperMustBe": "Se, hvor stort papiret skal være til en anevifte eller et stamtræ med 4 til 8 generationer, og hvordan du udskriver det hjemme eller som plakat. Gratis.",
+    "danishAndNordicSurnames": "Efternavne i Norden: hvad -sen og -datter fortæller",
+    "howPatronymicsWorked": "Sådan virkede patronymer som Jensen og Jensdatter, sådan kommer du fra efternavnet til faren, og derfor hedder søskende noget forskelligt."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1196,7 +1234,8 @@
     "howToBegin": "Kom i gang",
     "cousinChart": "Slægtskabsskema",
     "printYourTree": "Udskriv dit træ",
-    "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>."
+    "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>.",
+    "whatSurnamesTell": "Hvad efternavne fortæller"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",

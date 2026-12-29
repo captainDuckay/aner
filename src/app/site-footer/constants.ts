@@ -11,6 +11,7 @@ export const readingPages: readonly { readonly address: string; readonly title: 
     { address: 'family-tree-template/', title: 'siteFooter.blankChartsToPrint' },
     { address: 'print-family-tree/', title: 'siteFooter.printYourTree' },
     { address: 'cousin-chart/', title: 'siteFooter.cousinChart' },
+    { address: 'nordic-surnames/', title: 'siteFooter.whatSurnamesTell' },
     { address: 'free-archives/', title: 'siteFooter.freeArchives' },
     { address: 'myheritage-alternative/', title: 'siteFooter.anerOrMyheritage' },
   ];

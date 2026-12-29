@@ -18,6 +18,7 @@ const readingPages = [
   'family-tree-template/',
   'print-family-tree/',
   'cousin-chart/',
+  'nordic-surnames/',
   'free-archives/',
   'myheritage-alternative/',
 ];

@@ -894,6 +894,42 @@
     "comingUp": "Coming up in the family",
     "knownOf": "{known} of {possible}"
   },
+  "nordicSurnames": {
+    "whatSurnameTells": "What a Nordic surname tells you",
+    "fathersFirstName": "Until the 1800s most people in the Nordic countries had no family name. They were called after their father, so an old surname often tells you the first name of the generation before.",
+    "howNamesWorked": "How the names worked",
+    "sonsAndDaughters": "A son got his father’s first name followed by “sen”, or “son” in Sweden. A daughter got it followed by “datter”, or “dotter”. The surname was new in every generation, and brothers and sisters had different ones. This is one family:",
+    "sonOfNiels": "The son of a man called Niels",
+    "sonOfPeder": "Peder’s son",
+    "sonOfJens": "Jens’s son, called Niels like his great-grandfather",
+    "daughterOfJens": "Jens’s daughter, and the sister of Niels Jensen",
+    "marriedWomen": "Women usually kept their name when they married. If Karen Jensdatter married Hans Olsen, look for Karen Jensdatter in the records after the wedding too, and write her under that name in your tree.",
+    "fromNameToFather": "From the surname to the father",
+    "takeEndingAway": "<strong>Take the ending away.</strong> Jensdatter and Jensen are from Jens, Pedersen from Peder. In Hansen and Nielsen the first name itself ends in s: Hans and Niels.",
+    "allowOtherSpellings": "<strong>Allow other spellings.</strong> The priest wrote what he heard. The same man can be Jensen in one record and Jenssøn in the next.",
+    "findBaptism": "<strong>Find the baptism.</strong> With the father’s first name, the parish and the year you can tell the right child from others with the same name.",
+    "manyWithSameName": "A first name is only a clue. There could be several men called Jens in the same parish, so do not add him before a record names him.",
+    "whenNamesBecameFixed": "When the names became fixed",
+    "denmark": "Denmark",
+    "norway": "Norway",
+    "sweden": "Sweden",
+    "finland": "Finland",
+    "iceland": "Iceland",
+    "fixedInDenmark": "A decree in 1828 and a law in 1856 asked for fixed names, but many went on as before until about 1870. For somebody born between about 1826 and 1870, the name alone does not say which kind it is.",
+    "fixedInNorway": "Fixed names came first in the towns. A law in 1923 gave every newborn child one.",
+    "fixedInSweden": "Fixed names spread through the 1800s, and a law about them came in 1901.",
+    "fixedInFinland": "Surnames became obligatory in 1920.",
+    "stillUsedInIceland": "Most people are still called after their father or mother, followed by “son” or “dóttir”.",
+    "farmsAndPlaces": "Names after a farm or a place",
+    "farmAsAddress": "In Norway the farm was often added to the name, and it worked like an address. When Jon Persson Haugen moved to the farm Skaar, he became Jon Persson Skaar. A new farm name can be the same man.",
+    "soldiers": "Swedish soldiers were given a name of their own, such as Sköld or Stolt. A sudden short surname can mean that a man was a soldier.",
+    "firstNamesAreTrailToo": "First names are a trail too",
+    "namedAfterGrandparents": "In Denmark children were often named after their grandparents: the first son after his father’s father, the second after his mother’s father, and the daughters after their grandmothers in the same way. A child could also be named after a brother or sister who had died, or after the first husband or wife of a parent who had married again.",
+    "customNotRule": "This was a custom, not a rule. Use it to guess what a grandparent was called, and then look for the record.",
+    "letAnerLook": "Let Aner look through your tree",
+    "anerTellsWho": "<link>Open your tree</link>, or <link2>begin with yourself</link2>. Where a father is missing and the surname gives him away, Aner says so under “Next steps”. It happens on your own device, and nothing is sent.",
+    "readMore": "New to this? <link>Begin with the guide for beginners</link>, and see <link2>where the church books are</link2>. The Danish National Archives also have <link3>a guide to Danish names</link3>."
+  },
   "notFound": {
     "addressMayBeMistypedOr": "The address may be mistyped, or the page may have moved. Trees you have opened are still in your browser."
   },
@@ -1094,7 +1130,9 @@
     "cousinChart": "Cousin chart and calculator: what is a second cousin once removed?",
     "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share.",
     "howToPrintFamilyTree": "How to print a family tree: paper sizes for 4 to 8 generations",
-    "howLargeThePaperMustBe": "How large the paper must be for a fan or a tree of 4 to 8 generations, and how to print it at home or as a poster. Free, from your own GEDCOM file."
+    "howLargeThePaperMustBe": "How large the paper must be for a fan or a tree of 4 to 8 generations, and how to print it at home or as a poster. Free, from your own GEDCOM file.",
+    "danishAndNordicSurnames": "Danish and Nordic surnames: what -sen and -datter tell you",
+    "howPatronymicsWorked": "How patronymics such as Jensen and Jensdatter worked, how to get from a surname to the father, and when names became fixed in Denmark, Norway, Sweden, Finland and Iceland."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1196,7 +1234,8 @@
     "howToBegin": "How to begin",
     "cousinChart": "Cousin chart",
     "printYourTree": "Print your tree",
-    "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>."
+    "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>.",
+    "whatSurnamesTell": "What surnames tell"
   },
   "sourceEntry": {
     "notUsed": "Not used",
