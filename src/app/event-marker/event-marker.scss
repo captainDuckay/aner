@@ -1,0 +1,31 @@
+:host {
+  display: grid;
+  place-items: center;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--canvas);
+  border-radius: 50%;
+  background: var(--ink);
+  outline: 1px solid var(--ink);
+}
+
+:host(.has-icon) {
+  --msr-icon-size: 18px;
+
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  outline: 0;
+}
+
+:host(.has-icon.is-quiet) {
+  --msr-icon-size: 16px;
+
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: var(--canvas);
+  color: var(--muted);
+}

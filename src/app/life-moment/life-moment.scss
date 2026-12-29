@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 128px minmax(0, 1fr);
-  gap: 32px;
+  gap: 48px;
   padding-bottom: 20px;
   color: var(--muted);
   font-size: 14px;
@@ -11,7 +11,7 @@
     position: absolute;
     top: 7px;
     bottom: -7px;
-    left: 143px;
+    left: 151px;
     width: 2px;
     background: var(--line);
     content: '';
@@ -20,18 +20,13 @@
   &:last-child::before {
     display: none;
   }
+}
 
-  &::after {
-    position: absolute;
-    top: 7px;
-    left: 140px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--connector);
-    outline: 2px solid var(--canvas);
-    content: '';
-  }
+app-event-marker {
+  position: absolute;
+  top: 11px;
+  left: 152px;
+  translate: -50% -50%;
 }
 
 .date {
@@ -47,15 +42,15 @@ p {
   :host {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    padding-left: 24px;
+    padding-left: 42px;
 
     &::before {
-      left: 4px;
+      left: 13px;
     }
+  }
 
-    &::after {
-      left: 1px;
-    }
+  app-event-marker {
+    left: 14px;
   }
 
   .date {

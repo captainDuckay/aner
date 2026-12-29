@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { Editor } from '../editor/editor';
+import { EventMarker } from '../event-marker/event-marker';
 import { LifeEvent } from '../family-tree/models';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -12,7 +13,7 @@ import { describeRecordedAge } from './functions';
 
 @Component({
   selector: 'li[app-event-entry]',
-  imports: [MsrEditIconComponent, RichText, RouterLink, SourceNote, Translate],
+  imports: [EventMarker, MsrEditIconComponent, RichText, RouterLink, SourceNote, Translate],
   templateUrl: './event-entry.html',
   styleUrl: './event-entry.scss',
 })

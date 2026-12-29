@@ -1,3 +1,4 @@
+<app-event-marker [tag]="moment().event.tag" [isQuiet]="true" />
 <div class="date">{{ moment().event.date?.text }}</div>
 <div>
   {{ moment().title }}, <a [routerLink]="link()">{{ moment().relative?.name }}</a>
