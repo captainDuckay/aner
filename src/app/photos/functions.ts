@@ -49,6 +49,11 @@ export const isRecording = ({ file, format }: Pick<Media, 'file' | 'format'>): b
 export const canBeKept = (media: Media): boolean =>
   isPicture(media) || isRecording(media) || typeOf(media.file, media.format) === documentType;
 
+export const describeKind = (file: Pick<Media, 'file' | 'format'>): string => {
+  if (isRecording(file)) return translate('common.recording');
+  return translate(isPicture(file) ? 'common.photo' : 'common.document');
+};
+
 export const countFiles = (files: readonly Pick<Media, 'file' | 'format'>[]): string =>
   translate(files.every(isPicture) ? 'counts.photos' : 'counts.files', { count: files.length });
 

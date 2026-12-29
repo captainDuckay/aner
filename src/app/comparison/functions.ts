@@ -5,7 +5,7 @@ import { bySex } from '../kinship-words/functions';
 import { translate } from '../language/functions';
 import { pairTrees } from '../matching/functions';
 import { TreePairs } from '../matching/models';
-import { baseNameOf } from '../photos/functions';
+import { baseNameOf, describeKind } from '../photos/functions';
 import { normaliseForSearch } from '../text/functions';
 import { onceTags } from './constants';
 import { Branch, BranchLink, Comparison, Difference, PersonDifferences } from './models';
@@ -206,12 +206,12 @@ const findNewPhotos = (
   photos: ReadonlySet<string>,
 ): readonly Finding[] => {
   const known = new Set(mine.media.map(({ file }) => baseNameOf(file)));
-  return theirs.media.flatMap(({ ownerId, index, file, title }) =>
+  return theirs.media.flatMap(({ ownerId, index, file, format, title }) =>
     ownerId === theirs.id && index !== undefined && photos.has(file) && !known.has(baseNameOf(file))
       ? [
           {
             kind: 'missing',
-            label: translate('common.photo'),
+            label: describeKind({ file, format }),
             mine: '',
             theirs: title || baseNameOf(file),
             from: { ownerId, path: [index] },
