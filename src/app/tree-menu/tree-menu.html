@@ -14,11 +14,9 @@
   <a [routerLink]="welcomeLink()"
     ><msr-flag-icon /> {{ 'treeMenu.chooseWhoItStartsFrom' | translate }}</a
   >
-  @for (language of languages(); track language) {
-    <button type="button" [attr.lang]="language" (click)="translator.choose(language)">
-      <msr-translate-icon /> {{ languageNames[language] }}
-    </button>
-  }
+  <button type="button" popovertarget="settings">
+    <msr-settings-icon /> {{ 'settings.title' | translate }}
+  </button>
   <hr />
   <a [routerLink]="bookLink()"><msr-book-2-icon /> {{ 'familyBook.title' | translate }}</a>
   <a [routerLink]="sourcesLink()"><msr-library-books-icon /> {{ 'common.sources' | translate }}</a>

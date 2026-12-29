@@ -2,9 +2,7 @@
   [heading]="'gedcomViewer.openGedcomFileInYour' | translate"
   [introduction]="'gedcomViewer.anerShowsGedFileAs' | translate"
 >
-  <a class="button is-primary" [href]="'' | pagePath">{{
-    'gedcomViewer.chooseYourFile' | translate
-  }}</a>
+  <a class="button is-primary" href="./">{{ 'gedcomViewer.chooseYourFile' | translate }}</a>
 
   <img appScreenshot="tree" isFirst [alt]="'gedcomViewer.familyTreeWithPersonIn' | translate" />
 
@@ -31,7 +29,7 @@
   <h2>{{ 'gedcomViewer.howToCheckThatNothing' | translate }}</h2>
   <p
     app-phrase="gedcomViewer.openFrontPageTurnOff"
-    [links]="{ link: ('' | pagePath), link2: 'https://github.com/captainDuckay/aner' }"
+    [links]="{ link: './', link2: 'https://github.com/captainDuckay/aner' }"
   ></p>
 
   <h2>{{ 'gedcomViewer.whichFilesWork' | translate }}</h2>
@@ -42,6 +40,6 @@
   <h2>{{ 'gedcomViewer.ifYouDoNotHave' | translate }}</h2>
   <p
     app-phrase="gedcomViewer.yourTreeMayBeOn"
-    [links]="{ link: 'move-your-tree/' | pagePath, link2: '#/start' | pagePath }"
+    [links]="{ link: 'move-your-tree/', link2: '#/start' }"
   ></p>
 </app-reading>

@@ -37,13 +37,16 @@ test('every page in the sitemap can be read, linked to and followed', async ({ p
 });
 
 test('every chart to print can be downloaded', async ({ page, request }) => {
-  for (const [path, atLeast] of [
-    ['/family-tree-template/', 8],
-    ['/da/family-tree-template/', 4],
-    ['/cousin-chart/', 2],
-    ['/da/cousin-chart/', 1],
+  await page.goto('/404.html');
+  for (const [language, path, atLeast] of [
+    ['en', '/family-tree-template/', 8],
+    ['en', '/cousin-chart/', 2],
+    ['da', '/family-tree-template/', 4],
+    ['da', '/cousin-chart/', 1],
   ] as const) {
+    await page.evaluate((chosen) => localStorage.setItem('aner-language', chosen), language);
     await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('lang', language);
     const files = await page
       .locator('.files a')
       .evaluateAll((all) => (all as HTMLAnchorElement[]).map(({ href }) => href));
@@ -54,10 +57,10 @@ test('every chart to print can be downloaded', async ({ page, request }) => {
   }
 });
 
-test('the pages to read contain no code', async ({ request }) => {
+test('the pages to read contain no code but that of the settings', async ({ request }) => {
   const html = await (await request.get('/move-your-tree/')).text();
-  expect(html).not.toContain('<script');
-  expect(html).toContain("script-src 'none'");
+  expect(html.match(/<script[^>]*>/g)).toEqual(['<script id="settings-script">']);
+  expect(html).toMatch(/script-src 'sha256-[^' ]+';/);
 });
 
 test('an unknown address says so, and leads back', async ({ page }) => {

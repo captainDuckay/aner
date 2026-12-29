@@ -6,7 +6,7 @@
   <p>{{ 'beginnersGuide.beginWithYourself' | translate }}</p>
   <p
     app-phrase="beginnersGuide.onScreenOrOnPaper"
-    [links]="{ link: '#/start' | pagePath, link2: 'family-tree-template/' | pagePath }"
+    [links]="{ link: '#/start', link2: 'family-tree-template/' }"
   ></p>
 
   <h2>{{ 'beginnersGuide.askTheOldest' | translate }}</h2>
@@ -32,10 +32,7 @@
     }
   </dl>
   <p>{{ 'beginnersGuide.throughTheCensuses' | translate }}</p>
-  <p
-    app-phrase="beginnersGuide.whereTheRecordsAre"
-    [links]="{ link: 'free-archives/' | pagePath }"
-  ></p>
+  <p app-phrase="beginnersGuide.whereTheRecordsAre" [links]="{ link: 'free-archives/' }"></p>
 
   <h2>{{ 'beginnersGuide.isItTheRightPerson' | translate }}</h2>
   <p>{{ 'beginnersGuide.manyHaveTheSameName' | translate }}</p>
@@ -47,14 +44,11 @@
   <h2>{{ 'beginnersGuide.whenYouGetStuck' | translate }}</h2>
   <ul>
     @for (way of waysOn; track way) {
-      <li [app-phrase]="way" [links]="{ link: 'nordic-surnames/' | pagePath }"></li>
+      <li [app-phrase]="way" [links]="{ link: 'nordic-surnames/' }"></li>
     }
   </ul>
 
   <h2>{{ 'beginnersGuide.letAnerKeepTrack' | translate }}</h2>
-  <p
-    app-phrase="beginnersGuide.whatAnerDoes"
-    [links]="{ link: '#/start' | pagePath, link2: '#/example' | pagePath }"
-  ></p>
+  <p app-phrase="beginnersGuide.whatAnerDoes" [links]="{ link: '#/start', link2: '#/example' }"></p>
   <img appScreenshot="next-steps" [alt]="'freeArchives.howFarEachGenerationIs' | translate" />
 </app-reading>

@@ -1,6 +1,5 @@
 import { Component, computed } from '@angular/core';
 import { currentLanguage } from '../language/functions';
-import { PagePath } from '../language/page-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
 import { Reading } from '../reading/reading';
@@ -9,7 +8,7 @@ import { listAncestors, listRelations } from './functions';
 
 @Component({
   selector: 'app-cousin-chart',
-  imports: [PagePath, Phrase, Reading, Translate],
+  imports: [Phrase, Reading, Translate],
   templateUrl: './cousin-chart.html',
   styleUrl: './cousin-chart.scss',
 })

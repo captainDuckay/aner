@@ -74,8 +74,9 @@ const takePreview = async (browser: Browser, language: Language): Promise<void> 
 };
 
 const printCousinChart = async (browser: Browser, language: Language): Promise<void> => {
-  const page = await browser.newPage();
-  await page.goto(`${site}${language === 'en' ? '' : `${language}/`}cousin-chart/`);
+  const page = await browser.newPage({ locale: languages[language].locale });
+  await page.goto(`${site}cousin-chart/`);
+  await page.locator(`html[lang=${language}]`).waitFor();
   const file = join(root, 'public/templates', printedCharts[language]);
   const margin = { top: '12mm', right: '12mm', bottom: '12mm', left: '12mm' };
   await page.pdf({ path: `${file}.pdf`, format: 'A4', landscape: true, margin });

@@ -11,16 +11,14 @@ import { MsrFolderOpenIconComponent } from '@captains-chest/material-symbols-rou
 import { MsrIosShareIconComponent } from '@captains-chest/material-symbols-rounded-icons/ios-share';
 import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-rounded-icons/library-books';
 import { MsrSaveIconComponent } from '@captains-chest/material-symbols-rounded-icons/save';
+import { MsrSettingsIconComponent } from '@captains-chest/material-symbols-rounded-icons/settings';
 import { MsrShieldPersonIconComponent } from '@captains-chest/material-symbols-rounded-icons/shield-person';
-import { MsrTranslateIconComponent } from '@captains-chest/material-symbols-rounded-icons/translate';
 import { MsrUnfoldMoreIconComponent } from '@captains-chest/material-symbols-rounded-icons/unfold-more';
 import { Editor } from '../editor/editor';
 import { FindPhotos } from '../find-photos/find-photos';
-import { languageNames } from '../language/constants';
-import { otherLanguages, translate } from '../language/functions';
+import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { Photos } from '../photos/photos';
-import { Translator } from '../translator/translator';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeExport } from '../tree-export/tree-export';
 import { TreeRoute } from '../tree-route/tree-route';
@@ -41,8 +39,8 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrIosShareIconComponent,
     MsrLibraryBooksIconComponent,
     MsrSaveIconComponent,
+    MsrSettingsIconComponent,
     MsrShieldPersonIconComponent,
-    MsrTranslateIconComponent,
     MsrUnfoldMoreIconComponent,
     RouterLink,
     Translate,
@@ -54,10 +52,6 @@ export class TreeMenu {
   protected readonly document = inject(TreeDocument);
   protected readonly export = inject(TreeExport);
   protected readonly editor = inject(Editor);
-  protected readonly translator = inject(Translator);
-
-  protected readonly languages = computed(otherLanguages);
-  protected readonly languageNames = languageNames;
 
   protected readonly people = computed(() =>
     translate('counts.people', { count: this.document.tree()?.people.size ?? 0 }),

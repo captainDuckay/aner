@@ -39,18 +39,15 @@
     <li>{{ 'familyTreeTemplate.pencilFirst' | translate }}</li>
     <li>{{ 'familyTreeTemplate.nextSheet' | translate }}</li>
   </ol>
-  <p
-    app-phrase="familyTreeTemplate.whereToFindTheRest"
-    [links]="{ link: 'free-archives/' | pagePath }"
-  ></p>
+  <p app-phrase="familyTreeTemplate.whereToFindTheRest" [links]="{ link: 'free-archives/' }"></p>
 
   <h2>{{ 'familyTreeTemplate.orLetItDrawItself' | translate }}</h2>
   <p
     app-phrase="familyTreeTemplate.typeTheNamesInstead"
     [links]="{
-      link: '#/start' | pagePath,
-      link2: 'gedcom-viewer/' | pagePath,
-      link3: 'print-family-tree/' | pagePath,
+      link: '#/start',
+      link2: 'gedcom-viewer/',
+      link3: 'print-family-tree/',
     }"
   ></p>
   <img appScreenshot="family-book" [alt]="'familyTreeTemplate.firstPageOfFamilyBook' | translate" />

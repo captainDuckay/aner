@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { formatLocales, languagePaths, languages, siteAddress } from './constants';
+import { formatLocales } from './constants';
 import { CountedText, TextValues } from './models';
 import { Language, TranslationKey, Translations } from './types';
 
@@ -44,18 +44,7 @@ export const translate = (key: TranslationKey, values?: TextValues): string => {
   return fillIn(form, { ...values, count: count.toLocaleString(currentLocale()) });
 };
 
-export const otherLanguages = (): readonly Language[] =>
-  languages.filter((language) => language !== currentLanguage());
-
-export const frontPagePath = (): string => languagePaths[currentLanguage()] || './';
-
-export const pagePath = (page: string, language = currentLanguage()): string =>
-  `${languagePaths[language]}${page}` || `./#${language}`;
-
 export const picturePath = (picture: string): string => `pictures/${currentLanguage()}/${picture}`;
-
-export const pageAddress = (page: string, language = currentLanguage()): string =>
-  `${siteAddress}${languagePaths[language]}${page}`;
 
 export const joinInWords = (parts: readonly string[]): string =>
   parts.length < 2

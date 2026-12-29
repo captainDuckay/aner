@@ -2,7 +2,7 @@ import { Component, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { About } from '../about/about';
 import { Introduction } from '../introduction/introduction';
-import { LanguageLinks } from '../language-links/language-links';
+import { SettingsButton } from '../settings-button/settings-button';
 import { SiteFooter } from '../site-footer/site-footer';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
@@ -12,7 +12,7 @@ import { HomeState } from './models';
 
 @Component({
   selector: 'app-home',
-  imports: [About, Introduction, LanguageLinks, SiteFooter, YourTrees],
+  imports: [About, Introduction, SettingsButton, SiteFooter, YourTrees],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

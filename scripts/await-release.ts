@@ -7,7 +7,7 @@ const address = process.argv[2];
 const roundsWithoutMisses = 3;
 const pauseMs = 3_000;
 
-const files = ['offline.js', ...globSync('{chunk,main,styles}-*', { cwd: site })];
+const files = ['offline.js', ...globSync(['{chunk,main,styles}-*', 'pages/*/*'], { cwd: site })];
 
 const hasArrived = async (file: string): Promise<boolean> => {
   const response = await fetch(new URL(file, address), { headers: { Connection: 'close' } });

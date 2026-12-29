@@ -47,14 +47,20 @@ These rules keep it that way:
 `pnpm build` makes finished HTML for every address outside the tree, so the text is there before any code runs.
 
 - **The front page** (`home/`) is built ahead of time and becomes interactive when the code arrives. Parts that never change are marked `hydrate never` and need no code at all.
-- **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no scripts. Write them as components, but with plain links, because nothing in them will run. Add the address to `readingPages` in `site-footer/constants.ts` as well.
+- **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no code but the small script of the settings. Write them as components, but with plain links, because nothing else in them will run. Add the address to `readingPages` in `site-footer/constants.ts` as well.
 - **The tree** lives behind `#` in the address. The part after `#` is never sent to the host.
 
-`scripts/finish-site.ts` runs after the build. It puts the styles into the pages, allows exactly the inline scripts that are there in the content security policy, removes the code from the pages to read, and writes `sitemap.xml`.
+`scripts/finish-site.ts` runs after the build. It puts the styles into the pages, allows exactly the inline scripts that are there in the content security policy, removes the code from the pages to read, saves what each page says in the other languages, and writes `sitemap.xml`.
 
 `src/offline.js` keeps the site working without a connection. It saves every file first and only then answers for the site, so a first visit never waits for it. The finish script fills in the list of files.
 
 Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
+
+## Settings
+
+The settings are one dialog (`settings/`), opened from the front page, the pages to read and the menu of a tree. The small script in `src/index.html` remembers what is chosen in `localStorage`, and shows it before anything is drawn. It is on every page, so keep it small.
+
+To add a setting, add a `fieldset` with inputs named `aner-…` to `settings.html`, and what it does to `change` and `showCurrent` in that script.
 
 ## The map
 
@@ -65,6 +71,10 @@ Prefer what the browser already does over code: a native `popover`, `<dialog>`, 
 - Browsers keep the files for a year. Raise the number in `mapFolder` (`world-map/constants.ts`) whenever they change after a release, and delete the old folder.
 
 ## Languages
+
+Every page has one address, whatever the language. The language is the one chosen in the settings, or else the first one the browser asks for that Aner has.
+
+The pages are built in English. What they say in another language is saved beside them, such as `pages/da/free-archives-1a2b3c4d.txt`, and the script in `src/index.html` puts it into the page before it is shown. If it cannot be fetched, the page is shown in English.
 
 Every text lives in one file for each language: [`src/translations/en.json`](src/translations/en.json) and [`src/translations/da.json`](src/translations/da.json). The `Translator` service loads the one that is needed, and changes the language on the spot.
 
@@ -83,7 +93,7 @@ To add a language:
 5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README.
 6. Translate the blank charts in `scripts/templates/`, name their files in `src/app/family-tree-template/constants.ts`, and run `node scripts/make-templates.ts`.
 
-The pages in the new language are then built under `/de/`, linked from the others, and listed in the sitemap.
+The pages in the new language are then built, and the language can be chosen in the settings.
 
 ## Publishing aner.app
 

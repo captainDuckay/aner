@@ -4,13 +4,17 @@ import { appConfig } from './app/app.config';
 import { App } from './app/app';
 import { LaunchedFile } from './app/launched-file/launched-file';
 
+// Set by the script in index.html, which first puts in the language of the visitor.
+declare const pageIsReady: Promise<void> | string;
+
 const showApp = () => document.documentElement.classList.remove('is-opening');
 
 const keepForOffline = async () => {
   if (!isDevMode()) await navigator.serviceWorker?.register('offline.js');
 };
 
-bootstrapApplication(App, appConfig)
+Promise.resolve(pageIsReady)
+  .then(() => bootstrapApplication(App, appConfig))
   .then(async (app) => {
     await app.whenStable();
     app.injector.get(LaunchedFile).start();

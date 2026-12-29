@@ -26,7 +26,7 @@ There is no API, because there is no server. A person has to choose the file in 
 
 ## In Danish
 
-- [Forside](https://aner.app/da/): the same site in Danish. Every page above has a Danish version under `/da/`.
+Every page and the whole app are also in Danish, at the same addresses. The language follows the browser, and can be changed under Settings.
 
 ## Source
 

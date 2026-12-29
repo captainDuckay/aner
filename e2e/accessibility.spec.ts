@@ -11,7 +11,6 @@ const axeSource = readFileSync(
 
 const readingPages = [
   '',
-  'da/',
   'how-to-start-a-family-tree/',
   'gedcom-viewer/',
   'move-your-tree/',
@@ -67,6 +66,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const path of readingPages) {
         await page.goto(`/${path}`);
         expect.soft(await findProblems(page), path).toEqual([]);
+      }
+    });
+
+    test('everyone can use the settings, in every language', async ({ page }) => {
+      await page.goto('/');
+      for (const [button, language] of [
+        ['Settings', 'Dansk'],
+        ['Indstillinger', 'English'],
+      ]) {
+        await page.getByRole('button', { name: button }).click();
+        await expect(page.getByRole('dialog', { name: button })).toBeVisible();
+        expect.soft(await findProblems(page), button).toEqual([]);
+        await page.getByText(language).click();
       }
     });
 

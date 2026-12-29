@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize } from 'node:path';
 
@@ -21,8 +21,20 @@ const findNotFoundPage = (path) => {
     : findNotFoundPage(dirname(path));
 };
 
+const redirects = readFileSync(join(root, '_redirects'), 'utf8')
+  .split('\n')
+  .filter(Boolean)
+  .map((line) => line.split(' '))
+  .map(([from, to]) => ({ from: new RegExp(`^${from.replace('*', '(.*)')}$`), to }));
+
 createServer(({ url = '/' }, response) => {
   const path = normalize(new URL(url, 'http://localhost').pathname);
+  const redirect = redirects.find(({ from }) => from.test(path));
+  if (redirect) {
+    const [, rest] = redirect.from.exec(path);
+    response.writeHead(301, { Location: redirect.to.replace(':splat', rest) }).end();
+    return;
+  }
   const file = join(root, path.endsWith('/') ? `${path}index.html` : path);
   const isFound = existsSync(file) && statSync(file).isFile();
   const answer = isFound ? file : findNotFoundPage(dirname(path));

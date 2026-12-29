@@ -19,6 +19,14 @@
 :root {
   color-scheme: light dark;
 
+  &:where([data-appearance='light']) {
+    color-scheme: light;
+  }
+
+  &:where([data-appearance='dark']) {
+    color-scheme: dark;
+  }
+
   --canvas: light-dark(#f1f4f3, #121615);
   --surface: light-dark(#ffffff, #1b201f);
   --raised: light-dark(#ffffff, #232928);
@@ -72,6 +80,10 @@ html:has(app-workspace) {
 
 .is-opening app-home {
   display: none;
+}
+
+.is-translating body {
+  visibility: hidden;
 }
 
 body {

@@ -5,13 +5,11 @@
   <ul class="services">
     @for (guide of guides; track guide.anchor) {
       <li>
-        <a [href]="'move-your-tree/#' + guide.anchor | pagePath">{{ guide.service | translate }}</a>
+        <a [href]="'move-your-tree/#' + guide.anchor">{{ guide.service | translate }}</a>
       </li>
     }
     <li>
-      <a [href]="'move-your-tree/#familysearch' | pagePath">{{
-        'moveYourTree.familysearch' | translate
-      }}</a>
+      <a href="move-your-tree/#familysearch">{{ 'moveYourTree.familysearch' | translate }}</a>
     </li>
   </ul>
 
@@ -47,7 +45,7 @@
 
   <h2>{{ 'moveYourTree.beforeYouCloseAccount' | translate }}</h2>
   <ol>
-    <li app-phrase="moveYourTree.openFileInAnerAnd" [links]="{ link: '' | pagePath }"></li>
+    <li app-phrase="moveYourTree.openFileInAnerAnd" [links]="{ link: './' }"></li>
     <li>{{ 'moveYourTree.lookUpThreeOrFour' | translate }}</li>
     <li>{{ 'moveYourTree.downloadYourPhotosAndScanned' | translate }}</li>
     <li>{{ 'moveYourTree.saveRecordsYouFoundOn' | translate }}</li>

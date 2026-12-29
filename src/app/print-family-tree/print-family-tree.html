@@ -38,10 +38,7 @@
 
   <h2>{{ 'printFamilyTree.howToPrintIt' | translate }}</h2>
   <ol>
-    <li
-      app-phrase="printFamilyTree.openYourFile"
-      [links]="{ link: '' | pagePath, link2: '#/start' | pagePath }"
-    ></li>
+    <li app-phrase="printFamilyTree.openYourFile" [links]="{ link: './', link2: '#/start' }"></li>
     <li>{{ 'printFamilyTree.chooseChart' | translate }}</li>
     <li>{{ 'printFamilyTree.choosePrinter' | translate }}</li>
     <li app-phrase="printFamilyTree.printAtHome"></li>
@@ -60,6 +57,6 @@
   <h2>{{ 'printFamilyTree.byHand' | translate }}</h2>
   <p
     app-phrase="printFamilyTree.blankChartsInstead"
-    [links]="{ link: 'family-tree-template/' | pagePath, link2: 'move-your-tree/' | pagePath }"
+    [links]="{ link: 'family-tree-template/', link2: 'move-your-tree/' }"
   ></p>
 </app-reading>

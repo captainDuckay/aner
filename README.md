@@ -37,7 +37,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **The family in numbers:** how long people lived, the longest marriage, the most common names. Birthdays and round anniversaries in the coming month are shown next to your next steps, and the birthdays of the living can be put in your own calendar.
 - **Sources:** every source in one list, with everything it tells about the family. Correct a name once, merge copies and remove the ones nothing uses.
 - **Sharing:** download the whole tree, or a copy without details about living people. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
-- **English and Danish:** switch in the menu of the tree, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
+- **English and Danish:** Aner follows the language of your browser. Change it under Settings, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.
 - **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.
 - **For everyone:** works with the keyboard alone, at 400% zoom and in high contrast, and every part has a name a screen reader can read. Every change is checked with [axe](https://github.com/dequelabs/axe-core).

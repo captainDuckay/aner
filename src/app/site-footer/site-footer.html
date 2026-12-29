@@ -1,6 +1,6 @@
 <nav [attr.aria-label]="'siteFooter.moreToRead' | translate">
   @for (page of pages; track page.address) {
-    <a [href]="page.address | pagePath">{{ page.title | translate }}</a>
+    <a [href]="page.address">{{ page.title | translate }}</a>
   }
 </nav>
 <p app-phrase="siteFooter.anerIsOpenSourceUnder" [links]="{ link: sourceUrl }"></p>

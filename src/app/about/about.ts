@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
 import { exportGuides } from '../export-guide/constants';
 import { ExportGuide } from '../export-guide/export-guide';
-import { PagePath } from '../language/page-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
 import { principles } from './constants';
 
 @Component({
   selector: 'app-about',
-  imports: [PagePath, ExportGuide, Phrase, Translate],
+  imports: [ExportGuide, Phrase, Translate],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })

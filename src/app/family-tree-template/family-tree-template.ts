@@ -1,6 +1,5 @@
 import { Component, computed } from '@angular/core';
 import { currentLanguage } from '../language/functions';
-import { PagePath } from '../language/page-path';
 import { PicturePath } from '../language/picture-path';
 import { Translate } from '../language/translate';
 import { Phrase } from '../phrase/phrase';
@@ -10,7 +9,7 @@ import { templates } from './constants';
 
 @Component({
   selector: 'app-family-tree-template',
-  imports: [PagePath, Phrase, PicturePath, Reading, Screenshot, Translate],
+  imports: [Phrase, PicturePath, Reading, Screenshot, Translate],
   templateUrl: './family-tree-template.html',
   styleUrl: './family-tree-template.scss',
 })

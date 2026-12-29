@@ -37,10 +37,17 @@ const answer = async (request) => {
     : fetch(request);
 };
 
+// Danish had addresses of its own until version 0.13. Older files still answer to them.
+const formerAddress = `${registration.scope}da/`;
+
 addEventListener('install', (event) => event.waitUntil(save()));
 addEventListener('activate', (event) => event.waitUntil(takeOver()));
 addEventListener('fetch', (event) => {
   const { method, url } = event.request;
-  if (method === 'GET' && url.startsWith(registration.scope))
-    event.respondWith(answer(event.request));
+  if (method !== 'GET' || !url.startsWith(registration.scope)) return;
+  event.respondWith(
+    url.startsWith(formerAddress)
+      ? Response.redirect(url.replace(formerAddress, registration.scope), 301)
+      : answer(event.request),
+  );
 });

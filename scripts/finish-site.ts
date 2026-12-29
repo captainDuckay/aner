@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import {
   existsSync,
   globSync,
+  mkdirSync,
   readFileSync,
   renameSync,
   rmSync,
@@ -15,9 +16,9 @@ const treeSource = 'src/app/workspace/workspace.routes.ts';
 const languages = globSync('*.json', { cwd: join(import.meta.dirname, '../src/translations') }).map(
   (file) => file.replace('.json', ''),
 );
-const languageFolders = languages.map((language) => (language === 'en' ? '' : `${language}/`));
-const frontPages = languageFolders.map((folder) => `${folder}index.html`);
-const notFoundPages = languageFolders.map((folder) => `${folder}404`);
+const otherLanguages = languages.filter((language) => language !== 'en');
+const frontPage = 'index.html';
+const translatedPages = 'pages';
 
 const [mainFont] = globSync('media/familjen-grotesk-latin-wght-normal-*.woff2', { cwd: site });
 
@@ -100,17 +101,45 @@ const hashOf = (script: string): string =>
   `'sha256-${createHash('sha256').update(script).digest('base64')}'`;
 
 const allowInlineScripts = (html: string): string => {
-  const scripts = html.matchAll(/<script(?: type="text\/javascript"[^>]*)?>(.*?)<\/script>/gs);
+  const scripts = html.matchAll(
+    /<script(?: id="settings-script"| type="text\/javascript"[^>]*)?>(.*?)<\/script>/gs,
+  );
   const hashes = [...scripts].map(([, script = '']) => hashOf(script));
   return html.replace("script-src 'self'", ["script-src 'self'", ...hashes].join(' '));
 };
 
-const removeScripts = (html: string): string =>
+const removeCode = (html: string): string =>
   html
-    .replace(/\s*<script.*?<\/script>/gs, '')
+    .replace(/\s*<script(?! id="settings-script").*?<\/script>/gs, '')
     .replace(/<link rel="modulepreload"[^>]*>/g, '')
-    .replace(/ (?:ngh|jsaction|ng-version|ng-server-context)="[^"]*"/g, '')
-    .replace("script-src 'self'", "script-src 'none'");
+    .replace(/ (?:ngh|jsaction|ng-version|ng-server-context)="[^"]*"/g, '');
+
+// The state tells the app how to take over the front page, and is different in every language.
+const removeRunningScripts = (html: string): string =>
+  html.replace(/<script(?! id="ng-state").*?<\/script>/gs, '');
+
+const nameOf = (page: string): string => page.replace(/(?:\/index)?\.html$/, '');
+
+// Every page has one address. What it says in another language is a file that the page asks for.
+const saveTranslation = (page: string, language: string): string => {
+  const html = readFileSync(join(site, language, page), 'utf8');
+  const [title = ''] = /<title>.*?<\/title>/s.exec(html) ?? [];
+  const [body = ''] = /<body.*<\/body>/s.exec(html) ?? [];
+  const content = title + (page === frontPage ? removeRunningScripts(body) : removeCode(body));
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 8);
+  const file = `${translatedPages}/${language}/${nameOf(page)}-${hash}.txt`;
+  writeFileSync(join(site, file), content);
+  return file;
+};
+
+const nameTranslations = (page: string, html: string): string =>
+  html.replace('/* translated pages */', () =>
+    withoutBrackets(
+      Object.fromEntries(
+        otherLanguages.map((language) => [language, saveTranslation(page, language)]),
+      ),
+    ),
+  );
 
 const linkFrom = (page: string, html: string): string => {
   const root = relative(dirname(page), '.') || '.';
@@ -118,27 +147,37 @@ const linkFrom = (page: string, html: string): string => {
 };
 
 const finish = (page: string, html: string): string => {
-  const styled = inlineStyles(html);
-  if (frontPages.includes(page)) return linkFrom(page, allowInlineScripts(namePreloads(styled)));
-  if (page.endsWith('404.html')) return removeScripts(styled);
-  return linkFrom(page, removeScripts(styled));
+  const translated = nameTranslations(page, inlineStyles(html));
+  if (page === frontPage) return linkFrom(page, allowInlineScripts(namePreloads(translated)));
+  const finished = allowInlineScripts(removeCode(translated)).replace(
+    "script-src 'self' ",
+    'script-src ',
+  );
+  return page === '404.html' ? finished : linkFrom(page, finished);
 };
 
-for (const page of notFoundPages) {
-  renameSync(join(site, page, 'index.html'), join(site, `${page}.html`));
-  rmdirSync(join(site, page));
+for (const folder of ['', ...otherLanguages]) {
+  renameSync(join(site, folder, '404/index.html'), join(site, folder, '404.html'));
+  rmdirSync(join(site, folder, '404'));
 }
 rmSync(join(site, 'index.csr.html'));
 
-const pages = globSync('**/*.html', { cwd: site });
+const isTranslated = (page: string): boolean =>
+  otherLanguages.some((language) => page.startsWith(`${language}/`));
+const pages = globSync('**/*.html', { cwd: site }).filter((page) => !isTranslated(page));
+for (const language of otherLanguages) {
+  mkdirSync(join(site, translatedPages, language), { recursive: true });
+}
 for (const page of pages) {
   const file = join(site, page);
   writeFileSync(file, finish(page, readFileSync(file, 'utf8')));
 }
+for (const language of otherLanguages) rmSync(join(site, language), { recursive: true });
 
 const savedForOffline = [
   'main-*.js',
   'chunk-*.js',
+  `${translatedPages}/*/index-*.txt`,
   'media/*',
   'examples/*',
   'icon.svg',
@@ -147,17 +186,13 @@ const savedForOffline = [
 
 const offlineFiles = globSync(savedForOffline, { cwd: site }).sort();
 const version = createHash('sha256');
-for (const file of [...frontPages, ...offlineFiles]) version.update(readFileSync(join(site, file)));
+for (const file of [frontPage, ...offlineFiles]) version.update(readFileSync(join(site, file)));
 
 writeFileSync(
   join(site, 'offline.js'),
   readFileSync(join(import.meta.dirname, '../src/offline.js'), 'utf8')
     .replace('/* version */', version.digest('hex').slice(0, 12))
-    .replace('/* files */', () =>
-      [...languageFolders.map((folder) => folder || './'), ...offlineFiles]
-        .map((file) => `'${file}'`)
-        .join(', '),
-    ),
+    .replace('/* files */', () => ['./', ...offlineFiles].map((file) => `'${file}'`).join(', ')),
 );
 
 const addresses = pages

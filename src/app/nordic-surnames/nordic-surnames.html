@@ -45,15 +45,12 @@
   <p>{{ 'nordicSurnames.customNotRule' | translate }}</p>
 
   <h2>{{ 'nordicSurnames.letAnerLook' | translate }}</h2>
-  <p
-    app-phrase="nordicSurnames.anerTellsWho"
-    [links]="{ link: '' | pagePath, link2: '#/start' | pagePath }"
-  ></p>
+  <p app-phrase="nordicSurnames.anerTellsWho" [links]="{ link: './', link2: '#/start' }"></p>
   <p
     app-phrase="nordicSurnames.readMore"
     [links]="{
-      link: 'how-to-start-a-family-tree/' | pagePath,
-      link2: 'free-archives/' | pagePath,
+      link: 'how-to-start-a-family-tree/',
+      link2: 'free-archives/',
       link3: 'https://en.rigsarkivet.dk/guide/danish-names/',
     }"
   ></p>

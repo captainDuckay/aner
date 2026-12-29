@@ -1,0 +1,40 @@
+<div class="top">
+  <h2 id="settings-title">{{ 'settings.title' | translate }}</h2>
+  <button
+    type="button"
+    popovertarget="settings"
+    popovertargetaction="hide"
+    [attr.aria-label]="'common.close' | translate"
+  >
+    <msr-close-icon />
+  </button>
+</div>
+
+<fieldset>
+  <legend>{{ 'settings.appearance' | translate }}</legend>
+  <div class="switch">
+    @for (appearance of appearances; track appearance.value) {
+      <label>
+        <input type="radio" name="aner-appearance" [attr.value]="appearance.value" />
+        {{ appearance.name | translate }}
+      </label>
+    }
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>{{ 'settings.language' | translate }}</legend>
+  <div class="switch">
+    @for (language of languages; track language) {
+      <label [attr.lang]="language">
+        <input
+          type="radio"
+          name="aner-language"
+          [attr.value]="language"
+          (change)="changeLanguage(language)"
+        />
+        {{ languageNames[language] }}
+      </label>
+    }
+  </div>
+</fieldset>

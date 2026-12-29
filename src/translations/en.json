@@ -673,9 +673,6 @@
     "yourFamilyTreeKeptBy": "Your family tree, kept by you",
     "openTreeYouAlreadyHave": "Open the tree you already have, or start with yourself. It is free, there is no account, and your family never leaves this device."
   },
-  "languageLinks": {
-    "otherLanguages": "Other languages"
-  },
   "lifeMoment": {
     "wasAge": "{name} was {age}"
   },
@@ -1243,6 +1240,14 @@
     "savedSearch": "Saved where you looked",
     "removeSearch": "Remove",
     "removedSearch": "Removed the search"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "sameAsDevice": "Same as the device",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language"
   },
   "siteFooter": {
     "moreToRead": "More to read",

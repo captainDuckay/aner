@@ -2,7 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
 import { languages, siteAddress } from '../language/constants';
-import { currentLocale, pageAddress, picturePath, translate } from '../language/functions';
+import { currentLocale, picturePath, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
 import { PageTitle } from '../page-title/page-title';
 import { siteDescription } from './constants';
@@ -22,7 +22,7 @@ export class PageHead extends PageTitle {
     }
 
     const path = page.url.map(({ path }) => `${path}/`).join('');
-    const address = pageAddress(path);
+    const address = `${siteAddress}${path}`;
     const title = translate(page.title as TranslationKey);
     const description = translate(page.data['description'] ?? siteDescription);
     this.#meta.updateTag({ name: 'description', content: description });
@@ -43,29 +43,20 @@ export class PageHead extends PageTitle {
       { name: 'twitter:card', content: 'summary_large_image' },
     ]);
 
-    this.#addLink('canonical', address);
-    for (const language of languages) {
-      this.#addLink('alternate', pageAddress(path, language), language);
-    }
-    this.#addLink('alternate', pageAddress(path, 'en'), 'x-default');
-    if (!path) this.#describeSite(address);
-  }
-
-  #addLink(relation: string, address: string, language?: string): void {
     const link = this.#document.createElement('link');
-    link.rel = relation;
-    if (language) link.hreflang = language;
+    link.rel = 'canonical';
     link.href = address;
     this.#document.head.appendChild(link);
+    if (!path) this.#describeSite();
   }
 
-  #describeSite(address: string): void {
+  #describeSite(): void {
     const script = this.#document.createElement('script');
     script.type = 'application/ld+json';
     const application = {
       '@type': 'WebApplication',
       name: 'Aner',
-      url: address,
+      url: siteAddress,
       inLanguage: languages,
       description: translate(siteDescription),
       applicationCategory: 'LifestyleApplication',
@@ -85,7 +76,7 @@ export class PageHead extends PageTitle {
     };
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@graph': address === siteAddress ? [site, application] : [application],
+      '@graph': [site, application],
     });
     this.#document.head.appendChild(script);
   }

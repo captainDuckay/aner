@@ -673,9 +673,6 @@
     "yourFamilyTreeKeptBy": "Dit slægtstræ, i dine hænder",
     "openTreeYouAlreadyHave": "Åbn det træ, du allerede har, eller begynd med dig selv. Det er gratis, der er ingen konto, og din familie forlader aldrig denne enhed."
   },
-  "languageLinks": {
-    "otherLanguages": "Andre sprog"
-  },
   "lifeMoment": {
     "wasAge": "{name} var {age} år"
   },
@@ -1243,6 +1240,14 @@
     "savedSearch": "Det er skrevet ned, hvor du har ledt",
     "removeSearch": "Fjern",
     "removedSearch": "Søgningen er fjernet"
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "appearance": "Udseende",
+    "sameAsDevice": "Som enheden",
+    "light": "Lyst",
+    "dark": "Mørkt",
+    "language": "Sprog"
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",
