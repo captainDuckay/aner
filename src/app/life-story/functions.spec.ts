@@ -29,14 +29,32 @@ describe('tellLife', () => {
   it('turns the facts into a short text', () => {
     expect(tellLife(tree, personAt('I1'))).toBe(
       'Anna was born on 12 Mar 1845 in Ribe, the child of Hans Holm. ' +
-        'She was the second of 2 known children. ' +
-        'She married Carl Lund in 1870, aged 25. They had 1 child. ' +
+        'She was the second of two known children. ' +
+        'She married Carl Lund in 1870, aged about 25. They had a daughter called Eva. ' +
         'She died on 1 Mar 1912, at the age of 66.',
     );
   });
 
   it('says nothing about what is not known', () => {
-    expect(tellLife(tree, personAt('I2'))).toBe('He had 2 children. He died in 1850.');
+    expect(tellLife(tree, personAt('I2'))).toBe('Hans had two children. He died in 1850.');
+  });
+
+  it.each([
+    ['Smith', 'Bo is recorded as smith.'],
+    ['Smith in Ribe', 'Bo is recorded as smith in Ribe.'],
+    ['DSB guard', 'Bo is recorded as DSB guard.'],
+  ])('fits a trade into the sentence: %s', (trade, story) => {
+    const [bo] = buildFamilyTree(
+      parseRecords(`0 @I1@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 OCCU ${trade}`),
+    ).people.values();
+    expect(tellLife(tree, bo)).toBe(story);
+  });
+
+  it('uses the surname of someone whose first name is not known', () => {
+    const [holm] = buildFamilyTree(
+      parseRecords('0 @I1@ INDI\n1 NAME /Holm/\n1 BIRT\n2 DATE 1845'),
+    ).people.values();
+    expect(tellLife(tree, holm)).toBe('Holm was born in 1845.');
   });
 
   it.each([
@@ -74,7 +92,7 @@ describe('someone who was adopted, and a stepmother', () => {
   it('tells who gave birth and who adopted, and counts only their own children', () => {
     expect(tellLife(family, anna)).toBe(
       'Anna was born in 1845, the child of Inger Lund. Anna was adopted by Hans Holm. ' +
-        'The godparents were Hans Holm and Carl Dam. She had 1 child with Carl Dam.',
+        'The godparents were Hans Holm and Carl Dam. She had a son called Bo with Carl Dam.',
     );
   });
 
@@ -126,8 +144,8 @@ describe('tellLife in Danish', () => {
     const anna = danishTree.people.get('I1');
     expect(anna && tellLife(danishTree, anna)).toBe(
       'Anna blev født den 12. marts 1845 i Ribe som barn af Hans Holm. ' +
-        'Hun var det andet af 2 kendte børn. ' +
-        'Hun blev gift med Carl Lund i 1870, 25 år gammel. De fik 1 barn. ' +
+        'Hun var det andet af to kendte børn. ' +
+        'Hun blev gift med Carl Lund i 1870, omkring 25 år gammel. De fik datteren Eva. ' +
         'Hun døde den 1. marts 1912, 66 år gammel.',
     );
   });

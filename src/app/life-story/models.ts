@@ -7,3 +7,9 @@ export interface LifeMoment {
   readonly relative: Person | undefined;
   readonly title: string;
 }
+
+export interface Subject {
+  readonly name: string;
+  readonly possessive: string | undefined;
+  readonly was: string;
+}
