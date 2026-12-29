@@ -30,6 +30,22 @@ describe('findNextSteps', () => {
     ]);
   });
 
+  it('knows what a name says about the father, and who stood by at the baptism', () => {
+    const karen = buildFamilyTree(
+      parseRecords(
+        '0 @I1@ INDI\n1 NAME Karen /Jensdatter/\n1 BIRT\n2 DATE 1791\n1 ASSO @I2@\n2 RELA Godfather\n0 @I2@ INDI\n1 NAME Niels /Bertelsen/',
+      ),
+    );
+    const [step] = findNextSteps(karen, [...karen.people.values()][0], new Set());
+    expect(step).toMatchObject({
+      missingParent: 'father',
+      reason:
+        'The name Jensdatter says that the father was called Jens. ' +
+        'Look for the baptism around 1791. It usually names both parents. ' +
+        'Godparents were often relatives, so look at Niels Bertelsen too.',
+    });
+  });
+
   it('remembers in the file what the user has put aside', () => {
     const [first] = findNextSteps(tree, start, new Set());
     const dismissed = readDismissedSteps(dismissStep(records, first.person.id, nameOfStep(first)));

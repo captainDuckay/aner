@@ -29,7 +29,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Godparents and witnesses:** add the people who stood by, such as the godparents at a baptism. They are often relatives, and lead you further. Each of them gets a page, with the godchild on it.
 - **Pictures:** save any chart as a picture for the family chat, or print it. It is drawn on your own device.
 - **Family book:** every ancestor's life and sources, generation by generation, with a fan on the cover and an index of names. Or everyone who descends from a couple, numbered the way genealogists do it, for the next family reunion. Print it or save it as a PDF.
-- **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
+- **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives. A name can tell what the father was called: Karen Jensdatter was the daughter of a Jens.
 - **Research log:** write down where you have looked, also when you found nothing, so you never go through the same church book twice. It is kept with the person and saved in the file, where other programs show it as a note.
 - **Photos:** add them to a person, write who is in them, and see them in the tree. Saving puts the tree and the photos in one file, a `.gdz` (GEDZIP) for GEDCOM 7 and otherwise a `.zip`.
 - **Comparing:** open a file someone in the family sent you beside your own tree. See which people and details it has that you lack, where the two disagree, and take over what you believe, with the sources behind it.

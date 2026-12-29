@@ -1,8 +1,13 @@
 const listed = (names: string): readonly string[] => names.trim().split(/\s*,\s*/);
 
-export const danishRegions = listed(
-  'jylland, sjælland, fyn, bornholm, lolland, falster, københavn, copenhagen',
-);
+// Danish trees often name the parish and the county town, and leave out the country.
+export const danishRegions = listed(`
+  jylland, sjælland, fyn, bornholm, lolland, falster, københavn, copenhagen, aabenraa, aalborg,
+  aarhus, assens, esbjerg, faaborg, fredericia, frederiksborg, frederikshavn, haderslev, helsingør,
+  herning, hillerød, hjørring, holbæk, holstebro, horsens, kalundborg, kolding, køge, maribo,
+  middelfart, nyborg, næstved, odense, præstø, randers, ribe, ringkøbing, ringsted, roskilde, rønne,
+  silkeborg, skanderborg, skive, slagelse, sorø, svendborg, sønderborg, thisted, tønder, varde,
+  vejle, viborg, vordingborg`);
 
 export const englishAndWelshCounties = listed(`
   anglesey, bedfordshire, berkshire, breconshire, brecknockshire, buckinghamshire, caernarfonshire,

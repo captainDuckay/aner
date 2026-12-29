@@ -851,7 +851,9 @@
     "bornOn": "født {birth}",
     "diedOn": "død {death}",
     "childOf": "barn af {parents}",
-    "marriedTo": "gift med {partners}"
+    "marriedTo": "gift med {partners}",
+    "nameTellsOfFather": "Navnet {surname} siger, at faderen hed {father}.",
+    "godparentsWereOftenFamily": "Faddere var ofte i familie, så se også på {names}."
   },
   "nextStepsPage": {
     "howFarYouHaveCome": "Så langt er du nået",

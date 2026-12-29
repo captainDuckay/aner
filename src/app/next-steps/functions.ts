@@ -7,6 +7,7 @@ import { ancestorsOf, describeGeneration } from '../kinship/functions';
 import { Ancestor } from '../kinship/models';
 import { joinInWords, translate } from '../language/functions';
 import { findTwice } from '../matching/functions';
+import { findFathersName } from '../patronyms/functions';
 import { dismissedTag } from '../tree-editing/constants';
 import {
   fewestYearsToBirthAfterFathersDeath,
@@ -42,16 +43,36 @@ const describeBirthHint = (person: Person): string => {
   return translate('nextSteps.lookForBaptismItUsually', { where });
 };
 
+const describeParentHint = (
+  tree: FamilyTree,
+  person: Person,
+  fathersName: string | undefined,
+): string => {
+  const godparents = person.associates
+    .filter(({ role }) => role === 'godparent')
+    .flatMap(({ personId }) => tree.people.get(personId)?.name ?? []);
+  return [
+    fathersName &&
+      translate('nextSteps.nameTellsOfFather', { surname: person.surname, father: fathersName }),
+    describeBirthHint(person),
+    godparents.length > 0 &&
+      translate('nextSteps.godparentsWereOftenFamily', { names: joinInWords(godparents) }),
+  ]
+    .filter(isSet)
+    .join(' ');
+};
+
 const findMissingParents = (tree: FamilyTree, person: Person): readonly Finding[] => {
   const { father, mother } = parentsOf(tree, person);
-  const reason = describeBirthHint(person);
+  const fathersName = father ? undefined : findFathersName(person);
+  const reason = describeParentHint(tree, person, fathersName);
   if (!father && !mother) {
     return [
       {
         name: 'parents',
         title: translate('nextSteps.whoWereParentsOf', { person: person.name }),
         reason,
-        missingParent: 'mother',
+        missingParent: fathersName ? 'father' : 'mother',
       },
     ];
   }

@@ -1,6 +1,7 @@
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { joinInWords, translate } from '../language/functions';
+import { findFathersName } from '../patronyms/functions';
 import { emptyPerson } from '../tree-editing/constants';
 import { PersonDraft } from '../tree-editing/models';
 import { Relation } from '../tree-editing/types';
@@ -26,6 +27,10 @@ export const suggestDraft = (
   relation: Relation,
   familyId: string | undefined,
 ): PersonDraft => {
+  const fathersName = findFathersName(person);
+  if (relation === 'father' && fathersName) {
+    return { ...emptyPerson, sex: 'male', givenName: fathersName };
+  }
   const sexes: Partial<Record<Relation, Sex>> = { father: 'male', mother: 'female' };
   const surnames: Readonly<Record<Relation, string>> = {
     father: person.surname,

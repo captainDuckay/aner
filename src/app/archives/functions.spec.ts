@@ -4,6 +4,8 @@ import { countryOfPlace } from './functions';
 describe('countryOfPlace', () => {
   it.each([
     ['Ribe, Danmark', 'archives.denmark'],
+    ['Vester Vedsted, Ribe', 'archives.denmark'],
+    ['Skejby, Århus', 'archives.denmark'],
     ['Hvidbjerg, Thisted Amt', 'archives.denmark'],
     ['Leeds, Yorkshire, England', 'archives.englandAndWales'],
     ['Chicago, Illinois, USA', 'archives.unitedStates'],

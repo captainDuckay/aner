@@ -851,7 +851,9 @@
     "bornOn": "born {birth}",
     "diedOn": "died {death}",
     "childOf": "child of {parents}",
-    "marriedTo": "married to {partners}"
+    "marriedTo": "married to {partners}",
+    "nameTellsOfFather": "The name {surname} says that the father was called {father}.",
+    "godparentsWereOftenFamily": "Godparents were often relatives, so look at {names} too."
   },
   "nextStepsPage": {
     "howFarYouHaveCome": "How far you have come",
