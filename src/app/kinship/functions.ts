@@ -1,4 +1,5 @@
 import {
+  countSharedParents,
   describeParent,
   describeUpbringing,
   kindOfParent,
@@ -23,12 +24,17 @@ export const lineOf = (path: string): FamilyLine | undefined =>
 
 // A breadth-first walk that visits everyone once. Large trees repeat ancestors so often
 // that following every path would never finish.
-export const ancestorsOf = (tree: FamilyTree, start: Person): readonly Ancestor[] => {
+export const ancestorsOf = (
+  tree: FamilyTree,
+  start: Person,
+  mostGenerations = Number.POSITIVE_INFINITY,
+): readonly Ancestor[] => {
   const seen = new Set([start.id]);
   const found: Ancestor[] = [
     { key: 'start', person: start, path: '', generation: 0, line: undefined },
   ];
   for (const { person, path } of found) {
+    if (path.length >= mostGenerations) break;
     const { father, mother } = parentsOf(tree, person);
     for (const [parent, step] of [
       [father, 'f'],
@@ -93,13 +99,21 @@ const findBloodRelations = (
   return relations;
 };
 
-const isHalfSibling = (start: Person, person: Person, { up, down }: BloodRelation): boolean =>
-  up === 1 && down === 1 && start.parentFamilyIds[0] !== person.parentFamilyIds[0];
+const describeSibling = (tree: FamilyTree, start: Person, person: Person): string => {
+  const shared = countSharedParents(tree, start, person);
+  if (shared === 1) return kinshipWords().describeHalfSibling(person.sex);
+  return shared === 0
+    ? kinshipWords().describeStepSibling(person.sex)
+    : kinshipWords().describeRelative(person.sex, { up: 1, down: 1, side: '' });
+};
+
+const uncapitalise = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 
 export const createRelationFinder = (tree: FamilyTree, start: Person): RelationFinder => {
   const ancestors = ancestorsOf(tree, start);
   const paths = new Map(ancestors.map(({ person, path }) => [person.id, path]));
   const relations = findBloodRelations(tree, ancestors);
+  const partnerIds = new Set(partnersOf(tree, start).map(({ id }) => id));
 
   return (person) => {
     if (person.id === start.id) return kinshipWords().startPerson;
@@ -111,9 +125,15 @@ export const createRelationFinder = (tree: FamilyTree, start: Person): RelationF
     if (path) return describeAncestor(person.sex, path);
     const blood = relations.get(person.id);
     if (blood) {
-      return isHalfSibling(start, person, blood)
-        ? kinshipWords().describeHalfSibling(person.sex)
-        : kinshipWords().describeRelative(person.sex, blood);
+      const isSibling = blood.up === 1 && blood.down === 1;
+      const isFromAnotherFamily = start.parentFamilyIds[0] !== person.parentFamilyIds[0];
+      const relation =
+        isSibling && isFromAnotherFamily
+          ? describeSibling(tree, start, person)
+          : kinshipWords().describeRelative(person.sex, blood);
+      return partnerIds.has(person.id)
+        ? `${relation}, ${uncapitalise(kinshipWords().describePartner(start.name))}`
+        : relation;
     }
     const related = partnersOf(tree, person).find(({ id }) => relations.has(id));
     return related ? kinshipWords().describePartner(related.name) : '';
@@ -187,6 +207,29 @@ export const findRelationPath = (
   return { shared, toStart: toPerson, toPerson: toStart, startPartner: start, partner: undefined };
 };
 
+// Beyond third cousins, neither of them is likely to have known.
+const generationsWorthTelling = 4;
+
+export const describeParentsKinship = (tree: FamilyTree, person: Person): string => {
+  const { father, mother } = parentsOf(tree, person);
+  const kinds = parentKindsOf(person);
+  if (!father || !mother || kinds.father !== 'birth' || kinds.mother !== 'birth') return '';
+  const [ofFather, ofMother] = [father, mother].map((parent) =>
+    ancestorsOf(tree, parent, generationsWorthTelling),
+  );
+  const known = new Map(ofMother.map((ancestor) => [ancestor.person.id, ancestor.generation]));
+  const [closest] = ofFather
+    .flatMap(({ person: ancestor, generation }) => {
+      const motherUp = known.get(ancestor.id);
+      return motherUp === undefined ? [] : [{ fatherUp: generation, motherUp }];
+    })
+    .sort((a, b) => a.fatherUp + a.motherUp - b.fatherUp - b.motherUp);
+  if (!closest) return '';
+  const areSiblings = closest.fatherUp === 1 && closest.motherUp === 1;
+  const isHalf = areSiblings && countSharedParents(tree, father, mother) === 1;
+  return kinshipWords().describeCouple({ ...closest, isHalf });
+};
+
 const listSteps = ({ shared, toStart, toPerson }: RelationPath): readonly ParentStep[] =>
   [toStart, toPerson].flatMap((chain) => [
     ...(chain.length > 0 ? shared.map((parent) => ({ child: chain[0], parent })) : []),
@@ -200,7 +243,7 @@ export const tellStepsNotByBirth = (tree: FamilyTree, path: RelationPath): reado
     return kind === 'birth' ? [] : [describeUpbringing(child.name, parent.name, kind)];
   });
 
-const descendantsInOrder = (tree: FamilyTree, person: Person): ReadonlySet<Person> => {
+export const descendantsInOrder = (tree: FamilyTree, person: Person): ReadonlySet<Person> => {
   const found = new Set<Person>();
   let generation: readonly Person[] = [person];
   while (generation.length > 0) {

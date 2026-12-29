@@ -57,6 +57,18 @@ These rules keep it that way:
 
 Prefer what the browser already does over code: a native `popover`, `<dialog>`, `<details>`, `:has()` or an anchored position before a library. Load a part with `@defer` when it is not needed to see the tree.
 
+## The examples
+
+There are three families to look around in, listed in `tree-import/constants.ts`. Each is there to show something, and to be tried whenever you change how a tree is read or drawn.
+
+- **Linden** is an ordinary family, small enough to know by heart. Most browser tests use it.
+- **Ravnsmark** has 30,000 people on a few islands, where relatives marry each other again and again. It shows what is slow, and what goes wrong when one person is an ancestor in more than one way. The file would be 8 MB, so `large-example/` makes it up on the device instead, in a fraction of a second. It uses the same dice every time, so everyone gets the same people.
+- **Skywalker** is a family from a story. It has everything families can have at once: a father who is not known, step, foster and adoptive parents, people with several names, and years that are not counted from ours. Star Wars belongs to Lucasfilm. The example says so, and holds only names, years and our own words, never pictures, logos or text from the films.
+
+A year is a number and an `Era` (`dates/`). Show it with `describeYear`, and never compare it with the year today, the map or the events of the world when the era is not `common`.
+
+A chart shows as many generations as `mostCards` allows, and the book as many as `mostPeople`. When cousins marry, the cards grow far faster than the people.
+
 ## Settings
 
 The settings are one dialog (`settings/`), opened from the front page, the pages to read and the menu of a tree. The small script in `src/index.html` remembers what is chosen in `localStorage`, and shows it before anything is drawn. It is on every page, so keep it small.
@@ -120,7 +132,7 @@ To add a language:
 1. Copy `en.json` to a file named with the language code, such as `de.json`, and translate it.
 2. Add the code to `Language` in `src/app/language/types.ts`. The compiler then points to every list that needs the language, including the words for relatives in `kinship-words/`.
 3. Add it to the list in the script in `src/index.html`, which chooses the language before anything is drawn.
-4. Translate the example family in `public/examples/`. A test checks that it is the same family.
+4. Translate the example families in `public/examples/` and the words in `large-example/constants.ts`. A test checks that they are the same families.
 5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README.
 6. Translate the blank charts in `scripts/templates/`, name their files in `src/app/family-tree-template/constants.ts`, and run `node scripts/make-templates.ts`.
 

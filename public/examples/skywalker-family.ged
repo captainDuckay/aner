@@ -1,0 +1,610 @@
+0 HEAD
+1 SOUR ANER
+2 NAME Aner
+1 DATE 29 DEC 2026
+1 SUBM @SUBM1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 _ROOT @I1@
+0 @SUBM1@ SUBM
+1 NAME Aner
+0 @I1@ INDI
+1 NAME Anakin /Skywalker/
+1 NAME Darth /Vader/
+1 NAME Ani
+1 SEX M
+1 BIRT
+2 DATE (41 BBY)
+2 PLAC Tatooine
+2 SOUR @S1@
+1 OCCU Knight of the Jedi Order, later a Sith lord
+1 NOTE His mother, asked on Tatooine
+2 CONT “There was no father.” She could not explain what happened.
+2 _ANERSEARCH (32 BBY)
+1 EVEN
+2 TYPE Freed from slavery
+2 DATE (32 BBY)
+2 PLAC Tatooine
+2 NOTE Won his freedom in a podrace.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Became Darth Vader
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 SOUR @S3@
+1 EVEN
+2 TYPE Duel with Obi-Wan
+2 DATE (19 BBY)
+2 PLAC Mustafar
+2 SOUR @S3@
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Death Star II, Endor
+2 CAUS Injuries from the lightning of the Emperor
+2 SOUR @S6@
+1 NOTE A slave boy who became a Jedi, a husband in secret, and then the right hand of the Emperor. His own children grew up without knowing who he was.
+1 NOTE This is a fan’s family tree of a made-up story. Star Wars belongs to Lucasfilm, who have nothing to do with Aner. Years count from the Battle of Yavin: BBY is before it, and ABY is after.
+1 ASSO @I30@
+2 RELA Jedi master
+1 ASSO @I31@
+2 RELA Jedi master
+1 ASSO @I20@
+2 RELA Sith master
+1 FAMC @F1@
+1 FAMC @F2@
+1 FAMS @F4@
+0 @I2@ INDI
+1 NAME Shmi /Skywalker/
+1 NAME Shmi Skywalker /Lars/
+1 SEX F
+1 BIRT
+2 DATE (BEF 66 BBY)
+1 DEAT
+2 DATE (22 BBY)
+2 PLAC Tatooine
+2 CAUS Taken by Tusken Raiders
+2 SOUR @S2@
+1 SOUR @S1@
+1 FAMS @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Cliegg /Lars/
+1 SEX M
+1 OCCU Moisture farmer
+1 DEAT
+2 DATE (AFT 22 BBY)
+2 PLAC Tatooine
+2 SOUR @S2@
+1 NOTE Bought Shmi free, and married her.
+1 SOUR @S2@
+1 FAMS @F3@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Aika /Lars/
+1 SEX F
+1 DEAT
+2 DATE (BEF 22 BBY)
+1 SOUR @S2@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Owen /Lars/
+1 SEX M
+1 OCCU Moisture farmer
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 CAUS Killed by stormtroopers
+2 SOUR @S4@
+1 SOUR @S2@
+1 FAMC @F3@
+1 FAMC @F2@
+1 FAMS @F5@
+0 @I6@ INDI
+1 NAME Beru /Whitesun/
+1 NAME Beru /Lars/
+1 SEX F
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 CAUS Killed by stormtroopers
+2 SOUR @S4@
+1 SOUR @S2@
+1 FAMS @F5@
+0 @I7@ INDI
+1 NAME Padmé /Amidala/
+1 NAME Padmé /Naberrie/
+1 SEX F
+1 BIRT
+2 DATE (46 BBY)
+2 PLAC Naboo
+2 SOUR @S1@
+1 OCCU Queen, later a senator
+1 DEAT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 CAUS She had lost the will to live
+2 SOUR @S3@
+1 NOTE Naberrie was her family name. Amidala is the name she took as queen.
+1 FAMC @F6@
+1 FAMS @F4@
+0 @I8@ INDI
+1 NAME Luke /Skywalker/
+1 SEX M
+1 BIRT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 SOUR @S3@
+1 OCCU Farm boy, pilot and Jedi master
+1 DEAT
+2 DATE (34 ABY)
+2 PLAC Ahch-To
+2 SOUR @S8@
+1 NOTE The older of the twins, by a few moments.
+1 ASSO @I30@
+2 RELA Jedi master
+1 ASSO @I32@
+2 RELA Jedi master
+1 FAMC @F4@
+1 FAMC @F5@
+2 PEDI foster
+0 @I9@ INDI
+1 NAME Leia /Organa/
+1 NAME Leia /Skywalker/
+1 NAME Leia Organa /Solo/
+1 SEX F
+1 BIRT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 SOUR @S3@
+1 OCCU Princess, senator and general
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Ajan Kloss
+2 SOUR @S9@
+1 NOTE She learned that Luke was her brother when they were both grown up, and who their father was on the same evening.
+1 ASSO @I8@
+2 RELA Jedi master
+1 FAMC @F4@
+1 FAMC @F7@
+2 PEDI adopted
+1 FAMS @F8@
+0 @I10@ INDI
+1 NAME Han /Solo/
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Corellia
+1 OCCU Smuggler, later a general
+1 DEAT
+2 DATE (34 ABY)
+2 PLAC Starkiller Base
+2 CAUS Killed by his son
+2 SOUR @S7@
+1 SOUR @S4@
+1 ASSO @I40@
+2 RELA Friend
+1 FAMS @F8@
+0 @I11@ INDI
+1 NAME Ben /Solo/
+1 NAME Kylo /Ren/
+1 SEX M
+1 BIRT
+2 DATE (5 ABY)
+2 PLAC Chandrila
+1 OCCU Pupil of the Jedi, later Supreme Leader
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Exegol
+2 CAUS Gave his life for Rey
+2 SOUR @S9@
+1 NOTE Took the name Kylo Ren, and wore a mask like that of his grandfather.
+1 SOUR @S7@
+1 ASSO @I8@
+2 RELA Jedi master
+1 ASSO @I23@
+2 RELA Dyad in the Force
+1 FAMC @F8@
+0 @I12@ INDI
+1 NAME Ruwee /Naberrie/
+1 SEX M
+1 SOUR @S2@
+1 FAMS @F6@
+0 @I13@ INDI
+1 NAME Jobal /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMS @F6@
+0 @I14@ INDI
+1 NAME Sola /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMC @F6@
+1 FAMS @F9@
+0 @I15@ INDI
+1 NAME Ryoo /Naberrie/
+1 SEX F
+1 BIRT
+2 DATE (28 BBY)
+2 PLAC Naboo
+1 SOUR @S2@
+1 FAMC @F9@
+0 @I16@ INDI
+1 NAME Pooja /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMC @F9@
+0 @I17@ INDI
+1 NAME Bail /Organa/
+1 SEX M
+1 OCCU Senator
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Alderaan
+2 CAUS The destruction of Alderaan
+2 SOUR @S4@
+1 SOUR @S3@
+1 FAMS @F7@
+0 @I18@ INDI
+1 NAME Breha /Organa/
+1 SEX F
+1 OCCU Queen of Alderaan
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Alderaan
+2 CAUS The destruction of Alderaan
+2 SOUR @S4@
+1 SOUR @S3@
+1 FAMS @F7@
+0 @I20@ INDI
+1 NAME Sheev /Palpatine/
+1 NAME Darth /Sidious/
+1 SEX M
+1 BIRT
+2 DATE (84 BBY)
+2 PLAC Naboo
+1 OCCU Senator, chancellor and Emperor
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Death Star II, Endor
+2 CAUS Thrown down a shaft by Darth Vader
+2 SOUR @S6@
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Exegol
+2 SOUR @S9@
+1 NOTE He died twice. The second time in a body that had been grown for him.
+1 SOUR @S1@
+1 FAMS @F10@
+0 @I21@ INDI
+1 NAME Dathan //
+1 SEX M
+1 BIRT
+2 DATE (12 BBY)
+2 PLAC Exegol
+1 DEAT
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 SOUR @S9@
+1 NOTE Grown from the cells of Palpatine, and set aside because he did not have the Force.
+1 SOUR @S9@
+1 FAMC @F10@
+1 FAMS @F11@
+0 @I22@ INDI
+1 NAME Miramir //
+1 SEX F
+1 BIRT
+2 DATE (6 BBY)
+2 PLAC Hyperkarn
+1 DEAT
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 SOUR @S9@
+1 SOUR @S9@
+1 FAMS @F11@
+0 @I23@ INDI
+1 NAME Rey /Skywalker/
+1 NAME Rey /Palpatine/
+1 SEX F
+1 BIRT
+2 DATE (15 ABY)
+2 PLAC Hyperkarn
+1 OCCU Scavenger, later a Jedi
+1 NOTE Born a Palpatine. She chose the name Skywalker herself, so a name does not always tell who the parents were.
+1 SOUR @S7@
+1 ASSO @I8@
+2 RELA Jedi master
+1 ASSO @I9@
+2 RELA Jedi master
+1 FAMC @F11@
+0 @I24@ INDI
+1 NAME Jango /Fett/
+1 SEX M
+1 BIRT
+2 DATE (66 BBY)
+1 OCCU Bounty hunter
+1 DEAT
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 CAUS Killed by Mace Windu
+2 SOUR @S2@
+1 NOTE Millions of soldiers were made from him. Only a few of them are in this tree.
+1 SOUR @S2@
+1 FAMS @F12@
+0 @I25@ INDI
+1 NAME Boba /Fett/
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Kamino
+1 OCCU Bounty hunter
+1 _ANERSKIP mother
+1 NOTE A copy of Jango that was left unchanged, and raised as his son.
+1 SOUR @S2@
+1 FAMC @F12@
+0 @I26@ INDI
+1 NAME Rex //
+1 NAME CT-7567
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Kamino
+1 OCCU Captain of the clones
+1 _ANERSKIP mother
+1 NOTE A copy of Jango, so there is no mother to look for.
+1 SOUR @S10@
+1 ASSO @I34@
+2 RELA Friend
+1 FAMC @F12@
+0 @I27@ INDI
+1 NAME Omega //
+1 SEX F
+1 OCCU Medical assistant, later a pilot
+1 _ANERSKIP mother
+1 NOTE A copy of Jango, so there is no mother to look for.
+1 SOUR @S12@
+1 FAMC @F12@
+0 @I30@ INDI
+1 NAME Obi-Wan /Kenobi/
+1 NAME Ben /Kenobi/
+1 SEX M
+1 BIRT
+2 DATE (57 BBY)
+2 PLAC Stewjon
+1 OCCU Master of the Jedi Order
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Death Star I, Alderaan
+2 CAUS Duel with Darth Vader
+2 SOUR @S4@
+1 SOUR @S1@
+1 ASSO @I31@
+2 RELA Jedi master
+0 @I31@ INDI
+1 NAME Qui-Gon /Jinn/
+1 SEX M
+1 BIRT
+2 DATE (ABT 80 BBY)
+2 PLAC Coruscant
+1 OCCU Master of the Jedi Order
+1 DEAT
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 CAUS Duel with Darth Maul
+2 SOUR @S1@
+1 SOUR @S1@
+1 ASSO @I33@
+2 RELA Jedi master
+0 @I32@ INDI
+1 NAME Yoda //
+1 SEX M
+1 BIRT
+2 DATE (896 BBY)
+1 OCCU Grand master of the Jedi Order
+1 _ANERSKIP very-old
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Dagobah
+2 CAUS Old age
+2 SOUR @S6@
+1 NOTE “When nine hundred years old you reach” – and he did.
+1 SOUR @S5@
+0 @I33@ INDI
+1 NAME Dooku //
+1 NAME Darth /Tyranus/
+1 SEX M
+1 BIRT
+2 DATE (102 BBY)
+2 PLAC Serenno
+1 OCCU Count, and once a Jedi
+1 DEAT
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 CAUS Beheaded by Anakin Skywalker
+2 SOUR @S3@
+1 SOUR @S2@
+1 ASSO @I32@
+2 RELA Jedi master
+1 ASSO @I20@
+2 RELA Sith master
+0 @I34@ INDI
+1 NAME Ahsoka /Tano/
+1 SEX F
+1 BIRT
+2 DATE (36 BBY)
+2 PLAC Shili
+1 OCCU Pupil of the Jedi
+1 SOUR @S10@
+1 ASSO @I1@
+2 RELA Jedi master
+0 @I35@ INDI
+1 NAME Din /Djarin/
+1 NAME The Mandalorian
+1 SEX M
+1 BIRT
+2 DATE (BEF 19 BBY)
+1 OCCU Bounty hunter
+1 SOUR @S11@
+1 FAMS @F13@
+0 @I36@ INDI
+1 NAME Grogu //
+1 NAME Din /Grogu/
+1 SEX M
+1 BIRT
+2 DATE (ABT 41 BBY)
+1 OCCU Pupil of the Mandalorians
+1 NOTE Fifty years old, and still a small child.
+1 SOUR @S11@
+1 ASSO @I8@
+2 RELA Jedi master
+1 FAMC @F13@
+2 PEDI adopted
+0 @I40@ INDI
+1 NAME Chewbacca //
+1 NAME Chewie
+1 SEX M
+1 BIRT
+2 DATE (200 BBY)
+2 PLAC Kashyyyk
+1 OCCU First mate on the Millennium Falcon
+1 SOUR @S4@
+1 FAMS @F14@
+0 @I41@ INDI
+1 NAME Mallatobuck //
+1 NAME Malla
+1 SEX F
+1 SOUR @S13@
+1 FAMS @F14@
+0 @I42@ INDI
+1 NAME Lumpawaroo //
+1 NAME Lumpy
+1 SEX M
+1 SOUR @S13@
+1 FAMC @F14@
+0 @F1@ FAM
+1 WIFE @I2@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I2@
+1 CHIL @I5@
+2 _FREL Birth
+2 _MREL Step
+1 CHIL @I1@
+2 _FREL Step
+2 _MREL Birth
+1 MARR
+2 DATE (BEF 22 BBY)
+2 PLAC Tatooine
+2 SOUR @S2@
+0 @F3@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I5@
+0 @F4@ FAM
+1 HUSB @I1@
+1 WIFE @I7@
+1 CHIL @I8@
+1 CHIL @I9@
+1 MARR
+2 DATE (22 BBY)
+2 PLAC Lake Country, Naboo
+2 SOUR @S2@
+1 NOTE Married in secret, with two droids as witnesses. A Jedi was not allowed to marry.
+0 @F5@ FAM
+1 HUSB @I5@
+1 WIFE @I6@
+1 CHIL @I8@
+0 @F6@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I14@
+1 CHIL @I7@
+0 @F7@ FAM
+1 HUSB @I17@
+1 WIFE @I18@
+1 CHIL @I9@
+0 @F8@ FAM
+1 HUSB @I10@
+1 WIFE @I9@
+1 CHIL @I11@
+1 MARR
+2 DATE (4 ABY)
+2 PLAC Endor
+0 @F9@ FAM
+1 WIFE @I14@
+1 CHIL @I15@
+1 CHIL @I16@
+0 @F10@ FAM
+1 HUSB @I20@
+1 CHIL @I21@
+0 @F11@ FAM
+1 HUSB @I21@
+1 WIFE @I22@
+1 CHIL @I23@
+0 @F12@ FAM
+1 HUSB @I24@
+1 CHIL @I25@
+1 CHIL @I26@
+1 CHIL @I27@
+0 @F13@ FAM
+1 HUSB @I35@
+1 CHIL @I36@
+0 @F14@ FAM
+1 HUSB @I40@
+1 WIFE @I41@
+1 CHIL @I42@
+0 @S1@ SOUR
+1 TITL Star Wars: Episode I – The Phantom Menace
+1 AUTH Lucasfilm
+1 PUBL 1999
+0 @S2@ SOUR
+1 TITL Star Wars: Episode II – Attack of the Clones
+1 AUTH Lucasfilm
+1 PUBL 2002
+0 @S3@ SOUR
+1 TITL Star Wars: Episode III – Revenge of the Sith
+1 AUTH Lucasfilm
+1 PUBL 2005
+0 @S4@ SOUR
+1 TITL Star Wars: Episode IV – A New Hope
+1 AUTH Lucasfilm
+1 PUBL 1977
+0 @S5@ SOUR
+1 TITL Star Wars: Episode V – The Empire Strikes Back
+1 AUTH Lucasfilm
+1 PUBL 1980
+0 @S6@ SOUR
+1 TITL Star Wars: Episode VI – Return of the Jedi
+1 AUTH Lucasfilm
+1 PUBL 1983
+0 @S7@ SOUR
+1 TITL Star Wars: Episode VII – The Force Awakens
+1 AUTH Lucasfilm
+1 PUBL 2015
+0 @S8@ SOUR
+1 TITL Star Wars: Episode VIII – The Last Jedi
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S9@ SOUR
+1 TITL Star Wars: Episode IX – The Rise of Skywalker
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S10@ SOUR
+1 TITL The Clone Wars
+1 AUTH Lucasfilm
+1 PUBL 2008
+0 @S11@ SOUR
+1 TITL The Mandalorian
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S12@ SOUR
+1 TITL The Bad Batch
+1 AUTH Lucasfilm
+1 PUBL 2021
+0 @S13@ SOUR
+1 TITL The Star Wars Holiday Special
+1 AUTH Lucasfilm
+1 PUBL 1978
+0 TRLR

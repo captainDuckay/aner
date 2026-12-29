@@ -91,6 +91,7 @@ describe('findHeartland', () => {
     moments: [],
     personIds: new Set(Array.from({ length: count }, (_, index) => `${name} ${index}`)),
     line: undefined,
+    era: 'common',
     firstYear: undefined,
     lastYear: undefined,
   });

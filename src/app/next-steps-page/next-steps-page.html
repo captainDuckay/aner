@@ -2,7 +2,7 @@
   <header>
     <h1>{{ 'nextStepsPage.howFarYouHaveCome' | translate }}</h1>
     <p>{{ reach() }}</p>
-    <ol class="generations">
+    <ol class="generations" [class.has-shared]="hasSharedPlaces()">
       @for (generation of progress(); track generation.generation) {
         <li
           app-bar-row
@@ -12,6 +12,9 @@
         ></li>
       }
     </ol>
+    @if (hasSharedPlaces()) {
+      <p class="shared">{{ 'nextStepsPage.sharedPlaces' | translate }}</p>
+    }
   </header>
 
   <div class="columns">
@@ -70,8 +73,10 @@
           </button>
         }
       }
-      <h2>{{ 'nextStepsPage.freePlacesToLook' | translate }}</h2>
-      <app-archive-links [country]="country()" [hasWorldwide]="true" />
+      @if (!isStory()) {
+        <h2>{{ 'nextStepsPage.freePlacesToLook' | translate }}</h2>
+        <app-archive-links [country]="country()" [hasWorldwide]="true" />
+      }
       @if (latestSearches().length > 0) {
         <h2>{{ 'nextStepsPage.whereYouLookedLast' | translate }}</h2>
         <ul>

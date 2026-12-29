@@ -29,6 +29,17 @@ const describeRemoval = (times: number): string => {
   return words[times] ?? ` ${times} times removed`;
 };
 
+const couples: Readonly<Record<string, string>> = {
+  '0 1': 'father and daughter',
+  '1 0': 'mother and son',
+  '1 1': 'siblings',
+  '1 2': 'uncle and niece',
+  '2 1': 'nephew and aunt',
+  '2 2': 'first cousins',
+  '3 3': 'second cousins',
+  '4 4': 'third cousins',
+};
+
 export const english: KinshipWords = {
   startPerson: 'Start person',
   describeAncestor: (sex, path) => {
@@ -56,5 +67,8 @@ export const english: KinshipWords = {
     return `${ordinal(Math.min(up, down) - 1)} cousin${describeRemoval(Math.abs(up - down))}`;
   },
   describeHalfSibling: (sex) => `Half-${bySex(sex, 'brother', 'sister', 'sibling')}`,
+  describeStepSibling: (sex) => `Step${bySex(sex, 'brother', 'sister', 'sibling')}`,
+  describeCouple: ({ fatherUp, motherUp, isHalf }) =>
+    isHalf ? 'half-siblings' : (couples[`${fatherUp} ${motherUp}`] ?? ''),
   describePartner: (name) => `Partner of ${name}`,
 };

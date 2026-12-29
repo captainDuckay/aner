@@ -140,6 +140,31 @@ describe('a way that is not by birth all along', () => {
   });
 });
 
+describe('a parent who married again', () => {
+  const blended = buildFamilyTree(
+    parseRecords(
+      [
+        '0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@',
+        '0 @I2@ INDI\n1 NAME Hans //\n1 SEX M\n1 FAMC @F2@',
+        '0 @I3@ INDI\n1 NAME Lise //\n1 SEX F\n1 FAMC @F3@',
+        '0 @I4@ INDI\n1 NAME Karen //\n1 SEX F\n1 FAMS @F1@\n1 FAMS @F2@',
+        '0 @I5@ INDI\n1 NAME Jens //\n1 SEX M\n1 FAMS @F1@',
+        '0 @I6@ INDI\n1 NAME Ole //\n1 SEX M\n1 FAMS @F2@\n1 FAMS @F3@',
+        '0 @F1@ FAM\n1 HUSB @I5@\n1 WIFE @I4@\n1 CHIL @I1@',
+        '0 @F2@ FAM\n1 HUSB @I6@\n1 WIFE @I4@\n1 CHIL @I2@',
+        '0 @F3@ FAM\n1 HUSB @I6@\n1 CHIL @I3@',
+      ].join('\n'),
+    ),
+  );
+  const [anna, hans, lise] = blended.people.values();
+
+  it('tells half-siblings from the children of a new partner', () => {
+    const relationOf = createRelationFinder(blended, anna);
+    expect(relationOf(hans)).toBe('Half-brother');
+    expect(createRelationFinder(blended, hans)(lise)).toBe('Half-sister');
+  });
+});
+
 describe('findSharedDescendant', () => {
   it.each([
     ['grandfather', 'uncleByMarriage', 'cousin'],

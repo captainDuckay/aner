@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords } from '../gedcom/functions';
-import { ancestorsOf } from '../kinship/functions';
 import { dismissStep } from '../tree-editing/functions';
 import { findNextSteps, measureProgress, nameOfStep, readDismissedSteps } from './functions';
 
@@ -81,9 +80,9 @@ describe('findNextSteps', () => {
 
 describe('measureProgress', () => {
   it('counts known ancestors and shows the next generation to reach', () => {
-    expect(measureProgress(ancestorsOf(tree, start))).toEqual([
-      { generation: 1, label: 'Parents', known: 1, possible: 2 },
-      { generation: 2, label: 'Grandparents', known: 0, possible: 4 },
+    expect(measureProgress(tree, start)).toEqual([
+      { generation: 1, label: 'Parents', known: 1, people: 1, possible: 2 },
+      { generation: 2, label: 'Grandparents', known: 0, people: 0, possible: 4 },
     ]);
   });
 });

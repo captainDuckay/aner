@@ -62,6 +62,17 @@ const describeDistantCousin = (sex: Sex, { up, down, side }: BloodRelation): str
   return `${parent}s ${describeCousin(sex, degree)}`;
 };
 
+const couples: Readonly<Record<string, string>> = {
+  '0 1': 'far og datter',
+  '1 0': 'mor og søn',
+  '1 1': 'søskende',
+  '1 2': 'onkel og niece',
+  '2 1': 'nevø og tante',
+  '2 2': 'fætter og kusine',
+  '3 3': 'grandfætter og grandkusine',
+  '4 4': 'fætter og kusine i 3. led',
+};
+
 export const danish: KinshipWords = {
   startPerson: 'Startperson',
   describeAncestor: (sex, path) => {
@@ -85,5 +96,8 @@ export const danish: KinshipWords = {
     return capitalise(describeDistantCousin(sex, relation));
   },
   describeHalfSibling: (sex) => bySex(sex, 'Halvbror', 'Halvsøster', 'Halvsøskende'),
+  describeStepSibling: (sex) => bySex(sex, 'Stedbror', 'Stedsøster', 'Stedsøskende'),
+  describeCouple: ({ fatherUp, motherUp, isHalf }) =>
+    isHalf ? 'halvsøskende' : (couples[`${fatherUp} ${motherUp}`] ?? ''),
   describePartner: (name) => `Partner til ${name}`,
 };

@@ -14,7 +14,7 @@ import { NumberStepper } from '../number-stepper/number-stepper';
 import { Point } from '../pan-zoom/models';
 import { PanZoom } from '../pan-zoom/pan-zoom';
 import { cardSizes } from '../tree-layout/constants';
-import { drawChart, revealAncestor } from '../tree-layout/functions';
+import { drawChart, generationsThatFit, revealAncestor } from '../tree-layout/functions';
 import { MissingParent } from '../tree-layout/models';
 import { ChartKind } from '../tree-layout/types';
 import { TreeStore } from '../tree-store/tree-store';
@@ -43,9 +43,16 @@ export class TreeChart {
   protected readonly store = inject(TreeStore);
   protected readonly settings = inject(ChartSettings);
   protected readonly editor = inject(Editor);
-  protected readonly maxGenerations = maxGenerations;
 
-  protected readonly generations = computed(() => this.settings.generations()[this.kind()]);
+  protected readonly mostGenerations = computed(() => {
+    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    return tree && focus
+      ? generationsThatFit(this.kind(), tree, focus, maxGenerations)
+      : maxGenerations;
+  });
+  protected readonly generations = computed(() =>
+    Math.min(this.settings.generations()[this.kind()], this.mostGenerations()),
+  );
   protected readonly orientation = computed(() => this.settings.orientations()[this.kind()]);
   protected readonly turnLabel = computed(() =>
     this.orientation() === 'horizontal'

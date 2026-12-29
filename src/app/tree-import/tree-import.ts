@@ -6,8 +6,9 @@ import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
-import { exampleNames } from './constants';
+import { examples } from './constants';
 import { ImportProblem, ReadTree } from './models';
+import { ExampleName } from './types';
 
 const loadReader = () => import('./functions');
 
@@ -65,26 +66,39 @@ export class TreeImport {
     }
   }
 
-  async openExample(): Promise<string> {
-    const exampleTitle = translate('treeImport.exampleLindenFamily');
-    const exampleName = exampleNames[currentLanguage()];
+  async openExample(name: ExampleName = 'linden'): Promise<string> {
+    const { fileNames, title, view, isMadeHere } = examples[name];
+    const [exampleTitle, fileName] = [translate(title), fileNames[currentLanguage()]];
     const saved = (await this.#archive.list()).find(
-      ({ title, fileName }) =>
-        Object.values(exampleNames).includes(fileName) || title === exampleTitle,
+      (tree) => Object.values(fileNames).includes(tree.fileName) || tree.title === exampleTitle,
     );
-    if (saved) return `/tree/${saved.id}`;
-    const [{ readTree }, response] = await Promise.all([
-      loadReader(),
-      fetch(`examples/${exampleName}`),
-    ]);
-    const read = readTree(exampleName, await response.arrayBuffer());
-    if ('advice' in read) throw new Error(read.title);
-    return this.#keep(read, { title: exampleTitle, fileName: exampleName, file: undefined });
+    if (saved) return `/tree/${saved.id}/${view}/start`;
+    const read = await (isMadeHere ? this.#makeExample() : this.#fetchExample(fileName));
+    const address = await this.#keep(read, { title: exampleTitle, fileName, file: undefined });
+    return address.replace('ancestors', view);
   }
 
   async start(title: string, tree: ReadTree): Promise<void> {
     const source = { title, fileName: '', file: undefined };
     await this.#router.navigateByUrl(await this.#keep(tree, source, false));
+  }
+
+  async #makeExample(): Promise<ReadTree> {
+    const [{ describeTree }, { writeLargeExample }] = await Promise.all([
+      loadReader(),
+      import('../large-example/functions'),
+    ]);
+    return describeTree(writeLargeExample(currentLanguage()));
+  }
+
+  async #fetchExample(fileName: string): Promise<ReadTree> {
+    const [{ readTree }, response] = await Promise.all([
+      loadReader(),
+      fetch(`examples/${fileName}`),
+    ]);
+    const read = readTree(fileName, await response.arrayBuffer());
+    if ('advice' in read) throw new Error(read.title);
+    return read;
   }
 
   async #findOpened(handle: FileSystemFileHandle): Promise<SavedTree | undefined> {

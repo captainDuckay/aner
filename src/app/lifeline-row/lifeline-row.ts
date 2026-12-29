@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { describeYear } from '../dates/functions';
 import { keepInView } from '../keep-in-view/functions';
 import { translate } from '../language/functions';
 import { Lifeline } from '../lifelines/models';
@@ -21,14 +22,16 @@ export class LifelineRow {
   readonly isDimmed = input(false);
 
   protected readonly description = computed(() => {
-    const { startYear, endYear, isStartKnown, isEndKnown } = this.lifeline();
+    const { isStartKnown, isEndKnown, person } = this.lifeline();
+    const era = person.events.find(({ date }) => date?.year !== undefined)?.date?.era;
+    const [startYear, endYear] = [this.lifeline().startYear, this.lifeline().endYear].map((year) =>
+      describeYear(year, era),
+    );
     const start = isStartKnown
       ? translate('lifelineRow.born', { startYear })
       : translate('lifelineRow.firstSeen', { startYear });
     if (!isEndKnown) return translate('lifelineRow.lastSeen', { start, endYear });
-    return this.lifeline().person.isDeceased
-      ? translate('lifelineRow.died', { start, endYear })
-      : start;
+    return person.isDeceased ? translate('lifelineRow.died', { start, endYear }) : start;
   });
 
   constructor() {

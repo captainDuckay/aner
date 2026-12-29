@@ -30,6 +30,7 @@ const chapter: Chapter = {
     moments: [],
     personIds: new Set(),
     line: undefined,
+    era: 'common',
     firstYear: 1916,
     lastYear: 1950,
   },

@@ -6,7 +6,7 @@
   }
   <app-number-stepper
     [label]="'common.generations' | translate"
-    [max]="maxGenerations"
+    [max]="mostGenerations()"
     [value]="generations()"
     (valueChange)="settings.setGenerations(kind(), $event)"
   />

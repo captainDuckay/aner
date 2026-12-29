@@ -36,6 +36,16 @@ ol {
   display: grid;
   gap: 10px;
   max-width: 720px;
+
+  &.has-shared {
+    --value-width: 132px;
+  }
+}
+
+header .shared {
+  max-width: 60ch;
+  margin: 14px 0 0;
+  font-size: 15px;
 }
 
 .columns {

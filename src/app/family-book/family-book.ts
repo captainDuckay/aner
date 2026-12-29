@@ -19,6 +19,7 @@ import { BookKind } from './types';
 
 const usualGenerations: Readonly<Record<BookKind, number>> = { ancestors: 6, descendants: 4 };
 const mostGenerations = 20;
+const mostPeople = 3000;
 const generationsOnCover = 5;
 
 @Component({
@@ -65,8 +66,9 @@ export class FamilyBook {
     const [tree, start] = [this.tree(), this.#start()];
     if (!tree || !start) return 0;
     const members = this.#isOfAncestors() ? ancestorsOf(tree, start) : descendantsOf(tree, start);
-    const furthest = members.at(-1);
-    return Math.min(furthest?.generation ?? 0, mostGenerations);
+    const deepest = members.at(-1)?.generation ?? 0;
+    const firstLeftOut = members[mostPeople]?.generation ?? deepest + 1;
+    return Math.min(deepest, mostGenerations, Math.max(firstLeftOut - 1, 1));
   });
   protected readonly generations = linkedSignal(() =>
     Math.min(this.deepest(), usualGenerations[this.kind()]),

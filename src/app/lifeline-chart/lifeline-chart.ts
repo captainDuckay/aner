@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
+import { describeYear } from '../dates/functions';
 import { Translate } from '../language/translate';
 import { LifelineRow } from '../lifeline-row/lifeline-row';
 import { drawLifelines, isAliveIn } from '../lifelines/functions';
@@ -18,6 +19,7 @@ const shortestSlidePx = 8;
   styleUrl: './lifeline-chart.scss',
 })
 export class LifelineChart {
+  protected readonly describeYear = describeYear;
   protected readonly store = inject(TreeStore);
 
   protected readonly chart = computed(() => {
@@ -35,7 +37,7 @@ export class LifelineChart {
       .flatMap(({ lifelines }) => lifelines)
       .filter((lifeline) => isAliveIn(lifeline, year))
       .map(({ person }) => person.id);
-    return { year, left, aliveIds: new Set(aliveIds) };
+    return { year: describeYear(year, chart.era), left, aliveIds: new Set(aliveIds) };
   });
 
   protected holdPointer({ pointerType, clientX, clientY }: PointerEvent): void {

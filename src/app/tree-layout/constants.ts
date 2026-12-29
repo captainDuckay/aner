@@ -12,3 +12,4 @@ export const partnerGap = 18;
 export const chartPadding = 48;
 export const cornerRadius = 8;
 export const straightenWithin = 12;
+export const mostCards = 1500;

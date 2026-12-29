@@ -17,6 +17,7 @@ export const routes: Routes = [
     title: 'app.startTree',
   },
   { path: 'example', canActivate: [openExample], children: [] },
+  { path: 'example/:name', canActivate: [openExample], children: [] },
   {
     path: 'tree/:tree',
     loadChildren: () =>

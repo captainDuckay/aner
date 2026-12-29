@@ -233,7 +233,7 @@ const naturalOrder = ({ tag }: LifeEvent): number => {
 
 const compareEvents = (a: LifeEvent, b: LifeEvent): number => {
   const [first, second] = [naturalOrder(a), naturalOrder(b)];
-  const isUndatedPair = !a.date?.year || !b.date?.year;
+  const isUndatedPair = a.date?.year === undefined || b.date?.year === undefined;
   if (isUndatedPair) return first - second;
   return (a.date?.sortValue ?? 0) - (b.date?.sortValue ?? 0) || first - second;
 };
@@ -434,6 +434,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const death = findVitalEvent(ownEvents, deathTags);
   const bornTooLongAgo =
     birth?.date?.year !== undefined &&
+    birth.date.era === 'common' &&
     birth.date.year + longestLikelyLifeYears < new Date().getFullYear();
   const isDeceased = death !== undefined || bornTooLongAgo;
   const lifespan = describeLifespan(birth, death, isDeceased);
@@ -624,7 +625,9 @@ export const describeAssociate = ({ sex }: Person, { role, text }: Associate): s
   role ? translate(associateLabels[role][sex]) : text;
 
 export const describeAssociateBack = ({ role, text }: Associate): string =>
-  role ? translate(associateLabelsBack[role]) : text;
+  role
+    ? translate(associateLabelsBack[role])
+    : text && translate('familyTree.wasRoleFor', { role: text });
 
 export const associatedWith = (
   tree: FamilyTree,
@@ -660,6 +663,41 @@ export const partnershipsOf = (tree: FamilyTree, person: Person): readonly Partn
       partner: tree.people.get(partnerIdIn(family, person.id) ?? ''),
       children: sortByBirth(peopleWithIds(tree, family.childIds)),
     }));
+
+const birthParentIds = (tree: FamilyTree, person: Person): readonly string[] =>
+  person.parentFamilyIds.flatMap((id) => {
+    const family = tree.families.get(id);
+    return family
+      ? parentsIn(tree, family)
+          .filter((parent) => kindOfParent(person, family, parent.id) === 'birth')
+          .map((parent) => parent.id)
+      : [];
+  });
+
+export const countSharedParents = (tree: FamilyTree, one: Person, other: Person): number => {
+  const known = birthParentIds(tree, other);
+  return new Set(birthParentIds(tree, one).filter((id) => known.includes(id))).size;
+};
+
+// Half-siblings, and the children somebody grew up with because a parent married again.
+export const otherSiblingsOf = (tree: FamilyTree, person: Person): readonly Person[] => {
+  const [firstFamily, ...otherFamilies] = person.parentFamilyIds.flatMap(
+    (id) => tree.families.get(id) ?? [],
+  );
+  if (!firstFamily) return [];
+  const familiesOfParents = [firstFamily, ...otherFamilies]
+    .flatMap((family) => parentsIn(tree, family))
+    .flatMap(({ partnerFamilyIds }) => partnerFamilyIds)
+    .flatMap((id) => tree.families.get(id) ?? []);
+  const known = new Set([person.id, ...firstFamily.childIds]);
+  const ids = [...otherFamilies, ...familiesOfParents].flatMap(({ childIds }) => childIds);
+  return sortByBirth(
+    peopleWithIds(
+      tree,
+      [...new Set(ids)].filter((id) => !known.has(id)),
+    ),
+  );
+};
 
 export const siblingsOf = (tree: FamilyTree, person: Person): readonly Person[] =>
   sortByBirth(

@@ -18,5 +18,6 @@ export interface GenerationProgress {
   readonly generation: number;
   readonly label: string;
   readonly known: number;
+  readonly people: number;
   readonly possible: number;
 }

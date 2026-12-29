@@ -1,3 +1,4 @@
+import { Era } from '../dates/types';
 import { Person } from '../family-tree/models';
 import { FamilyLine } from '../kinship/types';
 
@@ -26,6 +27,7 @@ export interface YearMark {
 export interface LifelineChart {
   readonly groups: readonly LifelineGroup[];
   readonly undated: readonly Person[];
+  readonly era: Era;
   readonly firstYear: number;
   readonly lastYear: number;
   readonly marks: readonly YearMark[];

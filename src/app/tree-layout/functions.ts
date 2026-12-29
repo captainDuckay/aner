@@ -1,11 +1,12 @@
 import { kindOfParent, parentKindsOf, parentsOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
-import { ancestorsOf, lineOf } from '../kinship/functions';
+import { ancestorsOf, descendantsInOrder, lineOf } from '../kinship/functions';
 import {
   cardSizes,
   chartPadding,
   cornerRadius,
   generationGap,
+  mostCards,
   partnerGap,
   siblingGap,
   straightenWithin,
@@ -221,12 +222,10 @@ const buildAncestorBranch = (
   };
 };
 
-const countAppearances = (
-  branches: readonly PlacedBranch<AncestorSlot>[],
-): ReadonlyMap<string, number> => {
+const countAppearances = (people: readonly (Person | undefined)[]): ReadonlyMap<string, number> => {
   const counts = new Map<string, number>();
-  for (const { data } of branches) {
-    if (data.person) counts.set(data.person.id, (counts.get(data.person.id) ?? 0) + 1);
+  for (const person of people) {
+    if (person) counts.set(person.id, (counts.get(person.id) ?? 0) + 1);
   }
   return counts;
 };
@@ -246,7 +245,7 @@ const drawAncestors = (
   const placed = placeBranch(buildAncestorBranch(tree, person, options, outerEdge(axis)));
   const branches = flatten(placed);
   const half = (axis.direction * cardDepth(axis.orientation)) / 2;
-  const appearances = countAppearances(branches);
+  const appearances = countAppearances(branches.map(({ data }) => data.person));
 
   const cards = branches.map(({ data, centre, depth }): ChartCard => {
     const id = data.person?.id;
@@ -289,16 +288,6 @@ const drawAncestors = (
   return { cards, links };
 };
 
-const countDescendants = (
-  tree: FamilyTree,
-  person: Person,
-  seen: readonly string[] = [],
-): number => {
-  if (seen.includes(person.id)) return 0;
-  const children = partnershipsOf(tree, person).flatMap((partnership) => partnership.children);
-  return sum(children.map((child) => 1 + countDescendants(tree, child, [...seen, person.id])));
-};
-
 const householdBreadth = (orientation: Orientation, peopleCount: number): number =>
   peopleCount * cardBreadth(orientation) + (peopleCount - 1) * partnerGap;
 
@@ -330,7 +319,7 @@ const buildHousehold = (
         ? {
             key,
             isOpen: open,
-            hiddenCount: open ? 0 : countDescendants(tree, person),
+            hiddenCount: open ? 0 : descendantsInOrder(tree, person).size,
             addsParents: false,
             edge,
           }
@@ -366,6 +355,7 @@ const drawDescendants = (
     position * step;
   const origin = personCentre(placed, 0);
   const households = flatten(placed);
+  const appearances = countAppearances(households.flatMap(({ data }) => data.people));
 
   const cards = households.flatMap((household) =>
     household.data.people.map((member, position): ChartCard => ({
@@ -379,7 +369,7 @@ const drawDescendants = (
       role: position > 0 ? 'partner' : household.depth === 0 ? 'focus' : 'relative',
       line: undefined,
       toggles: position === 0 && household.data.toggle ? [household.data.toggle] : [],
-      isRepeated: false,
+      isRepeated: (appearances.get(member.id) ?? 0) > 1,
     })),
   );
 
@@ -465,6 +455,49 @@ export const drawChart = (
   const right = Math.max(...cards.map(({ x }) => x)) + width + chartPadding;
   const bottom = Math.max(...cards.map(({ y }) => y)) + height + chartPadding;
   return { cards, links, bounds: { left, top, width: right - left, height: bottom - top } };
+};
+
+type Crowd = ReadonlyMap<Person, number>;
+
+const moveOn = (crowd: Crowd, relativesOf: (person: Person) => readonly Person[]): Crowd => {
+  const next = new Map<Person, number>();
+  for (const [person, times] of crowd) {
+    for (const relative of relativesOf(person)) {
+      next.set(relative, (next.get(relative) ?? 0) + times);
+    }
+  }
+  return next;
+};
+
+const countCards = (crowd: Crowd, cardsFor: (person: Person) => number): number =>
+  sum([...crowd].map(([person, times]) => times * cardsFor(person)));
+
+// When cousins marry, the same people come back again and again, and the number of cards
+// grows far faster than the number of people.
+export const generationsThatFit = (
+  kind: ChartKind,
+  tree: FamilyTree,
+  person: Person,
+  mostGenerations: number,
+): number => {
+  const parentsIn = (child: Person): readonly Person[] => {
+    const { father, mother } = parentsOf(tree, child);
+    return [father, mother].filter((parent) => parent !== undefined);
+  };
+  const childrenIn = (parent: Person): readonly Person[] =>
+    partnershipsOf(tree, parent).flatMap(({ children }) => children);
+  const start: Crowd = new Map([[person, 1]]);
+  let ancestors = kind === 'descendants' ? new Map<Person, number>() : start;
+  let descendants = kind === 'ancestors' ? new Map<Person, number>() : start;
+  let cards = 0;
+  for (let generation = 1; generation <= mostGenerations; generation++) {
+    cards += countCards(ancestors, (child) => (parentsIn(child).length > 0 ? 2 : 0));
+    ancestors = moveOn(ancestors, parentsIn);
+    descendants = moveOn(descendants, childrenIn);
+    cards += countCards(descendants, ({ partnerFamilyIds }) => 1 + partnerFamilyIds.length);
+    if (cards > mostCards) return Math.max(generation - 1, 1);
+  }
+  return mostGenerations;
 };
 
 const pathPrefixes = (path: string): readonly string[] =>

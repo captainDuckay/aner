@@ -27,7 +27,12 @@
     >
       @for (result of results(); track result.person.id) {
         <li ngOption [value]="result.person.id" [label]="result.person.name">
-          <span class="name">{{ result.person.name }}</span>
+          <span class="name">
+            {{ result.person.name }}
+            @if (result.otherName) {
+              <span class="other-name">{{ result.otherName }}</span>
+            }
+          </span>
           <span class="facts">
             {{ result.person.lifespan }}
             @if (result.relation) {

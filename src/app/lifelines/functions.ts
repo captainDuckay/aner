@@ -47,9 +47,14 @@ const uniquePeople = (ancestors: readonly Ancestor[]): readonly Ancestor[] => [
 export const drawLifelines = (
   tree: FamilyTree,
   start: Person,
-  currentYear = new Date().getFullYear(),
+  thisYear = new Date().getFullYear(),
 ): LifelineChart => {
   const ancestors = uniquePeople(ancestorsOf(tree, start));
+  const dates = ancestors.flatMap(({ person }) => person.events.flatMap(({ date }) => date ?? []));
+  const era = dates.find(({ year }) => year !== undefined)?.era ?? 'common';
+  // A story has no today, so it ends with the last thing that happened in it.
+  const currentYear =
+    era === 'common' ? thisYear : Math.max(...dates.flatMap(({ year }) => year ?? []));
   const spans = ancestors.flatMap((ancestor) => {
     const span = spanOf(tree, ancestor.person, currentYear);
     return span ? [{ ancestor, span }] : [];
@@ -83,6 +88,7 @@ export const drawLifelines = (
     undated: ancestors
       .filter(({ person }) => !spanOf(tree, person, currentYear))
       .map(({ person }) => person),
+    era,
     firstYear,
     lastYear,
     marks: Array.from({ length: Math.floor((lastYear - firstMark) / markStep) + 1 }, (_, index) => {

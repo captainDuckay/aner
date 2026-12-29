@@ -19,9 +19,21 @@ describe('parseDate', () => {
     ['(during the war)', 'during the war', 'during the war', undefined],
     ['1829ca', '1829ca', 'c. 1829', 1829],
     ['x', 'x', 'x', undefined],
+    ['44 B.C.', '44 BC', '44 BC', -43],
+    ['ABT 1200 BCE', 'about 1200 BC', 'c. 1200 BC', -1199],
+    ['15 MAR 44 BC', '15 Mar 44 BC', '44 BC', -43],
+    ['(41 BBY)', '41 BBY', '41 BBY', -41],
+    ['(BEF 66 BBY)', 'before 66 BBY', 'before 66 BBY', -66],
+    ['(BET 1 BBY AND 4 ABY)', '1 BBY – 4 ABY', '1 BBY–4 ABY', -1],
+    ['0 BBY', '0 ABY', '0 ABY', 0],
   ])('reads %s', (raw, text, shortText, year) => {
     expect(parseDate(raw)).toMatchObject({ text, shortText });
     expect(parseDate(raw)?.year).toBe(year);
+  });
+
+  it('knows whose years they are', () => {
+    expect(parseDate('4 ABY')?.era).toBe('galactic');
+    expect(parseDate('44 BC')?.era).toBe('common');
   });
 
   it('sorts by day within a year', () => {
@@ -52,6 +64,10 @@ describe('interpretDate', () => {
     ['mellem 1840 og 1845', 'BET 1840 AND 1845'],
     ['from 1901 to 1906', 'FROM 1901 TO 1906'],
     ['BET 1820 AND 1830', 'BET 1820 AND 1830'],
+    ['44 BC', '44 B.C.'],
+    ['44 f.Kr.', '44 B.C.'],
+    ['41 BBY', '(41 BBY)'],
+    ['about 41 bby', '(ABT 41 BBY)'],
   ])('understands %s', (typed, value) => {
     expect(interpretDate(typed)).toMatchObject({ value, isUnderstood: true });
   });
@@ -66,6 +82,9 @@ describe('interpretDate', () => {
       'BET 1840 AND 2 MAY 1845',
       'FROM 1901 TO 1906',
       'BEF 1700',
+      '44 B.C.',
+      '(ABT 41 BBY)',
+      '(BET 1 BBY AND 4 ABY)',
     ]) {
       expect(interpretDate(parseDate(value)?.text ?? '').value).toBe(value);
     }

@@ -456,6 +456,7 @@
     "readAs": "Læst som {text}"
   },
   "dates": {
+    "beforeChrist": "{year} f.Kr.",
     "jan": "jan.",
     "feb": "feb.",
     "mar": "marts",
@@ -586,6 +587,7 @@
     "surnames": "Efternavne"
   },
   "familyTree": {
+    "wasRoleFor": "{role} for",
     "nameUnknown": "Navn ukendt",
     "adoption": "Adoption",
     "annulment": "Omstødelse af ægteskab",
@@ -753,6 +755,7 @@
     "wasAge": "{name} var {age} år"
   },
   "lifeStory": {
+    "parentsWereRelated": "{possessive} forældre var {kinship}.",
     "he": "Han",
     "his": "Hans",
     "was": "var",
@@ -973,6 +976,8 @@
     "godparentsWereOftenFamily": "Faddere var ofte i familie, så se også på {names}."
   },
   "nextStepsPage": {
+    "sharedPlaces": "Nogle af forfædrene var i familie med hinanden, så den samme person udfylder flere pladser.",
+    "knownOfShared": "{known} af {possible}, {people}",
     "howFarYouHaveCome": "Så langt er du nået",
     "whatToDoNext": "Det kan du gøre nu",
     "kindOfStep": "Slags skridt",
@@ -1038,6 +1043,9 @@
     "more": "Flere {label}"
   },
   "openChoices": {
+    "aboutLinden": "En almindelig familie på 49 personer fra Danmark, Norge, Irland og England.",
+    "aboutRavnsmark": "30.000 opdigtede mennesker på nogle få små øer, hvor fætre og kusiner har giftet sig med hinanden i 400 år.",
+    "aboutSkywalker": "Star Wars som stamtræ, med Anakin i midten. Hemmeligt ægteskab, bortadopterede tvillinger, kloner og årstal før slaget ved Yavin.",
     "startFromScratch": "Begynd fra bunden",
     "tryExample": "Prøv et eksempel"
   },
@@ -1203,6 +1211,7 @@
     "lookUp": "Slå {place} op"
   },
   "placesPage": {
+    "noneOnMap": "Ingen af stederne er på kortet over Jorden. Listen viser stadig, hvem der var der, og hvornår.",
     "everyoneInTree": "Alle i træet",
     "allPlaces": "Alle steder",
     "noDate": "Ingen dato",
@@ -1351,6 +1360,7 @@
     "noOneByThatName": "Ingen med det navn kan knyttes til her."
   },
   "relatives": {
+    "otherSiblings": "Halv- og stedsøskende",
     "notFamilyDisconnectWithoutRemoving": "Ikke familie? Fjern båndet uden at fjerne personen fra træet",
     "disconnect": "Fjern båndet til {person}",
     "noRelativesAreRecordedYet": "Der er ingen slægtninge endnu.",
@@ -1534,6 +1544,8 @@
     "savedTo": "Gemt i {file}"
   },
   "treeImport": {
+    "exampleRavnsmarkFamily": "Eksempel: familien Ravnsmark",
+    "exampleSkywalkerFamily": "Eksempel: familien Skywalker",
     "exampleLindenFamily": "Eksempel: familien Linden",
     "thereAreNoPeopleIn": "Der er ingen personer i {file}",
     "exportMayHaveStoppedHalfway": "Eksporten er måske stoppet halvvejs. Prøv at eksportere igen.",

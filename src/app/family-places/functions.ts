@@ -1,3 +1,4 @@
+import { describeYear } from '../dates/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { nearestTo, withoutDoubt } from '../gazetteer/functions';
 import { FoundPlace, PlaceFinder } from '../gazetteer/models';
@@ -62,12 +63,19 @@ const findSpots = (
   home: string | undefined,
 ): ReadonlyMap<string, Spot> => {
   const texts = [...new Set(events.map(({ place }) => place))];
-  const found = texts.map((text) => ({ text, place: finder.find(text, home) }));
+  // The Naboo of a story is not the town on Earth that sounds like it.
+  const madeUp = new Set(
+    events.filter(({ date }) => date?.era === 'galactic').map(({ place }) => place),
+  );
+  const found = texts.map((text) => ({
+    text,
+    place: madeUp.has(text) ? undefined : finder.find(text, home),
+  }));
   const known = found.flatMap(({ place }) => (place?.isCertain ? [place] : []));
   return new Map(
     found.map(({ text, place }): readonly [string, Spot] => {
       if (!place) {
-        const country = finder.countryOf(text);
+        const country = madeUp.has(text) ? undefined : finder.countryOf(text);
         return [
           text,
           {
@@ -113,6 +121,7 @@ const describePlace = ({ spot, names, moments, lines }: Gathered): FamilyPlace =
     moments: sorted,
     personIds: new Set(sorted.flatMap(({ people }) => people.map(({ id }) => id))),
     line: lines.size === 1 ? line : undefined,
+    era: sorted.find(({ event }) => event.date)?.event.date?.era ?? 'common',
     firstYear: years[0],
     lastYear: years.at(-1),
   };
@@ -195,5 +204,8 @@ export const findHeartland = (places: readonly FamilyPlace[]): Bounds | undefine
   );
 };
 
-export const describeYears = ({ firstYear, lastYear }: FamilyPlace): string =>
-  firstYear === lastYear ? String(firstYear ?? '') : `${firstYear}–${lastYear}`;
+export const describeYears = ({ era, firstYear, lastYear }: FamilyPlace): string => {
+  if (firstYear === undefined || lastYear === undefined) return '';
+  const [first, last] = [firstYear, lastYear].map((year) => describeYear(year, era));
+  return first === last ? first : `${first}–${last}`;
+};

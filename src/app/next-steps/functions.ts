@@ -1,10 +1,10 @@
+import { describeYear } from '../dates/functions';
 import { birthTags, deathTags } from '../family-tree/constants';
 import { kindOfParent, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf, describeGeneration } from '../kinship/functions';
-import { Ancestor } from '../kinship/models';
 import { joinInWords, translate } from '../language/functions';
 import { findTwice } from '../matching/functions';
 import { findFathersName } from '../patronyms/functions';
@@ -33,7 +33,9 @@ const yearOf = (event: LifeEvent | undefined): number | undefined => event?.date
 const isSet = <T>(value: T | undefined | false | ''): value is T => Boolean(value);
 
 const describeBirthHint = (person: Person): string => {
-  const year = person.birth?.date?.year;
+  const date = person.birth?.date;
+  if (date?.era === 'galactic') return '';
+  const year = date?.year !== undefined && describeYear(date.year, date.era);
   const place = person.birth?.place;
   if (!year && !place) return translate('nextSteps.findWhenAndWhereThey');
   const where = [
@@ -92,7 +94,7 @@ const findMissingParents = (
       title: father
         ? translate('nextSteps.whoWasMotherOf', { person: person.name })
         : translate('nextSteps.whoWasFatherOf', { person: person.name }),
-      reason: translate('nextSteps.isKnown', { known: known?.name, reason }),
+      reason: translate('nextSteps.isKnown', { known: known?.name, reason }).trim(),
       missingParent,
     },
   ];
@@ -343,13 +345,26 @@ export const findNextSteps = (
 
 export const nameOfStep = ({ key }: NextStep): string => key.slice(key.indexOf('|') + 1);
 
-export const measureProgress = (ancestors: readonly Ancestor[]): readonly GenerationProgress[] => {
-  const deepest = ancestors.at(-1)?.generation ?? 0;
-  const count = Math.min(deepest + 1, generationsWithProgress);
-  return Array.from({ length: count }, (_, index) => index + 1).map((generation) => ({
-    generation,
-    label: describeGeneration(generation),
-    known: ancestors.filter((ancestor) => ancestor.generation === generation).length,
-    possible: 2 ** generation,
-  }));
+// When cousins marry, one ancestor fills more than one place, and no place is missing.
+export const measureProgress = (tree: FamilyTree, start: Person): readonly GenerationProgress[] => {
+  const progress: GenerationProgress[] = [];
+  let places = new Map([[start, 1]]);
+  for (let generation = 1; generation <= generationsWithProgress && places.size > 0; generation++) {
+    const next = new Map<Person, number>();
+    for (const [person, times] of places) {
+      const { father, mother } = parentsOf(tree, person);
+      for (const parent of [father, mother].filter(isSet)) {
+        next.set(parent, (next.get(parent) ?? 0) + times);
+      }
+    }
+    progress.push({
+      generation,
+      label: describeGeneration(generation),
+      known: [...next.values()].reduce((sum, times) => sum + times, 0),
+      people: next.size,
+      possible: 2 ** generation,
+    });
+    places = next;
+  }
+  return progress;
 };

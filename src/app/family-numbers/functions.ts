@@ -30,9 +30,10 @@ const ageAtDeath = (person: Person): number | undefined => {
 
 export const measureLifespans = (tree: FamilyTree, now: Date): Lifespans => {
   const lives = [...tree.people.values()].flatMap((person) => {
-    const [year, age] = [person.birth?.date?.year, ageAtDeath(person)];
+    const { year, era = 'common' } = person.birth?.date ?? {};
+    const age = ageAtDeath(person);
     const isComplete = year !== undefined && year + yearsUntilLivesAreComplete <= now.getFullYear();
-    return isComplete && age !== undefined ? [{ year, age }] : [];
+    return isComplete && age !== undefined ? [{ year, era, age }] : [];
   });
   const byPeriod = Map.groupBy(
     lives,
@@ -40,6 +41,7 @@ export const measureLifespans = (tree: FamilyTree, now: Date): Lifespans => {
   );
   const periods = [...byPeriod].map(([start, group]): LifespanPeriod => ({
     start,
+    era: group[0].era,
     average: Math.round(group.reduce((sum, { age }) => sum + age, 0) / group.length),
     count: group.length,
   }));
@@ -131,9 +133,10 @@ const measureMarriages = (tree: FamilyTree, now: Date): readonly Marriage[] => {
   return [...tree.families.values()].flatMap(({ fatherId, motherId, events }: Family) => {
     const [person, partner] = [fatherId, motherId].map((id) => tree.people.get(id ?? ''));
     const wedding = events.find(({ tag }) => tag === 'MARR')?.date;
-    if (!person || !partner || !wedding?.year || !isWellKnown(wedding)) return [];
+    if (!person || !partner || wedding?.year === undefined || !isWellKnown(wedding)) return [];
     const [end, otherEnd] = [findEnd(person), findEnd(partner)];
-    if (!end || !otherEnd || events.some(({ tag }) => tag === 'DIV')) return [];
+    if (end === undefined || otherEnd === undefined || events.some(({ tag }) => tag === 'DIV'))
+      return [];
     return [{ person, partner, amount: Math.min(end, otherEnd) - wedding.year }];
   });
 };

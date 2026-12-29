@@ -5,6 +5,7 @@ import { MsrSearchIconComponent } from '@captains-chest/material-symbols-rounded
 import { Translate } from '../language/translate';
 import { normaliseForSearch } from '../text/functions';
 import { TreeStore } from '../tree-store/tree-store';
+import { findOtherName } from './functions';
 
 const maxResults = 10;
 
@@ -41,7 +42,11 @@ export class PersonSearch {
           Number(b.searchText.startsWith(words[0])) - Number(a.searchText.startsWith(words[0])),
       )
       .slice(0, maxResults)
-      .map((person) => ({ person, relation: this.store.relationOf()(person) }));
+      .map((person) => ({
+        person,
+        otherName: findOtherName(person, words),
+        relation: this.store.relationOf()(person),
+      }));
   });
 
   readonly #host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

@@ -20,6 +20,9 @@
       [journey]="journey()"
       (choose)="chosenKey.set($event)"
     />
+    @if (places.length > 0 && !hasMap()) {
+      <p class="nowhere">{{ 'placesPage.noneOnMap' | translate }}</p>
+    }
     <section class="list" [attr.aria-label]="'common.places' | translate">
       @if (chosen(); as place) {
         <app-place-details [place]="place" (back)="chosenKey.set(undefined)" />

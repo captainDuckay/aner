@@ -59,9 +59,14 @@ export const openFile = (page: Page, { name, text }: GedcomFile): Promise<void> 
     buffer: Buffer.from(text),
   });
 
+export const chooseExample = async (page: Page, family: string): Promise<void> => {
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await page.locator('#examples').getByRole('link', { name: family }).click();
+};
+
 export const openExample = async (page: Page): Promise<void> => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Try an example' }).click();
+  await chooseExample(page, 'Linden');
   await expect(card(page, 'Clara Linden')).toBeVisible();
 };
 

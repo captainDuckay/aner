@@ -38,7 +38,9 @@ import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { createTree } from '../tree-editing/functions';
 import { describeTree as describeNewTree } from '../tree-import/functions';
+import { isExampleName } from '../tree-import/open-example';
 import { TreeImport } from '../tree-import/tree-import';
+import { ExampleName } from '../tree-import/types';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
 import { EventTexts } from '../world-events/event-texts';
@@ -47,6 +49,11 @@ import { AgentTree } from './agent-tree';
 import { findInputProblems } from './functions';
 
 type Tool = WebMCP.ModelContextTool;
+
+const readExampleName = (treeId: string): ExampleName | undefined => {
+  const [, name = 'linden'] = /^example(?:\/(\w+))?$/.exec(treeId) ?? [];
+  return treeId.startsWith('example') && isExampleName(name) ? name : undefined;
+};
 
 const introductionDurationMs = 15_000;
 
@@ -107,14 +114,15 @@ export class AgentTools {
           properties: {
             treeId: {
               type: 'string',
-              description: 'The id from listTrees, or "example" for an invented family to try.',
+              description:
+                'The id from listTrees, or an example to try: "example" for an ordinary family, "example/ravnsmark" for 30,000 people whose cousins married, "example/skywalker" for Star Wars.',
             },
           },
           required: ['treeId'],
         },
         execute: async ({ treeId }) => {
-          const address =
-            treeId === 'example' ? await this.#import.openExample() : `/tree/${treeId}`;
+          const example = readExampleName(treeId);
+          const address = example ? await this.#import.openExample(example) : `/tree/${treeId}`;
           const [, , id] = address.split('/');
           if (!(await this.#archive.list()).some((tree) => tree.id === id)) {
             throw new AgentProblem(`There is no tree with the id "${treeId}". Use listTrees.`);

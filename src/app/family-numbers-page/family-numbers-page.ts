@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { describeYear } from '../dates/functions';
 import { BarRow } from '../bar-row/bar-row';
 import { yearsPerPeriod } from '../family-numbers/constants';
 import {
@@ -35,9 +36,9 @@ export class FamilyNumbersPage {
     return tree && measureLifespans(tree, this.#now);
   });
   protected readonly periods = computed(() =>
-    (this.#lifespans()?.periods ?? []).map(({ start, average, count }) => ({
+    (this.#lifespans()?.periods ?? []).map(({ start, era, average, count }) => ({
       start,
-      label: `${start}–${start + yearsPerPeriod - 1}`,
+      label: `${describeYear(start, era)}–${describeYear(start + yearsPerPeriod - 1, era)}`,
       share: average,
       value: translate('familyNumbers.averageOf', {
         years: translate('counts.years', { count: average }),

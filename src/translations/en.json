@@ -456,6 +456,7 @@
     "readAs": "Read as {text}"
   },
   "dates": {
+    "beforeChrist": "{year} BC",
     "jan": "Jan",
     "feb": "Feb",
     "mar": "Mar",
@@ -586,6 +587,7 @@
     "surnames": "Surnames"
   },
   "familyTree": {
+    "wasRoleFor": "{role} for",
     "nameUnknown": "Name unknown",
     "adoption": "Adoption",
     "annulment": "Annulment",
@@ -753,6 +755,7 @@
     "wasAge": "{name} was {age}"
   },
   "lifeStory": {
+    "parentsWereRelated": "{possessive} parents were {kinship}.",
     "he": "He",
     "his": "His",
     "was": "was",
@@ -973,6 +976,8 @@
     "godparentsWereOftenFamily": "Godparents were often relatives, so look at {names} too."
   },
   "nextStepsPage": {
+    "sharedPlaces": "Some ancestors were related to each other, so the same person fills more than one place.",
+    "knownOfShared": "{known} of {possible}, {people}",
     "howFarYouHaveCome": "How far you have come",
     "whatToDoNext": "What to do next",
     "kindOfStep": "Kind of step",
@@ -1038,6 +1043,9 @@
     "more": "More {label}"
   },
   "openChoices": {
+    "aboutLinden": "An ordinary family of 49 people from Denmark, Norway, Ireland and England.",
+    "aboutRavnsmark": "30,000 invented people on a few small islands, where cousins have married cousins for 400 years.",
+    "aboutSkywalker": "Star Wars as a family tree, with Anakin in the middle. Secret marriages, adopted twins, clones and years before the Battle of Yavin.",
     "startFromScratch": "Start from scratch",
     "tryExample": "Try an example"
   },
@@ -1203,6 +1211,7 @@
     "lookUp": "Look up {place}"
   },
   "placesPage": {
+    "noneOnMap": "None of these places are on the map of the Earth. The list still shows who was there, and when.",
     "everyoneInTree": "Everyone in the tree",
     "allPlaces": "All places",
     "noDate": "No date",
@@ -1351,6 +1360,7 @@
     "noOneByThatName": "No one by that name can be connected here."
   },
   "relatives": {
+    "otherSiblings": "Half- and stepsiblings",
     "notFamilyDisconnectWithoutRemoving": "Not family? Disconnect, without removing them from the tree",
     "disconnect": "Disconnect {person}",
     "noRelativesAreRecordedYet": "No relatives are recorded yet.",
@@ -1534,6 +1544,8 @@
     "savedTo": "Saved to {file}"
   },
   "treeImport": {
+    "exampleRavnsmarkFamily": "Example: the Ravnsmark family",
+    "exampleSkywalkerFamily": "Example: the Skywalker family",
     "exampleLindenFamily": "Example: the Linden family",
     "thereAreNoPeopleIn": "There are no people in {file}",
     "exportMayHaveStoppedHalfway": "The export may have stopped halfway. Try to export it again.",

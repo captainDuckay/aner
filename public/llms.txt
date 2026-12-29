@@ -10,7 +10,7 @@ There is no API on a server, because there is no server. A person has to choose 
 
 Aner has tools for agents through WebMCP (`document.modelContext`), on the front page and in every tree. Use them instead of clicking.
 
-- Begin with `listTrees` and `openTree`, or `startTree` for somebody who has no tree yet. `openTree` with `example` opens an invented family.
+- Begin with `listTrees` and `openTree`, or `startTree` for somebody who has no tree yet. `openTree` with `example` opens an invented family, `example/ravnsmark` one of 30,000 people where cousins married, and `example/skywalker` the one from Star Wars.
 - Read with `getTree`, `findPeople`, `getPerson`, `getTimeAndPlace`, `getLine`, `explainRelation`, `findSources` and `getNextSteps`. Show the person something with `showPerson`.
 - Write with `addPerson`, `connectPeople`, `updatePerson`, `saveEvent`, `addNote` and `addSearch`. Give the source of what you write. `removeEvent` and `removePerson` are for when you were asked to.
 - `undoChange` takes back your own last change. The person sees all your changes and can undo them.
@@ -21,6 +21,8 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 
 - [Front page](https://aner.app/): open a GEDCOM file, start from scratch, or try an example
 - [Example tree](https://aner.app/#/example): an invented family to look around in
+- [Large example](https://aner.app/#/example/ravnsmark): 30,000 invented people, where many of the couples were related
+- [Example from a story](https://aner.app/#/example/skywalker): the Skywalker family from Star Wars, with step, foster and adoptive parents
 - [Start from scratch](https://aner.app/#/start): a form that begins a tree with yourself
 
 ## Read

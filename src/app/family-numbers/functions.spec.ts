@@ -30,8 +30,8 @@ describe('measureLifespans', () => {
   it('averages the age at death for every fifty years of births', () => {
     expect(measureLifespans(tree, now)).toEqual({
       periods: [
-        { start: 1800, average: 75, count: 2 },
-        { start: 1850, average: 37, count: 2 },
+        { start: 1800, era: 'common', average: 75, count: 2 },
+        { start: 1850, era: 'common', average: 37, count: 2 },
       ],
       diedYoung: 1,
     });

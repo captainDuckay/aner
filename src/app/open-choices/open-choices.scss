@@ -10,3 +10,62 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+.others .msr-icon {
+  margin-right: -4px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.examples {
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block;
+  inset: auto;
+  width: min(360px, calc(100vw - 32px));
+  margin: 6px 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+
+  @media (max-width: 600px) {
+    position-area: block-end span-all;
+    justify-self: center;
+  }
+
+  @supports not (position-area: block-end) {
+    inset: 0;
+    margin: auto;
+  }
+
+  a {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: none;
+      background: var(--hover);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--hover);
+      }
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}

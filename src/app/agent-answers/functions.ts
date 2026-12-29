@@ -153,10 +153,11 @@ export const describeTree = (open: OpenTree) => {
     startPerson: start && describeBriefly(open, start),
     knownAncestors:
       start &&
-      measureProgress(ancestorsOf(tree, start)).map(({ label, known, possible }) => ({
+      measureProgress(tree, start).map(({ label, known, people, possible }) => ({
         generation: label,
         known,
         possible,
+        ...(people < known && { differentPeople: people }),
       })),
   });
 };

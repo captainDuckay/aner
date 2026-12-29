@@ -1,0 +1,610 @@
+0 HEAD
+1 SOUR ANER
+2 NAME Aner
+1 DATE 29 DEC 2026
+1 SUBM @SUBM1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 _ROOT @I1@
+0 @SUBM1@ SUBM
+1 NAME Aner
+0 @I1@ INDI
+1 NAME Anakin /Skywalker/
+1 NAME Darth /Vader/
+1 NAME Ani
+1 SEX M
+1 BIRT
+2 DATE (41 BBY)
+2 PLAC Tatooine
+2 SOUR @S1@
+1 OCCU Jediridder, senere sithfyrste
+1 NOTE Hans mor, spurgt på Tatooine
+2 CONT „Der var ingen far.“ Hun kunne ikke forklare, hvad der skete.
+2 _ANERSEARCH (32 BBY)
+1 EVEN
+2 TYPE Fri fra slaveri
+2 DATE (32 BBY)
+2 PLAC Tatooine
+2 NOTE Vandt sin frihed i et podrace.
+2 SOUR @S1@
+1 EVEN
+2 TYPE Blev Darth Vader
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 SOUR @S3@
+1 EVEN
+2 TYPE Duel med Obi-Wan
+2 DATE (19 BBY)
+2 PLAC Mustafar
+2 SOUR @S3@
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Dødsstjerne II, Endor
+2 CAUS Skader efter Kejserens lyn
+2 SOUR @S6@
+1 NOTE En slavedreng, der blev jedi, hemmeligt gift og siden Kejserens højre hånd. Hans egne børn voksede op uden at vide, hvem han var.
+1 NOTE Dette er en fans stamtræ over en opdigtet historie. Star Wars tilhører Lucasfilm, som ikke har noget med Aner at gøre. Årene tælles fra slaget ved Yavin: BBY er før det, og ABY er efter.
+1 ASSO @I30@
+2 RELA Jedimester
+1 ASSO @I31@
+2 RELA Jedimester
+1 ASSO @I20@
+2 RELA Sithmester
+1 FAMC @F1@
+1 FAMC @F2@
+1 FAMS @F4@
+0 @I2@ INDI
+1 NAME Shmi /Skywalker/
+1 NAME Shmi Skywalker /Lars/
+1 SEX F
+1 BIRT
+2 DATE (BEF 66 BBY)
+1 DEAT
+2 DATE (22 BBY)
+2 PLAC Tatooine
+2 CAUS Bortført af tuskenrøvere
+2 SOUR @S2@
+1 SOUR @S1@
+1 FAMS @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Cliegg /Lars/
+1 SEX M
+1 OCCU Fugtfarmer
+1 DEAT
+2 DATE (AFT 22 BBY)
+2 PLAC Tatooine
+2 SOUR @S2@
+1 NOTE Købte Shmi fri og giftede sig med hende.
+1 SOUR @S2@
+1 FAMS @F3@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Aika /Lars/
+1 SEX F
+1 DEAT
+2 DATE (BEF 22 BBY)
+1 SOUR @S2@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Owen /Lars/
+1 SEX M
+1 OCCU Fugtfarmer
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 CAUS Dræbt af stormtropper
+2 SOUR @S4@
+1 SOUR @S2@
+1 FAMC @F3@
+1 FAMC @F2@
+1 FAMS @F5@
+0 @I6@ INDI
+1 NAME Beru /Whitesun/
+1 NAME Beru /Lars/
+1 SEX F
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Tatooine
+2 CAUS Dræbt af stormtropper
+2 SOUR @S4@
+1 SOUR @S2@
+1 FAMS @F5@
+0 @I7@ INDI
+1 NAME Padmé /Amidala/
+1 NAME Padmé /Naberrie/
+1 SEX F
+1 BIRT
+2 DATE (46 BBY)
+2 PLAC Naboo
+2 SOUR @S1@
+1 OCCU Dronning, senere senator
+1 DEAT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 CAUS Hun havde mistet viljen til at leve
+2 SOUR @S3@
+1 NOTE Naberrie var hendes slægtsnavn. Amidala er det navn, hun tog som dronning.
+1 FAMC @F6@
+1 FAMS @F4@
+0 @I8@ INDI
+1 NAME Luke /Skywalker/
+1 SEX M
+1 BIRT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 SOUR @S3@
+1 OCCU Bondedreng, pilot og jedimester
+1 DEAT
+2 DATE (34 ABY)
+2 PLAC Ahch-To
+2 SOUR @S8@
+1 NOTE Den ældste af tvillingerne, med nogle få øjeblikke.
+1 ASSO @I30@
+2 RELA Jedimester
+1 ASSO @I32@
+2 RELA Jedimester
+1 FAMC @F4@
+1 FAMC @F5@
+2 PEDI foster
+0 @I9@ INDI
+1 NAME Leia /Organa/
+1 NAME Leia /Skywalker/
+1 NAME Leia Organa /Solo/
+1 SEX F
+1 BIRT
+2 DATE (19 BBY)
+2 PLAC Polis Massa
+2 SOUR @S3@
+1 OCCU Prinsesse, senator og general
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Ajan Kloss
+2 SOUR @S9@
+1 NOTE Hun fik først som voksen at vide, at Luke var hendes bror, og samme aften hvem deres far var.
+1 ASSO @I8@
+2 RELA Jedimester
+1 FAMC @F4@
+1 FAMC @F7@
+2 PEDI adopted
+1 FAMS @F8@
+0 @I10@ INDI
+1 NAME Han /Solo/
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Corellia
+1 OCCU Smugler, senere general
+1 DEAT
+2 DATE (34 ABY)
+2 PLAC Starkiller-basen
+2 CAUS Dræbt af sin søn
+2 SOUR @S7@
+1 SOUR @S4@
+1 ASSO @I40@
+2 RELA Friend
+1 FAMS @F8@
+0 @I11@ INDI
+1 NAME Ben /Solo/
+1 NAME Kylo /Ren/
+1 SEX M
+1 BIRT
+2 DATE (5 ABY)
+2 PLAC Chandrila
+1 OCCU Jedilærling, senere øverste leder
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Exegol
+2 CAUS Gav sit liv for Rey
+2 SOUR @S9@
+1 NOTE Tog navnet Kylo Ren og bar en maske som sin morfars.
+1 SOUR @S7@
+1 ASSO @I8@
+2 RELA Jedimester
+1 ASSO @I23@
+2 RELA Dyade i Kraften
+1 FAMC @F8@
+0 @I12@ INDI
+1 NAME Ruwee /Naberrie/
+1 SEX M
+1 SOUR @S2@
+1 FAMS @F6@
+0 @I13@ INDI
+1 NAME Jobal /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMS @F6@
+0 @I14@ INDI
+1 NAME Sola /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMC @F6@
+1 FAMS @F9@
+0 @I15@ INDI
+1 NAME Ryoo /Naberrie/
+1 SEX F
+1 BIRT
+2 DATE (28 BBY)
+2 PLAC Naboo
+1 SOUR @S2@
+1 FAMC @F9@
+0 @I16@ INDI
+1 NAME Pooja /Naberrie/
+1 SEX F
+1 SOUR @S2@
+1 FAMC @F9@
+0 @I17@ INDI
+1 NAME Bail /Organa/
+1 SEX M
+1 OCCU Senator
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Alderaan
+2 CAUS Ødelæggelsen af Alderaan
+2 SOUR @S4@
+1 SOUR @S3@
+1 FAMS @F7@
+0 @I18@ INDI
+1 NAME Breha /Organa/
+1 SEX F
+1 OCCU Dronning af Alderaan
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Alderaan
+2 CAUS Ødelæggelsen af Alderaan
+2 SOUR @S4@
+1 SOUR @S3@
+1 FAMS @F7@
+0 @I20@ INDI
+1 NAME Sheev /Palpatine/
+1 NAME Darth /Sidious/
+1 SEX M
+1 BIRT
+2 DATE (84 BBY)
+2 PLAC Naboo
+1 OCCU Senator, kansler og kejser
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Dødsstjerne II, Endor
+2 CAUS Kastet ned i en skakt af Darth Vader
+2 SOUR @S6@
+1 DEAT
+2 DATE (35 ABY)
+2 PLAC Exegol
+2 SOUR @S9@
+1 NOTE Han døde to gange. Anden gang i en krop, der var dyrket til ham.
+1 SOUR @S1@
+1 FAMS @F10@
+0 @I21@ INDI
+1 NAME Dathan //
+1 SEX M
+1 BIRT
+2 DATE (12 BBY)
+2 PLAC Exegol
+1 DEAT
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 SOUR @S9@
+1 NOTE Dyrket af Palpatines celler og vraget, fordi han ikke havde Kraften.
+1 SOUR @S9@
+1 FAMC @F10@
+1 FAMS @F11@
+0 @I22@ INDI
+1 NAME Miramir //
+1 SEX F
+1 BIRT
+2 DATE (6 BBY)
+2 PLAC Hyperkarn
+1 DEAT
+2 DATE (21 ABY)
+2 PLAC Jakku
+2 SOUR @S9@
+1 SOUR @S9@
+1 FAMS @F11@
+0 @I23@ INDI
+1 NAME Rey /Skywalker/
+1 NAME Rey /Palpatine/
+1 SEX F
+1 BIRT
+2 DATE (15 ABY)
+2 PLAC Hyperkarn
+1 OCCU Skrotsamler, senere jedi
+1 NOTE Født Palpatine. Hun valgte selv navnet Skywalker, så et navn siger ikke altid, hvem forældrene var.
+1 SOUR @S7@
+1 ASSO @I8@
+2 RELA Jedimester
+1 ASSO @I9@
+2 RELA Jedimester
+1 FAMC @F11@
+0 @I24@ INDI
+1 NAME Jango /Fett/
+1 SEX M
+1 BIRT
+2 DATE (66 BBY)
+1 OCCU Dusørjæger
+1 DEAT
+2 DATE (22 BBY)
+2 PLAC Geonosis
+2 CAUS Dræbt af Mace Windu
+2 SOUR @S2@
+1 NOTE Millioner af soldater blev lavet af ham. Kun nogle få af dem er i dette træ.
+1 SOUR @S2@
+1 FAMS @F12@
+0 @I25@ INDI
+1 NAME Boba /Fett/
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Kamino
+1 OCCU Dusørjæger
+1 _ANERSKIP mother
+1 NOTE En uændret kopi af Jango, som voksede op som hans søn.
+1 SOUR @S2@
+1 FAMC @F12@
+0 @I26@ INDI
+1 NAME Rex //
+1 NAME CT-7567
+1 SEX M
+1 BIRT
+2 DATE (32 BBY)
+2 PLAC Kamino
+1 OCCU Kaptajn blandt klonerne
+1 _ANERSKIP mother
+1 NOTE En kopi af Jango, så der er ingen mor at lede efter.
+1 SOUR @S10@
+1 ASSO @I34@
+2 RELA Friend
+1 FAMC @F12@
+0 @I27@ INDI
+1 NAME Omega //
+1 SEX F
+1 OCCU Lægeassistent, senere pilot
+1 _ANERSKIP mother
+1 NOTE En kopi af Jango, så der er ingen mor at lede efter.
+1 SOUR @S12@
+1 FAMC @F12@
+0 @I30@ INDI
+1 NAME Obi-Wan /Kenobi/
+1 NAME Ben /Kenobi/
+1 SEX M
+1 BIRT
+2 DATE (57 BBY)
+2 PLAC Stewjon
+1 OCCU Jedimester
+1 DEAT
+2 DATE (1 BBY)
+2 PLAC Dødsstjerne I, Alderaan
+2 CAUS Duel med Darth Vader
+2 SOUR @S4@
+1 SOUR @S1@
+1 ASSO @I31@
+2 RELA Jedimester
+0 @I31@ INDI
+1 NAME Qui-Gon /Jinn/
+1 SEX M
+1 BIRT
+2 DATE (ABT 80 BBY)
+2 PLAC Coruscant
+1 OCCU Jedimester
+1 DEAT
+2 DATE (32 BBY)
+2 PLAC Theed, Naboo
+2 CAUS Duel med Darth Maul
+2 SOUR @S1@
+1 SOUR @S1@
+1 ASSO @I33@
+2 RELA Jedimester
+0 @I32@ INDI
+1 NAME Yoda //
+1 SEX M
+1 BIRT
+2 DATE (896 BBY)
+1 OCCU Stormester af jedierne
+1 _ANERSKIP very-old
+1 DEAT
+2 DATE (4 ABY)
+2 PLAC Dagobah
+2 CAUS Alderdom
+2 SOUR @S6@
+1 NOTE „Når ni hundrede år gammel du bliver“ – og det blev han.
+1 SOUR @S5@
+0 @I33@ INDI
+1 NAME Dooku //
+1 NAME Darth /Tyranus/
+1 SEX M
+1 BIRT
+2 DATE (102 BBY)
+2 PLAC Serenno
+1 OCCU Greve og engang jedi
+1 DEAT
+2 DATE (19 BBY)
+2 PLAC Coruscant
+2 CAUS Halshugget af Anakin Skywalker
+2 SOUR @S3@
+1 SOUR @S2@
+1 ASSO @I32@
+2 RELA Jedimester
+1 ASSO @I20@
+2 RELA Sithmester
+0 @I34@ INDI
+1 NAME Ahsoka /Tano/
+1 SEX F
+1 BIRT
+2 DATE (36 BBY)
+2 PLAC Shili
+1 OCCU Jedilærling
+1 SOUR @S10@
+1 ASSO @I1@
+2 RELA Jedimester
+0 @I35@ INDI
+1 NAME Din /Djarin/
+1 NAME Mandalorianeren
+1 SEX M
+1 BIRT
+2 DATE (BEF 19 BBY)
+1 OCCU Dusørjæger
+1 SOUR @S11@
+1 FAMS @F13@
+0 @I36@ INDI
+1 NAME Grogu //
+1 NAME Din /Grogu/
+1 SEX M
+1 BIRT
+2 DATE (ABT 41 BBY)
+1 OCCU Mandaloriansk lærling
+1 NOTE Halvtreds år gammel og stadig et lille barn.
+1 SOUR @S11@
+1 ASSO @I8@
+2 RELA Jedimester
+1 FAMC @F13@
+2 PEDI adopted
+0 @I40@ INDI
+1 NAME Chewbacca //
+1 NAME Chewie
+1 SEX M
+1 BIRT
+2 DATE (200 BBY)
+2 PLAC Kashyyyk
+1 OCCU Styrmand på Tusindårsfalken
+1 SOUR @S4@
+1 FAMS @F14@
+0 @I41@ INDI
+1 NAME Mallatobuck //
+1 NAME Malla
+1 SEX F
+1 SOUR @S13@
+1 FAMS @F14@
+0 @I42@ INDI
+1 NAME Lumpawaroo //
+1 NAME Lumpy
+1 SEX M
+1 SOUR @S13@
+1 FAMC @F14@
+0 @F1@ FAM
+1 WIFE @I2@
+1 CHIL @I1@
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I2@
+1 CHIL @I5@
+2 _FREL Birth
+2 _MREL Step
+1 CHIL @I1@
+2 _FREL Step
+2 _MREL Birth
+1 MARR
+2 DATE (BEF 22 BBY)
+2 PLAC Tatooine
+2 SOUR @S2@
+0 @F3@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I5@
+0 @F4@ FAM
+1 HUSB @I1@
+1 WIFE @I7@
+1 CHIL @I8@
+1 CHIL @I9@
+1 MARR
+2 DATE (22 BBY)
+2 PLAC Søområdet, Naboo
+2 SOUR @S2@
+1 NOTE Gift i hemmelighed med to droider som vidner. En jedi måtte ikke gifte sig.
+0 @F5@ FAM
+1 HUSB @I5@
+1 WIFE @I6@
+1 CHIL @I8@
+0 @F6@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I14@
+1 CHIL @I7@
+0 @F7@ FAM
+1 HUSB @I17@
+1 WIFE @I18@
+1 CHIL @I9@
+0 @F8@ FAM
+1 HUSB @I10@
+1 WIFE @I9@
+1 CHIL @I11@
+1 MARR
+2 DATE (4 ABY)
+2 PLAC Endor
+0 @F9@ FAM
+1 WIFE @I14@
+1 CHIL @I15@
+1 CHIL @I16@
+0 @F10@ FAM
+1 HUSB @I20@
+1 CHIL @I21@
+0 @F11@ FAM
+1 HUSB @I21@
+1 WIFE @I22@
+1 CHIL @I23@
+0 @F12@ FAM
+1 HUSB @I24@
+1 CHIL @I25@
+1 CHIL @I26@
+1 CHIL @I27@
+0 @F13@ FAM
+1 HUSB @I35@
+1 CHIL @I36@
+0 @F14@ FAM
+1 HUSB @I40@
+1 WIFE @I41@
+1 CHIL @I42@
+0 @S1@ SOUR
+1 TITL Star Wars: Episode I – Den usynlige fjende
+1 AUTH Lucasfilm
+1 PUBL 1999
+0 @S2@ SOUR
+1 TITL Star Wars: Episode II – Klonernes angreb
+1 AUTH Lucasfilm
+1 PUBL 2002
+0 @S3@ SOUR
+1 TITL Star Wars: Episode III – Sith-fyrsternes hævn
+1 AUTH Lucasfilm
+1 PUBL 2005
+0 @S4@ SOUR
+1 TITL Star Wars: Episode IV – Et nyt håb
+1 AUTH Lucasfilm
+1 PUBL 1977
+0 @S5@ SOUR
+1 TITL Star Wars: Episode V – Imperiet slår igen
+1 AUTH Lucasfilm
+1 PUBL 1980
+0 @S6@ SOUR
+1 TITL Star Wars: Episode VI – Jediridderen vender tilbage
+1 AUTH Lucasfilm
+1 PUBL 1983
+0 @S7@ SOUR
+1 TITL Star Wars: Episode VII – The Force Awakens
+1 AUTH Lucasfilm
+1 PUBL 2015
+0 @S8@ SOUR
+1 TITL Star Wars: Episode VIII – The Last Jedi
+1 AUTH Lucasfilm
+1 PUBL 2017
+0 @S9@ SOUR
+1 TITL Star Wars: Episode IX – The Rise of Skywalker
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S10@ SOUR
+1 TITL The Clone Wars
+1 AUTH Lucasfilm
+1 PUBL 2008
+0 @S11@ SOUR
+1 TITL The Mandalorian
+1 AUTH Lucasfilm
+1 PUBL 2019
+0 @S12@ SOUR
+1 TITL The Bad Batch
+1 AUTH Lucasfilm
+1 PUBL 2021
+0 @S13@ SOUR
+1 TITL The Star Wars Holiday Special
+1 AUTH Lucasfilm
+1 PUBL 1978
+0 TRLR

@@ -1,3 +1,4 @@
+import { Era } from '../dates/types';
 import { FamilyPlace } from '../family-places/models';
 import { PlaceFinder } from '../gazetteer/models';
 import { LifeMoment } from '../life-story/models';
@@ -5,6 +6,7 @@ import { HistoryFinder, PlaceFacts } from '../place-history/models';
 import { WorldEvent } from '../world-events/models';
 
 export interface YearSpan {
+  readonly era?: Era;
   readonly from: number;
   readonly to: number;
 }

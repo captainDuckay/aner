@@ -1,3 +1,4 @@
+import { Era } from '../dates/types';
 import { LifeEvent, Person } from '../family-tree/models';
 import { FamilyLine } from '../kinship/types';
 import { Point } from '../pan-zoom/models';
@@ -21,6 +22,7 @@ export interface FamilyPlace {
   readonly moments: readonly PlaceMoment[];
   readonly personIds: ReadonlySet<string>;
   readonly line: FamilyLine | undefined;
+  readonly era: Era;
   readonly firstYear: number | undefined;
   readonly lastYear: number | undefined;
 }

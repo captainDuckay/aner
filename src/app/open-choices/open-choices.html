@@ -1,5 +1,16 @@
 <app-open-file />
 <div class="others">
   <a class="button" routerLink="/start">{{ 'openChoices.startFromScratch' | translate }}</a>
-  <a class="button" routerLink="/example">{{ 'openChoices.tryExample' | translate }}</a>
+  <button type="button" class="button" popovertarget="examples">
+    {{ 'openChoices.tryExample' | translate }}
+    <msr-expand-more-icon aria-hidden="true" />
+  </button>
+</div>
+<div class="examples" id="examples" popover>
+  @for (example of examples; track example.name) {
+    <a [routerLink]="example.link">
+      <strong>{{ example.title | translate }}</strong>
+      <small>{{ example.about | translate }}</small>
+    </a>
+  }
 </div>

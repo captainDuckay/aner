@@ -11,6 +11,7 @@ const placeAt = (key: string, x: number, y: number, people = 1): FamilyPlace => 
   moments: [],
   personIds: new Set(Array.from({ length: people }, (_, index) => `${key}${index}`)),
   line: undefined,
+  era: 'common',
   firstYear: undefined,
   lastYear: undefined,
 });

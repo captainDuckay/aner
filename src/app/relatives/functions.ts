@@ -1,16 +1,19 @@
 import {
   associatedWith,
+  countSharedParents,
   describeAssociate,
   describeAssociateBack,
   describeParent,
   kindOfParent,
+  otherSiblingsOf,
   parentKindsOf,
   parentsIn,
   partnershipsOf,
   siblingsOf,
 } from '../family-tree/functions';
 import { Associate, Family, FamilyTree, Partnership, Person } from '../family-tree/models';
-import { translate } from '../language/functions';
+import { kinshipWordsIn } from '../kinship-words/constants';
+import { currentLanguage, translate } from '../language/functions';
 import { removeChildAt, unlinkRelative } from '../tree-editing/functions';
 import { RecordChange } from '../tree-editing/types';
 import { bondLabels } from './constants';
@@ -143,6 +146,20 @@ export const listRelatives = (tree: FamilyTree, person: Person): readonly Relati
         role: '',
         bond: undefined,
         detach: parentFamily && leaveFamily(parentFamily.id, sibling.id),
+      })),
+    },
+    {
+      key: 'other-siblings',
+      title: translate('relatives.otherSiblings'),
+      people: otherSiblingsOf(tree, person).map((sibling) => ({
+        key: sibling.id,
+        person: sibling,
+        role:
+          countSharedParents(tree, person, sibling) > 0
+            ? kinshipWordsIn[currentLanguage()].describeHalfSibling(sibling.sex)
+            : kinshipWordsIn[currentLanguage()].describeStepSibling(sibling.sex),
+        bond: undefined,
+        detach: undefined,
       })),
     },
     {

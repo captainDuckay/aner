@@ -22,7 +22,9 @@
       }
       <div class="plot" #plot>
         @for (mark of chart.marks; track mark.year) {
-          <span class="year" [style.left.%]="mark.left">{{ mark.year }}</span>
+          <span class="year" [style.left.%]="mark.left">{{
+            describeYear(mark.year, chart.era)
+          }}</span>
         }
       </div>
     </div>

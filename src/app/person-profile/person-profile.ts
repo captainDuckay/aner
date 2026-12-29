@@ -121,6 +121,11 @@ export class PersonProfile {
     () => this.person()?.events.some(({ place }) => place) ?? false,
   );
 
+  protected readonly hasHistory = computed(
+    () =>
+      this.person()?.events.some(({ place, date }) => place && date?.era !== 'galactic') ?? false,
+  );
+
   readonly #photos = inject(Photos);
 
   protected addEvent(personId: string): void {

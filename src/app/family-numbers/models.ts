@@ -1,7 +1,9 @@
+import { Era } from '../dates/types';
 import { Person } from '../family-tree/models';
 
 export interface LifespanPeriod {
   readonly start: number;
+  readonly era: Era;
   readonly average: number;
   readonly count: number;
 }

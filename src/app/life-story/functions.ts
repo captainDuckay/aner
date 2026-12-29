@@ -15,6 +15,7 @@ import {
 import { Family, FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
 import { ParentKind } from '../family-tree/types';
 import { Sex } from '../family-tree/types';
+import { describeParentsKinship } from '../kinship/functions';
 import { bySex } from '../kinship-words/functions';
 import { joinInWords, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
@@ -313,6 +314,11 @@ const tellSiblings = (tree: FamilyTree, person: Person, { name, was }: Subject):
     : '';
 };
 
+const tellParentsKinship = (tree: FamilyTree, person: Person, { possessive }: Subject): string => {
+  const kinship = possessive && describeParentsKinship(tree, person);
+  return kinship ? translate('lifeStory.parentsWereRelated', { possessive, kinship }) : '';
+};
+
 const isChildOfBoth = (child: Person, { id, fatherId, motherId }: Family): boolean => {
   const kinds = parentKindsOf(child, id);
   return [fatherId && kinds.father, motherId && kinds.mother].every(
@@ -367,6 +373,7 @@ const tellDeath = (person: Person, { name, was }: Subject): string => {
 export const tellLife = (tree: FamilyTree, person: Person): string => {
   const beginning = [tellBirth(tree, person), ...tellUpbringing(tree, person)].filter(Boolean);
   const tellers: readonly ((subject: Subject) => string)[] = [
+    (subject) => tellParentsKinship(tree, person, subject),
     (subject) => tellSiblings(tree, person, subject),
     (subject) => tellOccupation(person, subject),
     ...partnershipsOf(tree, person).map(

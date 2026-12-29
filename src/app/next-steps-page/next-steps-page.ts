@@ -40,13 +40,29 @@ export class NextSteps {
     const [tree, start] = [this.store.tree(), this.store.startPerson()];
     return tree && start ? ancestorsOf(tree, start) : [];
   });
-  protected readonly progress = computed(() =>
-    measureProgress(this.#ancestors()).map(({ generation, label, known, possible }) => ({
+  protected readonly progress = computed(() => {
+    const [tree, start] = [this.store.tree(), this.store.startPerson()];
+    if (!tree || !start) return [];
+    return measureProgress(tree, start).map(({ generation, label, known, people, possible }) => ({
       generation,
       label,
       share: (known / possible) * 100,
-      value: translate('nextStepsPage.knownOf', { known, possible }),
-    })),
+      isShared: people < known,
+      value:
+        people < known
+          ? translate('nextStepsPage.knownOfShared', {
+              known,
+              possible,
+              people: translate('counts.people', { count: people }),
+            })
+          : translate('nextStepsPage.knownOf', { known, possible }),
+    }));
+  });
+  protected readonly hasSharedPlaces = computed(() =>
+    this.progress().some(({ isShared }) => isShared),
+  );
+  protected readonly isStory = computed(
+    () => this.store.startPerson()?.birth?.date?.era === 'galactic',
   );
   protected readonly reach = computed(() => {
     const known = this.#ancestors().slice(1);

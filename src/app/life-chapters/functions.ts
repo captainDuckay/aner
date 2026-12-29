@@ -1,3 +1,4 @@
+import { describeYear } from '../dates/functions';
 import { findFamilyPlaces } from '../family-places/functions';
 import { FamilyPlace } from '../family-places/models';
 import { longestLikelyLifeYears } from '../family-tree/constants';
@@ -114,7 +115,9 @@ const findLastYear = (
 ): number => {
   if (person.death?.date?.year !== undefined) return person.death.date.year;
   if (mayBeAlive(person, thisYear)) return thisYear;
-  return Math.max(...moments.flatMap(({ moment, isSign }) => (isSign && yearOf(moment)) || []));
+  return Math.max(
+    ...moments.flatMap(({ moment, isSign }) => (isSign ? (yearOf(moment) ?? []) : [])),
+  );
 };
 
 const isDated = (person: Person, { relative, event }: LifeMoment): boolean =>
@@ -130,7 +133,10 @@ const spanOf = (
   if (from === undefined) return { span: undefined, gap: undefined };
   const to = Math.max(from, (next && firstYearIn(next)) ?? lastYear);
   const seen = lastYearSeenIn(stay) ?? from;
-  return { span: { from, to }, gap: to - seen > longestGapYears ? { from: seen, to } : undefined };
+  const era = stay.moments.find(({ moment }) => yearOf(moment) !== undefined)?.moment.event.date
+    ?.era;
+  const span: YearSpan = { from, to, ...(era !== 'common' && { era }) };
+  return { span, gap: to - seen > longestGapYears ? { ...span, from: seen } : undefined };
 };
 
 const factsAt = (stay: Stay, { history }: PlaceSources): PlaceFacts | undefined => {
@@ -156,8 +162,8 @@ const areaOf = (
     ? southernJutland.code
     : country;
 
-export const describeSpan = ({ from, to }: YearSpan): string =>
-  from === to ? String(from) : `${from}–${to}`;
+export const describeSpan = ({ era, from, to }: YearSpan): string =>
+  from === to ? describeYear(from, era) : `${describeYear(from, era)}–${describeYear(to, era)}`;
 
 export const listChapters = (
   tree: FamilyTree,
@@ -197,7 +203,7 @@ export const listChapters = (
     const facts = factsAt(stay, sources);
     country = stay.place?.country ?? country;
     const events = (
-      span ? eventsBetween(span.from, span.to, areaOf(stay, facts, country)) : []
+      span && !span.era ? eventsBetween(span.from, span.to, areaOf(stay, facts, country)) : []
     ).filter(
       ({ id, from, to = from }) =>
         !told.has(id) && from < died && to > born && (isLast || from < (span?.to ?? Infinity)),

@@ -54,6 +54,7 @@ export class PlacesPage {
   protected readonly unplaced = computed(
     () => this.places()?.filter(({ point }) => !point).length ?? 0,
   );
+  protected readonly hasMap = computed(() => this.places()?.some(({ point }) => point) ?? false);
   protected readonly journey = computed(() => {
     const person = this.store.selected();
     return person ? findJourney(this.places() ?? [], person.id) : [];
