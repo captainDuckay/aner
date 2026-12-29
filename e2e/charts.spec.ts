@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openExample } from './journeys';
 
@@ -21,3 +22,18 @@ test('a chart is in its place the first time it is painted', async ({ page }) =>
   );
   expect(firstPlace).toMatch(/^translate\(\d{2,}/);
 });
+
+for (const view of ['Ancestors', 'Fan']) {
+  test(`the ${view.toLowerCase()} chart can be saved as a picture`, async ({ page }) => {
+    await openExample(page);
+    await page.getByRole('navigation', { name: 'Kind of chart' }).getByText(view).click();
+    const started = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Save as a picture' }).click();
+    const picture = await started;
+    expect(picture.suggestedFilename()).toBe('Clara Linden.png');
+    const bytes = await readFile(await picture.path());
+    expect(bytes.subarray(1, 4).toString()).toBe('PNG');
+    expect(bytes.readUInt32BE(16)).toBeGreaterThan(2000);
+    expect(bytes.length).toBeGreaterThan(200_000);
+  });
+}

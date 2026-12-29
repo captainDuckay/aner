@@ -29,6 +29,7 @@
       [bounds]="fan.bounds"
       [anchor]="anchor"
       [viewKey]="viewKey()"
+      [pictureName]="store.focus()?.name"
       [target]="selectedSegment()?.centre"
       [targetKey]="store.selected()?.id"
       [smallestStartScale]="smallestScale"
@@ -49,7 +50,7 @@
           />
         }
         @if (selectedSegment(); as segment) {
-          <path class="selection" [attr.d]="segment.shape" />
+          <path class="selection no-print" [attr.d]="segment.shape" />
         }
       </svg>
       @if (store.focus(); as focus) {

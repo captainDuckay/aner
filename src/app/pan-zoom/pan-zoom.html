@@ -1,4 +1,5 @@
 <div
+  #stage
   class="stage"
   [class.is-gliding]="isGliding()"
   [style.transform]="transform()"
@@ -36,6 +37,14 @@
     <msr-fit-screen-icon />
   </button>
   @if (isChart()) {
+    <button
+      type="button"
+      [title]="'panZoom.savePicture' | translate"
+      [attr.aria-label]="'panZoom.savePicture' | translate"
+      (click)="savePicture()"
+    >
+      <msr-image-icon />
+    </button>
     <button
       type="button"
       class="print"

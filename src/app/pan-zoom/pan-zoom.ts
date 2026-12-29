@@ -8,14 +8,18 @@ import {
   inject,
   input,
   signal,
+  viewChild,
   untracked,
 } from '@angular/core';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
 import { MsrFitScreenIconComponent } from '@captains-chest/material-symbols-rounded-icons/fit-screen';
+import { MsrImageIconComponent } from '@captains-chest/material-symbols-rounded-icons/image';
 import { MsrPrintIconComponent } from '@captains-chest/material-symbols-rounded-icons/print';
 import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
+import { canShare, offerDownload, shareFile } from '../file-access/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
+import { fileNameFor } from '../tree-archive/functions';
 import {
   chartLimits,
   dragThresholdPx,
@@ -40,6 +44,7 @@ import { Bounds, Gesture, Point, Size, View } from './models';
   imports: [
     MsrAddIconComponent,
     MsrFitScreenIconComponent,
+    MsrImageIconComponent,
     MsrPrintIconComponent,
     MsrRemoveIconComponent,
     Translate,
@@ -74,8 +79,10 @@ export class PanZoom {
   readonly startBounds = input<Bounds>();
   readonly limits = input(chartLimits);
   readonly isChart = input(true);
+  readonly pictureName = input<string>();
   readonly label = input(translate('panZoom.chartDragToMovePinch'));
 
+  protected readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   protected readonly isGliding = signal(false);
   protected readonly transform = computed(() => {
     const { x, y, scale } = this.#view();
@@ -180,6 +187,15 @@ export class PanZoom {
       this.#dragStart = undefined;
       this.#isDragging = false;
     }
+  }
+
+  protected async savePicture(): Promise<void> {
+    const { drawPicture } = await import('../chart-picture/functions');
+    const picture = await drawPicture(this.#element, this.stage().nativeElement, this.bounds());
+    const name = fileNameFor(this.pictureName() ?? '', '.png');
+    const file = new File([picture], name, { type: picture.type });
+    if (matchMedia('(pointer: coarse)').matches && canShare(file)) await shareFile(file);
+    else offerDownload(name, file);
   }
 
   protected print(): void {

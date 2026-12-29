@@ -24,6 +24,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Timeline:** see who was alive at the same time.
 - **Map:** where everyone was born, married and lived, in the colour of the line they belong to. Choose a person to see their way from place to place. The map is drawn on your device, so no map service learns where your family is from.
 - **Life story:** each person's life in order, with what happened in the family around them, and the source behind each event.
+- **Pictures:** save any chart as a picture for the family chat, or print it. It is drawn on your own device.
 - **Family book:** every ancestor's life and sources, generation by generation, with a fan on the cover and an index of names. Print it or save it as a PDF.
 - **Next steps:** how far each generation is, what looks wrong, which parents are missing, and where to look in free archives.
 - **Research log:** write down where you have looked, also when you found nothing, so you never go through the same church book twice. It is kept with the person and saved in the file, where other programs show it as a note.

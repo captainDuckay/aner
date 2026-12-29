@@ -39,9 +39,16 @@ export const offerDownload = (fileName: string, content: Blob): void => {
   setTimeout(() => URL.revokeObjectURL(url));
 };
 
-export const canShareFiles = (): boolean =>
-  'canShare' in navigator &&
-  navigator.canShare({ files: [new File([], 'tree.ged', { type: gedcomType })] });
+export const canShare = (file: File): boolean =>
+  'canShare' in navigator && navigator.canShare({ files: [file] });
+
+export const shareFile = async (file: File): Promise<void> => {
+  try {
+    await navigator.share({ files: [file] });
+  } catch (error) {
+    if (!isCancelled(error)) offerDownload(file.name, file);
+  }
+};
 
 export const chooseFiles = (
   source: 'folder' | readonly string[],
