@@ -977,6 +977,41 @@
     "yourFamilyTreeKeptBy": "Dit slægtstræ, i dine hænder. En vifte af aner.",
     "requiresJavascript": "Kræver JavaScript"
   },
+  "printFamilyTree": {
+    "printYourFamilyTree": "Udskriv dit stamtræ",
+    "fanOrTree": "En vifte med 126 aner kan være på et almindeligt stykke papir. De samme aner som træ kræver en plakat. Her kan du se, hvad der kan være hvor, og hvordan du udskriver det.",
+    "fanOfAncestors": "En anevifte med en person i midten og anerne i ringe udenom",
+    "howLargePaperMustBe": "Så stort skal papiret være",
+    "backTo": "Tilbage til",
+    "asFan": "Som vifte",
+    "asTree": "Som træ",
+    "paperA4": "A4",
+    "paperA3": "A3",
+    "paperA2": "A2",
+    "paperA1": "A1",
+    "rollFor7Generations": "En rulle på 1,6 til 2,8 meter",
+    "rollFor8Generations": "En rulle på 3,2 til 5,6 meter",
+    "howItWasMeasured": "Det er det mindste papir, hvor navnene stadig kan læses tæt på, målt på tavler, hvor alle aner er kendt. Til en væg er en størrelse større bedre. De fleste træer har huller, og de gør træet kortere.",
+    "whichChartToChoose": "Hvilken tavle skal du vælge?",
+    "chooseFan": "<strong>Viften</strong> har dig i midten og dine aner i ringe udenom. Den kræver mindst papir og viser med det samme, hvor der mangler nogen.",
+    "chooseTree": "<strong>Træet</strong> giver hver person et kort med billede og årstal. Det er det letteste at læse, men det bliver dobbelt så højt for hver generation.",
+    "chooseDescendants": "<strong>Efterkommerne</strong> af en oldefar eller oldemor passer til en familiefest, for alle kan finde sig selv.",
+    "chooseFamilyBook": "<strong>Slægtsbogen</strong> udskrives på almindeligt papir, uanset hvor mange generationer der er, med historien om hver person.",
+    "pageOfFamilyBook": "En side i en slægtsbog",
+    "howToPrintIt": "Sådan udskriver du det",
+    "openYourFile": "<link>Åbn din GEDCOM-fil</link> i Aner, eller <link2>begynd med dig selv</link2>. Det er gratis, der er ingen konto, og træet bliver på din enhed.",
+    "chooseChart": "Vælg Aner, Vifte eller Efterkommere, og hvor mange generationer du vil se. Med 4 kommer du tilbage til dine tipoldeforældre.",
+    "choosePrinter": "Tryk på knappen med printeren, »Udskriv, eller gem som PDF«.",
+    "printAtHome": "<strong>Hjemme:</strong> vælg, at tavlen skal tilpasses siden. Indstillingen ligger ofte under »Skalering« eller »Flere indstillinger«.",
+    "printAsPoster": "<strong>Som plakat:</strong> gem den som PDF. I Chrome og Edge bliver hele tavlen til én stor side, som er skarp i alle størrelser.",
+    "atCopyShop": "Hos trykkeriet",
+    "askForPlanPrint": "Tag PDF-filen med, og bed om det papir, der står i skemaet. Til et langt træ kan du bede om et plotterprint på rulle, som man bruger til byggetegninger. Det er som regel meget billigere end en plakat på fotopapir.",
+    "beforeYouHangItUp": "Før du hænger det op",
+    "livingPeopleAreOnIt": "Nulevende er også med på tavlen. Vælg »Hent uden nulevende personer« i træets menu for at få en kopi uden deres oplysninger. Åbn så kopien, og udskriv den.",
+    "letSomeoneReadIt": "Lad en anden i familien læse den først. Et forkert navn er lettere at rette på skærmen.",
+    "byHand": "Vil du hellere skrive i hånden?",
+    "blankChartsInstead": "Der er <link>tomme anetavler til print</link> med fire og fem generationer. Ligger dit træ på en anden hjemmeside? Se, <link2>hvordan du får det ud som en fil</link2>."
+  },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
     "openGedcomFileInYour": "Åbn en GEDCOM-fil i din browser, og se den som træ, vifte og tidslinje. Gratis, uden konto, og filen forlader aldrig din enhed.",
@@ -990,7 +1025,9 @@
     "howToStartYourFamilyTree": "Slægtsforskning for begyndere: sådan kommer du i gang",
     "sixStepsForBeginners": "Seks skridt fra det, familien husker, til de kirkebøger og folketællinger, der nævner dine aner: hvad du skal spørge om, hvad kilderne fortæller, og hvad du gør, når du går i stå.",
     "cousinChart": "Hvad er en grandfætter? Slægtskabsskema og beregner",
-    "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler."
+    "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler.",
+    "howToPrintFamilyTree": "Udskriv dit stamtræ: så stort skal papiret være",
+    "howLargeThePaperMustBe": "Se, hvor stort papiret skal være til en anevifte eller et stamtræ med 4 til 8 generationer, og hvordan du udskriver det hjemme eller som plakat. Gratis."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1080,7 +1117,8 @@
     "anerOrMyheritage": "Aner eller MyHeritage",
     "blankChartsToPrint": "Tomme anetavler til print",
     "howToBegin": "Kom i gang",
-    "cousinChart": "Slægtskabsskema"
+    "cousinChart": "Slægtskabsskema",
+    "printYourTree": "Udskriv dit træ"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",

@@ -1,0 +1,65 @@
+<app-reading
+  [heading]="'printFamilyTree.printYourFamilyTree' | translate"
+  [introduction]="'printFamilyTree.fanOrTree' | translate"
+>
+  <img appScreenshot="fan" isFirst [alt]="'printFamilyTree.fanOfAncestors' | translate" />
+
+  <h2>{{ 'printFamilyTree.howLargePaperMustBe' | translate }}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'printFamilyTree.backTo' | translate }}</th>
+        <th scope="col" class="number">{{ 'common.ancestors' | translate }}</th>
+        <th scope="col">{{ 'printFamilyTree.asFan' | translate }}</th>
+        <th scope="col">{{ 'printFamilyTree.asTree' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (paper of papers(); track paper.ancestors) {
+        <tr>
+          <th scope="row">{{ paper.goesBackTo }}</th>
+          <td class="number">{{ paper.ancestors }}</td>
+          <td>{{ paper.fan | translate }}</td>
+          <td>{{ paper.tree | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p>{{ 'printFamilyTree.howItWasMeasured' | translate }}</p>
+
+  <h2>{{ 'printFamilyTree.whichChartToChoose' | translate }}</h2>
+  <ul>
+    <li app-phrase="printFamilyTree.chooseFan"></li>
+    <li app-phrase="printFamilyTree.chooseTree"></li>
+    <li app-phrase="printFamilyTree.chooseDescendants"></li>
+    <li app-phrase="printFamilyTree.chooseFamilyBook"></li>
+  </ul>
+  <img appScreenshot="family-book" [alt]="'printFamilyTree.pageOfFamilyBook' | translate" />
+
+  <h2>{{ 'printFamilyTree.howToPrintIt' | translate }}</h2>
+  <ol>
+    <li
+      app-phrase="printFamilyTree.openYourFile"
+      [links]="{ link: '' | pagePath, link2: '#/start' | pagePath }"
+    ></li>
+    <li>{{ 'printFamilyTree.chooseChart' | translate }}</li>
+    <li>{{ 'printFamilyTree.choosePrinter' | translate }}</li>
+    <li app-phrase="printFamilyTree.printAtHome"></li>
+    <li app-phrase="printFamilyTree.printAsPoster"></li>
+  </ol>
+
+  <h2>{{ 'printFamilyTree.atCopyShop' | translate }}</h2>
+  <p>{{ 'printFamilyTree.askForPlanPrint' | translate }}</p>
+
+  <h2>{{ 'printFamilyTree.beforeYouHangItUp' | translate }}</h2>
+  <ul>
+    <li>{{ 'printFamilyTree.livingPeopleAreOnIt' | translate }}</li>
+    <li>{{ 'printFamilyTree.letSomeoneReadIt' | translate }}</li>
+  </ul>
+
+  <h2>{{ 'printFamilyTree.byHand' | translate }}</h2>
+  <p
+    app-phrase="printFamilyTree.blankChartsInstead"
+    [links]="{ link: 'family-tree-template/' | pagePath, link2: 'move-your-tree/' | pagePath }"
+  ></p>
+</app-reading>

@@ -977,6 +977,41 @@
     "yourFamilyTreeKeptBy": "Your family tree, kept by you. A fan of ancestors.",
     "requiresJavascript": "Requires JavaScript"
   },
+  "printFamilyTree": {
+    "printYourFamilyTree": "Print your family tree",
+    "fanOrTree": "A fan with 126 ancestors fits on an ordinary sheet of paper. The same ancestors as a tree need a poster. Here is what fits where, and how to print it.",
+    "fanOfAncestors": "A fan chart with one person in the middle and their ancestors in rings",
+    "howLargePaperMustBe": "How large the paper must be",
+    "backTo": "Back to",
+    "asFan": "As a fan",
+    "asTree": "As a tree",
+    "paperA4": "A4 or Letter",
+    "paperA3": "A3 or Tabloid",
+    "paperA2": "A2, or 18 × 24 inches",
+    "paperA1": "A1, or 24 × 36 inches",
+    "rollFor7Generations": "A roll, 1.6 to 2.8 metres (5 to 9 feet)",
+    "rollFor8Generations": "A roll, 3.2 to 5.6 metres (10 to 18 feet)",
+    "howItWasMeasured": "This is the smallest paper where the names can still be read close up, measured on charts where every ancestor is known. For a wall, one size larger is better. Most trees have gaps, and they make the tree chart shorter.",
+    "whichChartToChoose": "Which chart to choose",
+    "chooseFan": "<strong>The fan</strong> has you in the middle and your ancestors in rings. It needs the least paper, and it shows at once where somebody is missing.",
+    "chooseTree": "<strong>The tree</strong> gives each person a card with a photo and years. It is the easiest to read, but it becomes twice as tall with each generation.",
+    "chooseDescendants": "<strong>The descendants</strong> of a great-grandparent are the chart for a family reunion, because everyone there can find themselves.",
+    "chooseFamilyBook": "<strong>The family book</strong> prints on ordinary paper however many generations there are, with the story of each person.",
+    "pageOfFamilyBook": "A page of a family book",
+    "howToPrintIt": "How to print it",
+    "openYourFile": "<link>Open your GEDCOM file</link> in Aner, or <link2>begin with yourself</link2>. It is free, there is no account, and the tree stays on your device.",
+    "chooseChart": "Choose Ancestors, Fan or Descendants, and how many generations to show. With 4 you get back to your 2× great-grandparents.",
+    "choosePrinter": "Press the printer button, “Print, or save as PDF”.",
+    "printAtHome": "<strong>At home:</strong> choose to fit the chart to the page. The setting is often under “Scale” or “More settings”.",
+    "printAsPoster": "<strong>As a poster:</strong> save it as a PDF. In Chrome and Edge the whole chart becomes one large page, which stays sharp at any size.",
+    "atCopyShop": "At the copy shop",
+    "askForPlanPrint": "Bring the PDF, and ask for the paper in the table. For a long tree, ask for a plan print on a roll, the kind used for building drawings. It is usually much cheaper than a poster on photo paper.",
+    "beforeYouHangItUp": "Before you hang it up",
+    "livingPeopleAreOnIt": "Living people are on the chart too. Choose “Download without living people” in the menu of the tree to get a copy without their details. Then open that copy, and print it.",
+    "letSomeoneReadIt": "Let somebody else in the family read it first. A wrong name is easier to correct on the screen.",
+    "byHand": "Would you rather write by hand?",
+    "blankChartsInstead": "There are <link>blank charts to print</link> for four and five generations. Is your tree on another website? See <link2>how to get it out as a file</link2>."
+  },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM viewer: open a .ged file without uploading it",
     "openGedcomFileInYour": "Open a GEDCOM file in your browser and see it as a tree, a fan and a timeline. Free, with no account, and the file never leaves your device.",
@@ -990,7 +1025,9 @@
     "howToStartYourFamilyTree": "How to start your family tree: a guide for beginners",
     "sixStepsForBeginners": "Six steps from what the family remembers to the records that name your ancestors: what to ask, which record tells what, and what to do when you get stuck.",
     "cousinChart": "Cousin chart and calculator: what is a second cousin once removed?",
-    "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share."
+    "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share.",
+    "howToPrintFamilyTree": "How to print a family tree: paper sizes for 4 to 8 generations",
+    "howLargeThePaperMustBe": "How large the paper must be for a fan or a tree of 4 to 8 generations, and how to print it at home or as a poster. Free, from your own GEDCOM file."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1080,7 +1117,8 @@
     "anerOrMyheritage": "Aner or MyHeritage",
     "blankChartsToPrint": "Blank charts to print",
     "howToBegin": "How to begin",
-    "cousinChart": "Cousin chart"
+    "cousinChart": "Cousin chart",
+    "printYourTree": "Print your tree"
   },
   "sourceEntry": {
     "notUsed": "Not used",

@@ -7,6 +7,7 @@ import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
 import { MoveYourTree } from '../move-your-tree/move-your-tree';
 import { MyheritageAlternative } from '../myheritage-alternative/myheritage-alternative';
 import { NotFound } from '../not-found/not-found';
+import { PrintFamilyTree } from '../print-family-tree/print-family-tree';
 
 export const readingRoutes: Routes = [
   {
@@ -39,6 +40,14 @@ export const readingRoutes: Routes = [
     title: 'reading.familyTreeTemplatesPdf',
     data: {
       description: 'reading.blankAncestorChartsFor',
+    },
+  },
+  {
+    path: 'print-family-tree',
+    component: PrintFamilyTree,
+    title: 'reading.howToPrintFamilyTree',
+    data: {
+      description: 'reading.howLargeThePaperMustBe',
     },
   },
   {
