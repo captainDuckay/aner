@@ -39,4 +39,16 @@ describe('drawLifelines', () => {
   it('lists people without any date apart', () => {
     expect(chart.undated.map(({ name }) => name)).toEqual(['Grandmother']);
   });
+
+  it('keeps the axis readable when a tree goes far back, or has a year nobody has seen yet', () => {
+    const records = [
+      '0 @I1@ INDI\n1 NAME Child //\n1 BIRT\n2 DATE 1890\n1 DEAT\n2 DATE 19555\n1 FAMC @F1@',
+      '0 @I2@ INDI\n1 NAME Father //\n1 BIRT\n2 DATE 420\n1 DEAT Y\n1 FAMS @F1@',
+      '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+    ];
+    const old = buildFamilyTree(parseRecords(records.join('\n')));
+    const { marks, firstYear, lastYear } = drawLifelines(old, [...old.people.values()][0], 2026);
+    expect([firstYear, lastYear]).toEqual([400, 1900]);
+    expect(marks.map(({ year }) => year)).toEqual([400, 600, 800, 1000, 1200, 1400, 1600, 1800]);
+  });
 });
