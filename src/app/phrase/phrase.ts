@@ -7,6 +7,7 @@ import { splitPhrase } from './functions';
 @Component({
   selector: '[app-phrase]',
   templateUrl: './phrase.html',
+  styleUrl: './phrase.scss',
 })
 export class Phrase {
   readonly key = input.required<TranslationKey>({ alias: 'app-phrase' });

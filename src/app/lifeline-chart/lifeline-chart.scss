@@ -44,7 +44,7 @@ app-line-legend {
   color: var(--muted);
   font-size: 13px;
 
-  strong {
+  ::ng-deep strong {
     color: var(--ink);
     font-size: 16px;
     font-variant-numeric: tabular-nums;
