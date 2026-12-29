@@ -116,7 +116,7 @@ test('a photo from another tree does not replace one with the same file name', a
   await entry.getByRole('button', { name: /^Add/ }).click();
   await expect(page.getByText('There is nothing in this file that your tree')).toBeVisible();
   await page.goBack();
-  const photos = page.locator('[app-person-photos] li img');
+  const photos = page.locator('[app-person-photos] li img[src]');
   await expect(photos).toHaveCount(2);
   const colours = await photos.evaluateAll((images) =>
     Promise.all(
