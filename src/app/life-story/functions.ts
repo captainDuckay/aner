@@ -234,6 +234,15 @@ const tellUpbringing = (tree: FamilyTree, person: Person): readonly string[] =>
     return parents && describeUpbringing(person.givenName, parents, kind);
   });
 
+const tellGodparents = (tree: FamilyTree, person: Person): string => {
+  const names = person.associates
+    .filter(({ role }) => role === 'godparent')
+    .flatMap(({ personId }) => tree.people.get(personId)?.name ?? []);
+  return names.length > 0
+    ? translate('counts.godparents', { count: names.length, names: joinInWords(names) })
+    : '';
+};
+
 const tellBirth = (tree: FamilyTree, person: Person): string => {
   const { birth, givenName } = person;
   const parents = nameParents(tree, person, 'birth');
@@ -320,6 +329,7 @@ export const tellLife = (tree: FamilyTree, person: Person): string =>
   [
     tellBirth(tree, person),
     ...tellUpbringing(tree, person),
+    tellGodparents(tree, person),
     tellSiblings(tree, person),
     person.occupation
       ? translate('lifeStory.occupation', {

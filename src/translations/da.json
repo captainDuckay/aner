@@ -155,6 +155,10 @@
     "weeks": {
       "one": "{count} uge",
       "other": "{count} uger"
+    },
+    "godparents": {
+      "one": "Fadder var {names}.",
+      "other": "Faddere var {names}."
     }
   },
   "about": {

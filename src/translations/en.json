@@ -155,6 +155,10 @@
     "weeks": {
       "one": "{count} week",
       "other": "{count} weeks"
+    },
+    "godparents": {
+      "one": "The godparent was {names}.",
+      "other": "The godparents were {names}."
     }
   },
   "about": {

@@ -57,7 +57,7 @@ describe('someone who was adopted, and a stepmother', () => {
   const family = buildFamilyTree(
     parseRecords(
       [
-        '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 1845\n1 FAMC @F1@\n2 PEDI adopted\n1 FAMC @F2@\n1 FAMS @F3@',
+        '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 1845\n1 FAMC @F1@\n2 PEDI adopted\n1 FAMC @F2@\n1 FAMS @F3@\n1 ASSO @I3@\n2 RELA Friend\n1 ASSO @I2@\n2 RELA Godfather\n1 ASSO @I4@\n2 RELA Godfather',
         '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 DEAT\n2 DATE 1850',
         '0 @I3@ INDI\n1 NAME Inger /Lund/\n1 SEX F',
         '0 @I4@ INDI\n1 NAME Carl /Dam/\n1 SEX M',
@@ -74,7 +74,7 @@ describe('someone who was adopted, and a stepmother', () => {
   it('tells who gave birth and who adopted, and counts only their own children', () => {
     expect(tellLife(family, anna)).toBe(
       'Anna was born in 1845, the child of Inger Lund. Anna was adopted by Hans Holm. ' +
-        'She had 1 child with Carl Dam.',
+        'The godparents were Hans Holm and Carl Dam. She had 1 child with Carl Dam.',
     );
   });
 
