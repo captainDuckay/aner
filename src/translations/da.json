@@ -96,6 +96,14 @@
       "one": "{count} oplysning",
       "other": "{count} oplysninger"
     },
+    "files": {
+      "one": "{count} fil",
+      "other": "{count} filer"
+    },
+    "missingFiles": {
+      "one": "{count} manglende fil",
+      "other": "{count} manglende filer"
+    },
     "missingPhotos": {
       "one": "{count} manglende billede",
       "other": "{count} manglende billeder"
@@ -238,6 +246,13 @@
     "newspapersWithFamilyNoticesAnd": "Aviser med familienyt og dødsannoncer.",
     "newZealand": "New Zealand"
   },
+  "attachment": {
+    "whatIsItAbout": "Hvad handler det om, og hvornår er det fra?",
+    "saveCopy": "Gem en kopi af {name}",
+    "remove": "Fjern {name}",
+    "savedName": "Gemte navnet",
+    "removed": "Fjernede {name}"
+  },
   "beginnersGuide": {
     "howToStart": "Sådan kommer du i gang med slægtsforskning",
     "oneGenerationAtATime": "Begynd med det, familien allerede ved, og gå én generation tilbage ad gangen. Det er den rækkefølge, der sparer dig for mest arbejde.",
@@ -251,7 +266,7 @@
     "askAboutWork": "Hvad levede de af?",
     "askAboutMoves": "Kom nogen fra en anden del af landet eller fra et andet land?",
     "askAboutPhotos": "Hvem har de gamle billeder, og hvem er personerne på dem?",
-    "writeWhoToldYou": "Skriv, hvem der fortalte det, og hvornår. Det er også en kilde.",
+    "writeWhoToldYou": "Skriv ned, hvem der fortalte det, og hvornår. Det er også en kilde. Optag dem med telefonen, hvis du må, og gem optagelsen på deres side i Aner.",
     "lookAtHome": "3. Led derhjemme",
     "papersToLookFor": "Led efter fødsels- og dåbsattester, vielsesattester, karakterbøger, dødsannoncer, breve og billeder med noget skrevet på bagsiden. Et navn med en dato og et sogn er nok til at finde den rigtige kirkebog.",
     "findTheParents": "4. Find den kilde, der nævner forældrene",
@@ -626,7 +641,7 @@
     "pageForEachPersonWith": "En side for hver person, med livet i rækkefølge og kilden bag hver begivenhed.",
     "whichParentsAreMissingWhich": "Hvilke forældre der mangler, hvilke datoer der ikke kan passe, og hvor du kan lede videre.",
     "changesAddPeopleCorrectDates": "Ændringer: tilføj personer, ret datoer, og gem filen igen.",
-    "photosOfEachPersonSaved": "Billeder af hver person, gemt sammen med træet i én fil.",
+    "photosOfEachPersonSaved": "Billeder, lydoptagelser og dokumenter til hver person, gemt sammen med træet i én fil.",
     "copyWithoutDetailsAboutLiving": "En kopi uden oplysninger om nulevende, som du kan dele med familien.",
     "fanChartWhereEachRing": "En viftetavle, hvor hver ring er en generation længere tilbage",
     "howToCheckThatNothing": "Sådan kan du se, at intet bliver sendt",
@@ -948,7 +963,9 @@
     "addPhotos": "Tilføj billeder",
     "letGoToAddIt": "Slip for at tilføje det",
     "choosePhotoOrDropIt": "Vælg et billede, eller træk det herind",
-    "fileMentionsKeptInFolder": "Filen nævner {missing}, som ligger i en mappe på en computer."
+    "fileMentionsKeptInFolder": "Filen nævner {missing}, som ligger i en mappe på en computer.",
+    "addRecordingOrDocument": "Tilføj en optagelse eller et dokument",
+    "keptInFolder": "Nogle af dem ligger i en mappe på en computer."
   },
   "personProfile": {
     "showWhatHappenedInFamily": "Vis, hvad der skete i familien",
@@ -977,10 +994,10 @@
     "selectedPerson": "Valgt person"
   },
   "photoImport": {
-    "thisBrowserCannotShowSave": "Browseren kan ikke vise {files}. Gem det som JPEG, og prøv igen.",
-    "noneOfPhotosWereThere": "Ingen af billederne var der. Prøv den mappe, dit andet program gemte dem i.",
+    "thisBrowserCannotShowSave": "Browseren kan ikke vise {files}. Gem det som JPEG eller PDF, og prøv igen.",
+    "noneOfPhotosWereThere": "Ingen af dem var der. Prøv den mappe, dit andet program gemte dem i.",
     "foundOf": "Fandt {count} af {photos}",
-    "thisBrowserHasNoRoom": "Browseren har ikke plads til billederne. Der er ikke tilføjet noget."
+    "thisBrowserHasNoRoom": "Browseren har ikke plads til det. Der er ikke tilføjet noget."
   },
   "photoViewer": {
     "caption": "Billedtekst",

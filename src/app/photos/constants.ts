@@ -1,6 +1,12 @@
+export const folders: Readonly<Record<string, string>> = {
+  audio: 'recordings',
+  application: 'documents',
+};
 export const photoFolder = 'photos';
 
-export const pictureTypes: Readonly<Record<string, string>> = {
+export const documentType = 'application/pdf';
+
+export const fileTypes: Readonly<Record<string, string>> = {
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg',
   png: 'image/png',
@@ -12,6 +18,19 @@ export const pictureTypes: Readonly<Record<string, string>> = {
   tif: 'image/tiff',
   tiff: 'image/tiff',
   heic: 'image/heic',
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
+  wav: 'audio/wav',
+  ogg: 'audio/ogg',
+  oga: 'audio/ogg',
+  opus: 'audio/ogg',
+  flac: 'audio/flac',
+  aif: 'audio/aiff',
+  aiff: 'audio/aiff',
+  amr: 'audio/amr',
+  wma: 'audio/x-ms-wma',
+  pdf: documentType,
 };
 
 export const thumbnailSidePx = 240;
@@ -26,5 +45,6 @@ export const addableTypes: readonly string[] = [
   'image/gif',
   'image/avif',
 ];
+export const attachableTypes: readonly string[] = ['audio/*', documentType];
 
 export const unusedForMs = 24 * 60 * 60 * 1000;

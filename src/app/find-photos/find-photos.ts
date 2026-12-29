@@ -2,6 +2,7 @@ import { Component, Injector, computed, inject } from '@angular/core';
 import { MsrFolderMatchIconComponent } from '@captains-chest/material-symbols-rounded-icons/folder-match';
 import { chooseFiles } from '../file-access/functions';
 import { translate } from '../language/functions';
+import { countMissing } from '../photos/functions';
 import { Photos } from '../photos/photos';
 
 @Component({
@@ -16,7 +17,7 @@ export class FindPhotos {
 
   protected readonly label = computed(() =>
     translate('findPhotos.find', {
-      photos: translate('counts.missingPhotos', { count: this.#photos.missing().length }),
+      photos: countMissing(this.#photos.missing()),
     }),
   );
 

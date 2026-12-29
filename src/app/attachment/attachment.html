@@ -1,0 +1,48 @@
+@if (isRecording()) {
+  <msr-graphic-eq-icon aria-hidden="true" />
+} @else {
+  <msr-description-icon aria-hidden="true" />
+}
+@if (media().index !== undefined) {
+  <form (submit)="saveName($event)">
+    <input
+      type="text"
+      autocomplete="off"
+      [attr.aria-label]="'common.name' | translate"
+      [placeholder]="'attachment.whatIsItAbout' | translate"
+      [formField]="fields.name"
+      (blur)="saveName()"
+    />
+  </form>
+} @else {
+  <span>{{ name() }}</span>
+}
+<a
+  class="no-print"
+  [attr.href]="address.value()"
+  [attr.download]="fileName()"
+  [attr.aria-label]="'attachment.saveCopy' | translate: { name: name() }"
+  [title]="'attachment.saveCopy' | translate: { name: name() }"
+>
+  <msr-download-icon />
+</a>
+@if (media().index !== undefined) {
+  <button
+    type="button"
+    class="no-print"
+    [attr.aria-label]="'attachment.remove' | translate: { name: name() }"
+    [title]="'attachment.remove' | translate: { name: name() }"
+    (click)="remove()"
+  >
+    <msr-delete-icon />
+  </button>
+}
+@if (isRecording()) {
+  <audio
+    class="no-print"
+    controls
+    preload="metadata"
+    [attr.src]="address.value()"
+    [attr.aria-label]="name()"
+  ></audio>
+}

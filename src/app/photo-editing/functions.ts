@@ -28,14 +28,22 @@ const linkPhoto = (records: GedcomRecords, ownerId: string, link: GedcomRecord):
 const addPhoto = (
   records: GedcomRecords,
   ownerId: string,
-  { file, type }: NewPhoto,
+  { file, type, title }: NewPhoto,
 ): GedcomRecords => {
   if (!usesVersion7(records)) {
     const content = createRecord('FILE', file, [createRecord('FORM', formatOf(file))]);
-    return linkPhoto(records, ownerId, createRecord('OBJE', '', [content]));
+    return linkPhoto(
+      records,
+      ownerId,
+      setChildValue(createRecord('OBJE', '', [content]), 'TITL', title ?? ''),
+    );
   }
   const id = nextId(records, 'O');
-  const content = createRecord('FILE', file, [createRecord('FORM', type)]);
+  const content = setChildValue(
+    createRecord('FILE', file, [createRecord('FORM', type)]),
+    'TITL',
+    title ?? '',
+  );
   return linkPhoto(
     addRecord(records, createRecord('OBJE', '', [content], id)),
     ownerId,

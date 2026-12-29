@@ -96,6 +96,14 @@
       "one": "{count} detail",
       "other": "{count} details"
     },
+    "files": {
+      "one": "{count} file",
+      "other": "{count} files"
+    },
+    "missingFiles": {
+      "one": "{count} missing file",
+      "other": "{count} missing files"
+    },
     "missingPhotos": {
       "one": "{count} missing photo",
       "other": "{count} missing photos"
@@ -238,6 +246,13 @@
     "newspapersWithFamilyNoticesAnd": "Newspapers with family notices and obituaries.",
     "newZealand": "New Zealand"
   },
+  "attachment": {
+    "whatIsItAbout": "What is it about, and when is it from?",
+    "saveCopy": "Save a copy of {name}",
+    "remove": "Remove {name}",
+    "savedName": "Saved the name",
+    "removed": "Removed {name}"
+  },
   "beginnersGuide": {
     "howToStart": "How to start your family tree",
     "oneGenerationAtATime": "Begin with what the family already knows, and go back one generation at a time. This is the order that saves the most work.",
@@ -251,7 +266,7 @@
     "askAboutWork": "What did they do for a living?",
     "askAboutMoves": "Did anyone come from another part of the country, or from another country?",
     "askAboutPhotos": "Who has the old photos, and who are the people in them?",
-    "writeWhoToldYou": "Note who told you, and when. That is a source too.",
+    "writeWhoToldYou": "Note who told you, and when. That is a source too. Record them with your phone if they let you, and keep the recording on their page in Aner.",
     "lookAtHome": "3. Look at home",
     "papersToLookFor": "Look for certificates of birth, baptism and marriage, school reports, death notices, letters, and photos with something written on the back. A name with a date and a place is enough to find the right book in an archive.",
     "findTheParents": "4. Find the record that names the parents",
@@ -626,7 +641,7 @@
     "pageForEachPersonWith": "A page for each person, with their life in order and the source behind each event.",
     "whichParentsAreMissingWhich": "Which parents are missing, which dates cannot be right, and where to look next.",
     "changesAddPeopleCorrectDates": "Changes: add people, correct dates, and save the file again.",
-    "photosOfEachPersonSaved": "Photos of each person, saved together with the tree in one file.",
+    "photosOfEachPersonSaved": "Photos, voice recordings and documents for each person, saved together with the tree in one file.",
     "copyWithoutDetailsAboutLiving": "A copy without details about living people, for sharing with the family.",
     "fanChartWhereEachRing": "A fan chart where each ring is one generation further back",
     "howToCheckThatNothing": "How to check that nothing is sent",
@@ -948,7 +963,9 @@
     "addPhotos": "Add photos",
     "letGoToAddIt": "Let go to add it",
     "choosePhotoOrDropIt": "Choose a photo, or drop it here",
-    "fileMentionsKeptInFolder": "The file mentions {missing}, kept in a folder on a computer."
+    "fileMentionsKeptInFolder": "The file mentions {missing}, kept in a folder on a computer.",
+    "addRecordingOrDocument": "Add a recording or a document",
+    "keptInFolder": "Some of these are kept in a folder on a computer."
   },
   "personProfile": {
     "showWhatHappenedInFamily": "Show what happened in the family",
@@ -977,10 +994,10 @@
     "selectedPerson": "Selected person"
   },
   "photoImport": {
-    "thisBrowserCannotShowSave": "This browser cannot show {files}. Save it as a JPEG and try again.",
-    "noneOfPhotosWereThere": "None of the photos were there. Try the folder your other program saved them in.",
+    "thisBrowserCannotShowSave": "This browser cannot show {files}. Save it as a JPEG or a PDF and try again.",
+    "noneOfPhotosWereThere": "None of them were there. Try the folder your other program saved them in.",
     "foundOf": "Found {count} of {photos}",
-    "thisBrowserHasNoRoom": "This browser has no room for these photos. Nothing was added."
+    "thisBrowserHasNoRoom": "This browser has no room for this. Nothing was added."
   },
   "photoViewer": {
     "caption": "Caption",

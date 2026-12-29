@@ -1,10 +1,13 @@
 import { Crop, Media, Person } from '../family-tree/models';
 import { childrenWithTag } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
+import { translate } from '../language/functions';
 import { Size } from '../pan-zoom/models';
 import {
+  documentType,
+  fileTypes,
+  folders,
   photoFolder,
-  pictureTypes,
   thumbnailPaper,
   thumbnailQuality,
   thumbnailSidePx,
@@ -33,12 +36,26 @@ const extensionOf = (file: string): string =>
   /\.(\w+)$/.exec(baseNameOf(file))?.[1].toLowerCase() ?? '';
 
 export const typeOf = (file: string, format = ''): string =>
-  pictureTypes[extensionOf(file)] ??
-  pictureTypes[format.toLowerCase()] ??
+  fileTypes[extensionOf(file)] ??
+  fileTypes[format.toLowerCase()] ??
   (format.includes('/') ? format : '');
 
-export const isPicture = ({ file, format }: Media): boolean =>
+export const isPicture = ({ file, format }: Pick<Media, 'file' | 'format'>): boolean =>
   typeOf(file, format).startsWith('image/');
+
+export const isRecording = ({ file, format }: Pick<Media, 'file' | 'format'>): boolean =>
+  typeOf(file, format).startsWith('audio/');
+
+export const canBeKept = (media: Media): boolean =>
+  isPicture(media) || isRecording(media) || typeOf(media.file, media.format) === documentType;
+
+export const countFiles = (files: readonly Pick<Media, 'file' | 'format'>[]): string =>
+  translate(files.every(isPicture) ? 'counts.photos' : 'counts.files', { count: files.length });
+
+export const countMissing = (files: readonly Pick<Media, 'file' | 'format'>[]): string =>
+  translate(files.every(isPicture) ? 'counts.missingPhotos' : 'counts.missingFiles', {
+    count: files.length,
+  });
 
 export const findPortrait = (
   person: Person,
@@ -58,6 +75,8 @@ export const listFiles = (records: GedcomRecords): readonly string[] =>
     ...listFiles(record.children),
   ]);
 
+export const withoutExtension = (name: string): string => name.replace(/\.\w{2,5}$/, '');
+
 const spelledOut: Readonly<Record<string, string>> = { æ: 'ae', ø: 'oe', å: 'aa', ß: 'ss' };
 
 const simplify = (name: string): string =>
@@ -74,17 +93,16 @@ const simplify = (name: string): string =>
 export const nameNewFile = (fileName: string, taken: ReadonlySet<string>): string => {
   const name = baseNameOf(fileName);
   const extension = extensionOf(name);
-  const stem = simplify(extension ? name.slice(0, -extension.length - 1) : name) || 'photo';
+  const folder = folders[typeOf(name).split('/')[0]] ?? photoFolder;
+  const stem = simplify(withoutExtension(name)) || folder.slice(0, -1);
   const nameWith = (suffix: string) =>
-    `${photoFolder}/${stem}${suffix}${extension ? `.${extension}` : ''}`;
+    `${folder}/${stem}${suffix}${extension ? `.${extension}` : ''}`;
   let [name_, count] = [nameWith(''), 1];
   while (taken.has(name_)) name_ = nameWith(`-${++count}`);
   return name_;
 };
 
 const lowerCase = (path: string): string => path.toLowerCase();
-
-const withoutExtension = (name: string): string => name.replace(/\.\w{2,5}$/, '');
 
 const endsAt = (path: string, ending: string): boolean =>
   path === ending || path.endsWith(`/${ending}`);

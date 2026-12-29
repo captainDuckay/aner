@@ -3,7 +3,16 @@ import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
 import { PhotoSource, StoredPhoto } from '../photo-archive/models';
 import { addPhotos } from '../photo-editing/functions';
-import { matchFiles, nameNewFile, typeOf } from '../photos/functions';
+import { documentType } from '../photos/constants';
+import {
+  baseNameOf,
+  countFiles,
+  isRecording,
+  matchFiles,
+  nameNewFile,
+  typeOf,
+  withoutExtension,
+} from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -11,8 +20,9 @@ import { checksumOf, readZip } from '../zip/functions';
 
 const vectorType = 'image/svg+xml';
 
-const canBeShown = (file: File): Promise<boolean> =>
-  file.type === vectorType
+const canBeUsed = (file: File): Promise<boolean> =>
+  [vectorType, documentType].includes(file.type) ||
+  isRecording({ file: file.name, format: file.type })
     ? Promise.resolve(true)
     : createImageBitmap(file, { resizeWidth: 1, resizeHeight: 1 }).then(
         (bitmap) => {
@@ -48,12 +58,12 @@ export class PhotoImport {
   readonly #photos = inject(Photos);
 
   async addTo(ownerId: string, files: readonly File[]): Promise<void> {
-    const added: { file: string; type: string; source: PhotoSource }[] = [];
+    const added: { file: string; type: string; title: string; source: PhotoSource }[] = [];
     const unreadable: string[] = [];
     const missing = this.#photos.missing().map(({ file }) => file);
     const taken = new Set([...this.#photos.stored(), ...missing]);
     for (const file of files) {
-      if (!(await canBeShown(file))) {
+      if (!(await canBeUsed(file))) {
         unreadable.push(file.name);
         continue;
       }
@@ -62,6 +72,7 @@ export class PhotoImport {
       added.push({
         file: name,
         type: typeOf(name) || file.type,
+        title: file.type.startsWith('image/') ? '' : withoutExtension(baseNameOf(file.name)),
         source: { file: name, read: () => readPhoto(file) },
       });
     }
@@ -70,7 +81,7 @@ export class PhotoImport {
     if (added.length > 0) {
       this.#document.edit(
         translate('common.added', {
-          what: translate('counts.photos', { count: added.length }),
+          what: countFiles(added.map(({ file, type }) => ({ file, format: type }))),
         }),
         (records) => addPhotos(records, ownerId, added),
       );
@@ -97,7 +108,7 @@ export class PhotoImport {
         ? translate('photoImport.noneOfPhotosWereThere')
         : translate('photoImport.foundOf', {
             count: sources.length,
-            photos: translate('counts.photos', { count: missing.length }),
+            photos: countFiles(missing),
           }),
     );
   }

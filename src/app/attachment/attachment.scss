@@ -1,0 +1,65 @@
+:host {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 4px;
+
+  > .msr-icon {
+    margin-right: 4px;
+    color: var(--muted);
+    font-size: 22px;
+  }
+}
+
+input {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  text-overflow: ellipsis;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
+  &:focus {
+    background: var(--hover);
+  }
+}
+
+span {
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+a,
+button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 21px;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
+  }
+}
+
+audio {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+}

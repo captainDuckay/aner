@@ -6,7 +6,7 @@
 </div>
 
 @if (pictures().length > 0) {
-  <ul>
+  <ul class="pictures">
     @for (media of pictures(); track media.file) {
       <li>
         <button type="button" (click)="openKey.set(media.key)">
@@ -15,7 +15,7 @@
       </li>
     }
   </ul>
-} @else if (person().media.length === 0) {
+} @else if (others().length === 0 && !missing()) {
   <button type="button" class="place no-print" (click)="choose()">
     <msr-add-photo-alternate-icon aria-hidden="true" />
     @if (isOver()) {
@@ -26,28 +26,33 @@
   </button>
 }
 
+@if (attachments().length > 0) {
+  <ul class="attachments">
+    @for (media of attachments(); track media.key) {
+      <li app-attachment [media]="media"></li>
+    }
+  </ul>
+}
+
 @for (other of others(); track other.media.key) {
   <p class="other">
     @if (other.isLink) {
       <a [href]="other.media.file" target="_blank" rel="noopener noreferrer">{{ other.label }}</a>
     } @else {
-      <msr-draft-icon aria-hidden="true" />
-      @if (other.isHere) {
-        <button type="button" class="quiet" (click)="keepCopy(other.media)">
-          {{ other.label }}
-        </button>
-      } @else {
-        {{ other.label }}
-      }
+      <msr-draft-icon aria-hidden="true" /> {{ other.label }}
     }
   </p>
 }
 
 @if (missing()) {
   <p class="missing no-print">
-    {{ 'personPhotos.fileMentionsKeptInFolder' | translate: { missing: missing() } }}
+    {{ missing() }}
     <button app-find-photos class="button"></button>
   </p>
 }
+
+<button type="button" class="quiet attach no-print" (click)="attach()">
+  {{ 'personPhotos.addRecordingOrDocument' | translate }}
+</button>
 
 <dialog app-photo-viewer [(openKey)]="openKey" [pictures]="pictures()" [person]="person()"></dialog>

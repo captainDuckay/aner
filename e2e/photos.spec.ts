@@ -18,6 +18,21 @@ const picture = {
   ),
 };
 
+const silence = Buffer.alloc(44 + 8000);
+silence.write('RIFF', 0);
+silence.writeUInt32LE(silence.length - 8, 4);
+silence.write('WAVEfmt ', 8);
+silence.writeUInt32LE(16, 16);
+silence.writeUInt16LE(1, 20);
+silence.writeUInt16LE(1, 22);
+silence.writeUInt32LE(8000, 24);
+silence.writeUInt32LE(8000, 28);
+silence.writeUInt16LE(1, 32);
+silence.writeUInt16LE(8, 34);
+silence.write('data', 36);
+silence.writeUInt32LE(8000, 40);
+silence.fill(128, 44);
+
 const isShown = (page: Page, name: string) =>
   expect
     .poll(() =>
@@ -130,4 +145,47 @@ test('a photo from another tree does not replace one with the same file name', a
     ),
   );
   expect(new Set(colours).size).toBe(2);
+});
+
+test('a recording and a document are kept with a person and saved with the tree', async ({
+  page,
+}) => {
+  await openExample(page);
+  await card(page, 'Clara Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  const profile = page.locator('app-person-profile');
+  await choose(page, 'Add a recording or a document', {
+    name: 'Clara fortæller.wav',
+    mimeType: 'audio/wav',
+    buffer: silence,
+  });
+  const name = profile.getByRole('textbox', { name: 'Name' });
+  await expect(name).toHaveValue('Clara fortæller');
+  await name.fill('Clara about her childhood, 1987');
+  await name.press('Enter');
+  await choose(page, 'Add a recording or a document', {
+    name: 'Baptism.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4'),
+  });
+  await expect(profile.getByRole('link', { name: 'Save a copy of Baptism' })).toHaveAttribute(
+    'download',
+    'Baptism.pdf',
+  );
+
+  const started = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save file' }).click();
+  const saved = await (await started).path();
+  await page.goto('/#/');
+  await choose(page, 'Open a GEDCOM file', saved);
+  await expect(page).toHaveURL(/\/tree\//);
+  await card(page, 'Clara Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+
+  const recording = profile.getByLabel('Clara about her childhood, 1987', { exact: true });
+  await expect
+    .poll(() => recording.evaluate((audio: HTMLAudioElement) => audio.duration))
+    .toBeCloseTo(1);
+  await profile.getByRole('button', { name: 'Remove Baptism' }).click();
+  await expect(profile.getByRole('textbox', { name: 'Name' })).toHaveCount(1);
 });

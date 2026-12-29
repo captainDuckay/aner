@@ -7,6 +7,9 @@ describe('nameNewFile', () => {
     ['Mormor & Åse, Sønderho 1912.jpeg', 'photos/Mormor-Aase-Soenderho-1912.jpeg'],
     ['C:\\Billeder\\bryllup.png', 'photos/bryllup.png'],
     ['家族.png', 'photos/photo.png'],
+    ['Mormor fortæller.m4a', 'recordings/Mormor-fortaeller.m4a'],
+    ['家族.mp3', 'recordings/recording.mp3'],
+    ['Dåbsattest 1912.PDF', 'documents/Daabsattest-1912.pdf'],
   ])('makes %j safe for every program', (name, expected) => {
     expect(nameNewFile(name, new Set())).toBe(expected);
   });
@@ -48,7 +51,8 @@ describe('typeOf', () => {
   it('trusts the ending first, and then what the file says', () => {
     expect(typeOf('a.JPEG', 'png')).toBe('image/jpeg');
     expect(typeOf('scan', 'jpg')).toBe('image/jpeg');
-    expect(typeOf('voice.mp3', 'audio/mp3')).toBe('audio/mp3');
+    expect(typeOf('voice.mp3', 'audio/mp3')).toBe('audio/mpeg');
+    expect(typeOf('voice', 'audio/mp3')).toBe('audio/mp3');
     expect(typeOf('unknown.xyz')).toBe('');
   });
 });

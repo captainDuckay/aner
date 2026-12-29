@@ -16,11 +16,14 @@ h2 {
 
 ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.pictures {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
 
   button {
     display: block;
@@ -92,6 +95,11 @@ ul {
       text-underline-offset: 2px;
     }
   }
+}
+
+.attach {
+  justify-self: start;
+  text-align: left;
 }
 
 .other {

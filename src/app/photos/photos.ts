@@ -6,7 +6,7 @@ import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeRoute } from '../tree-route/tree-route';
 import { unusedForMs } from './constants';
-import { createThumbnail, findPortrait, isPicture, listFiles } from './functions';
+import { canBeKept, createThumbnail, findPortrait, listFiles } from './functions';
 import { Picture } from './models';
 
 const noFiles: ReadonlySet<string> = new Set();
@@ -30,7 +30,7 @@ export class Photos {
     const people = [...(this.#document.tree()?.people.values() ?? [])];
     const wanted = people
       .flatMap(({ media }) => media)
-      .filter((media) => isPicture(media) && !stored.has(media.file));
+      .filter((media) => canBeKept(media) && !stored.has(media.file));
     return [...new Map(wanted.map((media) => [media.file, media])).values()];
   });
 
