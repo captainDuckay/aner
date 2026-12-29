@@ -54,9 +54,21 @@
     </section>
 
     <aside>
-      @if (anniversaries().length > 0) {
+      @if (anniversaries().length > 0 || yearlyDays().length > 0) {
         <h2>{{ 'nextStepsPage.comingUp' | translate }}</h2>
-        <ul app-anniversary-list [anniversaries]="anniversaries()"></ul>
+        @if (anniversaries().length > 0) {
+          <ul app-anniversary-list [anniversaries]="anniversaries()"></ul>
+        }
+        @if (yearlyDays().length > 0) {
+          <button
+            type="button"
+            class="calendar"
+            [title]="'familyCalendar.whatItHolds' | translate"
+            (click)="saveCalendar()"
+          >
+            {{ 'familyCalendar.putInCalendar' | translate }}
+          </button>
+        }
       }
       <h2>{{ 'nextStepsPage.freePlacesToLook' | translate }}</h2>
       <app-archive-links [country]="country()" [hasWorldwide]="true" />

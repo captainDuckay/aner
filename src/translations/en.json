@@ -51,6 +51,8 @@
     "parent": "Parent",
     "partner": "Partner",
     "notKnown": "Not known",
+    "recording": "Recording",
+    "document": "Document",
     "photo": "Photo",
     "dateNotKnown": "Date not known",
     "occupation": "Occupation",
@@ -477,6 +479,13 @@
     "whoIsInTheBook": "Who is in the book",
     "beginWithAnother": "Begin with someone else",
     "whoDoesTheBookBeginWith": "Who does the book begin with?"
+  },
+  "familyCalendar": {
+    "birthday": "Birthday: {person} (born {year})",
+    "weddingDay": "Wedding day: {person} and {partner} (married {year})",
+    "fileName": "Family birthdays",
+    "putInCalendar": "Put birthdays in your calendar",
+    "whatItHolds": "A file for your calendar with the birthdays and wedding days of the living."
   },
   "familyNumbers": {
     "title": "The family in numbers",

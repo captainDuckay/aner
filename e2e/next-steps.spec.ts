@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { download, openExample } from './journeys';
+import { download, nameOf, openExample, readDownload } from './journeys';
 
 test('a step can be done, hidden and brought back', async ({ page }) => {
   await openExample(page);
@@ -63,4 +63,14 @@ test('birthdays this month are shown, and the family in numbers leads to the peo
   await page.getByRole('link', { name: /Longest life/ }).click();
   await expect(page.getByRole('link', { name: 'Life story' })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('The family in numbers');
+});
+
+test('the birthdays of the living can be put in a calendar', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('link', { name: 'Next steps' }).click();
+  const started = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Put birthdays in your calendar' }).click();
+  const calendar = await started;
+  expect(nameOf(calendar)).toBe('Family birthdays.ics');
+  expect(await readDownload(calendar)).toContain('SUMMARY:Birthday: Clara Linden (born 1992)');
 });

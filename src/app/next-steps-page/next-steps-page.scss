@@ -73,15 +73,21 @@ ol {
 .dismissed {
   color: var(--muted);
   font-size: 14px;
+}
 
-  button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--link);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
+.dismissed button,
+.calendar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calendar {
+  min-height: 44px;
+  font-size: 14px;
 }
 
 aside h2 {

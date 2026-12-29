@@ -51,6 +51,8 @@
     "parent": "Forælder",
     "partner": "Partner",
     "notKnown": "Ukendt",
+    "recording": "Optagelse",
+    "document": "Dokument",
     "photo": "Billede",
     "dateNotKnown": "Dato ukendt",
     "occupation": "Erhverv",
@@ -477,6 +479,13 @@
     "whoIsInTheBook": "Hvem der er med i bogen",
     "beginWithAnother": "Begynd med en anden",
     "whoDoesTheBookBeginWith": "Hvem begynder bogen med?"
+  },
+  "familyCalendar": {
+    "birthday": "Fødselsdag: {person} (født {year})",
+    "weddingDay": "Bryllupsdag: {person} og {partner} (gift {year})",
+    "fileName": "Familiens fødselsdage",
+    "putInCalendar": "Læg fødselsdage i din kalender",
+    "whatItHolds": "En fil til din kalender med de levendes fødselsdage og bryllupsdage."
   },
   "familyNumbers": {
     "title": "Familien i tal",

@@ -5,6 +5,9 @@ import { AnniversaryList } from '../anniversary-list/anniversary-list';
 import { ArchiveLinks } from '../archive-links/archive-links';
 import { mostCommonCountry } from '../archives/functions';
 import { BarRow } from '../bar-row/bar-row';
+import { calendarType } from '../family-calendar/constants';
+import { findYearlyDays, writeCalendar } from '../family-calendar/functions';
+import { offerDownload } from '../file-access/functions';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -105,6 +108,10 @@ export class NextSteps {
     const ancestorIds = new Set(this.#ancestors().map(({ person }) => person.id));
     return tree ? findAnniversaries(tree, ancestorIds, new Date()) : [];
   });
+  protected readonly yearlyDays = computed(() => {
+    const tree = this.store.tree();
+    return tree ? findYearlyDays(tree, new Date()) : [];
+  });
   protected readonly latestSearches = computed(() => {
     const tree = this.store.tree();
     return tree ? findLatestSearches(tree, latestSearchesShown) : [];
@@ -116,6 +123,13 @@ export class NextSteps {
 
   protected showMore(): void {
     this.limit.update((limit) => limit + stepsPerPage);
+  }
+
+  protected saveCalendar(): void {
+    const content = new Blob([writeCalendar(this.yearlyDays(), new Date())], {
+      type: calendarType,
+    });
+    offerDownload(`${translate('familyCalendar.fileName')}.ics`, content);
   }
 
   protected restore(): void {
