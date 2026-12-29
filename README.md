@@ -30,7 +30,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
 - **Sharing:** download the whole tree, or a copy without details about living people.
 - **English and Danish:** switch in the menu of the tree, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
-- **Offline:** after the first visit it works without a connection.
+- **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.
 - **Quick:** the front page is finished HTML, and a file with 30,000 people opens in about a second on a laptop.
 
 ![A fan chart with seven generations](docs/fan.png)

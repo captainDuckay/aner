@@ -33,10 +33,14 @@ const rename = async (page: Page, from: string, to: string): Promise<void> => {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript((name) => {
-    Reflect.set(window, 'showOpenFilePicker', async () => {
+    const pickFile = async () => {
       const folder = await navigator.storage.getDirectory();
       return [await folder.getFileHandle(name)];
-    });
+    };
+    Reflect.set(window, 'showOpenFilePicker', pickFile);
+    const setConsumer = (consume: (launch: object) => void) =>
+      window.addEventListener('launch', async () => consume({ files: await pickFile() }));
+    Object.defineProperty(window, 'launchQueue', { value: { setConsumer } });
   }, fileName);
   await page.goto('/');
   await writeFile(page, smallFile.text);
@@ -73,4 +77,13 @@ test('opening the same file again returns to the same tree', async ({ page }) =>
   await page.goto('/');
   await page.getByRole('button', { name: 'Open a GEDCOM file' }).click();
   await expect(card(page, 'Emil Johan Berg')).toBeVisible();
+});
+
+test('returns to the tree when its file is opened from the computer', async ({ page }) => {
+  const address = page.url();
+  await page.goto('/#/example');
+  await expect(card(page, 'Clara Linden')).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('launch')));
+  await expect(card(page, 'Emil Berg')).toBeVisible();
+  expect(/tree\/[^/]+/.exec(page.url())).toEqual(/tree\/[^/]+/.exec(address));
 });

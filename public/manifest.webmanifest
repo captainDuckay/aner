@@ -6,6 +6,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "file_handlers": [
+    {
+      "action": "./#/open",
+      "accept": {
+        "text/vnd.familysearch.gedcom": [".ged", ".gedcom"],
+        "application/vnd.familysearch.gedcom+zip": [".gdz"]
+      }
+    }
+  ],
   "background_color": "#f1f4f3",
   "theme_color": "#f1f4f3",
   "icons": [
