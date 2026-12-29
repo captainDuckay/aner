@@ -30,6 +30,19 @@ describe('findNextSteps', () => {
     ]);
   });
 
+  it('looks for a grave when somebody outlived the open censuses', () => {
+    const dead = (born: number) => {
+      const family = buildFamilyTree(
+        parseRecords(`0 @I1@ INDI\n1 NAME Karen /Holm/\n1 BIRT\n2 DATE ${born}\n1 DEAT Y`),
+      );
+      const [person] = family.people.values();
+      const steps = findNextSteps(family, person, new Set(), new Set());
+      return steps.find(({ kind }) => kind === 'dates')?.reason;
+    };
+    expect(dead(1840)).toContain('censuses');
+    expect(dead(1912)).toContain('gravestone');
+  });
+
   it('sends nobody to closed archives for what the family knows', () => {
     const reasons = findNextSteps(tree, start, new Set(), new Set(['I1'])).map(
       ({ title, reason }) => `${title} ${reason}`,

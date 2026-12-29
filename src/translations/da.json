@@ -851,6 +851,7 @@
     "familyProbablyKnows": "Nogen i familien kan sikkert fortælle det. Så nye kilder er som regel lukkede i arkiverne, men måske ligger der en attest derhjemme.",
     "whenDidDie": "Hvornår døde {person}?",
     "bornAndNoDeathIs": "Født {birth}, men der er ikke noget dødsfald. Følg personen fra folketælling til folketælling, indtil sporet ender.",
+    "bornLateAndNoDeathIs": "Født {birth}, men der er ikke noget dødsfald. Spørg familien, hvor personen ligger begravet. En gravsten eller en dødsannonce har som regel datoen.",
     "whereDoFactsAboutCome": "Hvor kommer oplysningerne om {person} fra?",
     "onlySourcesAreOtherPeoples": "De eneste kilder er andres slægtstræer. Find den kilde, de bygger på.",
     "writeDownRecordPersonWho": "Notér kirkebogen, den person, der fortalte dig det, eller det papir, du har derhjemme.",

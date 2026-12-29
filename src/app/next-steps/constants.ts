@@ -33,3 +33,5 @@ export const longestLifeYears = 110;
 export const fewestYearsToBirthAfterFathersDeath = 1;
 export const generationsWithProgress = 6;
 export const generationsInLivingMemory = 3;
+// Open censuses end between 1921 and 1950, so most people born later died after the last one.
+export const firstYearOfOutlivingCensuses = 1880;

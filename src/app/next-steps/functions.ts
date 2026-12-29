@@ -11,6 +11,7 @@ import { findFathersName } from '../patronyms/functions';
 import { dismissedTag } from '../tree-editing/constants';
 import {
   fewestYearsToBirthAfterFathersDeath,
+  firstYearOfOutlivingCensuses,
   generationsInLivingMemory,
   generationsWithProgress,
   longestLifeYears,
@@ -119,7 +120,12 @@ const findMissingDates = (person: Person, isRecent: boolean): readonly Finding[]
       person.isDeceased && {
         name: 'death',
         title: translate('nextSteps.whenDidDie', { person: person.name }),
-        reason: translate('nextSteps.bornAndNoDeathIs', { birth: person.birth?.date?.text }),
+        reason: translate(
+          (yearOf(person.birth) ?? 0) < firstYearOfOutlivingCensuses
+            ? 'nextSteps.bornAndNoDeathIs'
+            : 'nextSteps.bornLateAndNoDeathIs',
+          { birth: person.birth?.date?.text },
+        ),
         eventIndex: person.death?.index,
       },
   ].filter(isSet);
