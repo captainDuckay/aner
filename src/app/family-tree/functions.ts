@@ -2,7 +2,6 @@ import { parseDate } from '../dates/functions';
 import {
   childWithTag,
   childrenWithTag,
-  readGedcom,
   readPlace,
   referencedId,
   toPlainText,
@@ -586,8 +585,6 @@ export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
   );
   return { people, families };
 };
-
-export const readFamilyTree = (data: ArrayBuffer): FamilyTree => buildFamilyTree(readGedcom(data));
 
 export const peopleWithIds = (
   tree: FamilyTree,
