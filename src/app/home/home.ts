@@ -1,10 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject, linkedSignal } from '@angular/core';
+import { Router } from '@angular/router';
 import { About } from '../about/about';
 import { Introduction } from '../introduction/introduction';
 import { LanguageLinks } from '../language-links/language-links';
 import { SiteFooter } from '../site-footer/site-footer';
+import { SavedTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
+import { TreeImport } from '../tree-import/tree-import';
 import { YourTrees } from '../your-trees/your-trees';
+import { HomeState } from './models';
 
 @Component({
   selector: 'app-home',
@@ -14,5 +18,16 @@ import { YourTrees } from '../your-trees/your-trees';
 })
 export class Home {
   readonly #archive = inject(TreeArchive);
-  protected readonly trees = computed(() => this.#archive.savedTrees() ?? []);
+  readonly #import = inject(TreeImport);
+  readonly #router = inject(Router);
+
+  // A tree is saved just before it opens. The page would change its shape for that moment.
+  protected readonly trees = linkedSignal<HomeState, readonly SavedTree[]>({
+    source: () => ({
+      trees: this.#archive.savedTrees() ?? [],
+      isLeaving: this.#import.isReading() || this.#router.currentNavigation() !== null,
+    }),
+    computation: ({ trees, isLeaving }, previous) =>
+      isLeaving && previous ? previous.value : trees,
+  });
 }

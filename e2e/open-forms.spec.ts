@@ -35,3 +35,22 @@ test('back closes the open form, and leaves the page only after that', async ({ 
   await page.goBack();
   await expect(card(page, 'Clara Linden')).toBeVisible();
 });
+
+test('the page stays where it is while the panel beside it leaves', async ({ page }) => {
+  await openExample(page);
+  await card(page, 'Clara Linden').click();
+  await page.evaluate(() => {
+    const places = new Set<number>();
+    const look = (): void => {
+      const story = document.querySelector('app-person-profile h1');
+      if (story) places.add(Math.round(story.getBoundingClientRect().x));
+      document.body.dataset['places'] = `${places.size}`;
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await expect(page.getByRole('button', { name: 'Write a note' })).toBeVisible();
+  await expect(page.getByRole('complementary')).toHaveCount(0);
+  await expect(page.locator('body')).toHaveAttribute('data-places', '1');
+});
