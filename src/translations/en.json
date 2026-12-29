@@ -68,7 +68,8 @@
     "added": "Added {what}",
     "places": "Places",
     "sources": "Sources",
-    "aboutFamily": "About the family"
+    "aboutFamily": "About the family",
+    "backTo": "Back to {person}"
   },
   "counts": {
     "people": {
@@ -288,9 +289,6 @@
   },
   "chartSwitch": {
     "kindOfChart": "Kind of chart"
-  },
-  "chartToolbar": {
-    "backTo": "Back to {person}"
   },
   "citationFields": {
     "churchBookCensusLetterPerson": "Church book, census, a letter, a person",
@@ -995,7 +993,13 @@
     "whatIsASecondCousin": "Find out what two people are to each other. Choose the ancestor they share and see first, second and third cousins, once or twice removed, and how much DNA they share."
   },
   "relationPath": {
-    "howTheyAreRelated": "How they are related"
+    "howTheyAreRelated": "How they are related",
+    "seenFromSomeoneElse": "Seen from someone else",
+    "seenFrom": "Seen from {person}:",
+    "chooseSomeone": "Choose someone, and see how the two are related.",
+    "notConnected": "{first} and {second} are not in the same family by blood or marriage, as far as the tree shows.",
+    "bothAreAncestorsOf": "Both are ancestors of {person}.",
+    "throughPartner": "{relation} of {partner}"
   },
   "relativeForm": {
     "newOrAlreadyInTree": "New or already in the tree",

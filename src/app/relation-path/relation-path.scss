@@ -2,9 +2,49 @@
   display: block;
 }
 
-h2 {
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
   margin-bottom: 14px;
+}
+
+h2 {
   font-size: 19px;
+}
+
+.quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 14px;
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+}
+
+app-relative-picker {
+  display: block;
+  max-width: 560px;
+  margin-bottom: 20px;
+}
+
+.seen-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 14px;
+}
+
+.none {
+  color: var(--muted);
 }
 
 ol,

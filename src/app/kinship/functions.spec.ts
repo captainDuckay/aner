@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { parseRecords } from '../gedcom/functions';
-import { createRelationFinder, describeAncestor, findRelationPath } from './functions';
+import {
+  createRelationFinder,
+  describeAncestor,
+  findRelationPath,
+  findSharedDescendant,
+} from './functions';
 
 const people: Readonly<Record<string, string>> = {
   me: 'M',
@@ -81,7 +86,12 @@ describe('findRelationPath', () => {
     const path = findRelationPath(tree, personNamed(start), personNamed(person));
     const names = (steps: readonly Person[] = []) => steps.map(({ id }) => id).join(' ');
     return (
-      path && [names(path.toStart), names(path.shared), names(path.toPerson), path.partner?.id]
+      path && [
+        names([...path.toStart, ...(path.startPartner ? [path.startPartner] : [])]),
+        names(path.shared),
+        names(path.toPerson),
+        path.partner?.id,
+      ]
     );
   };
 
@@ -96,9 +106,24 @@ describe('findRelationPath', () => {
     ],
     ['me', 'uncleByMarriage', ['father me', 'grandfather grandmother', 'aunt', 'uncleByMarriage']],
     ['father', 'mother', undefined],
-    ['mother', 'aunt', undefined],
+    ['mother', 'aunt', ['father mother', 'grandfather grandmother', 'aunt', undefined]],
+    [
+      'uncleByMarriage',
+      'greatGrandmother',
+      ['grandmother aunt uncleByMarriage', 'greatGrandmother', '', undefined],
+    ],
     ['me', 'me', undefined],
   ])('leads from %s to %s', (start, person, expected) => {
     expect(find(start, person)).toEqual(expected);
+  });
+});
+
+describe('findSharedDescendant', () => {
+  it.each([
+    ['grandfather', 'uncleByMarriage', 'cousin'],
+    ['father', 'mother', 'me'],
+    ['me', 'aunt', undefined],
+  ])('finds who %s and %s have in common', (first, second, shared) => {
+    expect(findSharedDescendant(tree, personNamed(first), personNamed(second))?.id).toBe(shared);
   });
 });

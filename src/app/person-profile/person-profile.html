@@ -49,8 +49,8 @@
       </div>
     </header>
 
-    @if (path(); as path) {
-      <app-relation-path [path]="path" />
+    @if (hasOthers()) {
+      <app-relation-path [person]="person" />
     }
 
     <div class="columns">

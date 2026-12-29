@@ -142,8 +142,21 @@ const findBloodPath = (
     shared: shared.filter(isInNearestCouple).map(({ ancestor }) => ancestor),
     toStart: followPath(tree, start, path).slice(0, -1).reverse(),
     toPerson: followPath(tree, person, otherPath).slice(0, -1).reverse(),
+    startPartner: undefined,
     partner: undefined,
   };
+};
+
+const findPathToPartner = (
+  tree: FamilyTree,
+  from: Person,
+  person: Person,
+): RelationPath | undefined => {
+  for (const partner of partnersOf(tree, person)) {
+    const path = partner.id === from.id ? undefined : findBloodPath(tree, from, partner);
+    if (path) return path;
+  }
+  return undefined;
 };
 
 export const findRelationPath = (
@@ -154,11 +167,33 @@ export const findRelationPath = (
   if (person.id === start.id) return undefined;
   const path = findBloodPath(tree, start, person);
   if (path) return path;
-  for (const partner of partnersOf(tree, person)) {
-    const partnerPath = partner.id === start.id ? undefined : findBloodPath(tree, start, partner);
-    if (partnerPath) return { ...partnerPath, partner: person };
+  const toPartner = findPathToPartner(tree, start, person);
+  if (toPartner) return { ...toPartner, partner: person };
+  const fromPartner = findPathToPartner(tree, person, start);
+  if (!fromPartner) return undefined;
+  const { shared, toStart, toPerson } = fromPartner;
+  return { shared, toStart: toPerson, toPerson: toStart, startPartner: start, partner: undefined };
+};
+
+const descendantsInOrder = (tree: FamilyTree, person: Person): ReadonlySet<Person> => {
+  const found = new Set<Person>();
+  let generation: readonly Person[] = [person];
+  while (generation.length > 0) {
+    generation = generation
+      .flatMap((parent) => childrenOf(tree, parent))
+      .filter((child) => !found.has(child));
+    for (const child of generation) found.add(child);
   }
-  return undefined;
+  return found;
+};
+
+export const findSharedDescendant = (
+  tree: FamilyTree,
+  first: Person,
+  second: Person,
+): Person | undefined => {
+  const others = descendantsInOrder(tree, second);
+  return [...descendantsInOrder(tree, first)].find((person) => others.has(person));
 };
 
 export const grandparentsByLine = (

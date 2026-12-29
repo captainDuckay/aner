@@ -1,7 +1,35 @@
-<h2>{{ 'relationPath.howTheyAreRelated' | translate }}</h2>
+<div class="heading">
+  <h2>{{ 'relationPath.howTheyAreRelated' | translate }}</h2>
+  <button
+    type="button"
+    class="quiet no-print"
+    [attr.aria-expanded]="isChoosing()"
+    (click)="isChoosing.set(!isChoosing())"
+  >
+    {{ 'relationPath.seenFromSomeoneElse' | translate }}
+  </button>
+</div>
+
+@if (isChoosing()) {
+  <app-relative-picker class="no-print" [people]="others()" (pick)="choose($event)" />
+}
+@if (chosen(); as chosen) {
+  <p class="seen-from">
+    <span>{{ 'relationPath.seenFrom' | translate: { person: chosen.name } }}</span>&ngsp;
+    @if (relation()) {
+      <strong>{{ relation() }}</strong>
+    }
+    <button type="button" class="quiet no-print" (click)="choose(undefined)">
+      {{ 'common.backTo' | translate: { person: store.startPerson()?.name ?? '' } }}
+    </button>
+  </p>
+}
 
 @if (line().length > 0) {
   <ol class="line">
+    @if (startPartner(); as partner) {
+      <li><a [routerLink]="partner.link">{{ partner.person.name }}</a> &amp;</li>
+    }
     @for (step of line(); track step.person.id) {
       <li>
         @if ($last && !partner()) {
@@ -18,7 +46,7 @@
       <li>&amp; <strong>{{ partner.person.name }}</strong></li>
     }
   </ol>
-} @else {
+} @else if (path()) {
   <div class="fork">
     <ul class="shared">
       @for (step of shared(); track step.person.id) {
@@ -39,11 +67,27 @@
             }
             <span>{{ step.relation }}</span>
             @if ($last && branch.partner; as partner) {
-              <strong>&amp; {{ partner.person.name }}</strong>
+              @if (branch.key === 'person') {
+                <strong>&amp; {{ partner.person.name }}</strong>
+              } @else {
+                <a [routerLink]="partner.link">&amp; {{ partner.person.name }}</a>
+              }
             }
           </li>
         }
       </ol>
     }
   </div>
+} @else if (person().id === origin()?.id) {
+  <p class="none no-print">{{ 'relationPath.chooseSomeone' | translate }}</p>
+} @else if (!relation()) {
+  <p class="none">
+    {{
+      'relationPath.notConnected'
+        | translate: { first: origin()?.name ?? '', second: person().name }
+    }}
+    @if (sharedDescendant(); as descendant) {
+      {{ 'relationPath.bothAreAncestorsOf' | translate: { person: descendant.name } }}
+    }
+  </p>
 }

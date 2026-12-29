@@ -68,7 +68,8 @@
     "added": "Tilføjet: {what}",
     "places": "Steder",
     "sources": "Kilder",
-    "aboutFamily": "Om familien"
+    "aboutFamily": "Om familien",
+    "backTo": "Tilbage til {person}"
   },
   "counts": {
     "people": {
@@ -288,9 +289,6 @@
   },
   "chartSwitch": {
     "kindOfChart": "Slags diagram"
-  },
-  "chartToolbar": {
-    "backTo": "Tilbage til {person}"
   },
   "citationFields": {
     "churchBookCensusLetterPerson": "Kirkebog, folketælling, et brev, en person",
@@ -995,7 +993,13 @@
     "whatIsASecondCousin": "Find ud af, hvad to personer er for hinanden. Vælg den ane, de har til fælles, og se fætre, kusiner, grandfætre og grandtanter, og hvor meget DNA de deler."
   },
   "relationPath": {
-    "howTheyAreRelated": "Sådan er de i familie"
+    "howTheyAreRelated": "Sådan er de i familie",
+    "seenFromSomeoneElse": "Set fra en anden",
+    "seenFrom": "Set fra {person}:",
+    "chooseSomeone": "Vælg en person, og se, hvordan de to er i familie.",
+    "notConnected": "{first} og {second} er ikke i familie ved blod eller ægteskab, så vidt træet viser.",
+    "bothAreAncestorsOf": "Begge er aner til {person}.",
+    "throughPartner": "{relation} til {partner}"
   },
   "relativeForm": {
     "newOrAlreadyInTree": "Ny eller allerede i træet",

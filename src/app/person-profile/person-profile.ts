@@ -11,7 +11,6 @@ import { Editor } from '../editor/editor';
 import { EventEntry } from '../event-entry/event-entry';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { partnershipsOf } from '../family-tree/functions';
-import { findRelationPath } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { LifeMoment } from '../life-moment/life-moment';
@@ -92,10 +91,7 @@ export class PersonProfile {
     source: this.#personId,
     computation: () => false,
   });
-  protected readonly path = computed(() => {
-    const [tree, start, person] = [this.store.tree(), this.store.startPerson(), this.person()];
-    return tree && start && person ? findRelationPath(tree, start, person) : undefined;
-  });
+  protected readonly hasOthers = computed(() => (this.store.tree()?.people.size ?? 0) > 1);
   protected readonly couples = computed(() => {
     const [tree, person] = [this.store.tree(), this.person()];
     if (!tree || !person) return [];

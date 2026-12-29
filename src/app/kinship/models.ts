@@ -13,5 +13,6 @@ export interface RelationPath {
   readonly shared: readonly Person[];
   readonly toStart: readonly Person[];
   readonly toPerson: readonly Person[];
+  readonly startPartner: Person | undefined;
   readonly partner: Person | undefined;
 }
