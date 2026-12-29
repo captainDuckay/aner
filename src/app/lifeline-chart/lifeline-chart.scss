@@ -82,6 +82,7 @@ app-line-legend {
     bottom: 0;
     width: 1px;
     background: var(--line);
+    forced-color-adjust: none;
   }
 
   .cursor {

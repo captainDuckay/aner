@@ -53,7 +53,9 @@ dd {
 }
 
 .chart {
-  margin: 12px calc(-1 * clamp(0px, (100vw - 760px) / 2, 180px)) 0;
+  --edges: calc(env(safe-area-inset-left) + env(safe-area-inset-right));
+
+  margin: 12px calc(-1 * clamp(0px, (100vw - 760px - var(--edges)) / 2, 180px)) 0;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -80,6 +82,7 @@ td {
 td[data-mine] {
   background: var(--fill, var(--action));
   color: var(--text, var(--on-action));
+  forced-color-adjust: none;
 }
 
 th {

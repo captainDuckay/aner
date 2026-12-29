@@ -63,6 +63,7 @@
   height: 14px;
   border-radius: 4px;
   background: var(--family, var(--ink));
+  forced-color-adjust: none;
 
   &.is-end-open {
     mask-image: linear-gradient(to right, black 45%, rgb(0 0 0 / 15%));

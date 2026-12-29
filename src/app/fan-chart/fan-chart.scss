@@ -41,6 +41,7 @@ svg {
   border-radius: 50%;
   background: var(--action);
   color: var(--on-action);
+  forced-color-adjust: none;
   font-size: 13px;
   line-height: 1.2;
 

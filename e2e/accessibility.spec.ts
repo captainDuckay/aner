@@ -89,3 +89,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
   });
 }
+
+test('bars and dots are still there in high contrast', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await openExample(page);
+  const colourOf = (selector: string, part?: string): Promise<string> =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((element, name) => getComputedStyle(element, name).backgroundColor, part);
+
+  await page.getByRole('link', { name: 'Timeline' }).click();
+  expect(await colourOf('[app-lifeline-row] .bar')).not.toBe(await colourOf('body'));
+  await page.getByRole('link', { name: 'Places' }).click();
+  expect(await colourOf('[data-line="ff"]', '::before')).not.toBe(await colourOf('body'));
+});

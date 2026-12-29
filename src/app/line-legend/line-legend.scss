@@ -41,6 +41,7 @@
   height: 12px;
   border-radius: 4px;
   background: var(--family);
+  forced-color-adjust: none;
 }
 
 @media (max-width: 760px) {

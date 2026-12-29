@@ -56,6 +56,14 @@ a {
   }
 }
 
+@media (forced-colors: active) {
+  a[aria-current='page'] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
 @media (max-width: 860px) {
   :host(:not(.bottom-nav)) a {
     padding: 0 8px;

@@ -40,6 +40,7 @@
     border-color: var(--action);
     background: var(--action);
     color: var(--on-action);
+    forced-color-adjust: none;
 
     .facts,
     app-evidence-mark {

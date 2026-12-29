@@ -69,6 +69,7 @@ li button {
     border-radius: 50%;
     background: var(--family, var(--ink));
     content: '';
+    forced-color-adjust: none;
   }
 
   &.is-unplaced::before {
