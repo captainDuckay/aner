@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
-import { parseRecords, writeGedcom } from '../gedcom/functions';
+import { parseRecords, referencedId, writeGedcom } from '../gedcom/functions';
+import { GedcomRecord } from '../gedcom/models';
+import { GedcomRecords } from '../gedcom/types';
+import { memberTags } from './constants';
 import { mergePeople } from './functions';
 
 const merge = (lines: readonly string[], keptId = 'I1', otherId = 'I2') =>
@@ -8,7 +12,46 @@ const merge = (lines: readonly string[], keptId = 'I1', otherId = 'I2') =>
 
 const treeAfter = (...args: Parameters<typeof merge>) => buildFamilyTree(merge(...args));
 
+const listLinks = (records: GedcomRecords) => {
+  const list = (kind: string, from: GedcomRecord, tags: readonly string[]) =>
+    from.children
+      .filter(({ tag }) => tags.includes(tag))
+      .map(({ tag, value }) => ({
+        person: kind === 'person' ? from.id : referencedId(value),
+        family: kind === 'person' ? referencedId(value) : from.id,
+        isChild: ['CHIL', 'FAMC'].includes(tag),
+      }));
+  const describeAll = (kind: string, recordTag: string, tags: readonly string[]) =>
+    records
+      .filter(({ tag }) => tag === recordTag)
+      .flatMap((record) => list(kind, record, tags))
+      .map(({ person, family, isChild }) => `${person} ${family} ${isChild}`)
+      .sort();
+  return {
+    fromPeople: describeAll('person', 'INDI', ['FAMC', 'FAMS']),
+    fromFamilies: describeAll('family', 'FAM', memberTags),
+  };
+};
+
 describe('mergePeople', () => {
+  it('leaves a whole tree behind, whoever is merged', () => {
+    const records = parseRecords(readFileSync('public/examples/linden-family.ged', 'utf8'));
+    const ids = records.flatMap(({ tag, id }) => (tag === 'INDI' && id ? [id] : []));
+    const problems = ids.flatMap((keptId, index) =>
+      ids.slice(index + 1).flatMap((otherId) => {
+        const merged = mergePeople(records, keptId, otherId);
+        const { fromPeople, fromFamilies } = listLinks(merged);
+        const isWhole =
+          fromPeople.join() === fromFamilies.join() &&
+          new Set(fromPeople).size === fromPeople.length &&
+          !writeGedcom(merged).includes(`@${otherId}@`) &&
+          merged.filter(({ tag }) => tag === 'INDI').length === ids.length - 1;
+        return isWhole ? [] : [`${keptId} ${otherId}`];
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+
   it('joins what agrees, and keeps the more exact of two dates and places', () => {
     const text = writeGedcom(
       merge([
