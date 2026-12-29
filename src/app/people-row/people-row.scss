@@ -33,6 +33,11 @@ button {
   text-align: left;
 }
 
+.born,
+.died {
+  min-width: calc(13ch + 24px);
+}
+
 .place {
   max-width: 34ch;
 }
