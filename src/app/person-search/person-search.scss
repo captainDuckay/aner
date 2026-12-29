@@ -71,7 +71,12 @@ li {
   border-radius: 8px;
   cursor: pointer;
 
-  &:hover,
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
   &[data-active='true'] {
     background: var(--hover);
   }

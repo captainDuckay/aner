@@ -19,8 +19,10 @@ summary {
     display: none;
   }
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 }
 

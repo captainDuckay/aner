@@ -14,8 +14,10 @@
   line-height: 1.18;
   text-align: left;
 
-  &:hover {
-    background: color-mix(in oklab, var(--tint) 20%, var(--surface));
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in oklab, var(--tint) 20%, var(--surface));
+    }
   }
 
   &:has(img) {
@@ -27,8 +29,10 @@
     border-style: dashed;
     background: var(--surface);
 
-    &:hover {
-      background: var(--hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--hover);
+      }
     }
   }
 

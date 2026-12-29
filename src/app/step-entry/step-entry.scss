@@ -16,8 +16,10 @@ h3 a {
   color: var(--ink);
   text-decoration: none;
 
-  &:hover {
-    text-decoration: underline;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -67,9 +69,11 @@ app-search-entry {
   color: var(--muted);
   font-size: 19px;
 
-  &:hover {
-    background: var(--hover);
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
   }
 }
 

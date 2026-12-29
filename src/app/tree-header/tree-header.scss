@@ -33,8 +33,10 @@ app-person-search {
     background: none;
     font-size: 21px;
 
-    &:hover:enabled {
-      background: var(--hover);
+    @media (hover: hover) {
+      &:hover:enabled {
+        background: var(--hover);
+      }
     }
 
     &:disabled {

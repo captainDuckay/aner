@@ -69,8 +69,10 @@
   background: rgb(13 17 16 / 70%);
   font-size: 22px;
 
-  &:hover:enabled {
-    background: var(--glass);
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--glass);
+    }
   }
 
   &:disabled {
@@ -126,8 +128,10 @@ input {
     background: var(--glass);
     font-weight: 550;
 
-    &:hover {
-      background: rgb(255 255 255 / 20%);
+    @media (hover: hover) {
+      &:hover {
+        background: rgb(255 255 255 / 20%);
+      }
     }
   }
 }

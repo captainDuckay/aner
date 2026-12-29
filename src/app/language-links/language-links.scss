@@ -12,8 +12,10 @@ a {
   color: var(--muted);
   text-decoration: none;
 
-  &:hover {
-    color: var(--ink);
-    text-decoration: underline;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
   }
 }

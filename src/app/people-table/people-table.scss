@@ -92,8 +92,10 @@ th button {
   font-weight: 550;
   white-space: nowrap;
 
-  &:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink);
+    }
   }
 }
 

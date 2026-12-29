@@ -17,8 +17,10 @@ nav {
     color: inherit;
     text-underline-offset: 3px;
 
-    &:hover {
-      color: var(--ink);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ink);
+      }
     }
   }
 }

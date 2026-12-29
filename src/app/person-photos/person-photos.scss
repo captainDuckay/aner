@@ -41,8 +41,10 @@ ul {
     transition: scale 200ms ease-out;
   }
 
-  button:hover img {
-    scale: 1.04;
+  @media (hover: hover) {
+    button:hover img {
+      scale: 1.04;
+    }
   }
 }
 
@@ -59,9 +61,11 @@ ul {
   color: var(--muted);
   text-align: left;
 
-  &:hover {
-    border-style: solid;
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      border-style: solid;
+      color: var(--ink);
+    }
   }
 
   .msr-icon {
@@ -82,9 +86,11 @@ ul {
   color: var(--link);
   font-size: 14px;
 
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 }
 

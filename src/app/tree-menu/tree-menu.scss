@@ -13,7 +13,12 @@
   background: none;
   text-align: left;
 
-  &:hover,
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
   &:has(+ :popover-open) {
     background: var(--hover);
   }
@@ -91,7 +96,13 @@
     text-align: left;
     text-decoration: none;
 
-    &:hover,
+    @media (hover: hover) {
+      &:hover {
+        outline: none;
+        background: var(--hover);
+      }
+    }
+
     &:focus-visible {
       outline: none;
       background: var(--hover);

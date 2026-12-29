@@ -34,7 +34,9 @@ button {
   color: var(--muted);
   font-size: 17px;
 
-  &:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink);
+    }
   }
 }

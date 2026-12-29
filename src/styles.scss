@@ -147,8 +147,10 @@ h3 {
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 
   &.is-primary {
@@ -156,8 +158,10 @@ h3 {
     background: var(--action);
     color: var(--on-action);
 
-    &:hover {
-      opacity: 0.88;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.88;
+      }
     }
   }
 
@@ -166,8 +170,10 @@ h3 {
     background: var(--danger);
     color: var(--on-danger);
 
-    &:hover {
-      opacity: 0.88;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.88;
+      }
     }
   }
 
@@ -238,8 +244,10 @@ h3 {
     white-space: nowrap;
     cursor: pointer;
 
-    &:hover {
-      color: var(--ink);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ink);
+      }
     }
 
     &[aria-pressed='true'],

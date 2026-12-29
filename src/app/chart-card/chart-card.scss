@@ -18,10 +18,12 @@
   font-size: 14px;
   font-weight: 550;
 
-  &:hover {
-    border-style: solid;
-    background: var(--surface);
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      border-style: solid;
+      background: var(--surface);
+      color: var(--ink);
+    }
   }
 
   .msr-icon {
@@ -59,8 +61,10 @@
     font-size: 15px;
   }
 
-  &:hover::before {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover::before {
+      background: var(--hover);
+    }
   }
 
   &.is-quiet {
@@ -68,9 +72,14 @@
     opacity: 0;
   }
 
-  &.is-quiet:focus-visible,
-  :host(:hover) &.is-quiet {
+  &.is-quiet:focus-visible {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    :host(:hover) &.is-quiet {
+      opacity: 1;
+    }
   }
 
   &[data-edge='right'] {

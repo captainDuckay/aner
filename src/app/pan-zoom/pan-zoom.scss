@@ -55,8 +55,10 @@
     font-size: 20px;
     color: var(--ink);
 
-    &:hover {
-      background: var(--hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--hover);
+      }
     }
   }
 }

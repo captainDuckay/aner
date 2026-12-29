@@ -102,9 +102,11 @@ app-relation-path {
   color: var(--link);
   font-size: 14px;
 
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
   }
 }
 

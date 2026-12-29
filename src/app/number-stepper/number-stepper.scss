@@ -30,8 +30,10 @@ button {
   background: none;
   font-size: 18px;
 
-  &:hover:enabled {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--hover);
+    }
   }
 
   &:disabled {

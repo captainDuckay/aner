@@ -9,8 +9,10 @@
   background: var(--surface);
   text-align: left;
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 }
 

@@ -36,9 +36,11 @@ p {
     color: var(--muted);
     font-size: 18px;
 
-    &:hover {
-      background: var(--hover);
-      color: var(--ink);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--hover);
+        color: var(--ink);
+      }
     }
   }
 }

@@ -31,8 +31,10 @@ label {
   background: var(--surface);
   cursor: pointer;
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 
   &:has(:checked) {

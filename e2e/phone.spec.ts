@@ -89,3 +89,16 @@ test('sliding sideways over the timeline shows who was alive', async ({ page }) 
   await slide(page, { x: 340, y: 500 }, { x: 200, y: 505 }, false);
   await expect(page.locator('.hint')).toHaveText(/^\d{4} \d+ alive\s*$/);
 });
+
+test('relatives can be added one after another, without waiting for the message', async ({
+  page,
+}) => {
+  await openExample(page);
+  await card(page, 'Clara Linden').click();
+  await page.locator('app-add-relatives').getByRole('button', { name: 'Child' }).click();
+  await page.getByRole('textbox', { name: 'First names' }).fill('Otto');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  const message = await page.getByText('Added Otto').boundingBox();
+  const buttons = await page.locator('app-add-relatives').boundingBox();
+  expect(message && buttons && message.y + message.height < buttons.y).toBe(true);
+});

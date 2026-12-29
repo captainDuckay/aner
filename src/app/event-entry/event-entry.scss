@@ -64,14 +64,21 @@ h3 {
   vertical-align: middle;
   opacity: 0;
 
-  &:hover {
-    background: var(--hover);
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
   }
 
-  &:focus-visible,
-  :host(:hover) & {
+  &:focus-visible {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    :host(:hover) & {
+      opacity: 1;
+    }
   }
 }
 

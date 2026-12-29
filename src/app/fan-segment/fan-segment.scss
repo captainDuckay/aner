@@ -42,8 +42,10 @@
     }
   }
 
-  &:hover:not(.is-missing) .shape {
-    fill: color-mix(in oklab, var(--tint) 60%, var(--surface));
+  @media (hover: hover) {
+    &:hover:not(.is-missing) .shape {
+      fill: color-mix(in oklab, var(--tint) 60%, var(--surface));
+    }
   }
 }
 

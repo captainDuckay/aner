@@ -13,8 +13,10 @@ a {
   border-radius: 16px;
   color: var(--muted);
 
-  &:hover span {
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover span {
+      color: var(--ink);
+    }
   }
 }
 

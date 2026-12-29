@@ -16,9 +16,11 @@ button {
   color: var(--muted);
   font-size: 20px;
 
-  &:hover {
-    background: var(--hover);
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
   }
 }
 

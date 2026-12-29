@@ -17,8 +17,10 @@
     content: '';
   }
 
-  &:hover {
-    background: var(--family, var(--ink));
+  @media (hover: hover) {
+    &:hover {
+      background: var(--family, var(--ink));
+    }
   }
 
   &[aria-pressed='true'] {

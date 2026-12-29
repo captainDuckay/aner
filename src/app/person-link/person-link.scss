@@ -14,8 +14,10 @@ a {
   line-height: 1.3;
   text-decoration: none;
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 }
 

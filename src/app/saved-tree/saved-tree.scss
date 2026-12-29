@@ -8,8 +8,10 @@
   border-radius: 12px;
   background: var(--surface);
 
-  &:has(a:hover) {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:has(a:hover) {
+      background: var(--hover);
+    }
   }
 }
 
@@ -53,9 +55,11 @@ a {
   font-size: 20px;
   translate: 0 -50%;
 
-  &:hover {
-    background: var(--canvas);
-    color: var(--ink);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--canvas);
+      color: var(--ink);
+    }
   }
 }
 

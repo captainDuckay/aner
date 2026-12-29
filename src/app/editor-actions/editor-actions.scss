@@ -23,9 +23,11 @@
   color: var(--danger);
   font-weight: 550;
 
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
   }
 }
 

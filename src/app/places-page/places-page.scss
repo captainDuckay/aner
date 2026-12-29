@@ -75,8 +75,10 @@ li button {
     background: none;
   }
 
-  &:hover {
-    background: var(--hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+    }
   }
 }
 
