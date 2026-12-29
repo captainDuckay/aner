@@ -600,6 +600,7 @@
     "openFrontPageTurnOff": "Åbn <link>forsiden</link>, slå din forbindelse fra, og åbn så din fil. Det virker stadig, fordi alt sker på din enhed. Siden beder også browseren om at afvise forespørgsler til alle andre adresser, og <link2>koden er åben</link2>, så enhver kan læse den.",
     "whichFilesWork": "Hvilke filer der virker",
     "versions5555": "Version 5.5, 5.5.1 og 7.0, fra ethvert program og enhver tjeneste. Gamle filer, hvor bogstaver som æ, ö og é er blevet til volapyk andre steder, bliver tit læst rigtigt her, fordi Aner ser på, hvordan teksten er gemt. Oplysninger, som Aner ikke viser, bliver bevaret og er der stadig, når du gemmer.",
+    "triedOnFamilyTrees": "Vi har prøvet Aner på 154 offentlige GEDCOM-filer, lavet i programmer fra Family Tree Maker og PAF til Gramps og MyHeritage. Alle oplysninger var der stadig efter gem. Det største træ havde 203.000 personer. Datoer fra den franske revolutionskalender og den hebraiske kalender bliver også læst.",
     "gdzOrZipFileHolds": "En <strong>.gdz</strong>- eller <strong>.zip</strong>-fil rummer både et træ og dets billeder. Åbn den, som den er, så følger billederne med.",
     "ifYouDoNotHave": "Hvis du ikke har en fil endnu",
     "yourTreeMayBeOn": "Dit træ ligger måske på en hjemmeside eller i et program. Se, <link>hvordan du får det ud</link>, eller <link2>begynd et nyt træ med dig selv</link2>.",
