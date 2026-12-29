@@ -1,0 +1,48 @@
+export const republicanMonths: ReadonlyMap<string, string> = new Map([
+  ['VEND', 'Vendémiaire'],
+  ['BRUM', 'Brumaire'],
+  ['FRIM', 'Frimaire'],
+  ['NIVO', 'Nivôse'],
+  ['PLUV', 'Pluviôse'],
+  ['VENT', 'Ventôse'],
+  ['GERM', 'Germinal'],
+  ['FLOR', 'Floréal'],
+  ['PRAI', 'Prairial'],
+  ['MESS', 'Messidor'],
+  ['THER', 'Thermidor'],
+  ['FRUC', 'Fructidor'],
+  ['COMP', 'jour complémentaire'],
+]);
+
+export const republicanYears: readonly string[] = [
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII',
+  'XIII',
+  'XIV',
+];
+
+export const hebrewMonths: ReadonlyMap<string, string> = new Map([
+  ['TSH', 'Tishri'],
+  ['CSH', 'Heshvan'],
+  ['KSL', 'Kislev'],
+  ['TVT', 'Tevet'],
+  ['SHV', 'Shevat'],
+  ['ADR', 'Adar'],
+  ['ADS', 'Adar II'],
+  ['NSN', 'Nisan'],
+  ['IYR', 'Iyar'],
+  ['SVN', 'Sivan'],
+  ['TMZ', 'Tamuz'],
+  ['AAV', 'Av'],
+  ['ELL', 'Elul'],
+]);

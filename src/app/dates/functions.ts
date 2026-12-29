@@ -1,4 +1,5 @@
 import { translate } from '../language/functions';
+import { readOtherDate } from '../other-calendars/functions';
 import { normaliseForSearch } from '../text/functions';
 import { monthCodes, monthLabels, monthNames, qualifierWords, yearsAroundAbout } from './constants';
 import { CalendarDay, GedcomDate, WrittenDate } from './models';
@@ -37,12 +38,32 @@ const describeDate = (day: number, month: string, year: string): string => {
   return month ? translate('dates.text', { month, year }) : year;
 };
 
+const positionOfDate = (date: Date): number =>
+  positionOf(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+
+const parseOtherDate = (value: string): SingleDate | undefined => {
+  const found = readOtherDate(value);
+  if (!found) return undefined;
+  const { label, hasDay, first, last } = found;
+  const [year, start] = [first.getUTCFullYear(), positionOfDate(first)];
+  const month = translate(monthLabels[first.getUTCMonth()]);
+  const date = describeDate(hasDay ? first.getUTCDate() : 0, hasDay ? month : '', String(year));
+  return {
+    text: translate('dates.otherCalendar', { date, label }),
+    form: hasDay ? 'day' : 'month',
+    year,
+    sortValue: start,
+    span: [start, positionOfDate(last)],
+  };
+};
+
 const parseSingleDate = (value: string): SingleDate | undefined => {
   const match = /^(?:(\d{1,2}) )?(?:([A-Z]{3}) )?(\d{3,4})(?:\/\d{2,4})?$/i.exec(value.trim());
-  if (!match) return undefined;
+  if (!match) return parseOtherDate(value.trim());
   const [, day, monthName, yearText] = match;
   const month = monthName ? monthCodes.indexOf(monthName.toUpperCase()) : 0;
-  if (month < 0 || (day && !monthName)) return undefined;
+  if (month < 0) return parseOtherDate(value.trim());
+  if (day && !monthName) return undefined;
   const year = Number(yearText);
   const sortValue = positionOf(year, month, Number(day ?? 0));
   const lastMonth = monthName ? month : monthCodes.length - 1;
@@ -126,7 +147,7 @@ const parseCalendarDate = (raw: string): GedcomDate => {
     : { ...undated, text, shortText: text };
 };
 
-const calendarPattern = /@#D([A-Z ]+)@ ?|\b(GREGORIAN|JULIAN) (?=[A-Z0-9])/gi;
+const calendarPattern = /@#D([A-Z ]+)@ ?|\b(GREGORIAN|JULIAN|FRENCH_R|HEBREW) (?=[A-Z0-9])/gi;
 
 export const parseDate = (value: string): GedcomDate | undefined => {
   const raw = value.trim();

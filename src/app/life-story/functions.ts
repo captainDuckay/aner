@@ -81,8 +81,8 @@ const describeAge = (person: Person, event: LifeEvent): string => {
   const age = ageAt(person, event);
   if (age === undefined || event === person.birth) return '';
   const isRounded = !(isExact(person.birth) && isExact(event));
-  const years = age === 0 ? translate('lifeStory.underOneYear') : String(age);
-  return isRounded ? translate('lifeStory.about', { years }) : years;
+  if (age === 0) return translate('lifeStory.underOneYear');
+  return isRounded ? translate('lifeStory.about', { years: String(age) }) : String(age);
 };
 
 const isWithinLife = (person: Person, event: LifeEvent | undefined): event is LifeEvent => {

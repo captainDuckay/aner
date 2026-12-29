@@ -377,7 +377,8 @@
     "from": "fra {date}",
     "until": "indtil {date}",
     "fromTo": "fra {start} til {end}",
-    "julian": "{date} (juliansk)"
+    "julian": "{date} (juliansk)",
+    "otherCalendar": "{date} ({label})"
   },
   "editor": {
     "closedWithoutSaving": "Lukket uden at gemme.",

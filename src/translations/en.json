@@ -377,7 +377,8 @@
     "from": "from {date}",
     "until": "until {date}",
     "fromTo": "from {start} to {end}",
-    "julian": "{date} (Julian)"
+    "julian": "{date} (Julian)",
+    "otherCalendar": "{date} ({label})"
   },
   "editor": {
     "closedWithoutSaving": "Closed without saving.",
