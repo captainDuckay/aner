@@ -437,7 +437,13 @@
     "motherOf": "the mother of {person}",
     "names": "Names",
     "madeWith": "Made with Aner, the free family tree at aner.app",
-    "parentsOf": "the parents of {person}"
+    "parentsOf": "the parents of {person}",
+    "descendantsOf": "The descendants of {person}",
+    "howNumbersOfDescendantsWork": "Everyone has a number. The children of 1 are 1.1, 1.2 and so on, and the children of 1.1 are 1.1.1 and 1.1.2. Partners come right after, without a number.",
+    "generation": "Generation {number}",
+    "whoIsInTheBook": "Who is in the book",
+    "beginWithAnother": "Begin with someone else",
+    "whoDoesTheBookBeginWith": "Who does the book begin with?"
   },
   "familyNumbers": {
     "title": "The family in numbers",

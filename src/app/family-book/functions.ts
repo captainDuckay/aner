@@ -1,15 +1,32 @@
-import { parentsOf, partnershipsOf, siblingsOf, sortByBirth } from '../family-tree/functions';
+import {
+  parentsOf,
+  partnersOf,
+  partnershipsOf,
+  siblingsOf,
+  sortByBirth,
+} from '../family-tree/functions';
 import { Citation, FamilyTree, LifeEvent, Person } from '../family-tree/models';
-import { ancestorsOf, describeAncestor, describeGeneration } from '../kinship/functions';
+import {
+  ancestorsOf,
+  describeAncestor,
+  describeDescendant,
+  describeGeneration,
+} from '../kinship/functions';
 import { Ancestor } from '../kinship/models';
 import { currentLocale, translate } from '../language/functions';
 import { tellLife } from '../life-story/functions';
-import { BookChapter, BookCouple, BookPerson, BookSource, FamilyBook } from './models';
+import {
+  BookChapter,
+  BookChild,
+  BookFamily,
+  BookPerson,
+  BookSource,
+  Descendant,
+  FamilyBook,
+} from './models';
 
 export const numberOf = (path: string): number =>
   path.split('').reduce((number, step) => number * 2 + (step === 'm' ? 1 : 0), 1);
-
-const childNumberOf = (number: number): number => Math.floor(number / 2);
 
 const keyOf = ({ title, page, text }: Citation): string => [title, page, text].join('\n');
 
@@ -35,59 +52,41 @@ const listSources = (people: readonly Person[]): readonly BookSource[] => {
 const saysSomething = ({ date, place, detail, notes }: LifeEvent): boolean =>
   Boolean(date || place || detail || notes.length > 0);
 
-const describePerson = (
+const createTeller = (
   tree: FamilyTree,
-  { person, path }: Ancestor,
-  numbers: ReadonlyMap<string, number>,
-  isHidden: boolean,
-): BookPerson => {
+  people: readonly Person[],
+  hiddenIds: ReadonlySet<string>,
+) => {
+  const sources = listSources(people);
+  const numbers = new Map(sources.map(({ key, number }) => [key, number]));
   const findNumbers = (citations: readonly Citation[]) => [
     ...new Set(citations.flatMap((citation) => numbers.get(keyOf(citation)) ?? [])),
   ];
-  return {
+  const tell = (person: Person, number: string, relation: string): BookPerson => ({
     person,
-    number: numberOf(path),
-    relation: path ? describeAncestor(person.sex, path) : '',
-    story: isHidden ? '' : tellLife(tree, person),
+    number,
+    relation,
+    story: hiddenIds.has(person.id) ? '' : tellLife(tree, person),
     events: person.events
       .filter(saysSomething)
       .map((event) => ({ event, sources: findNumbers(event.citations) })),
     notes: person.notes,
     sources: findNumbers(person.citations),
-  };
+  });
+  return { sources, tell };
 };
 
-const withoutRepeats = ([first, second]: readonly BookPerson[]): readonly BookPerson[] => {
-  if (!second) return [first];
+const withoutRepeats = ([first, ...others]: readonly BookPerson[]): readonly BookPerson[] => {
   const told = new Set(first.events.map(({ event }) => event.key));
   return [
     first,
-    {
-      ...second,
-      events: second.events.filter(
+    ...others.map((other) => ({
+      ...other,
+      events: other.events.filter(
         ({ event }) => event.partnerId !== first.person.id || !told.has(event.key),
       ),
-    },
+    })),
   ];
-};
-
-const groupIntoCouples = (
-  tree: FamilyTree,
-  people: readonly BookPerson[],
-  findChild: (number: number) => Person | undefined,
-): readonly BookCouple[] => {
-  const numbers = [...new Set(people.map(({ number }) => childNumberOf(number)))];
-  return numbers.map((childNumber) => {
-    const parents = people.filter(({ number }) => childNumberOf(number) === childNumber);
-    const child = findChild(childNumber);
-    return {
-      childNumber,
-      people: withoutRepeats(parents),
-      children: child
-        ? sortByBirth([...siblingsOf(tree, child), child])
-        : partnershipsOf(tree, parents[0].person).flatMap(({ children }) => children),
-    };
-  });
 };
 
 const listMissing = (tree: FamilyTree, children: readonly Ancestor[]): readonly string[] =>
@@ -99,7 +98,7 @@ const listMissing = (tree: FamilyTree, children: readonly Ancestor[]): readonly 
     return [translate('familyBook.parentsOf', { person: person.name })];
   });
 
-const sortByName = (people: readonly BookPerson[]): readonly BookPerson[] => {
+const sortByName = (people: readonly BookChild[]): readonly BookChild[] => {
   const { compare } = new Intl.Collator(currentLocale());
   return [...people].sort(
     ({ person: a }, { person: b }) =>
@@ -107,7 +106,14 @@ const sortByName = (people: readonly BookPerson[]): readonly BookPerson[] => {
   );
 };
 
-export const writeBook = (
+const groupByGeneration = <T extends { readonly generation: number }>(
+  members: readonly T[],
+): readonly (readonly T[])[] => [...Map.groupBy(members, ({ generation }) => generation).values()];
+
+const childrenOf = (tree: FamilyTree, person: Person): readonly Person[] =>
+  partnershipsOf(tree, person).flatMap(({ children }) => children);
+
+export const writeAncestorsBook = (
   tree: FamilyTree,
   start: Person,
   mostGenerations: number,
@@ -116,33 +122,104 @@ export const writeBook = (
   const ancestors = ancestorsOf(tree, start).filter(
     ({ generation }) => generation <= mostGenerations,
   );
-  const sources = listSources(ancestors.map(({ person }) => person));
-  const numbers = new Map(sources.map(({ key, number }) => [key, number]));
-  const people = ancestors.map((ancestor) =>
-    describePerson(tree, ancestor, numbers, hiddenIds.has(ancestor.person.id)),
-  );
-  const byNumber = new Map(people.map(({ number, person }) => [number, person]));
-  const deepest = ancestors.at(-1)?.generation ?? 0;
+  const people = ancestors.map(({ person }) => person);
+  const { sources, tell } = createTeller(tree, people, hiddenIds);
+  const childOf = new Map(ancestors.map(({ path, person }) => [path, person]));
+  const generations = groupByGeneration(ancestors);
 
-  const chapters = Array.from({ length: deepest + 1 }, (_, generation): BookChapter => {
-    const isHere = (_person: BookPerson, index: number) =>
-      ancestors[index].generation === generation;
+  const tellCouple = (path: string, parents: readonly Ancestor[]): BookFamily => {
+    const child = parents[0].path ? childOf.get(path) : undefined;
     return {
-      generation,
-      title: describeGeneration(generation),
-      couples: groupIntoCouples(tree, people.filter(isHere), (number) => byNumber.get(number)),
-      missing: listMissing(
-        tree,
-        ancestors.filter((ancestor) => ancestor.generation === generation - 1),
+      key: path,
+      people: withoutRepeats(
+        parents.map(({ person, path: own }) =>
+          tell(person, `${numberOf(own)}`, own ? describeAncestor(person.sex, own) : ''),
+        ),
       ),
+      children: (child
+        ? sortByBirth([...siblingsOf(tree, child), child])
+        : childrenOf(tree, parents[0].person)
+      ).map((person) => ({ person, number: '' })),
     };
-  });
+  };
 
   return {
     start,
     peopleCount: people.length,
-    chapters,
+    chapters: generations.map((members, generation): BookChapter => ({
+      generation,
+      title: generation > 0 ? describeGeneration(generation) : '',
+      families: [...Map.groupBy(members, ({ path }) => path.slice(0, -1))].map(([path, parents]) =>
+        tellCouple(path, parents),
+      ),
+      missing: generation > 0 ? listMissing(tree, generations[generation - 1]) : [],
+    })),
     sources,
-    names: sortByName(people),
+    names: sortByName(
+      ancestors.map(({ person, path }) => ({ person, number: `${numberOf(path)}` })),
+    ),
+  };
+};
+
+// Cousins who marry lead to the same people twice, so everyone keeps the first number they get.
+export const descendantsOf = (tree: FamilyTree, start: Person): readonly Descendant[] => {
+  const seen = new Set([start.id]);
+  const found: Descendant[] = [{ person: start, number: '1', generation: 0 }];
+  for (const { person, number, generation } of found) {
+    for (const [index, child] of childrenOf(tree, person).entries()) {
+      if (seen.has(child.id)) continue;
+      seen.add(child.id);
+      found.push({
+        person: child,
+        number: `${number}.${index + 1}`,
+        generation: generation + 1,
+      });
+    }
+  }
+  return found;
+};
+
+export const writeDescendantsBook = (
+  tree: FamilyTree,
+  start: Person,
+  mostGenerations: number,
+  hiddenIds: ReadonlySet<string> = new Set(),
+): FamilyBook => {
+  const all = descendantsOf(tree, start);
+  const numbers = new Map(all.map(({ person, number }) => [person.id, number]));
+  const descendants = all.filter(({ generation }) => generation <= mostGenerations);
+  const partners = new Map(
+    descendants.map(({ person }) => [
+      person.id,
+      partnersOf(tree, person).filter(({ id }) => !numbers.has(id)),
+    ]),
+  );
+  const everyone = descendants.flatMap(({ person, number }) =>
+    [person, ...(partners.get(person.id) ?? [])].map((one) => ({ person: one, number })),
+  );
+  const people = [...new Map(everyone.map(({ person }) => [person.id, person])).values()];
+  const { sources, tell } = createTeller(tree, people, hiddenIds);
+
+  return {
+    start,
+    peopleCount: people.length,
+    chapters: groupByGeneration(descendants).map((members, generation): BookChapter => ({
+      generation,
+      title: generation > 0 ? translate('familyBook.generation', { number: generation + 1 }) : '',
+      families: members.map(({ person, number }) => ({
+        key: number,
+        people: withoutRepeats([
+          tell(person, number, generation > 0 ? describeDescendant(person.sex, generation) : ''),
+          ...(partners.get(person.id) ?? []).map((partner) => tell(partner, '', '')),
+        ]),
+        children: childrenOf(tree, person).map((child) => ({
+          person: child,
+          number: numbers.get(child.id) ?? '',
+        })),
+      })),
+      missing: [],
+    })),
+    sources,
+    names: sortByName(everyone),
   };
 };

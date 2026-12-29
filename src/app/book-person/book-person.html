@@ -8,7 +8,9 @@
   />
 }
 <h3>
-  <span class="number">{{ entry().number }}</span>
+  @if (entry().number) {
+    <span class="number">{{ entry().number }}</span>
+  }
   <a [routerLink]="link()">{{ person.name }}</a>
 </h3>
 <p class="facts">

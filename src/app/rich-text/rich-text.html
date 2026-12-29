@@ -2,6 +2,6 @@
   @if (part.url) {
     <a [href]="part.url" target="_blank" rel="noreferrer" [title]="part.url">{{ part.text }}</a>
   } @else {
-    {{ part.text }}
+    <span>{{ part.text }}</span>
   }
 }

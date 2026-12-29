@@ -64,6 +64,14 @@ export const workspaceRoutes: Routes = [
         path: 'book/:id',
         loadComponent: () =>
           import('../family-book/family-book').then(({ FamilyBook }) => FamilyBook),
+        data: { kind: 'ancestors' },
+        title: 'familyBook.title',
+      },
+      {
+        path: 'book/:id/descendants',
+        loadComponent: () =>
+          import('../family-book/family-book').then(({ FamilyBook }) => FamilyBook),
+        data: { kind: 'descendants' },
         title: 'familyBook.title',
       },
       {

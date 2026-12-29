@@ -437,7 +437,13 @@
     "motherOf": "mor til {person}",
     "names": "Navne",
     "madeWith": "Lavet med Aner, det gratis slægtstræ på aner.app",
-    "parentsOf": "forældrene til {person}"
+    "parentsOf": "forældrene til {person}",
+    "descendantsOf": "Efterkommere af {person}",
+    "howNumbersOfDescendantsWork": "Alle har et nummer. Børnene af 1 er 1.1, 1.2 og så videre, og børnene af 1.1 er 1.1.1 og 1.1.2. Partnere står lige efter, uden nummer.",
+    "generation": "{number}. generation",
+    "whoIsInTheBook": "Hvem der er med i bogen",
+    "beginWithAnother": "Begynd med en anden",
+    "whoDoesTheBookBeginWith": "Hvem begynder bogen med?"
   },
   "familyNumbers": {
     "title": "Familien i tal",

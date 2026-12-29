@@ -1,5 +1,20 @@
 <div class="options no-print">
   <h1>{{ 'familyBook.title' | translate }}</h1>
+  <nav class="switch" [attr.aria-label]="'familyBook.whoIsInTheBook' | translate">
+    @for (item of kinds(); track item.kind) {
+      <a [routerLink]="item.link" [attr.aria-current]="item.kind === kind() ? 'page' : null">
+        {{ item.label }}
+      </a>
+    }
+  </nav>
+  <button
+    type="button"
+    class="button"
+    [attr.aria-expanded]="isChoosing()"
+    (click)="isChoosing.set(!isChoosing())"
+  >
+    {{ 'familyBook.beginWithAnother' | translate }}
+  </button>
   <div class="tools">
     <app-number-stepper
       [label]="'common.generations' | translate"
@@ -24,10 +39,17 @@
   </div>
 </div>
 
+@if (isChoosing()) {
+  <section class="beginning no-print">
+    <h2>{{ 'familyBook.whoDoesTheBookBeginWith' | translate }}</h2>
+    <app-relative-picker [people]="candidates()" (pick)="begin($event)" />
+  </section>
+}
+
 @if (book(); as book) {
   <article>
     <header>
-      <h2>{{ 'familyBook.ancestorsOf' | translate: { person: book.start.name } }}</h2>
+      <h2>{{ title() }}</h2>
       <p>
         {{
           'familyBook.extent'
@@ -39,7 +61,7 @@
                 }
         }}
       </p>
-      @if (tree(); as tree) {
+      @if (kind() === 'ancestors' && tree(); as tree) {
         <svg
           app-fan-drawing
           [tree]="tree"
@@ -47,7 +69,13 @@
           [generations]="generationsOnCover"
         ></svg>
       }
-      <p class="numbers">{{ 'familyBook.howNumbersWork' | translate }}</p>
+      <p class="numbers">
+        @if (kind() === 'ancestors') {
+          {{ 'familyBook.howNumbersWork' | translate }}
+        } @else {
+          {{ 'familyBook.howNumbersOfDescendantsWork' | translate }}
+        }
+      </p>
     </header>
 
     @for (chapter of book.chapters; track chapter.generation) {
@@ -55,9 +83,9 @@
         @if (chapter.generation > 0) {
           <h2>{{ chapter.title }}</h2>
         }
-        @for (couple of chapter.couples; track couple.childNumber) {
+        @for (couple of chapter.families; track couple.key) {
           <div class="couple">
-            @for (entry of couple.people; track entry.number) {
+            @for (entry of couple.people; track entry.person.id) {
               <section
                 app-book-person
                 [entry]="entry"
@@ -68,9 +96,12 @@
             @if (couple.children.length > 0) {
               <div class="children">
                 <h4>{{ 'familyBook.children' | translate }}</h4>
-                <ul>
-                  @for (child of couple.children; track child.id) {
-                    <li>{{ child.name }} <span class="years">{{ child.lifespan }}</span></li>
+                <ul [class.is-numbered]="kind() === 'descendants'">
+                  @for (child of couple.children; track child.person.id) {
+                    <li>
+                      <span class="years">{{ child.number }}</span> {{ child.person.name }}
+                      <span class="years">{{ child.person.lifespan }}</span>
+                    </li>
                   }
                 </ul>
               </div>
@@ -112,7 +143,7 @@
     <div class="chapter">
       <h2>{{ 'familyBook.names' | translate }}</h2>
       <ol class="names">
-        @for (entry of book.names; track entry.number) {
+        @for (entry of book.names; track $index) {
           <li>
             <span>
               @if (entry.person.surname) {

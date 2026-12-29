@@ -9,7 +9,14 @@
 </label>
 <ul>
   @for (person of results(); track person.id) {
-    <li><button app-start-choice [person]="person" (click)="pick.emit(person)"></button></li>
+    <li>
+      <button
+        app-start-choice
+        [person]="person"
+        [remark]="store.relationOf()(person)"
+        (click)="pick.emit(person)"
+      ></button>
+    </li>
   } @empty {
     <li class="none">{{ 'relativePicker.noOneByThatName' | translate }}</li>
   }

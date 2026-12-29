@@ -44,6 +44,9 @@ export const ancestorsOf = (tree: FamilyTree, start: Person): readonly Ancestor[
 export const describeAncestor = (sex: Sex, path: string): string =>
   kinshipWords().describeAncestor(sex, path);
 
+export const describeDescendant = (sex: Sex, generation: number): string =>
+  kinshipWords().describeRelative(sex, { up: 0, down: generation, side: '' });
+
 export const describeGeneration = (generation: number): string =>
   generation === 0 ? kinshipWords().startPerson : kinshipWords().describeGeneration(generation);
 

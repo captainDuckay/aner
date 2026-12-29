@@ -15,7 +15,7 @@ export interface BookEvent {
 
 export interface BookPerson {
   readonly person: Person;
-  readonly number: number;
+  readonly number: string;
   readonly relation: string;
   readonly story: string;
   readonly events: readonly BookEvent[];
@@ -23,17 +23,28 @@ export interface BookPerson {
   readonly sources: readonly number[];
 }
 
-export interface BookCouple {
-  readonly childNumber: number;
+export interface BookChild {
+  readonly person: Person;
+  readonly number: string;
+}
+
+export interface BookFamily {
+  readonly key: string;
   readonly people: readonly BookPerson[];
-  readonly children: readonly Person[];
+  readonly children: readonly BookChild[];
 }
 
 export interface BookChapter {
   readonly generation: number;
   readonly title: string;
-  readonly couples: readonly BookCouple[];
+  readonly families: readonly BookFamily[];
   readonly missing: readonly string[];
+}
+
+export interface Descendant {
+  readonly person: Person;
+  readonly number: string;
+  readonly generation: number;
 }
 
 export interface FamilyBook {
@@ -41,5 +52,5 @@ export interface FamilyBook {
   readonly peopleCount: number;
   readonly chapters: readonly BookChapter[];
   readonly sources: readonly BookSource[];
-  readonly names: readonly BookPerson[];
+  readonly names: readonly BookChild[];
 }

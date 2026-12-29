@@ -24,3 +24,18 @@ test('a tree becomes a book, with or without the living', async ({ page }) => {
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expect(page.getByRole('checkbox')).toHaveCount(0);
 });
+
+test('a book of descendants begins with whoever you choose', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('button', { name: /49 people$/ }).click();
+  await page.getByRole('link', { name: 'Family book' }).click();
+  await page.getByRole('link', { name: 'Descendants', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Begin with someone else' }).click();
+  await page.getByRole('button', { name: /Christen Linden.*Great-grandfather/ }).click();
+  await expect(
+    page.getByRole('heading', { name: 'The descendants of Christen Linden and Marie Thorup' }),
+  ).toBeVisible();
+  await expect(page.locator('[app-book-person]', { hasText: 'Ida Linden Falk' }).last()).toHaveText(
+    /^\s*1\.2\.2\.1\.1\s*Ida Linden Falk/,
+  );
+});
