@@ -1150,6 +1150,47 @@
     "byHand": "Would you rather write by hand?",
     "blankChartsInstead": "There are <link>blank charts to print</link> for four and five generations. Is your tree on another website? See <link2>how to get it out as a file</link2>."
   },
+  "privacy": {
+    "title": "Privacy and GDPR",
+    "introduction": "Your tree is in your own browser, and Aner never gets to see it. This page says what is kept where, who can see what, and which rights you have.",
+    "inShort": "In short",
+    "noAccount": "There is no account, no advertising and no cookies, and Aner does not follow what you do.",
+    "treeIsKeptByYou": "Your trees, photos and settings are kept in your own browser. They are not sent to Aner.",
+    "hostSeesVisit": "The site is delivered by Cloudflare, which sees your IP address, as every web host does.",
+    "keptInBrowser": "What is kept in your browser",
+    "what": "What",
+    "why": "Why",
+    "treesAndPhotos": "Your trees, with photos, recordings and documents",
+    "goOnWhereYouStopped": "So you can go on where you stopped",
+    "choices": "Your choices under Settings",
+    "chooseOnce": "So you only have to choose once",
+    "hasTrees": "A note that there is a tree",
+    "showTreesAtOnce": "So the front page can show your trees at once",
+    "copyOfSite": "A copy of the site itself",
+    "worksOffline": "So it opens without a connection",
+    "noConsentNeeded": "It is kept because it is needed for what you ask Aner to do, and it is not used for anything else. That is why there is no box asking for your consent.",
+    "howToDelete": "It stays until you delete it, or the browser does. You can remove a tree on the front page. You can remove everything by deleting the data for aner.app in the settings of your browser. Save your tree as a file first.",
+    "whatHostSees": "What the web host sees",
+    "hostNeedsAddress": "When you visit aner.app, your browser sends your IP address, which page or file it asks for, and which browser and system you use. Cloudflare needs that to send you the page and to stop attacks. Your trees are not part of it.",
+    "anerSeesCounts": "Aner itself sees only counts from Cloudflare, such as how many visits came from each country. If a visit is stopped as an attack, Aner can see its IP address for up to 31 days.",
+    "legalBasis": "The legal basis is Article 6(1)(f) of the GDPR: the legitimate interest in showing the site and keeping it safe.",
+    "cloudflareIsProcessor": "Cloudflare does this for Aner under a <link>data processing agreement</link>. Cloudflare is an American company, so the information can be handled in the USA. It takes part in the EU–U.S. Data Privacy Framework, and otherwise uses the standard contractual clauses of the EU. It does not say exactly how long it keeps the information, only that it is for a limited time. Read more in <link2>its privacy policy</link2>.",
+    "peopleInTree": "The people in your tree",
+    "householdExemption": "A family tree tells about other people too, and some of them are alive. The GDPR does not apply to what you do purely for yourself and your family (Article 2(2)(c)). It can apply if you publish the tree or use it in your work, and then you are the one responsible for it.",
+    "deadInDenmark": "The GDPR is about the living. Some countries also protect the dead: in Denmark the rules apply for ten years after a death.",
+    "shareWithoutLiving": "Ask the living before you share what you know about them. In the menu of a tree you can download a copy without living people.",
+    "agents": "AI agents",
+    "agentsPassOn": "Some browsers have an AI agent that can use Aner for you. It can read and edit the trees in your browser, and what it reads goes to the company behind it. What happens to it there is between you and that company.",
+    "agentsAreYourChoice": "Aner tells you when an agent begins, shows you what it has changed, and lets you undo it. You can turn agents off under Settings.",
+    "otherSites": "Links to other sites",
+    "otherSitesHaveOwnRules": "Aner links to archives, and to GitHub, where the source code is. When you follow a link, the rules of that site apply. Aner does not tell it where you came from. What you write on GitHub is public, so leave out living people.",
+    "yourRights": "Your rights",
+    "youCanAsk": "You can ask what is known about you, and ask to have it corrected, deleted or restricted. You can also object to its use. Aner does not know who its visitors are, so there will seldom be anything to find.",
+    "youCanComplain": "You can also complain to the data protection authority where you live. In Denmark that is <link>Datatilsynet</link>.",
+    "whoIsResponsible": "Who is responsible",
+    "responsiblePerson": "{name} is responsible for aner.app. Write to <link>{address}</link>.",
+    "lastChanged": "Last changed on 29 December 2026."
+  },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM viewer: open a .ged file without uploading it",
     "openGedcomFileInYour": "Open a GEDCOM file in your browser and see it as a tree, a fan and a timeline. Free, with no account, and the file never leaves your device.",
@@ -1167,7 +1208,8 @@
     "howToPrintFamilyTree": "How to print a family tree: paper sizes for 4 to 8 generations",
     "howLargeThePaperMustBe": "How large the paper must be for a fan or a tree of 4 to 8 generations, and how to print it at home or as a poster. Free, from your own GEDCOM file.",
     "danishAndNordicSurnames": "Danish and Nordic surnames: what -sen and -datter tell you",
-    "howPatronymicsWorked": "How patronymics such as Jensen and Jensdatter worked, how to get from a surname to the father, and when names became fixed in Denmark, Norway, Sweden, Finland and Iceland."
+    "howPatronymicsWorked": "How patronymics such as Jensen and Jensdatter worked, how to get from a surname to the father, and when names became fixed in Denmark, Norway, Sweden, Finland and Iceland.",
+    "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1269,7 +1311,8 @@
     "agents": "AI agents",
     "agentsHelp": "Some browsers have an AI agent that can read and edit your trees when you ask it to. What it reads, it sends to the company behind it.",
     "allowed": "Allowed",
-    "off": "Off"
+    "off": "Off",
+    "privacy": "How Aner handles your privacy"
   },
   "siteFooter": {
     "moreToRead": "More to read",
@@ -1282,7 +1325,8 @@
     "cousinChart": "Cousin chart",
     "printYourTree": "Print your tree",
     "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>.",
-    "whatSurnamesTell": "What surnames tell"
+    "whatSurnamesTell": "What surnames tell",
+    "privacy": "Privacy"
   },
   "sourceEntry": {
     "notUsed": "Not used",

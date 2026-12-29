@@ -1150,6 +1150,47 @@
     "byHand": "Vil du hellere skrive i hånden?",
     "blankChartsInstead": "Der er <link>tomme anetavler til print</link> med fire og fem generationer. Ligger dit træ på en anden hjemmeside? Se, <link2>hvordan du får det ud som en fil</link2>."
   },
+  "privacy": {
+    "title": "Privatliv og GDPR",
+    "introduction": "Dit træ ligger i din egen browser, og Aner får det aldrig at se. Her står, hvad der gemmes hvor, hvem der kan se hvad, og hvilke rettigheder du har.",
+    "inShort": "Kort fortalt",
+    "noAccount": "Der er ingen konto, ingen reklamer og ingen cookies, og Aner følger ikke med i, hvad du gør.",
+    "treeIsKeptByYou": "Dine træer, billeder og indstillinger gemmes i din egen browser. De bliver ikke sendt til Aner.",
+    "hostSeesVisit": "Siden bliver leveret af Cloudflare, som ser din IP-adresse, ligesom alle webhoteller gør.",
+    "keptInBrowser": "Det, der gemmes i din browser",
+    "what": "Hvad",
+    "why": "Hvorfor",
+    "treesAndPhotos": "Dine træer med billeder, optagelser og dokumenter",
+    "goOnWhereYouStopped": "Så du kan fortsætte, hvor du slap",
+    "choices": "Det, du vælger under Indstillinger",
+    "chooseOnce": "Så du kun skal vælge én gang",
+    "hasTrees": "En note om, at der er et træ",
+    "showTreesAtOnce": "Så forsiden kan vise dine træer med det samme",
+    "copyOfSite": "En kopi af selve siden",
+    "worksOffline": "Så den kan åbnes uden forbindelse",
+    "noConsentNeeded": "Det gemmes, fordi det er nødvendigt for det, du beder Aner om, og det bliver ikke brugt til andet. Derfor er der ingen boks, der beder om dit samtykke.",
+    "howToDelete": "Det bliver liggende, til du eller browseren sletter det. Du kan fjerne et træ på forsiden. Du kan fjerne det hele ved at slette data for aner.app i browserens indstillinger. Gem først dit træ som en fil.",
+    "whatHostSees": "Det, webhotellet ser",
+    "hostNeedsAddress": "Når du besøger aner.app, sender din browser din IP-adresse, hvilken side eller fil den beder om, og hvilken browser og hvilket system du bruger. Det skal Cloudflare bruge til at sende dig siden og til at stoppe angreb. Dine træer er ikke med.",
+    "anerSeesCounts": "Aner selv ser kun tal fra Cloudflare, for eksempel hvor mange besøg der kom fra hvert land. Hvis et besøg bliver stoppet som et angreb, kan Aner se dets IP-adresse i op til 31 dage.",
+    "legalBasis": "Retsgrundlaget er artikel 6, stk. 1, litra f, i GDPR: den legitime interesse i at vise siden og holde den sikker.",
+    "cloudflareIsProcessor": "Cloudflare gør det for Aner efter en <link>databehandleraftale</link>. Cloudflare er et amerikansk firma, så oplysningerne kan blive behandlet i USA. Firmaet er med i EU–U.S. Data Privacy Framework og bruger ellers EU’s standardkontrakter. Det oplyser ikke præcist, hvor længe det gemmer oplysningerne, kun at det er i en begrænset tid. Læs mere i <link2>firmaets privatlivspolitik</link2>.",
+    "peopleInTree": "Personerne i dit træ",
+    "householdExemption": "Et slægtstræ fortæller også om andre mennesker, og nogle af dem lever. GDPR gælder ikke for det, du kun gør for dig selv og din familie (artikel 2, stk. 2, litra c). Reglerne kan gælde, hvis du offentliggør træet eller bruger det i dit arbejde, og så er det dig, der har ansvaret for det.",
+    "deadInDenmark": "GDPR handler om de levende. Nogle lande beskytter også de døde: I Danmark gælder reglerne i ti år efter et dødsfald.",
+    "shareWithoutLiving": "Spørg de nulevende, før du deler det, du ved om dem. I træets menu kan du hente en kopi uden nulevende personer.",
+    "agents": "AI-agenter",
+    "agentsPassOn": "Nogle browsere har en AI-agent, der kan bruge Aner for dig. Den kan læse og rette i træerne i din browser, og det, den læser, bliver sendt til firmaet bag den. Hvad der sker med det dér, er en sag mellem dig og firmaet.",
+    "agentsAreYourChoice": "Aner siger til, når en agent går i gang, viser, hvad den har ændret, og lader dig fortryde det. Du kan slå agenter fra under Indstillinger.",
+    "otherSites": "Links til andre sider",
+    "otherSitesHaveOwnRules": "Aner linker til arkiver og til GitHub, hvor kildekoden ligger. Når du følger et link, gælder reglerne på den side. Aner fortæller den ikke, hvor du kom fra. Det, du skriver på GitHub, er offentligt, så lad være med at nævne nulevende personer.",
+    "yourRights": "Dine rettigheder",
+    "youCanAsk": "Du kan spørge, hvad der vides om dig, og bede om at få det rettet, slettet eller begrænset. Du kan også gøre indsigelse mod, at det bliver brugt. Aner ved ikke, hvem de besøgende er, så der vil sjældent være noget at finde.",
+    "youCanComplain": "Du kan også klage til datatilsynet i det land, hvor du bor. I Danmark er det <link>Datatilsynet</link>.",
+    "whoIsResponsible": "Hvem der har ansvaret",
+    "responsiblePerson": "{name} har ansvaret for aner.app. Skriv til <link>{address}</link>.",
+    "lastChanged": "Senest ændret 29. december 2026."
+  },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
     "openGedcomFileInYour": "Åbn en GEDCOM-fil i din browser, og se den som træ, vifte og tidslinje. Gratis, uden konto, og filen forlader aldrig din enhed.",
@@ -1167,7 +1208,8 @@
     "howToPrintFamilyTree": "Udskriv dit stamtræ: så stort skal papiret være",
     "howLargeThePaperMustBe": "Se, hvor stort papiret skal være til en anevifte eller et stamtræ med 4 til 8 generationer, og hvordan du udskriver det hjemme eller som plakat. Gratis.",
     "danishAndNordicSurnames": "Efternavne i Norden: hvad -sen og -datter fortæller",
-    "howPatronymicsWorked": "Sådan virkede patronymer som Jensen og Jensdatter, sådan kommer du fra efternavnet til faren, og derfor hedder søskende noget forskelligt."
+    "howPatronymicsWorked": "Sådan virkede patronymer som Jensen og Jensdatter, sådan kommer du fra efternavnet til faren, og derfor hedder søskende noget forskelligt.",
+    "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1269,7 +1311,8 @@
     "agents": "AI-agenter",
     "agentsHelp": "Nogle browsere har en AI-agent, der kan læse og rette i dine træer, når du beder den om det. Det, den læser, sender den til firmaet bag den.",
     "allowed": "Tilladt",
-    "off": "Slået fra"
+    "off": "Slået fra",
+    "privacy": "Sådan passer Aner på dit privatliv"
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",
@@ -1282,7 +1325,8 @@
     "cousinChart": "Slægtskabsskema",
     "printYourTree": "Udskriv dit træ",
     "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>.",
-    "whatSurnamesTell": "Hvad efternavne fortæller"
+    "whatSurnamesTell": "Hvad efternavne fortæller",
+    "privacy": "Privatliv"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",

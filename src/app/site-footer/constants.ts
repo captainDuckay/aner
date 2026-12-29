@@ -14,4 +14,5 @@ export const readingPages: readonly { readonly address: string; readonly title: 
     { address: 'nordic-surnames/', title: 'siteFooter.whatSurnamesTell' },
     { address: 'free-archives/', title: 'siteFooter.freeArchives' },
     { address: 'myheritage-alternative/', title: 'siteFooter.anerOrMyheritage' },
+    { address: 'privacy/', title: 'siteFooter.privacy' },
   ];

@@ -13,6 +13,7 @@ const readingPages = [
   'nordic-surnames/',
   'free-archives/',
   'myheritage-alternative/',
+  'privacy/',
 ];
 
 const views = [

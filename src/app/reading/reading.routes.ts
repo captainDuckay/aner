@@ -9,6 +9,7 @@ import { MyheritageAlternative } from '../myheritage-alternative/myheritage-alte
 import { NordicSurnames } from '../nordic-surnames/nordic-surnames';
 import { NotFound } from '../not-found/not-found';
 import { PrintFamilyTree } from '../print-family-tree/print-family-tree';
+import { Privacy } from '../privacy/privacy';
 
 export const readingRoutes: Routes = [
   {
@@ -81,6 +82,14 @@ export const readingRoutes: Routes = [
     title: 'common.freeAlternativeToMyheritageFor',
     data: {
       description: 'reading.anerIsFreeOpenSource',
+    },
+  },
+  {
+    path: 'privacy',
+    component: Privacy,
+    title: 'privacy.title',
+    data: {
+      description: 'reading.whatAnerKeeps',
     },
   },
   {

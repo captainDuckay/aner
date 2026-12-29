@@ -34,6 +34,7 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 - [Nordic surnames](https://aner.app/nordic-surnames/): how patronymics such as Jensen and Jensdatter worked, how to find the father from them, and when names became fixed in each country
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
+- [Privacy and GDPR](https://aner.app/privacy/): what is kept in the browser, what the web host sees, and what the GDPR says about a family tree
 
 ## In Danish
 

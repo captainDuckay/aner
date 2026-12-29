@@ -1,0 +1,61 @@
+<app-reading
+  [heading]="'privacy.title' | translate"
+  [introduction]="'privacy.introduction' | translate"
+>
+  <h2>{{ 'privacy.inShort' | translate }}</h2>
+  <ul>
+    <li>{{ 'privacy.noAccount' | translate }}</li>
+    <li>{{ 'privacy.treeIsKeptByYou' | translate }}</li>
+    <li>{{ 'privacy.hostSeesVisit' | translate }}</li>
+  </ul>
+
+  <h2>{{ 'privacy.keptInBrowser' | translate }}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'privacy.what' | translate }}</th>
+        <th scope="col">{{ 'privacy.why' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of keptInBrowser; track item.what) {
+        <tr>
+          <td>{{ item.what | translate }}</td>
+          <td>{{ item.why | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p>{{ 'privacy.noConsentNeeded' | translate }}</p>
+  <p>{{ 'privacy.howToDelete' | translate }}</p>
+
+  <h2>{{ 'privacy.whatHostSees' | translate }}</h2>
+  <p>{{ 'privacy.hostNeedsAddress' | translate }}</p>
+  <p>{{ 'privacy.anerSeesCounts' | translate }}</p>
+  <p>{{ 'privacy.legalBasis' | translate }}</p>
+  <p app-phrase="privacy.cloudflareIsProcessor" [links]="processorLinks"></p>
+
+  <h2>{{ 'privacy.peopleInTree' | translate }}</h2>
+  <p>{{ 'privacy.householdExemption' | translate }}</p>
+  <p>{{ 'privacy.deadInDenmark' | translate }}</p>
+  <p>{{ 'privacy.shareWithoutLiving' | translate }}</p>
+
+  <h2>{{ 'privacy.agents' | translate }}</h2>
+  <p>{{ 'privacy.agentsPassOn' | translate }}</p>
+  <p>{{ 'privacy.agentsAreYourChoice' | translate }}</p>
+
+  <h2>{{ 'privacy.otherSites' | translate }}</h2>
+  <p>{{ 'privacy.otherSitesHaveOwnRules' | translate }}</p>
+
+  <h2>{{ 'privacy.yourRights' | translate }}</h2>
+  <p>{{ 'privacy.youCanAsk' | translate }}</p>
+  <p app-phrase="privacy.youCanComplain" [links]="{ link: authorityUrl }"></p>
+
+  <h2>{{ 'privacy.whoIsResponsible' | translate }}</h2>
+  <p
+    app-phrase="privacy.responsiblePerson"
+    [links]="{ link: 'mailto:' + responsible.address }"
+    [values]="responsible"
+  ></p>
+  <p class="remark">{{ 'privacy.lastChanged' | translate }}</p>
+</app-reading>
