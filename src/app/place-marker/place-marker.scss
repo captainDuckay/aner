@@ -30,7 +30,12 @@
   }
 
   &.is-dimmed {
-    opacity: 0.28;
+    background: color-mix(in srgb, var(--family, var(--ink)) 26%, transparent);
+
+    span {
+      color: var(--muted);
+      font-weight: 500;
+    }
   }
 }
 
