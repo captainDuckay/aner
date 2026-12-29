@@ -2,7 +2,6 @@ import { Component, computed, inject, linkedSignal, signal } from '@angular/core
 import { RouterLink } from '@angular/router';
 import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-rounded-icons/account-tree';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
-import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-icons/edit';
 import { MsrFamilyHistoryIconComponent } from '@captains-chest/material-symbols-rounded-icons/family-history';
 import { MsrHubIconComponent } from '@captains-chest/material-symbols-rounded-icons/hub';
@@ -12,7 +11,7 @@ import { Editor } from '../editor/editor';
 import { EventEntry } from '../event-entry/event-entry';
 import { EvidenceMark } from '../evidence-mark/evidence-mark';
 import { partnershipsOf } from '../family-tree/functions';
-import { lineOfDescent } from '../kinship/functions';
+import { findRelationPath } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { LifeMoment } from '../life-moment/life-moment';
@@ -20,6 +19,7 @@ import { listMoments, tellLife } from '../life-story/functions';
 import { PersonPhotos } from '../person-photos/person-photos';
 import { Photo } from '../photo/photo';
 import { Photos } from '../photos/photos';
+import { RelationPath } from '../relation-path/relation-path';
 import { Relatives } from '../relatives/relatives';
 import { RichText } from '../rich-text/rich-text';
 import { SearchEntry } from '../search-entry/search-entry';
@@ -36,13 +36,13 @@ import { TreeStore } from '../tree-store/tree-store';
     LifeMoment,
     MsrAccountTreeIconComponent,
     MsrAddIconComponent,
-    MsrChevronRightIconComponent,
     MsrEditIconComponent,
     MsrFamilyHistoryIconComponent,
     MsrHubIconComponent,
     MsrLocationOnIconComponent,
     PersonPhotos,
     Photo,
+    RelationPath,
     Relatives,
     RichText,
     RouterLink,
@@ -92,13 +92,9 @@ export class PersonProfile {
     source: this.#personId,
     computation: () => false,
   });
-  protected readonly descent = computed(() => {
+  protected readonly path = computed(() => {
     const [tree, start, person] = [this.store.tree(), this.store.startPerson(), this.person()];
-    if (!tree || !start || !person) return [];
-    return lineOfDescent(tree, start, person).map((step) => ({
-      person: step,
-      link: this.store.linkTo('person', step),
-    }));
+    return tree && start && person ? findRelationPath(tree, start, person) : undefined;
   });
   protected readonly couples = computed(() => {
     const [tree, person] = [this.store.tree(), this.person()];

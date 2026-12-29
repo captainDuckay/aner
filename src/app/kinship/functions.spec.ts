@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { parseRecords } from '../gedcom/functions';
-import { createRelationFinder, describeAncestor, lineOfDescent } from './functions';
+import { createRelationFinder, describeAncestor, findRelationPath } from './functions';
 
 const people: Readonly<Record<string, string>> = {
   me: 'M',
@@ -76,10 +76,29 @@ describe('describeAncestor', () => {
   });
 });
 
-describe('lineOfDescent', () => {
-  it('walks from the start person to the ancestor', () => {
-    expect(
-      lineOfDescent(tree, personNamed('me'), personNamed('greatGrandmother')).map(({ id }) => id),
-    ).toEqual(['me', 'father', 'grandmother', 'greatGrandmother']);
+describe('findRelationPath', () => {
+  const find = (start: string, person: string) => {
+    const path = findRelationPath(tree, personNamed(start), personNamed(person));
+    const names = (steps: readonly Person[] = []) => steps.map(({ id }) => id).join(' ');
+    return (
+      path && [names(path.toStart), names(path.shared), names(path.toPerson), path.partner?.id]
+    );
+  };
+
+  it.each([
+    ['me', 'greatGrandmother', ['grandmother father me', 'greatGrandmother', '', undefined]],
+    ['grandmother', 'me', ['', 'grandmother', 'father me', undefined]],
+    ['me', 'aunt', ['father me', 'grandfather grandmother', 'aunt', undefined]],
+    [
+      'me',
+      'cousinsSon',
+      ['father me', 'grandfather grandmother', 'aunt cousin cousinsSon', undefined],
+    ],
+    ['me', 'uncleByMarriage', ['father me', 'grandfather grandmother', 'aunt', 'uncleByMarriage']],
+    ['father', 'mother', undefined],
+    ['mother', 'aunt', undefined],
+    ['me', 'me', undefined],
+  ])('leads from %s to %s', (start, person, expected) => {
+    expect(find(start, person)).toEqual(expected);
   });
 });

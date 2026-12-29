@@ -5,7 +5,7 @@ import { kinshipWordsIn } from '../kinship-words/constants';
 import { BloodRelation } from '../kinship-words/models';
 import { currentLanguage } from '../language/functions';
 import { familyLines } from './constants';
-import { Ancestor } from './models';
+import { Ancestor, RelationPath } from './models';
 import { FamilyLine, RelationFinder } from './types';
 
 const kinshipWords = () => kinshipWordsIn[currentLanguage()];
@@ -46,6 +46,8 @@ export const describeAncestor = (sex: Sex, path: string): string =>
 
 export const describeGeneration = (generation: number): string =>
   generation === 0 ? kinshipWords().startPerson : kinshipWords().describeGeneration(generation);
+
+const childPathOf = (path: string): string | undefined => (path ? path.slice(0, -1) : undefined);
 
 const childrenOf = (tree: FamilyTree, person: Person): readonly Person[] =>
   peopleWithIds(
@@ -103,25 +105,57 @@ export const createRelationFinder = (tree: FamilyTree, start: Person): RelationF
   };
 };
 
-export const lineOfDescent = (
-  tree: FamilyTree,
-  start: Person,
-  target: Person,
-): readonly Person[] => {
-  const path = ancestorsOf(tree, start)
-    .filter(({ person }) => person.id === target.id)
-    .sort((a, b) => a.generation - b.generation)[0]?.path;
-  if (!path) return [];
-  const steps = path.split('');
-  return steps.reduce<Person[]>(
+const followPath = (tree: FamilyTree, start: Person, path: string): readonly Person[] =>
+  path.split('').reduce<Person[]>(
     (chain, step) => {
-      const current = chain[chain.length - 1];
-      const { father, mother } = parentsOf(tree, current);
+      const { father, mother } = parentsOf(tree, chain[chain.length - 1]);
       const next = step === 'f' ? father : mother;
       return next ? [...chain, next] : chain;
     },
     [start],
   );
+
+const findBloodPath = (
+  tree: FamilyTree,
+  start: Person,
+  person: Person,
+): RelationPath | undefined => {
+  const paths = new Map(
+    ancestorsOf(tree, person).map((ancestor) => [ancestor.person.id, ancestor]),
+  );
+  const shared = ancestorsOf(tree, start)
+    .flatMap(({ person: ancestor, path }) => {
+      const other = paths.get(ancestor.id);
+      return other ? [{ ancestor, path, otherPath: other.path }] : [];
+    })
+    .sort((a, b) => a.path.length + a.otherPath.length - b.path.length - b.otherPath.length);
+  if (shared.length === 0) return undefined;
+
+  const [{ path, otherPath }] = shared;
+  const isInNearestCouple = (candidate: { readonly path: string; readonly otherPath: string }) =>
+    childPathOf(candidate.path) === childPathOf(path) &&
+    childPathOf(candidate.otherPath) === childPathOf(otherPath);
+  return {
+    shared: shared.filter(isInNearestCouple).map(({ ancestor }) => ancestor),
+    toStart: followPath(tree, start, path).slice(0, -1).reverse(),
+    toPerson: followPath(tree, person, otherPath).slice(0, -1).reverse(),
+    partner: undefined,
+  };
+};
+
+export const findRelationPath = (
+  tree: FamilyTree,
+  start: Person,
+  person: Person,
+): RelationPath | undefined => {
+  if (person.id === start.id) return undefined;
+  const path = findBloodPath(tree, start, person);
+  if (path) return path;
+  for (const partner of partnersOf(tree, person)) {
+    const partnerPath = partner.id === start.id ? undefined : findBloodPath(tree, start, partner);
+    if (partnerPath) return { ...partnerPath, partner: person };
+  }
+  return undefined;
 };
 
 export const grandparentsByLine = (

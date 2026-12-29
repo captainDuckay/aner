@@ -8,3 +8,10 @@ export interface Ancestor {
   readonly generation: number;
   readonly line: FamilyLine | undefined;
 }
+
+export interface RelationPath {
+  readonly shared: readonly Person[];
+  readonly toStart: readonly Person[];
+  readonly toPerson: readonly Person[];
+  readonly partner: Person | undefined;
+}

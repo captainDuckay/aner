@@ -37,3 +37,18 @@ for (const view of ['Ancestors', 'Fan']) {
     expect(bytes.length).toBeGreaterThan(200_000);
   });
 }
+
+test('the way to a relative goes over the ancestors they share', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('combobox', { name: 'Find a person' }).fill('Karl Linden');
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await expect(page.locator('app-relation-path li')).toHaveText([
+    /Christen Linden\s*Great-grandfather/,
+    /Marie Thorup\s*Great-grandmother/,
+    /Aksel Linden\s*Father’s father/,
+    /Jonas Linden\s*Father/,
+    /Clara Linden\s*Start person/,
+    /Karl Linden\s*Great-uncle/,
+  ]);
+});

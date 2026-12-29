@@ -1,0 +1,49 @@
+<h2>{{ 'relationPath.howTheyAreRelated' | translate }}</h2>
+
+@if (line().length > 0) {
+  <ol class="line">
+    @for (step of line(); track step.person.id) {
+      <li>
+        @if ($last && !partner()) {
+          <strong>{{ step.person.name }}</strong>
+        } @else {
+          <a [routerLink]="step.link">{{ step.person.name }}</a>
+        }
+        @if (!$last) {
+          <msr-chevron-right-icon aria-hidden="true" />
+        }
+      </li>
+    }
+    @if (partner(); as partner) {
+      <li>&amp; <strong>{{ partner.person.name }}</strong></li>
+    }
+  </ol>
+} @else {
+  <div class="fork">
+    <ul class="shared">
+      @for (step of shared(); track step.person.id) {
+        <li>
+          <a [routerLink]="step.link">{{ step.person.name }}</a>
+          <span>{{ step.relation }}</span>
+        </li>
+      }
+    </ul>
+    @for (branch of branches(); track branch.key) {
+      <ol class="branch">
+        @for (step of branch.steps; track step.person.id) {
+          <li>
+            @if ($last && branch.key === 'person' && !branch.partner) {
+              <strong>{{ step.person.name }}</strong>
+            } @else {
+              <a [routerLink]="step.link">{{ step.person.name }}</a>
+            }
+            <span>{{ step.relation }}</span>
+            @if ($last && branch.partner; as partner) {
+              <strong>&amp; {{ partner.person.name }}</strong>
+            }
+          </li>
+        }
+      </ol>
+    }
+  </div>
+}

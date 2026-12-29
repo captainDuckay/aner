@@ -63,28 +63,8 @@ h2 {
   gap: 8px;
 }
 
-nav {
+app-relation-path {
   margin-top: 36px;
-
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 4px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .msr-icon {
-    color: var(--muted);
-    font-size: 18px;
-  }
 }
 
 .columns {

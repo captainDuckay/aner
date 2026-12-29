@@ -47,22 +47,8 @@
       </div>
     </header>
 
-    @if (descent().length > 1) {
-      <nav [attr.aria-label]="'personProfile.lineOfDescent' | translate">
-        <h2>{{ 'personProfile.howTheyAreRelated' | translate }}</h2>
-        <ol>
-          @for (step of descent(); track step.person.id) {
-            <li>
-              @if ($last) {
-                <strong>{{ step.person.name }}</strong>
-              } @else {
-                <a [routerLink]="step.link">{{ step.person.name }}</a>
-                <msr-chevron-right-icon aria-hidden="true" />
-              }
-            </li>
-          }
-        </ol>
-      </nav>
+    @if (path(); as path) {
+      <app-relation-path [path]="path" />
     }
 
     <div class="columns">
