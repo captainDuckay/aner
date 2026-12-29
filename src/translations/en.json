@@ -840,8 +840,7 @@
     "onlyInTheirProgramFor": "Only in their program for computers",
     "sourceCode": "Source code",
     "openMitLicence": "Open, MIT licence",
-    "closed": "Closed",
-    "pageWithLifeOfPerson": "A person's page with a short life story, a timeline of events with sources, and the family beside it"
+    "closed": "Closed"
   },
   "newerFile": {
     "anotherProgramChangedAndYou": "Another program changed {linkedFileName}, and you have changes here too. Which version do you want to keep?",

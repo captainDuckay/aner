@@ -840,8 +840,7 @@
     "onlyInTheirProgramFor": "Kun i deres program til computere",
     "sourceCode": "Kildekode",
     "openMitLicence": "Åben, MIT-licens",
-    "closed": "Lukket",
-    "pageWithLifeOfPerson": "En persons side med en kort livshistorie, begivenheder med kilder i rækkefølge og familien ved siden af"
+    "closed": "Lukket"
   },
   "newerFile": {
     "anotherProgramChangedAndYou": "Et andet program har ændret {linkedFileName}, og du har også ændringer her. Hvilken udgave vil du beholde?",
