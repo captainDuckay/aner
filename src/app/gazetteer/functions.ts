@@ -67,8 +67,12 @@ export const nearestTo = (point: Point, points: readonly Point[]): number =>
 const isWithin = (point: Point, areas: readonly Area[]): boolean =>
   areas.some((area) => distanceBetween(point, area) <= area.reach);
 
+// Older programs wrote "Of, Skagen" when somebody was from Skagen but maybe not born there.
+export const withoutDoubt = (place: string): string =>
+  place.replace(/^(?:of|near|prob(?:ably)?|poss(?:ibly)?|perhaps|maybe)\b[.,\s]+(?=\S)/i, '');
+
 const splitPlace = (place: string): readonly PlacePart[] =>
-  place
+  withoutDoubt(place)
     .split(/[,;()]| i | in | - /)
     .map((part) => part.replace(/\b\d{4,5}\b/g, ' ').trim())
     .map((text) => ({ text, key: placeKey(text) }))

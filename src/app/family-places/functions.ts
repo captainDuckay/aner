@@ -1,5 +1,5 @@
 import { FamilyTree, LifeEvent, Person } from '../family-tree/models';
-import { nearestTo } from '../gazetteer/functions';
+import { nearestTo, withoutDoubt } from '../gazetteer/functions';
 import { FoundPlace, PlaceFinder } from '../gazetteer/models';
 import { FamilyLine } from '../kinship/types';
 import { Bounds, Point } from '../pan-zoom/models';
@@ -64,7 +64,8 @@ const findSpots = (
   const known = found.flatMap(({ place }) => (place?.isCertain ? [place] : []));
   return new Map(
     found.map(({ text, place }): readonly [string, Spot] => {
-      if (!place) return [text, { key: placeKey(text), name: text, point: undefined }];
+      if (!place)
+        return [text, { key: placeKey(text), name: withoutDoubt(text), point: undefined }];
       const { x, y } = settle(place, known);
       return [text, { key: `${x} ${y}`, name: place.name, point: { x, y } }];
     }),
@@ -75,7 +76,7 @@ const spotFromFile = ({ place, position }: LifeEvent): Spot | undefined => {
   if (!position) return undefined;
   const { x, y } = project(position.longitude, position.latitude, worldWidth);
   const point = { x: Math.round(x), y: Math.round(y) };
-  return { key: `${point.x} ${point.y}`, name: place.split(',')[0].trim(), point };
+  return { key: `${point.x} ${point.y}`, name: withoutDoubt(place).split(',')[0].trim(), point };
 };
 
 const compareMoments = (first: PlaceMoment, second: PlaceMoment): number =>

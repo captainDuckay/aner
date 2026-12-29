@@ -51,6 +51,13 @@ describe('createPlaceFinder', () => {
     expect(south?.name).toBe('Vejle amt');
   });
 
+  it.each(['Of, Ribe, Danmark', 'of Ribe, Danmark', 'Near Ribe, Danmark', 'Prob. Ribe, Danmark'])(
+    'names the place alone in %j',
+    (place) => {
+      expect(finder.find(place, undefined)?.name).toBe('Ribe');
+    },
+  );
+
   it('looks at home first when the country is left out', () => {
     expect(kilometresFrom('Ribe', 8.77, 55.33, 'DK')).toBeLessThan(5);
     expect(finder.find('Kinsale, Cork', 'DK')?.country).toBe('IE');
