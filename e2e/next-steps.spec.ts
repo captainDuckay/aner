@@ -32,7 +32,10 @@ test('where someone has looked is remembered, and saved with the tree', async ({
   await dialog.getByRole('button', { name: 'Save' }).click();
   await expect(step.getByText('Found nothing.')).toBeVisible();
 
-  const latest = page.getByRole('complementary').getByRole('listitem').first();
+  const latest = page
+    .getByRole('complementary')
+    .getByRole('listitem')
+    .filter({ hasText: 'Church book for Voss, births 1905' });
   await latest.getByRole('link', { name: 'Ragna Solberg' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ragna Solberg' })).toBeVisible();
   await page
@@ -44,4 +47,20 @@ test('where someone has looked is remembered, and saved with the tree', async ({
   expect(await download(page, 'Download the whole tree')).toContain(
     '1 NOTE Church book for Voss, births 1905\n2 CONT The page is missing.\n2 _ANERSEARCH 3 DEC 2026',
   );
+});
+
+test('birthdays this month are shown, and the family in numbers leads to the people', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date(2026, 0, 2));
+  await openExample(page);
+  await page.getByRole('link', { name: 'Next steps' }).click();
+  await expect(page.getByRole('heading', { name: 'Coming up in the family' })).toBeVisible();
+
+  await page.getByRole('button', { name: /Linden family/ }).click();
+  await page.getByRole('link', { name: 'The family in numbers' }).click();
+  await expect(page.getByText('1850–1899')).toBeVisible();
+  await page.getByRole('link', { name: /Longest life/ }).click();
+  await expect(page.getByRole('link', { name: 'Life story' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('The family in numbers');
 });

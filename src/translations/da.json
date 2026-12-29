@@ -134,6 +134,14 @@
     "unusedSources": {
       "one": "{count} kilde bliver ikke brugt.",
       "other": "{count} kilder bliver ikke brugt."
+    },
+    "years": {
+      "one": "{count} år",
+      "other": "{count} år"
+    },
+    "diedYoung": {
+      "one": "{count} af dem døde, før de fyldte fem.",
+      "other": "{count} af dem døde, før de fyldte fem."
     }
   },
   "about": {
@@ -151,6 +159,12 @@
   },
   "addRelatives": {
     "addToFamily": "Tilføj til familien"
+  },
+  "anniversaries": {
+    "turns": "fylder {age}",
+    "wasBorn": "blev født for {years} år siden",
+    "died": "døde for {years} år siden",
+    "wereMarried": "og {partner} blev gift for {years} år siden"
   },
   "app": {
     "freeFamilyTreeInYour": "Gratis stamtræ i din browser, uden konto",
@@ -392,6 +406,24 @@
     "madeWith": "Lavet med Aner, det gratis slægtstræ på aner.app",
     "parentsOf": "forældrene til {person}"
   },
+  "familyNumbers": {
+    "title": "Familien i tal",
+    "extent": "{people} i {families}.",
+    "records": "Rekorder i familien",
+    "longestLife": "Længste liv",
+    "longestMarriage": "Længste ægteskab",
+    "withPartner": "{years} med {partner}",
+    "mostChildren": "Flest børn",
+    "youngestParent": "Yngste forælder",
+    "oldestParent": "Ældste forælder",
+    "howLongTheyLived": "Så længe levede de",
+    "howLongExplained": "Den gennemsnitlige alder ved døden, delt op efter fødselsår. Alle, der er født for mere end hundrede år siden, og hvor både fødsel og død er kendt, er talt med.",
+    "averageOf": "{years}, {people}",
+    "commonNames": "De mest almindelige navne",
+    "women": "Kvinder",
+    "men": "Mænd",
+    "surnames": "Efternavne"
+  },
   "familyTree": {
     "nameUnknown": "Navn ukendt",
     "adoption": "Adoption",
@@ -520,9 +552,6 @@
     "familyBookToPrint": "En slægtsbog med alle aner, som du kan udskrive eller gemme som PDF.",
     "mapOfWhereEveryoneLived": "Et kort over, hvor alle er født, gift og har boet, tegnet på din egen enhed.",
     "mapWithDotForEachPlace": "Et kort med en prik for hvert sted, familien har boet, i farver efter bedsteforælder"
-  },
-  "generationProgress": {
-    "of": "{known} af {possible}"
   },
   "introduction": {
     "yourFamilyTreeKeptBy": "Dit slægtstræ, i dine hænder",
@@ -737,7 +766,9 @@
     "allHiddenStepsAreBack": "Alle skjulte skridt er tilbage",
     "youHaveHidden": "Du har skjult {count}.",
     "showThemAgain": "Vis dem igen",
-    "whereYouLookedLast": "Her ledte du sidst"
+    "whereYouLookedLast": "Her ledte du sidst",
+    "comingUp": "Snart i familien",
+    "knownOf": "{known} af {possible}"
   },
   "notFound": {
     "addressMayBeMistypedOr": "Adressen er måske skrevet forkert, eller siden er flyttet. De træer, du har åbnet, er stadig i din browser."

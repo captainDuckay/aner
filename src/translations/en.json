@@ -134,6 +134,14 @@
     "unusedSources": {
       "one": "{count} source is not used anywhere.",
       "other": "{count} sources are not used anywhere."
+    },
+    "years": {
+      "one": "{count} year",
+      "other": "{count} years"
+    },
+    "diedYoung": {
+      "one": "{count} of them died before the age of five.",
+      "other": "{count} of them died before the age of five."
     }
   },
   "about": {
@@ -151,6 +159,12 @@
   },
   "addRelatives": {
     "addToFamily": "Add to the family"
+  },
+  "anniversaries": {
+    "turns": "turns {age}",
+    "wasBorn": "was born {years} years ago",
+    "died": "died {years} years ago",
+    "wereMarried": "and {partner} were married {years} years ago"
   },
   "app": {
     "freeFamilyTreeInYour": "Free family tree in your browser, without an account",
@@ -392,6 +406,24 @@
     "madeWith": "Made with Aner, the free family tree at aner.app",
     "parentsOf": "the parents of {person}"
   },
+  "familyNumbers": {
+    "title": "The family in numbers",
+    "extent": "{people} in {families}.",
+    "records": "Records in the family",
+    "longestLife": "Longest life",
+    "longestMarriage": "Longest marriage",
+    "withPartner": "{years} with {partner}",
+    "mostChildren": "Most children",
+    "youngestParent": "Youngest parent",
+    "oldestParent": "Oldest parent",
+    "howLongTheyLived": "How long they lived",
+    "howLongExplained": "The average age at death, by year of birth. It counts everyone born more than a hundred years ago whose birth and death are both known.",
+    "averageOf": "{years}, {people}",
+    "commonNames": "The most common names",
+    "women": "Women",
+    "men": "Men",
+    "surnames": "Surnames"
+  },
   "familyTree": {
     "nameUnknown": "Name unknown",
     "adoption": "Adoption",
@@ -520,9 +552,6 @@
     "familyBookToPrint": "A family book with every ancestor, to print or save as a PDF.",
     "mapOfWhereEveryoneLived": "A map of where everyone was born, married and lived, drawn on your own device.",
     "mapWithDotForEachPlace": "A map with a dot for each place the family lived, coloured by grandparent"
-  },
-  "generationProgress": {
-    "of": "{known} of {possible}"
   },
   "introduction": {
     "yourFamilyTreeKeptBy": "Your family tree, kept by you",
@@ -737,7 +766,9 @@
     "allHiddenStepsAreBack": "All hidden steps are back",
     "youHaveHidden": "You have hidden {count}.",
     "showThemAgain": "Show them again",
-    "whereYouLookedLast": "Where you looked last"
+    "whereYouLookedLast": "Where you looked last",
+    "comingUp": "Coming up in the family",
+    "knownOf": "{known} of {possible}"
   },
   "notFound": {
     "addressMayBeMistypedOr": "The address may be mistyped, or the page may have moved. Trees you have opened are still in your browser."

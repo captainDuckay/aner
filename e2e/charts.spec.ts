@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { openExample } from './journeys';
 
 test('a chart is in its place the first time it is painted', async ({ page }) => {

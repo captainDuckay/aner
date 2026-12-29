@@ -73,6 +73,14 @@ export const workspaceRoutes: Routes = [
         title: 'common.sources',
       },
       {
+        path: 'numbers/:id',
+        loadComponent: () =>
+          import('../family-numbers-page/family-numbers-page').then(
+            ({ FamilyNumbersPage }) => FamilyNumbersPage,
+          ),
+        title: 'familyNumbers.title',
+      },
+      {
         path: 'compare/:id',
         loadComponent: () =>
           import('../compare-page/compare-page').then(({ ComparePage }) => ComparePage),

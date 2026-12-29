@@ -4,7 +4,12 @@
     <p>{{ reach() }}</p>
     <ol class="generations">
       @for (generation of progress(); track generation.generation) {
-        <li app-generation-progress [progress]="generation"></li>
+        <li
+          app-bar-row
+          [label]="generation.label"
+          [share]="generation.share"
+          [value]="generation.value"
+        ></li>
       }
     </ol>
   </header>
@@ -49,6 +54,10 @@
     </section>
 
     <aside>
+      @if (anniversaries().length > 0) {
+        <h2>{{ 'nextStepsPage.comingUp' | translate }}</h2>
+        <ul app-anniversary-list [anniversaries]="anniversaries()"></ul>
+      }
       <h2>{{ 'nextStepsPage.freePlacesToLook' | translate }}</h2>
       <app-archive-links [country]="country()" [hasWorldwide]="true" />
       @if (latestSearches().length > 0) {

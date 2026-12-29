@@ -1,8 +1,10 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { findAnniversaries } from '../anniversaries/functions';
+import { AnniversaryList } from '../anniversary-list/anniversary-list';
 import { ArchiveLinks } from '../archive-links/archive-links';
 import { mostCommonCountry } from '../archives/functions';
-import { GenerationProgress } from '../generation-progress/generation-progress';
+import { BarRow } from '../bar-row/bar-row';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -21,7 +23,7 @@ const stepsPerPage = 12;
 
 @Component({
   selector: 'app-next-steps',
-  imports: [ArchiveLinks, GenerationProgress, RouterLink, SearchEntry, StepEntry, Translate],
+  imports: [ArchiveLinks, BarRow, AnniversaryList, RouterLink, SearchEntry, StepEntry, Translate],
   templateUrl: './next-steps-page.html',
   styleUrl: './next-steps-page.scss',
 })
@@ -33,7 +35,14 @@ export class NextSteps {
     const [tree, start] = [this.store.tree(), this.store.startPerson()];
     return tree && start ? ancestorsOf(tree, start) : [];
   });
-  protected readonly progress = computed(() => measureProgress(this.#ancestors()));
+  protected readonly progress = computed(() =>
+    measureProgress(this.#ancestors()).map(({ generation, label, known, possible }) => ({
+      generation,
+      label,
+      share: (known / possible) * 100,
+      value: translate('nextStepsPage.knownOf', { known, possible }),
+    })),
+  );
   protected readonly reach = computed(() => {
     const known = this.#ancestors().slice(1);
     const oldest = known
@@ -91,6 +100,11 @@ export class NextSteps {
     return tree && mostCommonCountry(tree);
   });
 
+  protected readonly anniversaries = computed(() => {
+    const tree = this.store.tree();
+    const ancestorIds = new Set(this.#ancestors().map(({ person }) => person.id));
+    return tree ? findAnniversaries(tree, ancestorIds, new Date()) : [];
+  });
   protected readonly latestSearches = computed(() => {
     const tree = this.store.tree();
     return tree ? findLatestSearches(tree, latestSearchesShown) : [];

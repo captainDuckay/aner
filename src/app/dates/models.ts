@@ -14,3 +14,8 @@ export interface WrittenDate {
   readonly text: string;
   readonly isUnderstood: boolean;
 }
+
+export interface CalendarDay {
+  readonly month: number;
+  readonly day: number;
+}

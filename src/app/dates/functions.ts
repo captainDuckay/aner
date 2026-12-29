@@ -1,7 +1,7 @@
 import { translate } from '../language/functions';
 import { normaliseForSearch } from '../text/functions';
 import { monthCodes, monthLabels, monthNames, qualifierWords, yearsAroundAbout } from './constants';
-import { GedcomDate, WrittenDate } from './models';
+import { CalendarDay, GedcomDate, WrittenDate } from './models';
 import { DateForm, DateSpan } from './types';
 
 interface SingleDate {
@@ -24,6 +24,13 @@ const undated: Omit<GedcomDate, 'text' | 'shortText'> = {
 
 const positionOf = (year: number, month: number, day: number): number =>
   year + (month + day / daysPerMonthSlot) / monthCodes.length;
+
+export const readDay = ({ form, year, sortValue }: GedcomDate): CalendarDay | undefined => {
+  if (form !== 'day' || year === undefined) return undefined;
+  const slots = (sortValue - year) * monthCodes.length;
+  const month = Math.floor(slots + 1 / (2 * daysPerMonthSlot));
+  return { month, day: Math.round((slots - month) * daysPerMonthSlot) };
+};
 
 const describeDate = (day: number, month: string, year: string): string => {
   if (day) return translate('dates.dayMonthYear', { day, month, year });

@@ -1,0 +1,48 @@
+<article>
+  <h1>{{ 'familyNumbers.title' | translate }}</h1>
+  <p class="lead">{{ extent() }}</p>
+
+  @if (records().length > 0) {
+    <section>
+      <h2>{{ 'familyNumbers.records' | translate }}</h2>
+      <ul class="records">
+        @for (record of records(); track record.label) {
+          <li>
+            <app-person-link [person]="record.person" [role]="record.label" [opensProfile]="true" />
+            <span class="value">{{ record.value }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (periods().length > 0) {
+    <section>
+      <h2>{{ 'familyNumbers.howLongTheyLived' | translate }}</h2>
+      <p>{{ 'familyNumbers.howLongExplained' | translate }} {{ diedYoung() }}</p>
+      <ol class="periods">
+        @for (period of periods(); track period.start) {
+          <li app-bar-row [label]="period.label" [share]="period.share" [value]="period.value"></li>
+        }
+      </ol>
+    </section>
+  }
+
+  @if (names().length > 0) {
+    <section>
+      <h2>{{ 'familyNumbers.commonNames' | translate }}</h2>
+      <div class="names">
+        @for (group of names(); track group.title) {
+          <div>
+            <h3>{{ group.title }}</h3>
+            <ol>
+              @for (entry of group.names; track entry.name) {
+                <li>{{ entry.name }} <span class="value">{{ entry.count }}</span></li>
+              }
+            </ol>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</article>

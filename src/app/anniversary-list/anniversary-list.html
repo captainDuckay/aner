@@ -1,0 +1,6 @@
+@for (entry of entries(); track entry.key) {
+  <li>
+    <span class="day">{{ entry.day }}</span>
+    <a [routerLink]="entry.link">{{ entry.name }}</a> {{ entry.text }}
+  </li>
+}
