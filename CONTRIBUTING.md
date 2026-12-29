@@ -74,6 +74,8 @@ In browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent
 
 `e2e/agents.spec.ts` uses the tools the way an agent does. To try them yourself, start Chrome with `--enable-features=WebMCP`.
 
+Chrome is still trying WebMCP out, and gives it only to sites that have signed up. The `origin-trial` token in `src/index.html` is for aner.app alone, and works until 25 May 2027. The one who signed up can renew it under [Chrome Origin Trials](https://developer.chrome.com/origintrials/). When it has run out, the tools are gone and everything else works as before.
+
 ## The map
 
 `scripts/make-map.ts` fetches place names and coastlines, and writes two small files to `public/map/`. The browser fetches them the first time someone opens "Places", and keeps them. They hold every place for every tree, on purpose: asking for one country at a time would tell the host where a family is from.
