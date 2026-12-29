@@ -108,9 +108,18 @@ const readNotes = (record: GedcomRecord, index: RecordIndex): readonly Note[] =>
 
 // Findmypast leaves the source without a name, and tells it in the middle of the reference.
 const recordSetPattern = /(?:^|;)\s*record set:\s*([^;]+)/i;
+const censusPattern = /(?:^|;)\s*year:\s*(\d{4});\s*census place:/i;
+
+const nameFromReference = (reference: string): string => {
+  const [, recordSet = ''] = recordSetPattern.exec(reference) ?? [];
+  const [, censusYear] = censusPattern.exec(reference) ?? [];
+  return (
+    toPlainText(recordSet) || (censusYear ? `${translate('familyTree.census')} ${censusYear}` : '')
+  );
+};
 
 const nameOfSource = (source: GedcomRecord): string =>
-  toPlainText(valueOf(source, 'TITL') || valueOf(source, 'ABBR'));
+  toPlainText(valueOf(source, 'TITL') || valueOf(source, 'ABBR') || valueOf(source, 'NAME'));
 
 export const titleOfSource = (source: GedcomRecord): string =>
   nameOfSource(source) || translate('common.untitledSource');
@@ -119,9 +128,8 @@ export const titleOfCitation = (
   citation: GedcomRecord,
   source: GedcomRecord | undefined,
 ): string => {
-  const [, recordSet = ''] = recordSetPattern.exec(valueOf(citation, 'PAGE')) ?? [];
   const name = source ? nameOfSource(source) : toPlainText(citation.value);
-  return name || toPlainText(recordSet) || translate('common.untitledSource');
+  return name || nameFromReference(valueOf(citation, 'PAGE')) || translate('common.untitledSource');
 };
 
 const readAncestryLink = (id: string): string => {

@@ -104,6 +104,15 @@ describe('sources', () => {
     );
   });
 
+  it.each([
+    ['PAGE Year: 1901; Census Place: London, Ontario; Page: 8', 'Census 1901'],
+    ['PAGE Page 8', 'Untitled source'],
+  ])('calls a source without a name what its reference says: %s', (reference, title) => {
+    expect(readPerson(`1 CENS\n2 SOUR\n3 ${reference}`).events[0].citations).toMatchObject([
+      { title },
+    ]);
+  });
+
   it('makes no link from something that is not an address on the web', () => {
     expect(linkIn('3 REF page 4')).toBe('');
     expect(linkIn('3 _LINK javascript:alert(1)')).toBe('');
