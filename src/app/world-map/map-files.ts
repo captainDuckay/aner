@@ -1,6 +1,6 @@
 import { Injectable, computed, resource } from '@angular/core';
 import { createPlaceFinder } from '../gazetteer/functions';
-import { Gazetteer } from '../gazetteer/types';
+import { Gazetteer } from '../gazetteer/models';
 import { mapFolder } from './constants';
 import { Land } from './models';
 

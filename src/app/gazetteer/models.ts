@@ -1,4 +1,10 @@
 import { Point } from '../pan-zoom/models';
+import { PackedNames } from './types';
+
+export interface Gazetteer {
+  readonly famous: Readonly<Record<string, string>>;
+  readonly countries: Readonly<Record<string, PackedNames>>;
+}
 
 export interface FoundPlace extends Point {
   readonly country: string;

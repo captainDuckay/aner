@@ -3,9 +3,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { countriesOfSettlers } from '../src/app/gazetteer/constants.ts';
 import { placeKey } from '../src/app/text/functions.ts';
 import { mapFolder, worldWidth } from '../src/app/world-map/constants.ts';
 import { project } from '../src/app/projection/functions.ts';
+import { formerRegions } from './former-regions.ts';
 
 const downloads = join(tmpdir(), 'aner-map');
 const output = join(import.meta.dirname, '../public', mapFolder);
@@ -36,38 +38,43 @@ const countriesWithOneName = new Set(['US', 'CA', 'AU', 'NZ', 'GB', 'IE']);
 const countriesWithVillages = ['DK'];
 const countriesWithLetterCodes = new Set(['US']);
 const smallestTownWithOtherNames = 50_000;
+const smallestCityWithOtherNames = 1_000_000;
+const smallestCityWithOtherNamesElsewhere = 2_500_000;
+const shortNames = new Set(['rom', 'nyc']);
+const shortestOtherName = 3;
+const smallestFamousCity = 100_000;
+const timesLargerThanTheNext = 5;
+const smallestCityOfSettlers = 200_000;
+const smallestTownWithItsOwnFame = 10_000;
+const smallestTownThatIsMeant = 1_000;
+const lettersInCode = 2;
+// Letter codes of states that are also words.
+const commonWords = new Set([
+  'al',
+  'ca',
+  'co',
+  'de',
+  'hi',
+  'id',
+  'in',
+  'la',
+  'me',
+  'oh',
+  'ok',
+  'or',
+  'pa',
+]);
 const otherNamePattern = /^\p{Script=Latin}[\p{Script=Latin} .'-]{3,}$/u;
-
-// Counties that newer borders have done away with, and parts of the country people still name.
-const formerRegions: Readonly<Record<string, Readonly<Record<string, readonly [number, number]>>>> =
-  {
-    DK: {
-      frederiksborg: [12.3, 55.95],
-      bornholm: [14.92, 55.13],
-      fyn: [10.4, 55.33],
-      sjaelland: [11.8, 55.55],
-      jylland: [9.2, 56.2],
-      lolland: [11.4, 54.77],
-      falster: [11.95, 54.8],
-      amager: [12.6, 55.62],
-    },
-    NO: {
-      hordaland: [6.2, 60.3],
-      'sogn og fjordane': [6.4, 61.5],
-      oppland: [9.6, 61.3],
-      hedmark: [11.4, 61.2],
-      'vest agder': [7.2, 58.4],
-      'aust agder': [8.5, 58.7],
-      'nord trondelag': [12.0, 64.4],
-      'sor trondelag': [10.4, 63.0],
-    },
-    DE: { schleswig: [9.4, 54.6], holstein: [9.8, 54.1] },
-  };
 
 const tileWidth = 2_048;
 const detailedArea = { left: -25, bottom: 47, right: 32, top: 72 };
 
 type Point = readonly [x: number, y: number];
+
+interface Bearer {
+  readonly population: number;
+  readonly isOther: boolean;
+}
 
 interface Position {
   readonly longitude: number;
@@ -114,6 +121,13 @@ const fetchParishes = async (
     });
 };
 
+const smallestWithOtherNames = (country: string): number => {
+  if (!(country in smallestTown)) return smallestCityWithOtherNamesElsewhere;
+  return countriesWithOneName.has(country)
+    ? smallestCityWithOtherNames
+    : smallestTownWithOtherNames;
+};
+
 const reachOfFormerRegion = 300;
 
 class Names {
@@ -127,6 +141,10 @@ class Names {
     const known = this.#points.get(key) ?? [];
     if (known.some(([left, top]) => Math.hypot(left - x, top - y) < 12)) return;
     this.#points.set(key, [...known, point]);
+  }
+
+  keys(): readonly string[] {
+    return [...this.#points.keys()];
   }
 
   has(name: string): boolean {
@@ -161,6 +179,7 @@ const writePlaces = async (): Promise<void> => {
   const towns = new Map<string, Names>();
   const regions = new Map<string, Names>();
   const members = new Map<string, Position[]>();
+  const bearers = new Map<string, Map<string, Bearer>>();
   const namesIn = (group: Map<string, Names>, country: string): Names => {
     const names = group.get(country) ?? new Names();
     group.set(country, names);
@@ -184,17 +203,29 @@ const writePlaces = async (): Promise<void> => {
       members.set(area, (members.get(area) ?? []).concat(position));
     if (population < (smallestTown[country] ?? smallestTownElsewhere)) continue;
     const names = namesIn(towns, country);
-    names.add(name, position);
-    const hasOtherNames = country in smallestTown && !countriesWithOneName.has(country);
-    if (hasOtherNames && population >= smallestTownWithOtherNames)
-      otherNames
-        .filter((other) => otherNamePattern.test(other))
-        .forEach((other) => names.add(other, position));
+    const addName = (text: string, isOther: boolean): void => {
+      names.add(text, position);
+      const key = placeKey(text);
+      const sizes = bearers.get(key) ?? new Map<string, Bearer>();
+      if (!sizes.has(country)) sizes.set(country, { population, isOther });
+      bearers.set(key, sizes);
+    };
+    addName(name, false);
+    if (population < smallestWithOtherNames(country)) continue;
+    const isCity = population >= smallestCityWithOtherNames;
+    for (const other of otherNames) {
+      const key = placeKey(other);
+      const isWord = otherNamePattern.test(other) && key.length >= shortestOtherName;
+      if (isWord || (isCity && shortNames.has(key))) addName(other, true);
+    }
   }
 
+  const parishes = new Set<string>();
   for (const country of Object.keys(parishQueries))
-    for (const [name, position] of await fetchParishes(country))
+    for (const [name, position] of await fetchParishes(country)) {
       namesIn(towns, country).add(name, position);
+      parishes.add(`${country} ${placeKey(name)}`);
+    }
 
   for (const country of countriesWithVillages) {
     const names = namesIn(towns, country);
@@ -210,6 +241,7 @@ const writePlaces = async (): Promise<void> => {
     await download('admin2.txt', `${geoNames}/admin2Codes.txt`),
   ];
   const largeAreas = new Set<string>();
+  const states = new Map<string, string>();
   for (const file of areaFiles)
     for (const line of readLines(file)) {
       const [code = '', name = ''] = line.split('\t');
@@ -221,16 +253,19 @@ const writePlaces = async (): Promise<void> => {
       const area = `${country} ${placeKey(name)}`;
       if (district && largeAreas.has(area)) continue;
       if (!district) largeAreas.add(area);
-      namesIn(regions, country).add(name, position, reach);
-      if (!district && countriesWithLetterCodes.has(country))
-        namesIn(regions, country).add(code.split('.')[1] ?? '', position, reach);
+      const letters = countriesWithLetterCodes.has(country) ? [code.split('.')[1] ?? ''] : [];
+      const ownNames = district ? [name] : [name, ...letters];
+      for (const text of ownNames) {
+        namesIn(regions, country).add(text, position, reach);
+        if (!district && countriesOfSettlers.has(country)) states.set(placeKey(text), country);
+      }
     }
   for (const [country, areas] of Object.entries(formerRegions))
     for (const [name, [longitude, latitude]] of Object.entries(areas))
       if (!namesIn(regions, country).has(name))
         namesIn(regions, country).add(name, { longitude, latitude }, reachOfFormerRegion);
 
-  const places = Object.fromEntries(
+  const countries = Object.fromEntries(
     [...towns.keys()]
       .sort()
       .map((country) => [
@@ -238,7 +273,70 @@ const writePlaces = async (): Promise<void> => {
         [towns.get(country)?.write() ?? '', regions.get(country)?.write() ?? ''],
       ]),
   );
-  save('places.json', JSON.stringify(places));
+
+  const oldWorld = Object.keys(smallestTown).filter((country) => !countriesOfSettlers.has(country));
+  const hasName = (country: string, key: string): boolean =>
+    Boolean(towns.get(country)?.has(key) || regions.get(country)?.has(key));
+
+  const famousCity = (key: string): string | undefined => {
+    const sizes = bearers.get(key) ?? new Map<string, Bearer>();
+    const [first, next] = [...sizes].sort(
+      ([, one], [, other]) => other.population - one.population,
+    );
+    if (!first) return undefined;
+    const [country, { population, isOther }] = first;
+    const isLargest =
+      population >= smallestFamousCity &&
+      population >= (next?.[1].population ?? 0) * timesLargerThanTheNext;
+    // Vienna is Vienne in French, and so is a town in France.
+    const isNicknameOnly =
+      isOther &&
+      [...sizes].some(
+        ([other, town]) =>
+          !town.isOther &&
+          town.population >=
+            (countriesOfSettlers.has(other) ? smallestCityOfSettlers : smallestTownWithItsOwnFame),
+      );
+    return isLargest && !isNicknameOnly ? country : undefined;
+  };
+
+  const famousState = (key: string): string | undefined => {
+    const isCityElsewhere = oldWorld.some(
+      (country) => (bearers.get(key)?.get(country)?.population ?? 0) >= smallestFamousCity,
+    );
+    return isCityElsewhere || commonWords.has(key) ? undefined : states.get(key);
+  };
+
+  // London is also in Ontario, and Essex in Massachusetts. The first country is the one a name
+  // on its own stands for. A family in one of the others may well mean its own instead.
+  const famous = Object.fromEntries(
+    [
+      ...new Set([
+        ...bearers.keys(),
+        ...oldWorld.flatMap((country) => regions.get(country)?.keys() ?? []),
+        ...states.keys(),
+      ]),
+    ].flatMap((key) => {
+      const homes = oldWorld.filter((country) => regions.get(country)?.has(key));
+      if (homes.length > 1) return [];
+      const country = homes[0] ?? famousState(key) ?? famousCity(key);
+      if (!country) return [];
+      const namesakes = [...towns.keys()].filter(
+        (other) => other !== country && hasName(other, key),
+      );
+      if (namesakes.length === 0 && !countriesOfSettlers.has(country)) return [];
+      const others = namesakes.filter(
+        (other) =>
+          (homes.length > 0 && countriesOfSettlers.has(other)) ||
+          key.length === lettersInCode ||
+          (bearers.get(key)?.get(other)?.population ?? 0) >=
+            (states.has(key) ? smallestTownThatIsMeant : smallestTownWithItsOwnFame) ||
+          parishes.has(`${other} ${key}`),
+      );
+      return [[key, [country, ...others].join(' ')]];
+    }),
+  );
+  save('places.json', JSON.stringify({ famous, countries }));
 };
 
 const distanceToLine = ([x, y]: Point, [ax, ay]: Point, [bx, by]: Point): number => {

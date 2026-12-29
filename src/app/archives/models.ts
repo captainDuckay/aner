@@ -13,6 +13,8 @@ export interface Archive extends ArchiveAddress {
 export interface Country {
   readonly name: TranslationKey;
   readonly placeNames: readonly string[];
+  readonly regions?: readonly string[];
+  readonly regionCodes?: readonly string[];
   readonly regionEnding?: string;
   readonly archives: readonly Archive[];
 }

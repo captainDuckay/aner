@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { createPlaceFinder } from '../gazetteer/functions';
-import { Gazetteer } from '../gazetteer/types';
+import { Gazetteer } from '../gazetteer/models';
 import { parseRecords } from '../gedcom/functions';
 import { ancestorsOf } from '../kinship/functions';
 import { mapFolder } from '../world-map/constants';

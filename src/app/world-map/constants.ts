@@ -1,4 +1,4 @@
-export const mapFolder = 'map/1';
+export const mapFolder = 'map/2';
 export const worldWidth = 65_536;
 export const mapLimits = { smallest: 0.012, largest: 24, largestFit: 5 };
 export const smallestRadiusPx = 5;

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { mapFolder, worldWidth } from '../world-map/constants';
 import { project } from '../projection/functions';
 import { createPlaceFinder, distanceBetween } from './functions';
-import { Gazetteer } from './types';
+import { Gazetteer } from './models';
 
 const finder = createPlaceFinder(
   JSON.parse(readFileSync(`public/${mapFolder}/places.json`, 'utf8')) as Gazetteer,
@@ -54,6 +54,41 @@ describe('createPlaceFinder', () => {
   it('looks at home first when the country is left out', () => {
     expect(kilometresFrom('Ribe', 8.77, 55.33, 'DK')).toBeLessThan(5);
     expect(finder.find('Kinsale, Cork', 'DK')?.country).toBe('IE');
+  });
+
+  it.each([
+    ['London', 'GB'],
+    ['Paris', 'FR'],
+    ['New York', 'US'],
+    ['Rom', 'IT'],
+    ['Probably the Hotel Cluny, Paris', 'FR'],
+    ['Suffolk Place, London', 'GB'],
+    ['Virginia', 'US'],
+    ['Lynn, MA', 'US'],
+    ['Philadelphia, Penn.', 'US'],
+    ['Plains, Georgia', 'US'],
+    ['Tbilisi, Georgia', 'GE'],
+    ['Haworth, Yorks.', 'GB'],
+    ['Bergen', 'NO'],
+  ])('knows where %s is without being told the country', (place, country) => {
+    expect(finder.find(place, undefined)?.country).toBe(country);
+  });
+
+  it('does not send a family abroad when they have the name at home', () => {
+    expect(finder.find('London', 'DK')?.country).toBe('GB');
+    expect(finder.find('Paris', 'DK')?.country).toBe('FR');
+    expect(finder.find('London', 'CA')?.country).toBe('CA');
+    expect(finder.find('Boston', 'GB')?.country).toBe('GB');
+    expect(finder.find('Essex', 'US')?.country).toBe('US');
+  });
+
+  it.each([
+    ['Gawthorpe, Yorkshire, England', -1.3, 54],
+    ['Boveney, Bucks, Eng', -0.8, 51.8],
+    ['Llandwrog, Caernarvonshire, Wales', -4.1, 53.1],
+    ['Rathfriland, Down, Ireland', -5.9, 54.35],
+  ])('still knows the old county in %s', (place, longitude, latitude) => {
+    expect(kilometresFrom(place, longitude, latitude)).toBeLessThan(35);
   });
 
   it('says when it only knows the area', () => {

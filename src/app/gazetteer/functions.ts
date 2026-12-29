@@ -9,8 +9,7 @@ import {
   shortestDistinctName,
   spareReach,
 } from './constants';
-import { Area, CountryNames, FoundPlace, PlaceFinder } from './models';
-import { Gazetteer } from './types';
+import { Area, CountryNames, FoundPlace, Gazetteer, PlaceFinder } from './models';
 
 interface PlacePart {
   readonly text: string;
@@ -151,12 +150,13 @@ const findInCountry = (
 };
 
 export const createPlaceFinder = (gazetteer: Gazetteer): PlaceFinder => {
-  const codes = Object.keys(gazetteer);
+  const codes = Object.keys(gazetteer.countries);
   const countries = nameCountries(codes);
+  const famous = new Map(Object.entries(gazetteer.famous));
   const read = new Map<string, CountryNames>();
 
   const namesIn = (country: string): CountryNames => {
-    const [towns, regions] = gazetteer[country] ?? ['', ''];
+    const [towns, regions] = gazetteer.countries[country] ?? ['', ''];
     const names = read.get(country) ?? {
       towns: readNames(towns, readTowns),
       regions: readNames(regions, readRegions),
@@ -165,29 +165,50 @@ export const createPlaceFinder = (gazetteer: Gazetteer): PlaceFinder => {
     return names;
   };
 
-  const countryOf = (place: string): string | undefined =>
-    countries.get(splitPlace(place).at(-1)?.key ?? '');
-
   const countKnown = (parts: readonly PlacePart[], country: string): number =>
     parts.filter(({ key }) => hasName(namesIn(country), key)).length;
 
-  // A name on its own is only trusted abroad when one country in the world has it.
+  const countryOfFame = (key: string, home: string | undefined): string | undefined => {
+    const [country, ...others] = famous.get(key)?.split(' ') ?? [];
+    return home && others.includes(home) ? home : country;
+  };
+
+  // Plains, Georgia is in the state and not in the country.
+  const countryOf = (place: string): string | undefined => {
+    const parts = splitPlace(place);
+    const name = parts.at(-1)?.key ?? '';
+    const country = countries.get(name);
+    if (!country || (countryOfFame(name, undefined) ?? country) === country) return country;
+    return countKnown(parts.slice(0, -1), country) > 0 ? country : undefined;
+  };
+
+  // A name on its own is only trusted abroad when one country in the world has it, or when it
+  // is a city everyone knows.
   const guessCountry = (
     parts: readonly PlacePart[],
     home: string | undefined,
   ): string | undefined => {
+    if (parts.length === 1) {
+      const country = countryOfFame(parts[0].key, home);
+      if (country) return country;
+    }
     if (home && countKnown(parts, home) === parts.length) return home;
     const counts = codes
       .map((country) => ({ country, known: countKnown(parts, country) }))
       .filter(({ known }) => known > 0)
       .sort((first, second) => second.known - first.known);
-    const [best, next] = counts;
-    if (best) {
-      const isClear = !next || next.known < best.known;
+    const best = counts.filter(({ known }) => known === counts[0].known);
+    if (best.length === 1) {
+      const [{ country, known }] = best;
       const isTelling =
-        !countriesOfSettlers.has(best.country) && hasName(namesIn(best.country), parts[0].key);
-      if (isClear && (best.known > 1 || isTelling)) return best.country;
+        !countriesOfSettlers.has(country) && hasName(namesIn(country), parts[0].key);
+      if (known > 1 || isTelling) return country;
     }
+    const known = parts
+      .toReversed()
+      .map(({ key }) => countryOfFame(key, home))
+      .find((country) => best.some((candidate) => candidate.country === country));
+    if (known) return known;
     return home && parts.some((part) => isKnown(findPart(namesIn(home), part))) ? home : undefined;
   };
 

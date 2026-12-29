@@ -6,7 +6,7 @@ import { Bounds, Point } from '../pan-zoom/models';
 import { placeKey } from '../text/functions';
 import { worldWidth } from '../world-map/constants';
 import { project } from '../projection/functions';
-import { farAwayFactor, leastBoundsWidth, shareWorthShowing } from './constants';
+import { farAwayFactor, leastBoundsWidth, placesToJudgeBy, shareWorthShowing } from './constants';
 import { FamilyMember, FamilyPlace, PlaceMoment } from './models';
 
 interface Spot {
@@ -32,19 +32,18 @@ const count = <T>(counts: Map<T, number>, item: T): void => {
 const eventsWithPlaces = (person: Person): readonly LifeEvent[] =>
   person.events.filter(({ place }) => place);
 
+// Families often leave out their own country, and only name the others.
 export const findHomeCountry = (tree: FamilyTree, finder: PlaceFinder): string | undefined => {
-  const [named, guessed] = [new Map<string, number>(), new Map<string, number>()];
-  for (const person of tree.people.values()) {
-    for (const { place } of eventsWithPlaces(person)) {
-      const country = finder.countryOf(place);
-      if (country) count(named, country);
-      else if (named.size === 0) {
-        const guess = finder.find(place, undefined)?.country;
-        if (guess) count(guessed, guess);
-      }
-    }
+  const places = new Set<string>();
+  for (const person of tree.people.values())
+    for (const { place } of eventsWithPlaces(person)) places.add(place);
+  const step = Math.ceil(places.size / placesToJudgeBy);
+  const counts = new Map<string, number>();
+  for (const place of [...places].filter((_, index) => index % step === 0)) {
+    const country = finder.countryOf(place) ?? finder.find(place, undefined)?.country;
+    if (country) count(counts, country);
   }
-  return mostCommon(named) ?? mostCommon(guessed);
+  return mostCommon(counts);
 };
 
 // "Højby" can be one of several. The one closest to where the family is known to have been wins.

@@ -1,1 +1,1 @@
-export type Gazetteer = Readonly<Record<string, readonly [towns: string, regions: string]>>;
+export type PackedNames = readonly [towns: string, regions: string];

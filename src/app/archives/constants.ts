@@ -1,4 +1,13 @@
 import { Archive, Country } from './models';
+import {
+  americanStateCodes,
+  americanStates,
+  australianStates,
+  canadianProvinces,
+  danishRegions,
+  englishAndWelshCounties,
+  irishCounties,
+} from './regions';
 
 export const worldwideArchives: readonly Archive[] = [
   {
@@ -12,6 +21,7 @@ export const countries: readonly Country[] = [
   {
     name: 'archives.denmark',
     placeNames: ['denmark', 'danmark', 'danemark'],
+    regions: danishRegions,
     regionEnding: ' amt',
     archives: [
       {
@@ -154,7 +164,16 @@ export const countries: readonly Country[] = [
   },
   {
     name: 'archives.englandAndWales',
-    placeNames: ['england', 'wales', 'united kingdom', 'uk', 'great britain', 'storbritannien'],
+    placeNames: [
+      'england',
+      'eng',
+      'wales',
+      'united kingdom',
+      'uk',
+      'great britain',
+      'storbritannien',
+    ],
+    regions: englishAndWelshCounties,
     archives: [
       {
         name: 'FreeBMD',
@@ -176,6 +195,7 @@ export const countries: readonly Country[] = [
   {
     name: 'archives.ireland',
     placeNames: ['ireland', 'eire', 'irland'],
+    regions: irishCounties,
     archives: [
       {
         name: 'IrishGenealogy.ie',
@@ -192,6 +212,8 @@ export const countries: readonly Country[] = [
   {
     name: 'archives.unitedStates',
     placeNames: ['united states', 'usa', 'u.s.a.', 'united states of america', 'us'],
+    regions: americanStates,
+    regionCodes: americanStateCodes,
     archives: [
       {
         name: 'National Archives',
@@ -213,6 +235,7 @@ export const countries: readonly Country[] = [
   {
     name: 'archives.canada',
     placeNames: ['canada'],
+    regions: canadianProvinces,
     archives: [
       {
         name: 'Library and Archives Canada',
@@ -224,6 +247,7 @@ export const countries: readonly Country[] = [
   {
     name: 'archives.australia',
     placeNames: ['australia', 'australien'],
+    regions: australianStates,
     archives: [
       {
         name: 'Trove',
