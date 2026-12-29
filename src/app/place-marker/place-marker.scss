@@ -24,6 +24,10 @@
     }
   }
 
+  &:focus-visible {
+    z-index: 1;
+  }
+
   &[aria-pressed='true'] {
     z-index: 1;
     background: var(--family, var(--ink));
