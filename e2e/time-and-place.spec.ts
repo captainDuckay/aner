@@ -73,7 +73,25 @@ test('one chapter is read at a time, and the page snaps from one to the next', a
   await page.mouse.wheel(0, -height * 0.6);
   await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(height / 2);
   await expect.poll(() => isGrey(varde)).toBe(false);
-  await expect.poll(() => distanceTo(ribe)).toBeLessThan(height);
+  const rest = async (): Promise<number> => {
+    const before = await distanceTo(ribe);
+    await page.waitForTimeout(150);
+    const after = await distanceTo(ribe);
+    return before === after ? after : rest();
+  };
+
+  const end = await rest();
+  expect(end).toBeLessThan(height);
+  await page.mouse.wheel(0, -60);
+  await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(end);
+  expect(await rest()).toBeCloseTo(end + 60, -1);
+
+  await ribe.getByRole('link').first().focus();
+  for (const _ of [1, 2, 3, 4]) {
+    await page.keyboard.press('PageDown');
+    await rest();
+  }
+  await expect(page.getByRole('link', { name: 'How it works' })).toBeInViewport();
 });
 
 test('the story of the places asks nobody else, and works without a connection', async ({

@@ -16,18 +16,21 @@
 
     @if (chapters(); as chapters) {
       @for (chapter of chapters; track chapter.key) {
-        <section app-chapter-section [chapter]="chapter" [person]="person"></section>
+        <section app-chapter-section [chapter]="chapter" [person]="person">
+          @if ($last) {
+            <footer>
+              <p class="no-print">{{ 'timeAndPlace.onlyThePlaceIsSent' | translate }}</p>
+              <p>{{ 'timeAndPlace.credit' | translate }}</p>
+              <p class="no-print">
+                <a href="what-was-it-like-back-then/">{{
+                  'timeAndPlace.howItWorks' | translate
+                }}</a>
+              </p>
+            </footer>
+          }
+        </section>
       } @empty {
         <p>{{ 'timeAndPlace.nothingYet' | translate: { name: name() } }}</p>
-      }
-      @if (chapters.length > 0) {
-        <footer>
-          <p class="no-print">{{ 'timeAndPlace.onlyThePlaceIsSent' | translate }}</p>
-          <p>{{ 'timeAndPlace.credit' | translate }}</p>
-          <p class="no-print">
-            <a href="what-was-it-like-back-then/">{{ 'timeAndPlace.howItWorks' | translate }}</a>
-          </p>
-        </footer>
       }
     } @else {
       <div role="status">

@@ -1,6 +1,7 @@
 :host {
   --peek: 156px;
   --reading-line: 25%;
+  --space-below: 72px;
 
   flex: 1;
   min-width: 0;
@@ -19,7 +20,7 @@ article {
   gap: 48px;
   max-width: 860px;
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) 72px;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) var(--space-below);
 }
 
 .kicker {
@@ -42,44 +43,61 @@ h1 {
   line-height: 1.5;
 }
 
-section {
-  position: relative;
-  min-height: 30cqb;
-  align-content: start;
-  scroll-snap-align: start;
+@media screen {
+  section {
+    position: relative;
+    align-content: start;
+    min-height: 30cqb;
+    scroll-snap-align: start;
 
-  &:first-of-type {
-    scroll-margin-top: 100vmax;
+    &:first-of-type {
+      scroll-margin-top: 100vmax;
+    }
+
+    &:last-of-type:not(:first-of-type) {
+      min-height: calc(100cqb - var(--space-below));
+    }
   }
 
-  &:last-of-type {
-    scroll-margin-bottom: 100vmax;
-  }
-
-  &:last-of-type:not(:first-of-type) {
-    min-height: 100cqb;
-  }
-}
-
-// Safari and Firefox do not rest at the end of a chapter taller than the view on the way up
-// (https://bugs.webkit.org/show_bug.cgi?id=253196), so the last screenful is a place to snap to.
-// Chrome does, and would not scroll freely over it. Remove this when the test passes without it.
-@supports not (container-type: scroll-state) {
-  section:not(:last-of-type)::after {
+  section::after {
     position: absolute;
     inset: auto 0 0;
-    height: min(100%, 100cqb - var(--peek));
-    scroll-snap-align: start;
+    height: 1px;
     pointer-events: none;
+  }
+
+  section:last-of-type::after {
+    scroll-snap-align: end;
     content: '';
   }
 
-  section:first-of-type::after {
-    height: calc(100cqb - var(--peek));
-  }
-}
+  // Safari and Firefox rest at the end of a chapter only when it is a place to snap to, and Safari
+  // jumps to the top of the chapter when the peek is padding
+  // (https://bugs.webkit.org/show_bug.cgi?id=253196). Chrome needs none of this, and would not
+  // scroll freely over the last screenful with it. Remove it when the browser tests pass without it.
+  @supports not (container-type: scroll-state) {
+    :host {
+      scroll-padding-bottom: 0;
+    }
 
-@media screen {
+    section,
+    section:last-of-type::after {
+      scroll-margin-bottom: var(--peek);
+    }
+
+    section {
+      &:not(:last-of-type)::after {
+        height: min(100% + 1px, 100cqb - var(--peek));
+        scroll-snap-align: start;
+        content: '';
+      }
+
+      &:first-of-type:not(:last-of-type)::after {
+        height: calc(100cqb - var(--peek));
+      }
+    }
+  }
+
   @supports (animation-timeline: view()) {
     section {
       color: var(--ink);
@@ -124,6 +142,7 @@ section {
 
 footer {
   max-width: 62ch;
+  margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -138,11 +157,6 @@ footer {
   :host {
     overflow: visible;
     container-type: normal;
-  }
-
-  section,
-  section:last-of-type:not(:first-of-type) {
-    min-height: 0;
   }
 
   article {
