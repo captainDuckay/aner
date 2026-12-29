@@ -750,7 +750,7 @@
     "howToCheckThatNothing": "How to check that nothing is sent",
     "openFrontPageTurnOff": "Open <link>the front page</link>, turn off your connection, and then open your file. It still works, because everything happens on your device. The site also tells the browser to refuse requests to any other address, and <link2>the code is open</link2> for anyone to read.",
     "whichFilesWork": "Which files work",
-    "versions5555": "Versions 5.5, 5.5.1 and 7.0, from any program or service. Old files where letters such as æ, ö and é have turned into nonsense elsewhere are often read correctly here, because Aner looks at how the text was stored. Details that Aner does not show are kept, and are still there when you save.",
+    "versions5555": "Versions 5.5, 5.5.1 and 7.0, from any program or service. Old files where letters such as æ, ö and é have turned into nonsense elsewhere are often read correctly here, because Aner looks at how the text was stored. You can save a copy as version 7 when a newer program asks for it. Details that Aner does not show are kept, and are still there when you save.",
     "triedOnFamilyTrees": "We have tried Aner on 154 public GEDCOM files, made by programs from Family Tree Maker and PAF to Gramps and MyHeritage. Every fact was still there after saving. The largest tree had 203,000 people. Dates from the French Revolution and the Hebrew calendar are read too.",
     "gdzOrZipFileHolds": "A <strong>.gdz</strong> or <strong>.zip</strong> file holds a tree and its photos together. Open it as it is, and the photos come along.",
     "ifYouDoNotHave": "If you do not have a file yet",
@@ -1567,7 +1567,8 @@
     "downloadedCopyWithoutDetailsAbout": "Downloaded a copy without details about living people.",
     "versionHereIsUnchanged": "{change}. The version here is unchanged.",
     "wasChangedByAnotherProgram": "{file} was changed by another program. This is the new version.",
-    "savedTo": "Saved to {file}"
+    "savedTo": "Saved to {file}",
+    "downloadedCopyAsVersion7": "Downloaded a copy as GEDCOM 7, for newer programs. The tree here is unchanged."
   },
   "treeImport": {
     "exampleRavnsmarkFamily": "Example: the Ravnsmark family",
@@ -1590,7 +1591,8 @@
     "shareWholeTree": "Share the whole tree",
     "downloadWholeTree": "Download the whole tree",
     "downloadWithoutPhotos": "Download without photos",
-    "downloadWithoutLivingPeople": "Download without living people"
+    "downloadWithoutLivingPeople": "Download without living people",
+    "downloadAsVersion7": "Download a copy as GEDCOM 7"
   },
   "welcome": {
     "chooseAmongFamilies": "{summary} There are several families that are not connected. Choose the person everything should start from. You can change it later in the menu under the name of the tree.",

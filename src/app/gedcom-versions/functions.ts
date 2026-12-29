@@ -1,7 +1,7 @@
 import { GedcomRecord } from '../gedcom/models';
 import { nameTypes, pedigrees, roles } from './constants';
 
-const phraseTag = 'PHRASE';
+export const phraseTag = 'PHRASE';
 
 const phraseOf = ({ children }: GedcomRecord): string =>
   children.find(({ tag }) => tag === phraseTag)?.value.trim() ?? '';
@@ -19,7 +19,10 @@ const withoutPhrase = (record: GedcomRecord, value: string): GedcomRecord => ({
 });
 
 // Version 7 has a fixed list, and room for the words themselves when none of it fits.
-const writeCode = (record: GedcomRecord, codes: Readonly<Record<string, string>>): GedcomRecord => {
+export const writeCode = (
+  record: GedcomRecord,
+  codes: Readonly<Record<string, string>>,
+): GedcomRecord => {
   const value = record.value.trim();
   if (!value || value.startsWith('_') || phraseOf(record)) return record;
   const word = Object.keys(codes).find((key) => key.toLowerCase() === value.toLowerCase());
@@ -37,7 +40,7 @@ const writeWord = (record: GedcomRecord, codes: Readonly<Record<string, string>>
   return word ? { ...record, value: word } : record;
 };
 
-const writeModernDate = (record: GedcomRecord): GedcomRecord => {
+export const writeModernDate = (record: GedcomRecord): GedcomRecord => {
   const value = record.value
     .replace(
       /@#D(GREGORIAN|JULIAN|FRENCH R|HEBREW)@ ?/g,

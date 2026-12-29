@@ -12,11 +12,12 @@ import {
   shareFile,
   writeToFile,
 } from '../file-access/functions';
-import { writeGedcom } from '../gedcom/functions';
+import { usesVersion7, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
 import { hideLiving } from '../living/functions';
 import { Notices } from '../notices/notices';
+import { PhotoFile } from '../photo-archive/models';
 import { Photos } from '../photos/photos';
 import { fileNameFor, isPackage, packageExtension } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -35,6 +36,7 @@ export class TreeExport {
   readonly onlyLacksPhotos = computed(
     () => this.#document.hasUnkeptPhotos() && !this.#document.hasUnkeptChanges(),
   );
+  readonly isVersion7 = computed(() => usesVersion7(this.#document.records()));
   readonly #newerFile = signal<File | undefined>(undefined);
   readonly newerFile = this.#newerFile.asReadonly();
   readonly hasNewerFile = computed(() => this.#newerFile() !== undefined);
@@ -90,6 +92,27 @@ export class TreeExport {
     const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
     const content = await this.#createFile(includesPhotos);
     await shareFile(new File([content], name, { type: content.type }));
+  }
+
+  async downloadAsVersion7(): Promise<void> {
+    const now = new Date();
+    const suffix = ' (GEDCOM 7)';
+    const [{ upgradeToVersion7 }, { upgradePath }] = await Promise.all([
+      import('../gedcom-upgrade/functions'),
+      import('../gedcom-upgrade/values'),
+    ]);
+    const records = stampHeader(upgradeToVersion7(this.#document.records()), now);
+    if (this.hasPhotos()) {
+      const photos = (await this.#photos.readAll()).map((photo) => ({
+        ...photo,
+        file: upgradePath(photo.file),
+      }));
+      const name = this.#fileName(packageExtension(records), suffix);
+      offerDownload(name, await this.#pack(records, photos, now));
+    } else {
+      offerDownload(this.#fileName('.ged', suffix), this.#toFile(records));
+    }
+    this.#notices.show(translate('treeExport.downloadedCopyAsVersion7'));
   }
 
   downloadWithoutLiving(): void {
@@ -149,10 +172,11 @@ export class TreeExport {
     const now = new Date();
     const records = stampHeader(this.#document.records(), now);
     if (!includesPhotos) return this.#toFile(records);
-    const [{ packTree }, photos] = await Promise.all([
-      import('../tree-package/functions'),
-      this.#photos.readAll(),
-    ]);
+    return this.#pack(records, await this.#photos.readAll(), now);
+  }
+
+  async #pack(records: GedcomRecords, photos: readonly PhotoFile[], now: Date): Promise<Blob> {
+    const { packTree } = await import('../tree-package/functions');
     return packTree(records, photos, this.#fileName('.ged'), now);
   }
 

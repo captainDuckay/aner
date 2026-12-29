@@ -123,6 +123,7 @@ Most programs write version 5.5.1, and some write 7.0. Aner reads both, and save
 
 - Inside Aner, write a record with the words of 5.5.1: `TYPE married`, `RELA Godparent`, `DATE (at harvest)`. `gedcom-versions/` turns them into what the version of the file asks for when it is saved, in both directions. That also covers what is taken from a file of the other version.
 - Read both forms. `dateOf` reads a date, also one that is told in words.
+- "Download a copy as GEDCOM 7" changes the shape of an older file as well, such as photos and shared notes (`gedcom-upgrade/`). What version 7 has no place for becomes an extension: a tag that starts with `_`. There is no way back to 5.5.1, because the older version cannot hold everything.
 - Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.
 
 ## Languages

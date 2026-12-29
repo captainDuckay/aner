@@ -750,7 +750,7 @@
     "howToCheckThatNothing": "Sådan kan du se, at intet bliver sendt",
     "openFrontPageTurnOff": "Åbn <link>forsiden</link>, slå din forbindelse fra, og åbn så din fil. Det virker stadig, fordi alt sker på din enhed. Siden beder også browseren om at afvise forespørgsler til alle andre adresser, og <link2>koden er åben</link2>, så enhver kan læse den.",
     "whichFilesWork": "Hvilke filer der virker",
-    "versions5555": "Version 5.5, 5.5.1 og 7.0, fra ethvert program og enhver tjeneste. Gamle filer, hvor bogstaver som æ, ö og é er blevet til volapyk andre steder, bliver tit læst rigtigt her, fordi Aner ser på, hvordan teksten er gemt. Oplysninger, som Aner ikke viser, bliver bevaret og er der stadig, når du gemmer.",
+    "versions5555": "Version 5.5, 5.5.1 og 7.0, fra ethvert program og enhver tjeneste. Gamle filer, hvor bogstaver som æ, ö og é er blevet til volapyk andre steder, bliver tit læst rigtigt her, fordi Aner ser på, hvordan teksten er gemt. Du kan gemme en kopi som version 7, når et nyere program beder om det. Oplysninger, som Aner ikke viser, bliver bevaret og er der stadig, når du gemmer.",
     "triedOnFamilyTrees": "Vi har prøvet Aner på 154 offentlige GEDCOM-filer, lavet i programmer fra Family Tree Maker og PAF til Gramps og MyHeritage. Alle oplysninger var der stadig efter gem. Det største træ havde 203.000 personer. Datoer fra den franske revolutionskalender og den hebraiske kalender bliver også læst.",
     "gdzOrZipFileHolds": "En <strong>.gdz</strong>- eller <strong>.zip</strong>-fil rummer både et træ og dets billeder. Åbn den, som den er, så følger billederne med.",
     "ifYouDoNotHave": "Hvis du ikke har en fil endnu",
@@ -1567,7 +1567,8 @@
     "downloadedCopyWithoutDetailsAbout": "En kopi uden oplysninger om nulevende er hentet.",
     "versionHereIsUnchanged": "{change}. Udgaven her er uændret.",
     "wasChangedByAnotherProgram": "{file} er ændret af et andet program. Det her er den nye udgave.",
-    "savedTo": "Gemt i {file}"
+    "savedTo": "Gemt i {file}",
+    "downloadedCopyAsVersion7": "Hentede en kopi som GEDCOM 7 til nyere programmer. Træet her er uændret."
   },
   "treeImport": {
     "exampleRavnsmarkFamily": "Eksempel: familien Ravnsmark",
@@ -1590,7 +1591,8 @@
     "shareWholeTree": "Del hele træet",
     "downloadWholeTree": "Hent hele træet",
     "downloadWithoutPhotos": "Hent uden billeder",
-    "downloadWithoutLivingPeople": "Hent uden nulevende personer"
+    "downloadWithoutLivingPeople": "Hent uden nulevende personer",
+    "downloadAsVersion7": "Hent en kopi som GEDCOM 7"
   },
   "welcome": {
     "chooseAmongFamilies": "{summary} Der er flere familier, som ikke hænger sammen. Vælg den person, alt skal begynde med. Du kan ændre det senere i menuen under træets navn.",

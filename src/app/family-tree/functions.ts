@@ -8,6 +8,7 @@ import {
   toPlainText,
   valueOf,
 } from '../gedcom/functions';
+import { fileNumberType, voidPointer } from '../gedcom-versions/constants';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { currentLanguage, translate } from '../language/functions';
@@ -98,13 +99,15 @@ const referencedIds = (record: GedcomRecord, tag: string): readonly string[] =>
 
 const noteTags = ['NOTE', 'SNOTE'];
 
+const readOwnText = ({ value }: GedcomRecord): string => (value === voidPointer ? '' : value);
+
 const readNotes = (record: GedcomRecord, index: RecordIndex): readonly Note[] =>
   record.children
     .map((child, position) => ({
       index: position,
       text:
         noteTags.includes(child.tag) && !isSearch(child)
-          ? toPlainText(index.get(referencedId(child.value))?.value ?? child.value)
+          ? toPlainText(index.get(referencedId(child.value))?.value ?? readOwnText(child))
           : '',
     }))
     .filter(({ text }) => text);
@@ -131,7 +134,7 @@ export const titleOfCitation = (
   citation: GedcomRecord,
   source: GedcomRecord | undefined,
 ): string => {
-  const name = source ? nameOfSource(source) : toPlainText(citation.value);
+  const name = source ? nameOfSource(source) : toPlainText(readOwnText(citation));
   return name || nameFromReference(valueOf(citation, 'PAGE')) || translate('common.untitledSource');
 };
 
@@ -196,6 +199,9 @@ const readPosition = (event: GedcomRecord): Position | undefined => {
   return isPosition && (longitude || latitude) ? { longitude, latitude } : undefined;
 };
 
+const readAge = (event: GedcomRecord): string =>
+  valueOf(event, 'AGE') || valueOf(childWithTag(event, 'AGE'), 'PHRASE');
+
 const readEvent = (
   record: GedcomRecord,
   ownerId: string,
@@ -214,7 +220,7 @@ const readEvent = (
     place: readPlace(record),
     position: readPosition(record),
     address: readAddress(record),
-    age: valueOf(record, 'AGE'),
+    age: readAge(record),
     cause: toPlainText(valueOf(record, 'CAUS')),
     notes: readNotes(record, index),
     citations: readCitations(record, index),
@@ -459,6 +465,14 @@ const readAssociates = (person: GedcomRecord, index: RecordIndex): readonly Asso
     )
     .filter(({ personId }) => index.has(personId));
 
+// The number a person has in the program the file came from.
+const readFileNumber = (record: GedcomRecord): string =>
+  valueOf(record, 'RIN') ||
+  (childrenWithTag(record, 'EXID')
+    .find((number) => valueOf(number, 'TYPE').startsWith(`${fileNumberType}RIN`))
+    ?.value.trim() ??
+    '');
+
 const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks): Person => {
   const id = record.id ?? '';
   const nameRecord = childWithTag(record, 'NAME');
@@ -499,7 +513,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
 
   return {
     id,
-    externalId: valueOf(record, 'RIN'),
+    externalId: readFileNumber(record),
     name,
     givenName: surname ? formatName((nameRecord?.value ?? '').replace(/\/[^/]*\//, '')) : name,
     surname,

@@ -39,7 +39,7 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Editing:** add relatives straight from the tree, type dates the way you say them ("about 1845", "12. marts 1845"), undo everything.
 - **The family in numbers:** how long people lived, the longest marriage, the most common names. Birthdays and round anniversaries in the coming month are shown next to your next steps, and the birthdays of the living can be put in your own calendar.
 - **Sources:** every source in one list, with everything it tells about the family. Correct a name once, merge copies and remove the ones nothing uses.
-- **Sharing:** download the whole tree, or a copy without details about living people. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
+- **Sharing:** download the whole tree, or a copy without details about living people. Files are saved in the version of GEDCOM they came in, and a copy can be made as GEDCOM 7 for newer programs. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
 - **AI agents:** in browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent can work in your tree with you: find people, explain how they are related, look for what is missing, and write down facts with their sources. You see everything it changes, and can undo it.
 - **English and Danish:** Aner follows the language of your browser. Change it under Settings, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.

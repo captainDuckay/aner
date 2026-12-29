@@ -16,6 +16,7 @@ import {
   usesVersion7,
   valueOf,
 } from '../gedcom/functions';
+import { voidPointer } from '../gedcom-versions/constants';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
@@ -560,7 +561,9 @@ const pointCitation = (
 ): GedcomRecord => {
   if (current && isSameSource(records, current, draft)) return current;
   const source = pointerTo(findSourceId(records, draft.title.trim()) ?? '');
-  return current && !current.value ? { ...current, value: source } : createRecord('SOUR', source);
+  return current && ['', voidPointer].includes(current.value)
+    ? { ...current, value: source }
+    : createRecord('SOUR', source);
 };
 
 const writeCitation = (

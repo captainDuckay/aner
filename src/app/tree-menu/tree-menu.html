@@ -43,6 +43,11 @@
       <msr-description-icon /> {{ 'treeMenu.downloadWithoutPhotos' | translate }}
     </button>
   }
+  @if (!export.isVersion7()) {
+    <button type="button" (click)="export.downloadAsVersion7()">
+      <msr-upgrade-icon /> {{ 'treeMenu.downloadAsVersion7' | translate }}
+    </button>
+  }
   <button type="button" (click)="export.downloadWithoutLiving()">
     <msr-shield-person-icon /> {{ 'treeMenu.downloadWithoutLivingPeople' | translate }}
   </button>

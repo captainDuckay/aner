@@ -77,6 +77,33 @@ test('a photo can be added, described, and carried along in one file', async ({ 
   await isShown(page, 'Clara Linden');
 });
 
+test('a copy as GEDCOM 7 carries the photos, and opens again', async ({ page }) => {
+  await openExample(page);
+  await card(page, 'Clara Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await choose(page, 'Add photos', picture);
+  await expect(
+    page.getByRole('list').getByRole('button', { name: 'Photo of Clara Linden' }),
+  ).toBeVisible();
+
+  const menu = page.locator('#tree-menu');
+  const version7 = menu.getByRole('button', { name: 'Download a copy as GEDCOM 7' });
+  const started = page.waitForEvent('download');
+  await page.getByRole('button', { name: /49 people$/ }).click();
+  await version7.click();
+  const saved = await started;
+  expect(nameOf(saved)).toBe('Example the Linden family (GEDCOM 7).gdz');
+  await expect(page.getByText('The tree here is unchanged.')).toBeVisible();
+
+  await page.goto('/#/');
+  await choose(page, 'Open a GEDCOM file', await saved.path());
+  await expect(page).toHaveURL(/\/tree\//);
+  await isShown(page, 'Clara Linden');
+  await page.getByRole('button', { name: /49 people$/ }).click();
+  await expect(menu.getByRole('button', { name: 'Download the whole tree' })).toBeVisible();
+  await expect(version7).toBeHidden();
+});
+
 test('photos in a folder are found and matched', async ({ page }) => {
   await page.goto('/');
   await openFile(page, {

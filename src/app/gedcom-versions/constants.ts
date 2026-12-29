@@ -1,3 +1,8 @@
+// Version 7 points here when the record is not in the file.
+export const voidPointer = '@VOID@';
+
+export const fileNumberType = 'https://gedcom.io/terms/v7/';
+
 export const nameTypes: Readonly<Record<string, string>> = {
   aka: 'AKA',
   birth: 'BIRTH',

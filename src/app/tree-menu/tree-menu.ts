@@ -14,6 +14,7 @@ import { MsrSaveIconComponent } from '@captains-chest/material-symbols-rounded-i
 import { MsrSettingsIconComponent } from '@captains-chest/material-symbols-rounded-icons/settings';
 import { MsrShieldPersonIconComponent } from '@captains-chest/material-symbols-rounded-icons/shield-person';
 import { MsrUnfoldMoreIconComponent } from '@captains-chest/material-symbols-rounded-icons/unfold-more';
+import { MsrUpgradeIconComponent } from '@captains-chest/material-symbols-rounded-icons/upgrade';
 import { Editor } from '../editor/editor';
 import { FindPhotos } from '../find-photos/find-photos';
 import { translate } from '../language/functions';
@@ -42,6 +43,7 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrSettingsIconComponent,
     MsrShieldPersonIconComponent,
     MsrUnfoldMoreIconComponent,
+    MsrUpgradeIconComponent,
     RouterLink,
     Translate,
   ],
