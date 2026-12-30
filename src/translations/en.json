@@ -203,12 +203,12 @@
       "other": "Preparing the photos, {count} left…"
     },
     "peopleInTree": {
-      "one": "{tree}: a family tree with {count} person.",
-      "other": "{tree}: a family tree with {count} people."
+      "one": "A family tree with {count} person.",
+      "other": "A family tree with {count} people."
     },
     "peopleInTreeWithNames": {
-      "one": "{tree}: a family tree with {count} person, named {names}.",
-      "other": "{tree}: a family tree with {count} people, among them {names}."
+      "one": "A family tree with {count} person, named {names}.",
+      "other": "A family tree with {count} people, among them {names}."
     }
   },
   "about": {
@@ -1546,12 +1546,14 @@
     "aboutThePerson": "About the person"
   },
   "sourcesPage": {
-    "lead": "The tree builds on {sources}. Open one to see everything it tells about the family. Correct a name here, and it is right everywhere.",
+    "lead": "The tree builds on {sources}. Open one to see everything it tells about the family.",
+    "correctHere": "Correct a name here, and it is right everywhere.",
     "mergeRepeated": "Merge copies",
     "removeUnused": "Remove unused",
     "findSource": "Find a source",
     "noSourceMatches": "No source matches.",
-    "noSourcesYet": "There are no sources yet. When you add something that happened, write where you know it from. Then the source shows up here with everything it tells about the family.",
+    "noSourcesYet": "There are no sources yet.",
+    "whereSourcesComeFrom": "When you add something that happened, write where you know it from. Then the source shows up here with everything it tells about the family.",
     "mergedRepeated": "Merged the copies",
     "removedUnused": "Removed the unused sources"
   },

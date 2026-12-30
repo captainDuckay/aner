@@ -66,44 +66,47 @@
     }
 
     <div class="columns">
-      <section class="life">
-        <div class="heading">
-          <h2>{{ 'common.life' | translate }}</h2>
-          @if (hasFamilyMoments()) {
-            <label class="no-print">
-              <input
-                type="checkbox"
-                [checked]="showsFamily()"
-                (change)="showsFamily.set(!showsFamily())"
-              />
-              {{ 'personProfile.showWhatHappenedInFamily' | translate }}
-            </label>
-          }
-        </div>
-        <ol>
-          @for (moment of moments(); track moment.key) {
-            @if (moment.relative) {
-              <li app-life-moment [moment]="moment" [person]="person"></li>
-            } @else {
-              <li
-                app-event-entry
-                [event]="moment.event"
-                [personId]="person.id"
-                [age]="moment.age"
-              ></li>
+      @if (editor.canEdit || moments().length > 0) {
+        <section class="life">
+          <div class="heading">
+            <h2>{{ 'common.life' | translate }}</h2>
+            @if (hasFamilyMoments()) {
+              <label class="no-print">
+                <input
+                  type="checkbox"
+                  [checked]="showsFamily()"
+                  (change)="showsFamily.set(!showsFamily())"
+                />
+                {{ 'personProfile.showWhatHappenedInFamily' | translate }}
+              </label>
             }
-          } @empty {
-            @if (editor.canEdit) {
-              <li class="none">{{ 'personProfile.nothingIsRecordedYetStart' | translate }}</li>
+          </div>
+          <ol>
+            @for (moment of moments(); track moment.key) {
+              @if (moment.relative) {
+                <li app-life-moment [moment]="moment" [person]="person"></li>
+              } @else {
+                <li
+                  app-event-entry
+                  [event]="moment.event"
+                  [personId]="person.id"
+                  [age]="moment.age"
+                ></li>
+              }
+            } @empty {
+              @if (editor.canEdit) {
+                <li class="none">{{ 'personProfile.nothingIsRecordedYetStart' | translate }}</li>
+              }
             }
+          </ol>
+          @if (editor.canEdit) {
+            <button type="button" class="button no-print" (click)="addEvent(person.id)">
+              <msr-add-icon aria-hidden="true" />
+              {{ 'common.addSomethingThatHappened' | translate }}
+            </button>
           }
-        </ol>
-        @if (editor.canEdit) {
-          <button type="button" class="button no-print" (click)="addEvent(person.id)">
-            <msr-add-icon aria-hidden="true" /> {{ 'common.addSomethingThatHappened' | translate }}
-          </button>
-        }
-      </section>
+        </section>
+      }
 
       <div class="side">
         <section>

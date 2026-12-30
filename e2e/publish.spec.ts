@@ -20,6 +20,12 @@ const pixel = Buffer.from(
   'base64',
 );
 
+const narrowScreens = [
+  [320, 640],
+  [780, 360],
+  [820, 1100],
+] as const;
+
 const openPublishing = async (page: Page): Promise<void> => {
   await page.getByRole('button', { name: /people$/ }).click();
   await page.getByRole('link', { name: 'Publish as a website' }).click();
@@ -138,6 +144,15 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(site.getByRole('button', { name: /Rediger|Tilføj|Skriv|Fjern/ })).toHaveCount(0);
   await site.getByRole('link', { name: 'Steder' }).first().click();
   await expect(site.getByRole('button', { name: /Varde/ }).first()).toBeVisible();
+  const name = site.getByRole('button', { name: /Opdateret/ });
+  for (const [width, height] of narrowScreens) {
+    await site.setViewportSize({ width, height });
+    expect(await name.evaluate((button) => button.scrollWidth - button.clientWidth)).toBe(0);
+  }
+  await name.click();
+  await site.getByRole('link', { name: 'Kilder' }).click();
+  await expect(site.getByText('Træet bygger på')).toBeVisible();
+  await expect(site.getByText('Ret et navn her')).toHaveCount(0);
   await site.goto(`${siteAddress}people/aksel-linden-I4.html`);
   await site.getByRole('link', { name: 'See in the family tree' }).click();
   await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();

@@ -1,7 +1,12 @@
 <article>
   <h1>{{ 'common.sources' | translate }}</h1>
   @if (hasSources()) {
-    <p class="lead">{{ lead() }}</p>
+    <p class="lead">
+      {{ lead() }}
+      @if (editor.canEdit) {
+        {{ 'sourcesPage.correctHere' | translate }}
+      }
+    </p>
     @if (editor.canEdit && repeated()) {
       <div class="tidy">
         <p>{{ repeated() }}</p>
@@ -40,6 +45,11 @@
       </button>
     }
   } @else {
-    <p class="lead">{{ 'sourcesPage.noSourcesYet' | translate }}</p>
+    <p class="lead">
+      {{ 'sourcesPage.noSourcesYet' | translate }}
+      @if (editor.canEdit) {
+        {{ 'sourcesPage.whereSourcesComeFrom' | translate }}
+      }
+    </p>
   }
 </article>

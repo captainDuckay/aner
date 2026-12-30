@@ -29,10 +29,16 @@
       <input type="checkbox" [checked]="hasPhotos()" (change)="hasPhotos.set(!hasPhotos())" />
       {{ 'common.photos' | translate }}
     </label>
-    <label>
-      <input type="checkbox" [checked]="hidesLiving()" (change)="hidesLiving.set(!hidesLiving())" />
-      {{ 'familyBook.leaveOutLiving' | translate }}
-    </label>
+    @if (editor.canEdit) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="hidesLiving()"
+          (change)="hidesLiving.set(!hidesLiving())"
+        />
+        {{ 'familyBook.leaveOutLiving' | translate }}
+      </label>
+    }
     <button type="button" class="button is-primary" (click)="print()">
       <msr-print-icon aria-hidden="true" /> {{ 'panZoom.printOrSaveAsPdf' | translate }}
     </button>

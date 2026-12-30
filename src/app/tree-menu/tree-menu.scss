@@ -35,7 +35,8 @@
   min-width: 0;
   line-height: 1.25;
 
-  strong {
+  strong,
+  small {
     max-width: 26ch;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -45,7 +46,6 @@
   small {
     color: var(--muted);
     font-size: 12px;
-    white-space: nowrap;
   }
 }
 

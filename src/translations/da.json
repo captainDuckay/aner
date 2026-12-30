@@ -203,12 +203,12 @@
       "other": "Gør billederne klar, {count} tilbage…"
     },
     "peopleInTree": {
-      "one": "{tree}: et slægtstræ med {count} person.",
-      "other": "{tree}: et slægtstræ med {count} personer."
+      "one": "Et slægtstræ med {count} person.",
+      "other": "Et slægtstræ med {count} personer."
     },
     "peopleInTreeWithNames": {
-      "one": "{tree}: et slægtstræ med {count} person ved navn {names}.",
-      "other": "{tree}: et slægtstræ med {count} personer, blandt andre {names}."
+      "one": "Et slægtstræ med {count} person ved navn {names}.",
+      "other": "Et slægtstræ med {count} personer, blandt andre {names}."
     }
   },
   "about": {
@@ -1546,12 +1546,14 @@
     "aboutThePerson": "Om personen"
   },
   "sourcesPage": {
-    "lead": "Træet bygger på {sources}. Åbn en af dem for at se alt, hvad den fortæller om familien. Ret et navn her, så er det rigtigt overalt.",
+    "lead": "Træet bygger på {sources}. Åbn en af dem for at se alt, hvad den fortæller om familien.",
+    "correctHere": "Ret et navn her, så er det rigtigt overalt.",
     "mergeRepeated": "Saml kopierne",
     "removeUnused": "Fjern ubrugte",
     "findSource": "Find en kilde",
     "noSourceMatches": "Ingen kilder passer.",
-    "noSourcesYet": "Her er ingen kilder endnu. Når du tilføjer noget, der skete, så skriv, hvor du ved det fra. Så står kilden her med alt, hvad den fortæller om familien.",
+    "noSourcesYet": "Her er ingen kilder endnu.",
+    "whereSourcesComeFrom": "Når du tilføjer noget, der skete, så skriv, hvor du ved det fra. Så står kilden her med alt, hvad den fortæller om familien.",
     "mergedRepeated": "Kopierne er samlet",
     "removedUnused": "De ubrugte kilder er fjernet"
   },

@@ -157,6 +157,10 @@ app-add-relatives {
   color: var(--muted);
 }
 
+.side:only-child {
+  max-width: 480px;
+}
+
 .side {
   display: grid;
   align-content: start;

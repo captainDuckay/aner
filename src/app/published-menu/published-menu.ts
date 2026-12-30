@@ -37,7 +37,7 @@ export class PublishedMenu {
   protected readonly published = computed(() =>
     translate('publishedTree.updated', {
       date: new Date(this.#entry()?.changedAt ?? 0).toLocaleDateString(currentLocale(), {
-        dateStyle: 'long',
+        dateStyle: 'medium',
       }),
     }),
   );

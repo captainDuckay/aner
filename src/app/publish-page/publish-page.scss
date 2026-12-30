@@ -84,6 +84,10 @@ h2 + .choice {
   min-height: 32px;
 }
 
+.choice + p {
+  margin-top: 0;
+}
+
 .approval {
   max-width: 62ch;
   margin: 20px 0;

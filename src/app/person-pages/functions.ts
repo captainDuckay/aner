@@ -132,7 +132,7 @@ const writePage = (site: string, page: Page): TextFile => {
         `<script type="application/ld+json">${JSON.stringify(page.facts).replaceAll('<', '\\u003c')}</script>`,
       '</head>',
       '<body>',
-      `<header><a href="../">${escapeHtml(site)}</a></header>`,
+      page.facts && `<header><a href="../">${escapeHtml(site)}</a></header>`,
       `<main>${page.body}</main>`,
       '<footer>',
       `<a href="./">${escapeHtml(translate('personPages.everyone'))}</a>`,
@@ -253,14 +253,17 @@ const commonSurnames = (people: readonly Person[], count: number): readonly stri
 
 const surnamesInDescription = 5;
 
-export const describeSite = (tree: FamilyTree, title: string): string => {
+const describeTree = (tree: FamilyTree): string => {
   const people = [...tree.people.values()].filter(isNamed);
   const names = joinInWords(commonSurnames(people, surnamesInDescription));
   const count = people.length;
   return names
-    ? translate('counts.peopleInTreeWithNames', { count, tree: title, names })
-    : translate('counts.peopleInTree', { count, tree: title });
+    ? translate('counts.peopleInTreeWithNames', { count, names })
+    : translate('counts.peopleInTree', { count });
 };
+
+export const describeSite = (tree: FamilyTree, title: string): string =>
+  `${title}. ${describeTree(tree)}`;
 
 const writeLists = (
   { tree, title }: PersonPagesInput,
@@ -284,7 +287,7 @@ const writeLists = (
       picture: undefined,
       facts: undefined,
       body: [
-        `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(describeSite(tree, title))}</p>`,
+        `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(describeTree(tree))}</p>`,
         `<p><a class="button" href="../">${escapeHtml(translate('personPages.openTree'))}</a></p>`,
         parts.length > 1 ? `<nav>${links.join(' ')}</nav>` : '',
         ...[...Map.groupBy(part, ({ surname }) => surname)].map(

@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { Router, RouterLink } from '@angular/router';
 import { MsrPrintIconComponent } from '@captains-chest/material-symbols-rounded-icons/print';
 import { BookPerson } from '../book-person/book-person';
+import { Editor } from '../editor/editor';
 import { buildFamilyTree, partnersOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { FanDrawing } from '../fan-drawing/fan-drawing';
@@ -38,6 +39,7 @@ const generationsOnCover = 5;
   styleUrl: './family-book.scss',
 })
 export class FamilyBook {
+  protected readonly editor = inject(Editor);
   readonly #document = inject(TreeDocument);
   readonly #router = inject(Router);
   readonly #store = inject(TreeStore);

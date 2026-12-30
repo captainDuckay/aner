@@ -70,7 +70,7 @@ describe('writePersonPages', () => {
 describe('describeSite', () => {
   it('names the most common surnames', () => {
     expect(describeSite(buildFamilyTree(parseRecords(family)), 'The family')).toBe(
-      'The family: a family tree with 3 people, among them Ærø and Name.',
+      'The family. A family tree with 3 people, among them Ærø and Name.',
     );
   });
 });

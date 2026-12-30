@@ -11,3 +11,10 @@
     }
   }
 }
+
+@media (max-height: 480px) and (min-width: 761px) {
+  .menu {
+    flex: 0 1 auto;
+    max-width: none;
+  }
+}
