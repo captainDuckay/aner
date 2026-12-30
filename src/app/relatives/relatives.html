@@ -2,16 +2,16 @@
   <section>
     <header>
       <h3>{{ group.title }}</h3>
-      @if (group.parentFamilyId; as familyId) {
-        @if (otherParentFamilyIds().includes(familyId)) {
-          <button
-            type="button"
+      @if (choosesParents() && group.otherParentFamilyId; as familyId) {
+        <label>
+          <input
+            type="checkbox"
             [attr.aria-label]="describeParents(group)"
-            (click)="showParents(familyId)"
-          >
-            <msr-account-tree-icon aria-hidden="true" /> {{ 'relatives.showInChart' | translate }}
-          </button>
-        }
+            [checked]="familyId === shownParentFamilyId()"
+            (change)="toggleParents(familyId)"
+          />
+          {{ 'relatives.showInChart' | translate }}
+        </label>
       }
     </header>
     @for (relative of group.people; track relative.key) {

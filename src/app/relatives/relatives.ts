@@ -1,9 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { MsrAccountTreeIconComponent } from '@captains-chest/material-symbols-rounded-icons/account-tree';
 import { MsrLinkOffIconComponent } from '@captains-chest/material-symbols-rounded-icons/link-off';
 import { parentKinds } from '../family-tree/constants';
-import { parentFamiliesOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { ancestorsOf } from '../kinship/functions';
 import { joinInWords, translate } from '../language/functions';
@@ -19,7 +17,7 @@ import { Bond, Relative, RelativeGroup } from './models';
 
 @Component({
   selector: 'app-relatives',
-  imports: [MsrAccountTreeIconComponent, MsrLinkOffIconComponent, PersonLink, Translate],
+  imports: [MsrLinkOffIconComponent, PersonLink, Translate],
   templateUrl: './relatives.html',
   styleUrl: './relatives.scss',
 })
@@ -39,14 +37,9 @@ export class Relatives {
     return tree ? listRelatives(tree, this.person()) : [];
   });
 
-  protected readonly otherParentFamilyIds = computed<readonly string[]>(() => {
-    const tree = this.#store.shownTree();
-    const person = tree?.people.get(this.person().id);
-    if (!tree || !person || !this.choosesParents()) return [];
-    return parentFamiliesOf(tree, person)
-      .map(({ id }) => id)
-      .filter((id) => id !== person.parentFamilyIds[0]);
-  });
+  protected readonly shownParentFamilyId = computed(
+    () => this.#store.shownTree()?.people.get(this.person().id)?.parentFamilyIds[0],
+  );
 
   protected describeParents({ people }: RelativeGroup): string {
     return translate('relatives.showInChartWho', {
@@ -54,8 +47,12 @@ export class Relatives {
     });
   }
 
-  protected showParents(familyId: string): void {
+  protected toggleParents(familyId: string): void {
     const person = this.person();
+    if (familyId === this.shownParentFamilyId()) {
+      this.#store.chooseParents(person.id, person.parentFamilyIds[0]);
+      return;
+    }
     this.#store.chooseParents(person.id, familyId);
     const [tree, focus] = [this.#store.shownTree(), this.#store.shownFocus()];
     const view = this.#store.chartView();

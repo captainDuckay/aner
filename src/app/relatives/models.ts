@@ -19,6 +19,6 @@ export interface Relative {
 export interface RelativeGroup {
   readonly key: string;
   readonly title: string;
-  readonly parentFamilyId?: string;
+  readonly otherParentFamilyId?: string;
   readonly people: readonly Relative[];
 }

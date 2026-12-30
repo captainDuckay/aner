@@ -60,7 +60,8 @@ test('someone who was adopted can be shown with either pair of parents', async (
   await page.keyboard.press('Enter');
 
   const panel = page.getByRole('complementary');
-  await panel.getByRole('button', { name: 'Show in the chart: Bail Organa' }).click();
+  const others = panel.getByRole('checkbox', { name: 'Show in the chart: Bail Organa' });
+  await others.check();
   await expect(card(page, 'Breha Organa')).toBeVisible();
   await expect(card(page, 'Padmé Amidala')).toBeHidden();
   await expect(page.getByText('Not by birth')).toBeVisible();
@@ -70,4 +71,10 @@ test('someone who was adopted can be shown with either pair of parents', async (
     .click();
   await expect(card(page, 'Padmé Amidala')).toBeVisible();
   await expect(card(page, 'Breha Organa')).toBeHidden();
+  await expect(others).not.toBeChecked();
+
+  await others.check();
+  await expect(card(page, 'Breha Organa')).toBeVisible();
+  await others.uncheck();
+  await expect(card(page, 'Padmé Amidala')).toBeVisible();
 });

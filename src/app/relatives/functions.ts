@@ -119,13 +119,12 @@ export const listRelatives = (tree: FamilyTree, person: Person): readonly Relati
     {
       key: 'parents',
       title: translate('relatives.parents'),
-      parentFamilyId: parentFamily?.id,
       people: parents,
     },
     ...otherFamilies.map((family) => ({
       key: `${family?.id}-parents`,
       title: translate('relatives.otherParents'),
-      parentFamilyId: family?.id,
+      otherParentFamilyId: family?.id,
       people: listParents(tree, person, family).filter(({ key }) => !known.has(key)),
     })),
     ...partnerships.flatMap((partnership) => [
