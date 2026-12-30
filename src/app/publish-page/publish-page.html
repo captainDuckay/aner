@@ -7,13 +7,13 @@
     }}</a>
   </p>
 
-  @if (result(); as result) {
+  @if (overview(); as overview) {
     <section>
       <h2>{{ 'publishPage.whoIsShown' | translate }}</h2>
       <p class="summary">{{ summary() }}</p>
       <p>{{ 'publishPage.whoIsPrivate' | translate }}</p>
-      @if (result.privatePeople.length > 0) {
-        <app-private-people [people]="result.privatePeople" (release)="toRelease.set($event)" />
+      @if (overview.privatePeople.length > 0) {
+        <app-private-people [people]="overview.privatePeople" (release)="toRelease.set($event)" />
       }
       @if (released().length > 0) {
         <h3>{{ 'publishPage.shownByYou' | translate }}</h3>
@@ -50,7 +50,7 @@
       </section>
     }
 
-    @if (result.publicCount > 0) {
+    @if (overview.publicCount > 0) {
       <section>
         <h2>{{ 'publishPage.whatToInclude' | translate }}</h2>
         <label class="field">
@@ -91,15 +91,15 @@
       <section>
         <h2>{{ 'publishPage.lookAtItFirst' | translate }}</h2>
         <p>{{ 'publishPage.whatToLookFor' | translate }}</p>
-        <div role="status">
-          @if (site.error()) {
-            <p>{{ 'publishPage.couldNotBePrepared' | translate }}</p>
-          } @else if (!isReady()) {
-            <p>{{ preparing() }}</p>
-          }
-        </div>
-        @if (isReady()) {
-          <a class="button" [href]="viewerFolder" target="_blank" rel="opener">
+        @if (!site.error()) {
+          <a
+            class="button preview"
+            [href]="viewerFolder"
+            target="_blank"
+            rel="opener"
+            [attr.aria-disabled]="!isReady()"
+            (click)="isReady() || $event.preventDefault()"
+          >
             <msr-open-in-new-icon aria-hidden="true" />
             {{ 'publishPage.openPreview' | translate }}
           </a>
@@ -107,7 +107,9 @@
             <input
               type="checkbox"
               [checked]="isApproved()"
-              (change)="isApproved.set(!isApproved())"
+              [disabled]="!isReady()"
+              #approval
+              (change)="isApproved.set(approval.checked)"
             />
             {{ 'publishPage.iHaveLooked' | translate }}
           </label>
@@ -121,6 +123,13 @@
             {{ 'publishPage.download' | translate }}
           </button>
         }
+        <div class="status" role="status">
+          @if (site.error()) {
+            <p>{{ 'publishPage.couldNotBePrepared' | translate }}</p>
+          } @else if (!isReady()) {
+            <p class="waiting">{{ preparing() }}</p>
+          }
+        </div>
       </section>
     } @else {
       <p>{{ 'publishPage.nobodyToShow' | translate }}</p>

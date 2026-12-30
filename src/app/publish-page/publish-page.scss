@@ -88,3 +88,29 @@ h2 + .choice {
   max-width: 62ch;
   margin: 20px 0;
 }
+
+.status {
+  min-height: 48px;
+}
+
+// Most previews are ready at once, and words that come and go in a moment only disturb.
+.preview[aria-disabled='true'] {
+  animation: wait-is-long 150ms 400ms forwards;
+  cursor: default;
+
+  @keyframes wait-is-long {
+    to {
+      opacity: 0.5;
+    }
+  }
+}
+
+.waiting {
+  animation: wait-is-told 150ms 400ms backwards;
+
+  @keyframes wait-is-told {
+    from {
+      opacity: 0;
+    }
+  }
+}

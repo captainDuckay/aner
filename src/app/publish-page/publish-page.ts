@@ -21,6 +21,7 @@ import { Photos } from '../photos/photos';
 import { PrivatePeople } from '../private-people/private-people';
 import { PublishingForm } from '../published-site/models';
 import { isReleased, prepareForPublic, setReleased } from '../publishing/functions';
+import { PublicTree } from '../publishing/models';
 import { ReleaseDialog } from '../release-dialog/release-dialog';
 import { viewerFolder } from '../site-package/constants';
 import { SitePackage } from '../site-package/site-package';
@@ -70,17 +71,15 @@ export class PublishPage {
     () => new Set([...this.#photos.stored()].filter((file) => isPicture({ file, format: '' }))),
   );
   protected readonly hasPhotos = computed(() => this.#pictures().size > 0);
-  protected readonly result = computed(() => {
-    const tree = this.#document.tree();
-    return (
-      tree &&
-      prepareForPublic(this.#document.records(), tree, {
-        now: new Date(),
-        startId: this.#store.startPerson()?.id,
-        includesNotes: this.choices.includesNotes().value(),
-        photoFiles: this.choices.includesPhotos().value() ? this.#pictures() : new Set(),
-      })
-    );
+  // What the page tells does not depend on the choices, so nothing moves when one is changed. A text
+  // that names somebody private is left out whether or not the other notes are.
+  protected readonly overview = computed(() => this.#prepare(true, this.#pictures()));
+  readonly #result = computed(() => {
+    const includesNotes = this.choices.includesNotes().value();
+    const includesPhotos = this.choices.includesPhotos().value();
+    return includesNotes && includesPhotos
+      ? this.overview()
+      : this.#prepare(includesNotes, includesPhotos ? this.#pictures() : new Set());
   });
 
   protected readonly released = computed(() => {
@@ -92,7 +91,7 @@ export class PublishPage {
     return tree ? peopleWithIds(tree, ids) : [];
   });
   protected readonly summary = computed(() => {
-    const { publicCount = 0, privatePeople = [] } = this.result() ?? {};
+    const { publicCount = 0, privatePeople = [] } = this.overview() ?? {};
     return translate('publishPage.summary', {
       shown: translate('counts.peopleShown', { count: publicCount }),
       private: translate('counts.peoplePrivate', { count: privatePeople.length }),
@@ -100,14 +99,13 @@ export class PublishPage {
   });
   readonly #textLimit = signal(textsPerPage);
   protected readonly texts = computed(() =>
-    (this.result()?.withheldTexts ?? []).slice(0, this.#textLimit()),
+    (this.overview()?.withheldTexts ?? []).slice(0, this.#textLimit()),
   );
   protected readonly hiddenTexts = computed(
-    () => (this.result()?.withheldTexts.length ?? 0) - this.texts().length,
+    () => (this.overview()?.withheldTexts.length ?? 0) - this.texts().length,
   );
   protected readonly photosLeftOut = computed(() => {
-    if (!this.choices.includesPhotos().value()) return '';
-    const count = this.#pictures().size - (this.result()?.photoFiles.length ?? 0);
+    const count = this.#pictures().size - (this.overview()?.photoFiles.length ?? 0);
     return count > 0 ? translate('counts.photosLeftOut', { count }) : '';
   });
   protected readonly filesLeftOut = computed(() => {
@@ -122,7 +120,7 @@ export class PublishPage {
   protected readonly site = resource({
     params: () => {
       if (!this.#hasRecalledChoices()) return undefined;
-      const tree = this.result();
+      const tree = this.#result();
       const choices = { title: this.#title(), allowsSearch: this.choices.allowsSearch().value() };
       return tree && tree.publicCount > 0 ? { tree, choices } : undefined;
     },
@@ -151,6 +149,19 @@ export class PublishPage {
   constructor() {
     void this.#recallChoices();
     inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
+  }
+
+  #prepare(includesNotes: boolean, photoFiles: ReadonlySet<string>): PublicTree | undefined {
+    const tree = this.#document.tree();
+    return (
+      tree &&
+      prepareForPublic(this.#document.records(), tree, {
+        now: new Date(),
+        startId: this.#store.startPerson()?.id,
+        includesNotes,
+        photoFiles,
+      })
+    );
   }
 
   // The preview may have been opened in this same tab, and then the page starts over afterwards.

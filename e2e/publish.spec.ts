@@ -198,3 +198,39 @@ test('a preview in the same tab leads back to the same choices', async ({ page }
     'Our family',
   );
 });
+
+test('nothing on the page moves when a choice is changed', async ({ page }) => {
+  await openExample(page);
+  for (const name of ['Aksel Linden', 'Clara Linden']) {
+    await card(page, name).click();
+    await page.getByRole('link', { name: 'Life story' }).click();
+    await choose(page, 'Add photos', { name: `${name}.png`, mimeType: 'image/png', buffer: pixel });
+    await expect(page.getByRole('img', { name: `Photo of ${name}` }).first()).toBeVisible();
+    await page.getByRole('link', { name: 'Tree', exact: true }).first().click();
+  }
+  await openPublishing(page);
+  const approval = page.getByRole('checkbox', { name: 'I have looked at the preview' });
+  await expect(approval).toBeEnabled();
+  await page.getByRole('button', { name: 'Download the file' }).scrollIntoViewIfNeeded();
+
+  for (const name of ['Notes', 'Photos', 'Help people find the family']) {
+    for (const isOn of [false, true]) {
+      await approval.check();
+      await expect(page.getByRole('button', { name: 'Download the file' })).toBeEnabled();
+      const places = page.evaluate(async () => {
+        const seen = new Set<string>();
+        const start = performance.now();
+        while (performance.now() - start < 250) {
+          const parts = document.querySelectorAll('app-publish-page :is(h1, h2, label, .button)');
+          const tops = [...parts].map((part) => Math.round(part.getBoundingClientRect().top));
+          seen.add(tops.join());
+          await new Promise(requestAnimationFrame);
+        }
+        return [...seen];
+      });
+      await page.getByRole('checkbox', { name }).evaluate((box: HTMLInputElement) => box.click());
+      expect.soft(await places, `${name} ${isOn}`).toHaveLength(1);
+      await expect(approval).not.toBeChecked();
+    }
+  }
+});
