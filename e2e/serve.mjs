@@ -28,6 +28,25 @@ const redirects = readFileSync(join(root, '_redirects'), 'utf8')
   .map((line) => line.split(' '))
   .map(([from, to]) => ({ from: new RegExp(`^${from.replace('*', '(.*)')}$`), to }));
 
+const toPattern = (path) =>
+  new RegExp(`^${path.replace(/[.*]/g, (sign) => (sign === '*' ? '.*' : '\\.'))}$`);
+
+// The headers of the real site, because some change what the browser does, such as loading a page
+// before anyone has clicked.
+const headerRules = readFileSync(join(root, '_headers'), 'utf8')
+  .split(/\n\s*\n/)
+  .map((block) => block.trim().split('\n'))
+  .map(([path, ...lines]) => ({
+    pattern: toPattern(path),
+    headers: Object.fromEntries(lines.map((line) => line.trim().split(/:\s+(.*)/, 2))),
+  }));
+
+const headersFor = (path) =>
+  Object.assign(
+    {},
+    ...headerRules.filter(({ pattern }) => pattern.test(path)).map(({ headers }) => headers),
+  );
+
 createServer(({ url = '/' }, response) => {
   const path = normalize(new URL(url, 'http://localhost').pathname);
   const redirect = redirects.find(({ from }) => from.test(path));
@@ -41,6 +60,7 @@ createServer(({ url = '/' }, response) => {
   const answer = isFound ? file : findNotFoundPage(dirname(path));
   response.writeHead(isFound ? 200 : 404, {
     'Content-Type': types[extname(answer)] ?? 'text/plain',
+    ...headersFor(path),
   });
   createReadStream(answer).pipe(response);
 }).listen(Number(process.env.PORT ?? 4173), '127.0.0.1');
