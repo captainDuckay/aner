@@ -201,7 +201,7 @@ test('a preview in the same tab leads back to the same choices', async ({ page }
 
 test('nothing on the page moves when a choice is changed', async ({ page }) => {
   await openExample(page);
-  for (const name of ['Aksel Linden', 'Clara Linden']) {
+  for (const name of ['Clara Linden', 'Aksel Linden']) {
     await card(page, name).click();
     await page.getByRole('link', { name: 'Life story' }).click();
     await choose(page, 'Add photos', { name: `${name}.png`, mimeType: 'image/png', buffer: pixel });
