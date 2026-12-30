@@ -51,3 +51,23 @@ test('a family from a story has its own years, and is not on the map', async ({ 
   await page.getByRole('combobox', { name: 'Find a person' }).fill('vader');
   await expect(page.getByRole('option')).toContainText(['Darth Vader']);
 });
+
+test('someone who was adopted can be shown with either pair of parents', async ({ page }) => {
+  await page.goto('/');
+  await chooseExample(page, 'Skywalker');
+  await page.getByRole('button', { name: /Anakin Skywalker/ }).click();
+  await page.getByRole('combobox', { name: 'Find a person' }).fill('Leia Organa');
+  await page.keyboard.press('Enter');
+
+  const panel = page.getByRole('complementary');
+  await panel.getByRole('button', { name: 'Show in the chart: Bail Organa' }).click();
+  await expect(card(page, 'Breha Organa')).toBeVisible();
+  await expect(card(page, 'Padmé Amidala')).toBeHidden();
+  await expect(page.getByText('Not by birth')).toBeVisible();
+
+  await page
+    .getByRole('button', { name: 'Show Anakin Skywalker and Padmé Amidala as the parents' })
+    .click();
+  await expect(card(page, 'Padmé Amidala')).toBeVisible();
+  await expect(card(page, 'Breha Organa')).toBeHidden();
+});

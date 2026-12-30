@@ -1,6 +1,19 @@
 @for (group of groups(); track group.key) {
   <section>
-    <h3>{{ group.title }}</h3>
+    <header>
+      <h3>{{ group.title }}</h3>
+      @if (group.parentFamilyId; as familyId) {
+        @if (otherParentFamilyIds().includes(familyId)) {
+          <button
+            type="button"
+            [attr.aria-label]="describeParents(group)"
+            (click)="showParents(familyId)"
+          >
+            <msr-account-tree-icon aria-hidden="true" /> {{ 'relatives.showInChart' | translate }}
+          </button>
+        }
+      }
+    </header>
     @for (relative of group.people; track relative.key) {
       <div class="relative">
         <app-person-link

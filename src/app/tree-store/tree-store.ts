@@ -1,5 +1,6 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
+import { withChosenParents } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { createRelationFinder } from '../kinship/functions';
 import { suggestStartPeople } from '../start-person/functions';
@@ -32,6 +33,16 @@ export class TreeStore {
     const id = this.#route.personId() ?? startPersonAlias;
     return id === startPersonAlias ? this.startPerson() : this.tree()?.people.get(id);
   });
+  readonly #chosenParents = linkedSignal<string | undefined, ReadonlyMap<string, string>>({
+    source: this.#route.treeId,
+    computation: () => new Map(),
+  });
+  // The tree as it is looked at. What is recorded stays in `tree`.
+  readonly shownTree = computed(() => {
+    const tree = this.tree();
+    return tree && withChosenParents(tree, this.#chosenParents());
+  });
+  readonly shownFocus = computed(() => this.shownTree()?.people.get(this.focus()?.id ?? ''));
   readonly selected = computed<Person | undefined>(() =>
     this.tree()?.people.get(this.#route.selectedId() ?? ''),
   );
@@ -46,6 +57,14 @@ export class TreeStore {
       return;
     }
     this.#selectById(person?.id);
+  }
+
+  chooseParents(personId: string, familyId: string): void {
+    this.#chosenParents.update((chosen) => new Map(chosen).set(personId, familyId));
+  }
+
+  hasChosenParents(personId: string): boolean {
+    return this.#chosenParents().has(personId);
   }
 
   show(id: string): void {

@@ -5,8 +5,11 @@ import {
   buildFamilyTree,
   describeAssociate,
   describeOtherName,
+  parentFamiliesOf,
   parentKindsOf,
+  parentsOf,
   siblingsOf,
+  withChosenParents,
 } from './functions';
 
 const readPerson = (lines: string) => {
@@ -218,6 +221,46 @@ describe('how children belong to their parents', () => {
       father: 'step',
       mother: 'birth',
     });
+  });
+});
+
+describe('choosing which parents are shown', () => {
+  const tree = buildFamilyTree(
+    parseRecords(
+      [
+        '0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@\n1 FAMC @F2@\n2 PEDI adopted\n1 FAMC @F3@\n1 FAMC @F4@',
+        ...[2, 3, 4, 5].map((id) => `0 @I${id}@ INDI`),
+        '0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I3@\n1 CHIL @I1@',
+        '0 @F2@ FAM\n1 HUSB @I4@\n1 CHIL @I1@',
+        '0 @F3@ FAM\n1 WIFE @I5@\n1 CHIL @I1@',
+        '0 @F4@ FAM\n1 CHIL @I1@',
+      ].join('\n'),
+    ),
+  );
+  const annaWith = (familyId: string) => {
+    const shown = withChosenParents(tree, new Map([['I1', familyId]]));
+    const anna = shown.people.get('I1');
+    if (!anna) throw new Error('Anna is missing');
+    return { shown, anna };
+  };
+
+  it('shows the chosen parents, and how the person belongs to them', () => {
+    const { shown, anna } = annaWith('F2');
+    expect(parentsOf(shown, anna).father?.id).toBe('I4');
+    expect(parentKindsOf(anna).father).toBe('adopted');
+    expect(tree.people.get('I1')?.parentFamilyIds[0]).toBe('F1');
+  });
+
+  it('goes through every family with parents, and back to the first', () => {
+    const nextAfter = (familyId: string) => {
+      const { shown, anna } = annaWith(familyId);
+      return parentFamiliesOf(shown, anna)[1].id;
+    };
+    expect(['F1', 'F2', 'F3'].map(nextAfter)).toEqual(['F2', 'F3', 'F1']);
+  });
+
+  it('leaves the tree alone when the family is no longer there', () => {
+    expect(withChosenParents(tree, new Map([['I1', 'F9']]))).toBe(tree);
   });
 });
 

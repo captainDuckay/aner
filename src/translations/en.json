@@ -396,7 +396,8 @@
     "hideEmptyPlaces": "Hide the empty places",
     "addParents": "Add parents",
     "hideThisBranch": "Hide this branch",
-    "showMore": "Show {hiddenCount} more"
+    "showMore": "Show {hiddenCount} more",
+    "showOtherParents": "Show {parents} as the parents"
   },
   "chartSwitch": {
     "kindOfChart": "Kind of chart"
@@ -1407,6 +1408,8 @@
     "fosterChild": "Foster child",
     "stepchild": "Stepchild",
     "otherParents": "Other parents",
+    "showInChart": "Show in the chart",
+    "showInChartWho": "Show in the chart: {parents}",
     "howBelongs": "How {person} belongs here",
     "connectionChanged": "Connection changed",
     "others": "Other people"

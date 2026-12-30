@@ -40,7 +40,7 @@ export class FanChart {
   protected readonly showsEvidence = computed(() => this.settings.fanColouring() === 'evidence');
   protected readonly viewKey = computed(() => `${this.store.focus()?.id}|${this.generations()}`);
   protected readonly fan = computed(() => {
-    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
     return tree && focus ? drawFan(tree, focus, this.generations()) : undefined;
   });
 

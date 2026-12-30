@@ -28,11 +28,11 @@ export class PlacesPage {
   protected readonly describeYears = describeYears;
 
   readonly #members = computed<readonly FamilyMember[]>(() => {
-    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
     if (!tree || !focus) return [];
     const ancestors = ancestorsOf(tree, focus);
     const lines = new Map(ancestors.map(({ person, line }) => [person.id, line]));
-    const selected = this.store.selected();
+    const selected = tree.people.get(this.store.selected()?.id ?? '');
     const people = this.showsEveryone()
       ? [...tree.people.values()]
       : ancestors.map(({ person }) => person);

@@ -71,7 +71,7 @@ export const openExample = async (page: Page): Promise<void> => {
 };
 
 export const card = (page: Page, name: string) =>
-  page.locator('app-chart-card').getByRole('button', { name });
+  page.getByRole('button', { name }).and(page.locator('[app-person-card]'));
 
 export const download = async (page: Page, item: string): Promise<string> => {
   const started = page.waitForEvent('download');

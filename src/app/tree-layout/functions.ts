@@ -1,4 +1,11 @@
-import { kindOfParent, parentKindsOf, parentsOf, partnershipsOf } from '../family-tree/functions';
+import {
+  kindOfParent,
+  parentFamiliesOf,
+  parentKindsOf,
+  parentsIn,
+  parentsOf,
+  partnershipsOf,
+} from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { ancestorsOf, descendantsInOrder, lineOf } from '../kinship/functions';
 import {
@@ -19,6 +26,7 @@ import {
   ChartLink,
   ChartOptions,
   MissingParent,
+  OtherParents,
   PlacedBranch,
 } from './models';
 import { ChartKind, Edge, Orientation } from './types';
@@ -29,6 +37,7 @@ interface AncestorSlot {
   readonly person: Person | undefined;
   readonly missing: MissingParent | undefined;
   readonly toggle: CardToggle | undefined;
+  readonly otherParents: OtherParents | undefined;
 }
 
 interface Household {
@@ -167,6 +176,15 @@ const isOfferOpen = (
   { toggledKeys }: Pick<ChartOptions, 'toggledKeys'>,
 ): boolean => (path === '') !== toggledKeys.has(key);
 
+const findOtherParents = (
+  tree: FamilyTree,
+  person: Person,
+  edge: Edge,
+): OtherParents | undefined => {
+  const next = parentFamiliesOf(tree, person).find(({ id }) => id !== person.parentFamilyIds[0]);
+  return next && { childId: person.id, familyId: next.id, people: parentsIn(tree, next), edge };
+};
+
 const buildAncestorBranch = (
   tree: FamilyTree,
   person: Person,
@@ -193,8 +211,13 @@ const buildAncestorBranch = (
             key: `up:${parentPath}`,
             path: parentPath,
             person: undefined,
-            missing: { childId: person.id, relation: step === 'f' ? 'father' : 'mother' },
+            missing: {
+              childId: person.id,
+              relation: step === 'f' ? 'father' : 'mother',
+              familyId: person.parentFamilyIds[0],
+            },
             toggle: undefined,
+            otherParents: undefined,
           },
           breadth,
           children: [],
@@ -216,6 +239,7 @@ const buildAncestorBranch = (
             addsParents: !hasParents,
             edge,
           },
+      otherParents: open ? findOtherParents(tree, person, edge) : undefined,
     },
     breadth,
     children: open ? [slotFor(father, 'f'), slotFor(mother, 'm')] : [],
@@ -257,6 +281,7 @@ const drawAncestors = (
       role: depth === 0 ? 'focus' : 'relative',
       line: lineOf(data.path),
       toggles: data.toggle ? [data.toggle] : [],
+      otherParents: data.otherParents,
       isRepeated: id !== undefined && (appearances.get(id) ?? 0) > 1,
     };
   });
@@ -369,6 +394,7 @@ const drawDescendants = (
       role: position > 0 ? 'partner' : household.depth === 0 ? 'focus' : 'relative',
       line: undefined,
       toggles: position === 0 && household.data.toggle ? [household.data.toggle] : [],
+      otherParents: undefined,
       isRepeated: (appearances.get(member.id) ?? 0) > 1,
     })),
   );
@@ -416,7 +442,13 @@ const mergeFocusCards = (ancestors: Part, descendants: Part): Part => {
   return {
     cards: descendants.cards
       .map((card) =>
-        card.role === 'focus' ? { ...card, toggles: [...card.toggles, ...focus.toggles] } : card,
+        card.role === 'focus'
+          ? {
+              ...card,
+              toggles: [...card.toggles, ...focus.toggles],
+              otherParents: focus.otherParents,
+            }
+          : card,
       )
       .concat(ancestors.cards.slice(1)),
     links: [...ancestors.links, ...descendants.links],

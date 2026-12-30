@@ -23,7 +23,7 @@ export class LifelineChart {
   protected readonly store = inject(TreeStore);
 
   protected readonly chart = computed(() => {
-    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
     return tree && focus ? drawLifelines(tree, focus) : undefined;
   });
 

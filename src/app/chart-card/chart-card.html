@@ -40,3 +40,16 @@
     }
   </button>
 }
+
+@if (card().otherParents; as otherParents) {
+  <button
+    type="button"
+    class="toggle swap no-print"
+    [attr.data-edge]="otherParents.edge"
+    [attr.aria-label]="swapLabel()"
+    [title]="swapLabel()"
+    (click)="swapParents.emit(otherParents)"
+  >
+    <msr-sync-alt-icon />
+  </button>
+}

@@ -105,6 +105,18 @@
     left: 50%;
     translate: -50% -8px;
   }
+
+  &.swap {
+    padding: 0;
+
+    &:is([data-edge='left'], [data-edge='right']) {
+      margin-top: 30px;
+    }
+
+    &:is([data-edge='top'], [data-edge='bottom']) {
+      margin-left: 36px;
+    }
+  }
 }
 
 @media (hover: none) {

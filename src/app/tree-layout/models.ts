@@ -19,6 +19,14 @@ export interface CardToggle {
 export interface MissingParent {
   readonly childId: string;
   readonly relation: 'father' | 'mother';
+  readonly familyId: string | undefined;
+}
+
+export interface OtherParents {
+  readonly childId: string;
+  readonly familyId: string;
+  readonly people: readonly Person[];
+  readonly edge: Edge;
 }
 
 export interface ChartCard {
@@ -30,6 +38,7 @@ export interface ChartCard {
   readonly role: 'focus' | 'relative' | 'partner';
   readonly line: FamilyLine | undefined;
   readonly toggles: readonly CardToggle[];
+  readonly otherParents: OtherParents | undefined;
   readonly isRepeated: boolean;
 }
 

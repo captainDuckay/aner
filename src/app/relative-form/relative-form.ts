@@ -134,8 +134,8 @@ export class RelativeForm {
     const { familyId, isParentToo, role } = this.#link();
     const [tree, person, relation] = [this.#document.tree(), this.#person(), this.relation()];
     const families: Readonly<Record<Relation, string | undefined>> = {
-      father: person?.parentFamilyIds[0],
-      mother: person?.parentFamilyIds[0],
+      father: this.familyId() ?? person?.parentFamilyIds[0],
+      mother: this.familyId() ?? person?.parentFamilyIds[0],
       sibling: person?.parentFamilyIds[0],
       child: familyId === newFamily ? undefined : familyId,
       associate: undefined,

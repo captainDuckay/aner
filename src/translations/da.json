@@ -396,7 +396,8 @@
     "hideEmptyPlaces": "Skjul de tomme pladser",
     "addParents": "Tilføj forældre",
     "hideThisBranch": "Skjul denne gren",
-    "showMore": "Vis {hiddenCount} mere"
+    "showMore": "Vis {hiddenCount} mere",
+    "showOtherParents": "Vis {parents} som forældre"
   },
   "chartSwitch": {
     "kindOfChart": "Slags diagram"
@@ -1407,6 +1408,8 @@
     "fosterChild": "Plejebarn",
     "stepchild": "Stedbarn",
     "otherParents": "Andre forældre",
+    "showInChart": "Vis i diagrammet",
+    "showInChartWho": "Vis i diagrammet: {parents}",
     "howBelongs": "Hvordan {person} hører til her",
     "connectionChanged": "Forbindelsen er ændret",
     "others": "Andre personer"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { buildFamilyTree } from '../family-tree/functions';
+import { buildFamilyTree, withChosenParents } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { parseRecords } from '../gedcom/functions';
 import { cardSizes } from './constants';
@@ -112,6 +112,32 @@ describe('drawChart', () => {
       toggledKeys: new Set([toggle?.key ?? '']),
     });
     expect([shownIn(closed), shownIn(opened)]).toEqual([0, 2]);
+  });
+
+  it('offers the other parents where the parents are shown', () => {
+    const adopted = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 FAMC @F1@\n1 FAMC @F2@\n2 PEDI adopted',
+          '0 @I2@ INDI\n0 @I3@ INDI',
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@\n0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I1@',
+        ].join('\n'),
+      ),
+    );
+    const offeredIn = (kind: ChartKind, chosen: string) => {
+      const shown = withChosenParents(adopted, new Map([['I1', chosen]]));
+      const [start] = shown.people.values();
+      const { cards, links } = drawChart(kind, shown, start, options('vertical'));
+      return {
+        offered: cards.flatMap(({ otherParents }) => otherParents?.familyId ?? []),
+        hasDashes: links.some(({ isByBirth }) => !isByBirth),
+      };
+    };
+    for (const kind of ['ancestors', 'hourglass'] as const) {
+      expect(offeredIn(kind, 'F1')).toEqual({ offered: ['F2'], hasDashes: false });
+      expect(offeredIn(kind, 'F2')).toEqual({ offered: ['F1'], hasDashes: true });
+    }
+    expect(offeredIn('descendants', 'F1').offered).toEqual([]);
   });
 
   it('stops when a person is recorded as their own ancestor', () => {

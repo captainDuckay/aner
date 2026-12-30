@@ -662,6 +662,36 @@ export const parentsOf = (
   };
 };
 
+// Someone can belong to several families, such as one by birth and one that adopted them.
+export const parentFamiliesOf = (tree: FamilyTree, person: Person): readonly Family[] => {
+  const families = person.parentFamilyIds
+    .flatMap((id) => tree.families.get(id) ?? [])
+    .filter((family) => parentsIn(tree, family).length > 0);
+  return families.filter(
+    ({ fatherId, motherId }, index) =>
+      index ===
+      families.findIndex((other) => other.fatherId === fatherId && other.motherId === motherId),
+  );
+};
+
+// The parents that are shown are those of the first family, so the chosen one is put first.
+export const withChosenParents = (
+  tree: FamilyTree,
+  chosenFamilyIds: ReadonlyMap<string, string>,
+): FamilyTree => {
+  const changed = [...chosenFamilyIds].flatMap(([personId, familyId]): readonly Person[] => {
+    const person = tree.people.get(personId);
+    const position = person?.parentFamilyIds.indexOf(familyId) ?? -1;
+    if (!person || position < 1) return [];
+    const ids = person.parentFamilyIds;
+    return [{ ...person, parentFamilyIds: [...ids.slice(position), ...ids.slice(0, position)] }];
+  });
+  if (changed.length === 0) return tree;
+  const people = new Map(tree.people);
+  for (const person of changed) people.set(person.id, person);
+  return { ...tree, people };
+};
+
 export const parentKindsOf = (person: Person, familyId = person.parentFamilyIds[0]): ParentKinds =>
   person.parentKinds.get(familyId) ?? bothByBirth;
 

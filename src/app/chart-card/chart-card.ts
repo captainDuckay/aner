@@ -2,8 +2,9 @@ import { Component, computed, input, output } from '@angular/core';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
 import { MsrPersonAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/person-add';
 import { MsrRemoveIconComponent } from '@captains-chest/material-symbols-rounded-icons/remove';
+import { MsrSyncAltIconComponent } from '@captains-chest/material-symbols-rounded-icons/sync-alt';
 import { Person } from '../family-tree/models';
-import { translate } from '../language/functions';
+import { joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { PersonCard } from '../person-card/person-card';
 import {
@@ -11,6 +12,7 @@ import {
   CardToggle,
   ChartCard as ChartCardModel,
   MissingParent,
+  OtherParents,
 } from '../tree-layout/models';
 
 const describeToggle = ({ isOpen, addsParents, hiddenCount }: CardToggle): string => {
@@ -27,6 +29,7 @@ const describeToggle = ({ isOpen, addsParents, hiddenCount }: CardToggle): strin
     MsrAddIconComponent,
     MsrPersonAddIconComponent,
     MsrRemoveIconComponent,
+    MsrSyncAltIconComponent,
     PersonCard,
     Translate,
   ],
@@ -47,9 +50,15 @@ export class ChartCard {
   readonly centre = output<Person>();
   readonly toggle = output<string>();
   readonly fill = output<MissingParent>();
+  readonly swapParents = output<OtherParents>();
 
   protected readonly position = computed(() => `${this.card().x}px ${this.card().y}px`);
   protected readonly toggles = computed(() =>
     this.card().toggles.map((toggle) => ({ ...toggle, label: describeToggle(toggle) })),
+  );
+  protected readonly swapLabel = computed(() =>
+    translate('chartCard.showOtherParents', {
+      parents: joinInWords((this.card().otherParents?.people ?? []).map(({ name }) => name)),
+    }),
   );
 }

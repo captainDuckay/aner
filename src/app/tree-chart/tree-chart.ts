@@ -6,6 +6,7 @@ import { ChartCard } from '../chart-card/chart-card';
 import { ChartSettings } from '../chart-settings/chart-settings';
 import { ChartToolbar } from '../chart-toolbar/chart-toolbar';
 import { Editor } from '../editor/editor';
+import { parentsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -15,7 +16,7 @@ import { Point } from '../pan-zoom/models';
 import { PanZoom } from '../pan-zoom/pan-zoom';
 import { cardSizes } from '../tree-layout/constants';
 import { drawChart, generationsThatFit, revealAncestor } from '../tree-layout/functions';
-import { MissingParent } from '../tree-layout/models';
+import { MissingParent, OtherParents } from '../tree-layout/models';
 import { ChartKind } from '../tree-layout/types';
 import { TreeStore } from '../tree-store/tree-store';
 import { chartAnchors, maxGenerations } from './constants';
@@ -45,7 +46,7 @@ export class TreeChart {
   protected readonly editor = inject(Editor);
 
   protected readonly mostGenerations = computed(() => {
-    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
     return tree && focus
       ? generationsThatFit(this.kind(), tree, focus, maxGenerations)
       : maxGenerations;
@@ -71,10 +72,13 @@ export class TreeChart {
   >({
     source: () => ({ viewKey: this.viewKey(), selectedId: this.store.selected()?.id }),
     computation: ({ viewKey, selectedId }, previous) => {
-      const [tree, focus] = [this.store.tree(), this.store.focus()];
+      const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
       const toggledKeys = previous?.source.viewKey === viewKey ? previous.value : noKeys;
       if (!tree || !focus || this.kind() === 'descendants') return toggledKeys;
-      return revealAncestor(tree, focus, selectedId, {
+      const selected = tree.people.get(selectedId ?? '');
+      const { father, mother } =
+        selected && this.store.hasChosenParents(selected.id) ? parentsOf(tree, selected) : {};
+      return revealAncestor(tree, focus, father?.id ?? mother?.id ?? selectedId, {
         generations: this.generations(),
         toggledKeys,
       });
@@ -82,7 +86,7 @@ export class TreeChart {
   });
 
   protected readonly chart = computed(() => {
-    const [tree, focus] = [this.store.tree(), this.store.focus()];
+    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
     return tree && focus
       ? drawChart(this.kind(), tree, focus, {
           orientation: this.orientation(),
@@ -115,23 +119,33 @@ export class TreeChart {
     });
   }
 
-  protected fill({ childId, relation }: MissingParent): void {
-    this.editor.open({ kind: 'relative', personId: childId, relation });
+  protected fill({ childId, relation, familyId }: MissingParent): void {
+    this.editor.open({ kind: 'relative', personId: childId, relation, familyId });
   }
 
   protected toggle(key: string): void {
-    const before = this.#positionOf(key);
-    this.#toggledKeys.update((keys) => {
-      const next = new Set(keys);
-      if (!next.delete(key)) next.add(key);
-      return next;
-    });
-    this.panZoom()?.holdStill(before, this.#positionOf(key));
+    this.#holdStill(key, () =>
+      this.#toggledKeys.update((keys) => {
+        const next = new Set(keys);
+        if (!next.delete(key)) next.add(key);
+        return next;
+      }),
+    );
   }
 
-  #positionOf(toggleKey: string): Point {
-    const card = this.chart()?.cards.find(({ toggles }) =>
-      toggles.some(({ key }) => key === toggleKey),
+  protected swapParents(key: string, { childId, familyId }: OtherParents): void {
+    this.#holdStill(key, () => this.store.chooseParents(childId, familyId));
+  }
+
+  #holdStill(cardKey: string, change: () => void): void {
+    const before = this.#positionOf(cardKey);
+    change();
+    this.panZoom()?.holdStill(before, this.#positionOf(cardKey));
+  }
+
+  #positionOf(cardKey: string): Point {
+    const card = this.chart()?.cards.find(
+      ({ key, toggles }) => key === cardKey || toggles.some((toggle) => toggle.key === cardKey),
     );
     return card ? this.#centreOf(card) : { x: 0, y: 0 };
   }
