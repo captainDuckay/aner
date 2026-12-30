@@ -91,14 +91,18 @@ test('the story of the places asks nobody else, and works without a connection',
   await expect(chapter).toBeVisible();
   const source = page.getByText(/^The picture: /).first();
   await expect(source).toBeVisible();
+  const pictureIsSharp = () =>
+    expect
+      .poll(() => page.locator('app-chapter-picture img').first().evaluate(widthOf))
+      .toBeGreaterThan(1000);
+  // The pictures are only kept once all of them have arrived.
+  await pictureIsSharp();
 
   await context.setOffline(true);
   await page.reload();
   await expect(chapter).toBeVisible();
   await expect(source).toBeVisible();
-  await expect
-    .poll(() => page.locator('app-chapter-picture img').first().evaluate(widthOf))
-    .toBeGreaterThan(1000);
+  await pictureIsSharp();
   expect(new Set(requests.map(({ pathname }) => pathname).filter(isPicture))).toEqual(
     new Set(['/scenes/2/large.json']),
   );
