@@ -33,9 +33,10 @@ const writeFrontPage = ({ site, address, page }: FinishedSiteInput): string => {
   return page.replace(/<title>[^<]*<\/title>/, () => head.join('\n    '));
 };
 
-// The same as in viewer-image/site.conf, in the form that Cloudflare and Netlify read.
+// Like viewer-image/site.conf, in the form that Cloudflare and Netlify read. A file can be missing for
+// a moment while a new version spreads, and these headers follow that answer too, so it is not kept.
 const writeHeaders = (allowsSearch: boolean): string => {
-  const isKept = '  Cache-Control: public, max-age=31536000, immutable';
+  const isKept = '  Cache-Control: public, max-age=60, stale-while-revalidate=31536000';
   return [
     '/*',
     '  Referrer-Policy: no-referrer',

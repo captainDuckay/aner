@@ -1775,11 +1775,11 @@
     "onCloudflare": "Læg den hos Cloudflare",
     "whyCloudflare": "Det er den letteste måde. En gratis konto er nok, og der er ingen server at passe.",
     "openCloudflare": "Log ind hos <link>Cloudflare</link>. Under <strong>Workers & Pages</strong> vælger du <strong>Create application</strong>, <strong>Get started</strong> og <strong>Drag and drop your files</strong>.",
-    "dropIt": "Giv projektet et navn, slip <code>website.zip</code> på siden, og vælg <strong>Deploy site</strong>. Adressen ender på <code>pages.dev</code>.",
-    "addAddress": "Skal slægten kunne findes i søgninger, så skriv adressen i Aner, og hent filen igen. Hos Cloudflare vælger du <strong>Create a new deployment</strong> og slipper den nye fil.",
-    "manyFiles": "Cloudflare tager op til 1.000 filer på den måde. Et stort træ med en side til hver person har flere. Pak så filen ud i en mappe, der hedder <code>website</code>, og kør <code>npx wrangler pages deploy website</code>.",
+    "dropIt": "Giv projektet et navn, slip <code>website.zip</code> på siden, og læg den op. Så viser Cloudflare adressen, som ender på <code>workers.dev</code>, indtil du giver den din egen.",
+    "addAddress": "Skal slægten kunne findes i søgninger, så skriv adressen i Aner, og hent filen igen. Åbn projektet hos Cloudflare, og læg den nye fil op der.",
+    "manyFiles": "Cloudflare kan afvise mere end 1.000 filer på den måde, og et stort træ med en side til hver person har flere. Pak så filen ud i en mappe, der hedder <code>website</code>, og kør dette ved siden af den, med dit projekts navn i stedet for <code>family</code>:",
     "otherHosts": "Andre steder til færdige hjemmesider virker også. Pak filen ud, og læg alt i den op.",
-    "updateCloudflare": "Hos Cloudflare: Hent filen igen, vælg <strong>Create a new deployment</strong>, og slip den der. Den nyeste udgave af hjemmesiden er altid i filen.",
+    "updateCloudflare": "Hos Cloudflare: Hent filen igen, åbn projektet, og læg den op der. Den nyeste udgave af hjemmesiden er altid i filen.",
     "chooseHost": "Vælg, hvor hjemmesiden skal ligge."
   },
   "personPages": {

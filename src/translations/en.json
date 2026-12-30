@@ -1775,11 +1775,11 @@
     "onCloudflare": "Put it on Cloudflare",
     "whyCloudflare": "This is the easiest way. A free account is enough, and there is no server to look after.",
     "openCloudflare": "Sign in to <link>Cloudflare</link>. Under <strong>Workers & Pages</strong>, choose <strong>Create application</strong>, <strong>Get started</strong> and <strong>Drag and drop your files</strong>.",
-    "dropIt": "Give the project a name, drop <code>website.zip</code> on the page, and choose <strong>Deploy site</strong>. The address ends in <code>pages.dev</code>.",
-    "addAddress": "If the family should be found in searches, write that address in Aner, and download the file again. In Cloudflare, choose <strong>Create a new deployment</strong>, and drop the new file.",
-    "manyFiles": "Cloudflare takes up to 1,000 files this way. A large tree with a page for each person has more. Then unpack the file in a folder called <code>website</code>, and run <code>npx wrangler pages deploy website</code>.",
+    "dropIt": "Give the project a name, drop <code>website.zip</code> on the page, and deploy it. Cloudflare then shows the address, which ends in <code>workers.dev</code> until you give it one of your own.",
+    "addAddress": "If the family should be found in searches, write that address in Aner, and download the file again. Open the project in Cloudflare, and upload the new file there.",
+    "manyFiles": "Cloudflare may refuse more than 1,000 files this way, and a large tree with a page for each person has more. Then unpack the file in a folder called <code>website</code>, and run this beside it, with the name of your project instead of <code>family</code>:",
     "otherHosts": "Other hosts for finished websites work too. Unpack the file, and upload everything in it.",
-    "updateCloudflare": "On Cloudflare: download the file again, choose <strong>Create a new deployment</strong>, and drop it there. The file always has the newest version of the website.",
+    "updateCloudflare": "On Cloudflare: download the file again, open the project, and upload it there. The file always has the newest version of the website.",
     "chooseHost": "Choose where the website will be."
   },
   "personPages": {
