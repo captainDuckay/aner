@@ -1,0 +1,43 @@
+export const words = {
+  en: {
+    locale: 'en-GB',
+    eight: 'You have eight great-grandparents.',
+    name: 'How many can you name?',
+    whole: 'Every one of them lived a whole life.',
+    aner: 'This is Aner. Your family tree, kept by you.',
+    story: 'Behind every name is a story.',
+    way: 'Follow the way they took.',
+    world: 'See the world they lived in.',
+    back: 'Keep going back, and there are {count} of them.',
+    years: 'Been researching for years?',
+    bring: 'Bring your GEDCOM file. Your facts and sources come along.',
+    large: '30,000 people? They open in about a second.',
+    file: 'our-family.ged',
+    promises: ['No account.', 'No subscription.', 'Your family never leaves your device.'],
+    missing: 'Who is missing in yours?',
+    begin: 'Free and open source. Begin with one name.',
+    invented: 'The families in this film are invented. Yours is not.',
+  },
+  da: {
+    locale: 'da-DK',
+    eight: 'Du har otte oldeforældre.',
+    name: 'Hvor mange kan du navnene på?',
+    whole: 'Hver eneste af dem levede et helt liv.',
+    aner: 'Det her er Aner. Dit slægtstræ, i dine hænder.',
+    story: 'Bag hvert navn er der en historie.',
+    way: 'Følg den vej, de tog.',
+    world: 'Se den verden, de levede i.',
+    back: 'Gå længere tilbage, og der er {count} af dem.',
+    years: 'Har du slægtsforsket i årevis?',
+    bring: 'Tag din GEDCOM-fil med. Dine oplysninger og kilder følger med.',
+    large: '30.000 personer? De åbner på cirka et sekund.',
+    file: 'vores-familie.ged',
+    promises: ['Ingen konto.', 'Intet abonnement.', 'Din familie forlader aldrig din enhed.'],
+    missing: 'Hvem mangler i dit?',
+    begin: 'Gratis og med åben kildekode. Begynd med ét navn.',
+    invented: 'Familierne i filmen er opdigtede. Det er din ikke.',
+  },
+} as const;
+
+export type FilmLanguage = keyof typeof words;
+export type FilmWords = (typeof words)[FilmLanguage];

@@ -92,3 +92,33 @@ test('the example is only kept once', async ({ page }) => {
   await page.goto('/#/');
   await expect(page.getByRole('heading', { name: 'Your tree', exact: true })).toBeVisible();
 });
+
+test('the film is only fetched when someone wants to see it', async ({ page }) => {
+  const films: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('.mp4')) films.push(new URL(request.url()).pathname);
+  });
+
+  await page.goto('/');
+  const play = page.getByRole('button', { name: 'Play the film' });
+  await play.scrollIntoViewIfNeeded();
+  expect(films).toEqual([]);
+
+  await play.click();
+  const film = page.locator('video');
+  await expect(film).toBeVisible();
+  await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.duration)).toBe(60);
+  expect(films).toEqual(['/film/1/en.mp4']);
+});
+
+test.describe('when the network fails', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test('a film that does not arrive can be asked for again', async ({ page }) => {
+    await page.route('**/*.mp4', (route) => route.abort(), { times: 1 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Play the film' }).click();
+    await page.getByRole('button', { name: 'The film did not arrive. Try again' }).click();
+    await expect(page.locator('video')).toBeVisible();
+  });
+});

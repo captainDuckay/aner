@@ -718,6 +718,14 @@
     "gedcomFamilyTree": "GEDCOM family tree",
     "familyTreeWithPhotos": "Family tree with photos"
   },
+  "film": {
+    "title": "Aner in one minute",
+    "eightGreatGrandparents": "You have eight great-grandparents.",
+    "about": "See how a row of names becomes lives, journeys and places. There is music, and nobody speaks.",
+    "play": "Play the film",
+    "fetching": "Fetching the film",
+    "couldNotBeFetched": "The film did not arrive. Try again"
+  },
   "findPhotos": {
     "find": "Find {photos}"
   },

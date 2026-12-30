@@ -1,0 +1,248 @@
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('font.woff2');
+  font-weight: 400 700;
+}
+
+:root {
+  --light: #f1f4f3;
+  --dark: #121615;
+  --ground: color-mix(in oklab, var(--light) calc(var(--day) * 100%), var(--dark));
+  --ink: color-mix(in oklab, #15201d calc(var(--day) * 100%), #e9efed);
+  --muted: color-mix(in oklab, #576661 calc(var(--day) * 100%), #9baba6);
+  --surface: color-mix(in oklab, #ffffff calc(var(--day) * 100%), #1b201f);
+  --quiet: color-mix(in oklab, #9aa8a3 calc(var(--day) * 100%), #596763);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Familjen Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.window {
+  position: absolute;
+  inset: 176px 0 0;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 36px);
+}
+
+.scene,
+.cards,
+.card,
+.captions > *,
+.promises > *,
+.file,
+.tap,
+.end {
+  position: absolute;
+}
+
+.scene {
+  inset: 0;
+}
+
+iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+
+.captions > * {
+  top: 34px;
+  left: 32px;
+  width: 476px;
+  font-size: 44px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.captions .is-long {
+  font-size: 36px;
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.cards {
+  inset: 0;
+}
+
+.card {
+  top: 0;
+  left: 0;
+  width: 176px;
+  height: 84px;
+  padding: 7px 10px 6px;
+  border: 1.5px dashed var(--quiet);
+  border-radius: 10px;
+  transform-origin: 0 0;
+  line-height: 1.18;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border: 1px solid color-mix(in oklab, var(--family) 55%, var(--surface));
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--family) 9%, var(--surface));
+    opacity: var(--known);
+  }
+}
+
+.card .question {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.card .name,
+.card .years {
+  position: absolute;
+  left: 9px;
+}
+
+.card .name {
+  top: 6px;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.card .years {
+  bottom: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tap {
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border: 3px solid #1b5fb5;
+  border-radius: 50%;
+  background: rgb(27 95 181 / 18%);
+}
+
+.file {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 260px;
+  margin-left: -130px;
+  padding: 30px 20px 24px;
+  border-radius: 24px;
+  background: #15201d;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 640;
+
+  svg {
+    width: 76px;
+    fill: #fff;
+  }
+}
+
+.promises > * {
+  left: 40px;
+  width: 460px;
+  font-size: 54px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.end {
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+
+  svg {
+    width: 0.6em;
+    height: 0.5em;
+    fill: currentColor;
+  }
+}
+
+.begin {
+  margin-top: 18px;
+  font-size: 23px;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.invented {
+  position: absolute;
+  bottom: 34px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+@media (min-aspect-ratio: 1) {
+  .window {
+    inset: 0 0 0 384px;
+    mask-image: linear-gradient(90deg, transparent, #000 48px);
+  }
+
+  .captions > * {
+    top: 0;
+    left: 48px;
+    display: grid;
+    align-content: center;
+    width: 340px;
+    height: 100%;
+    font-size: 40px;
+  }
+
+  .captions .is-long {
+    font-size: 35px;
+  }
+
+  .promises > * {
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 96px;
+  }
+
+  .begin {
+    font-size: 25px;
+  }
+}

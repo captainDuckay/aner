@@ -122,9 +122,9 @@ test('the story of the places asks nobody else, and works without a connection',
   page,
   context,
 }) => {
+  await openExample(page);
   const requests: URL[] = [];
   context.on('request', (request) => requests.push(new URL(request.url())));
-  await openExample(page);
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });

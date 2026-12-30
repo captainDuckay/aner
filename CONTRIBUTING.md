@@ -95,6 +95,22 @@ Chrome is still trying WebMCP out, and gives it only to sites that have signed u
 
 The sign is a table to sit at, and the outline of a dolmen. It is drawn on a grid of 12 by 10 in `logo/` and in `public/icon.svg`. The `.png` icons are made from that file: with its round corners at 192 and 512, and filling the whole square at 180 and in the maskable one, where the device cuts the corners.
 
+## The film
+
+The film on the front page is made from the app itself. `scripts/film/` is a page that opens the examples, moves a camera over them and says what to show at every moment, and `scripts/make-film.ts` takes one picture for each frame. Run it again when the app looks different, so the film never shows something that is not there.
+
+```bash
+pnpm build
+node e2e/serve.mjs                                        # in another window
+node scripts/make-film.ts                                 # for the front page
+node scripts/make-film.ts --shape tall --output films     # 4:5, for posts
+node scripts/make-film.ts --stills 0,12.5 --output looks  # a few moments, to look at
+```
+
+It needs `ffmpeg`, and takes about a minute. The words are in `scripts/film/words.ts` in every language, and the music is made by `scripts/film/make-music.ts`, so nobody else has a right to it. Raise the number in `filmFolder` (`film/constants.ts`) whenever the film changes after a release, and delete the old folder.
+
+The film is only fetched when someone presses play, and in one piece: Safari does not play a file from a host that cannot send a part of it.
+
 ## The map
 
 `scripts/make-map.ts` fetches place names and coastlines, and writes two small files to `public/map/`. The browser fetches them the first time someone opens "Places", and keeps them. They hold every place for every tree, on purpose: asking for one country at a time would tell the host where a family is from.
@@ -148,7 +164,7 @@ To add a language:
 2. Add the code to `Language` in `src/app/language/types.ts`. The compiler then points to every list that needs the language, including the words for relatives in `kinship-words/`.
 3. Add it to the list in the script in `src/index.html`, which chooses the language before anything is drawn.
 4. Translate the example families in `public/examples/` and the words in `large-example/constants.ts`. A test checks that they are the same families.
-5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README.
+5. Add it to `scripts/take-pictures.ts`, and run that script while `node e2e/serve.mjs` serves the built site. It takes every picture in the pages and in the README. Add the words of the film to `scripts/film/words.ts`, and make it again (see The film).
 6. Translate the blank charts in `scripts/templates/`, name their files in `src/app/family-tree-template/constants.ts`, and run `node scripts/make-templates.ts`.
 
 The pages in the new language are then built, and the language can be chosen in the settings.

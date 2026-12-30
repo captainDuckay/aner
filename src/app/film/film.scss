@@ -1,0 +1,102 @@
+:host {
+  display: grid;
+  gap: 20px;
+  padding-top: clamp(56px, 8vw, 96px);
+}
+
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.015em;
+}
+
+p {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  text-align: left;
+}
+
+video,
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+}
+
+// The first picture of the film, in the same places, so nothing moves when it begins.
+.cover {
+  position: relative;
+  container-type: inline-size;
+  background: #121615;
+  color: #e9efed;
+  forced-color-adjust: none;
+
+  strong {
+    position: absolute;
+    top: 50%;
+    left: 5cqw;
+    width: 36cqw;
+    font-size: 4.17cqw;
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+    translate: 0 -50%;
+  }
+}
+
+.unknown {
+  position: absolute;
+  top: 2.45cqw;
+  left: 44.4cqw;
+  display: grid;
+  grid-template-columns: repeat(2, 24.9cqw);
+  grid-auto-rows: 11.9cqw;
+  gap: 1.25cqw;
+
+  span {
+    display: grid;
+    place-items: center;
+    border: max(1px, 0.2cqw) dashed #596763;
+    border-radius: 1.4cqw;
+    color: #9baba6;
+    font-size: 4.8cqw;
+    font-weight: 600;
+  }
+}
+
+.play {
+  position: absolute;
+  bottom: clamp(12px, 3vw, 32px);
+  left: clamp(12px, 3vw, 32px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #15201d;
+  font-size: 17px;
+  font-weight: 600;
+
+  .msr-icon {
+    font-size: 24px;
+  }
+}
+
+@media (hover: hover) {
+  button:hover .play {
+    background: #e8edeb;
+  }
+}

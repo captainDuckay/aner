@@ -718,6 +718,14 @@
     "gedcomFamilyTree": "GEDCOM-slægtstræ",
     "familyTreeWithPhotos": "Slægtstræ med billeder"
   },
+  "film": {
+    "title": "Aner på et minut",
+    "eightGreatGrandparents": "Du har otte oldeforældre.",
+    "about": "Se, hvordan en række navne bliver til liv, rejser og steder. Der er musik, og ingen taler.",
+    "play": "Afspil filmen",
+    "fetching": "Henter filmen",
+    "couldNotBeFetched": "Filmen kom ikke frem. Prøv igen"
+  },
   "findPhotos": {
     "find": "Find {photos}"
   },

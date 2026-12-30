@@ -16,6 +16,11 @@
       }
     </div>
   </div>
+  @if (trees().length === 0) {
+    @defer (on immediate; hydrate on interaction) {
+      <section app-film></section>
+    }
+  }
   @defer (on immediate; hydrate never) {
     <app-about />
   }
