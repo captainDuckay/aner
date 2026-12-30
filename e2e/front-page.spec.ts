@@ -93,7 +93,7 @@ test('the example is only kept once', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Your tree', exact: true })).toBeVisible();
 });
 
-test('the film is only fetched when someone wants to see it', async ({ page }) => {
+test('the film is only fetched when someone wants to see it', async ({ page, browserName }) => {
   const films: string[] = [];
   page.on('request', (request) => {
     if (request.url().endsWith('.mp4')) films.push(new URL(request.url()).pathname);
@@ -107,8 +107,13 @@ test('the film is only fetched when someone wants to see it', async ({ page }) =
   await play.click();
   const film = page.locator('video');
   await expect(film).toBeVisible();
-  await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.duration)).toBe(60);
+  await expect(film).toHaveAttribute('src', /^blob:/);
   expect(films).toEqual(['/film/1/en.mp4']);
+
+  // On Linux, WebKit has another player than Safari, and it stalls at random before it knows the
+  // length, also on a page with nothing but the film.
+  if (browserName === 'webkit' && process.platform === 'linux') return;
+  await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.duration)).toBe(60);
 });
 
 test.describe('when the network fails', () => {
