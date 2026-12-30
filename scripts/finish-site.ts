@@ -100,12 +100,16 @@ const inlineStyles = (html: string): string =>
 const hashOf = (script: string): string =>
   `'sha256-${createHash('sha256').update(script).digest('base64')}'`;
 
+// The development server runs the page as it is in src, so there every inline script is allowed.
 const allowInlineScripts = (html: string): string => {
   const scripts = html.matchAll(
     /<script(?: id="settings-script"| type="text\/javascript"[^>]*)?>(.*?)<\/script>/gs,
   );
   const hashes = [...scripts].map(([, script = '']) => hashOf(script));
-  return html.replace("script-src 'self'", ["script-src 'self'", ...hashes].join(' '));
+  return html.replace(
+    "script-src 'self' 'unsafe-inline'",
+    ["script-src 'self'", ...hashes].join(' '),
+  );
 };
 
 const removeCode = (html: string): string =>

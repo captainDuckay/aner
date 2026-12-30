@@ -8,7 +8,7 @@
     <meta name="description" content="A free family tree that stays with you." />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta
@@ -105,7 +105,10 @@
     </script>
     <script>
       if (isInApp() || recall('aner-returning')) root.classList.add('is-opening');
-      const files = [{/* language files */}[language], ...(isInApp() ? [/* tree files */] : [])];
+      const files = [
+        {/* language files */}[language],
+        ...(isInApp() ? [/* tree files */] : []),
+      ].filter(Boolean);
       for (const file of files) {
         document.head.append(
           Object.assign(document.createElement('link'), { rel: 'modulepreload', href: file }),

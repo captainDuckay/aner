@@ -15,6 +15,7 @@
     "test": "vp test run",
     "format": "vp fmt .",
     "e2e": "playwright test",
+    "dev": "pnpm start",
     "ng": "ng"
   },
   "dependencies": {
