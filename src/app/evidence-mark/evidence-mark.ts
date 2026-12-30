@@ -6,6 +6,7 @@ import { MsrVerifiedIconComponent } from '@captains-chest/material-symbols-round
 import { evidenceExplanations, evidenceLabels } from '../family-tree/constants';
 import { Evidence } from '../family-tree/types';
 import { translate } from '../language/functions';
+import { TranslationKey } from '../language/types';
 
 @Component({
   selector: 'app-evidence-mark',
@@ -17,12 +18,17 @@ import { translate } from '../language/functions';
   ],
   templateUrl: './evidence-mark.html',
   styleUrl: './evidence-mark.scss',
-  host: { '[title]': 'explanation()', '[attr.data-evidence]': 'evidence()' },
+  host: { '[attr.title]': 'explanation() || null', '[attr.data-evidence]': 'evidence()' },
 })
 export class EvidenceMark {
-  readonly evidence = input.required<Evidence>();
+  readonly evidence = input.required<Evidence | undefined>();
   readonly isLabelled = input(false);
 
-  protected readonly label = computed(() => translate(evidenceLabels[this.evidence()]));
-  protected readonly explanation = computed(() => translate(evidenceExplanations[this.evidence()]));
+  protected readonly label = computed(() => this.#translate(evidenceLabels));
+  protected readonly explanation = computed(() => this.#translate(evidenceExplanations));
+
+  #translate(texts: Readonly<Record<Evidence, TranslationKey>>): string {
+    const evidence = this.evidence();
+    return evidence ? translate(texts[evidence]) : '';
+  }
 }

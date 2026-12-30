@@ -482,8 +482,8 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const nameRecord = childWithTag(record, 'NAME');
   const surname =
     /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
-  const nameless = !nameRecord && isConfidential(record) ? privateName : unknownName;
-  const name = formatName(nameRecord?.value ?? '') || nameless();
+  const isHidden = !nameRecord && isConfidential(record);
+  const name = formatName(nameRecord?.value ?? '') || (isHidden ? privateName() : unknownName());
   const partnerFamilyIds = orderFamilies(
     links.partnerFamilyIds.get(id),
     referencedIds(record, 'FAMS'),
@@ -548,10 +548,12 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
       }),
     ),
     partnerFamilyIds,
-    evidence: assessEvidence(
-      [...citations, ...events.flatMap((event) => event.citations)],
-      [...notes, ...events.flatMap((event) => event.notes)],
-    ),
+    evidence: isHidden
+      ? undefined
+      : assessEvidence(
+          [...citations, ...events.flatMap((event) => event.citations)],
+          [...notes, ...events.flatMap((event) => event.notes)],
+        ),
     searchText: normaliseForSearch(
       [name, ...otherNames.map((other) => other.name), lifespan].join(' '),
     ),

@@ -126,6 +126,10 @@ test('a tree becomes a website without the living, and people can be found by na
   site.on('pageerror', ({ message }) => errors.push(message));
   await site.goto(siteAddress);
   await expect(card(site, 'Privat person').first()).toBeVisible();
+  await expect(card(site, 'Privat person').getByRole('img')).toHaveCount(0);
+  await expect(
+    card(site, 'Aksel Linden').getByRole('img', { name: 'Kilde angivet' }),
+  ).toBeVisible();
   await expect(site).toHaveTitle(/Linden/);
   await expect(site.getByRole('link', { name: 'Powered by aner.app' })).toBeVisible();
   await expect(site.getByText('Dette er forhåndsvisningen')).toHaveCount(0);

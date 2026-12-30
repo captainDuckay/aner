@@ -53,6 +53,11 @@ describe('buildFamilyTree', () => {
     expect(readPerson(lines).evidence).toBe(evidence);
   });
 
+  it('says nothing about the evidence of someone who is hidden', () => {
+    const tree = buildFamilyTree(parseRecords('0 @I1@ INDI\n1 RESN privacy'));
+    expect(tree.people.get('I1')?.evidence).toBeUndefined();
+  });
+
   it.each([
     ['William/Windsor/', 'William Windsor'],
     ['Jens  /Holm/ Jr.', 'Jens Holm Jr.'],

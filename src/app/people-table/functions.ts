@@ -30,7 +30,9 @@ export const buildRows = (
         birthPlace,
         died: person.death?.date?.sortValue ?? Number.POSITIVE_INFINITY,
         relation: generation ?? (relation ? tree.people.size : Number.POSITIVE_INFINITY),
-        evidence: evidenceLevels.indexOf(person.evidence),
+        evidence: person.evidence
+          ? evidenceLevels.indexOf(person.evidence)
+          : Number.POSITIVE_INFINITY,
       },
     };
   });

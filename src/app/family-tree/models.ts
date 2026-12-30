@@ -117,7 +117,8 @@ export interface Person {
   readonly parentFamilyIds: readonly string[];
   readonly parentKinds: ReadonlyMap<string, ParentKinds>;
   readonly partnerFamilyIds: readonly string[];
-  readonly evidence: Evidence;
+  // Missing for someone who is hidden, because their sources are hidden with them.
+  readonly evidence: Evidence | undefined;
   readonly searchText: string;
 }
 

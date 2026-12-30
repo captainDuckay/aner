@@ -22,14 +22,7 @@ p {
 }
 
 a {
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  color: inherit;
-  font-weight: 650;
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 760px) {
