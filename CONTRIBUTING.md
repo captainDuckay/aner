@@ -169,13 +169,16 @@ The pages in the new language are then built, and the language can be chosen in 
 
 ## Publishing a family tree
 
-"Publish as a website" makes a zip with a site the owner can put on any web host. Everything happens in the browser, and nothing is uploaded.
+The owner runs the website, and Aner hosts nothing. "Publish as a website" makes `family.zip` in the browser, and the owner gives that file to a Docker image that has the viewer in it. The viewer can then be updated without the family, and the family without the viewer.
 
 - **`publishing/`** decides who is private and makes the public copy of the tree. It is the only thing between the living and the open internet. When in doubt it hides, and any change to it needs a test. Private people are left out, or kept as an empty "Private person" where they hold the family together.
-- **`site-package/`** draws the photos again without what the camera wrote in them, and puts the tree, the photos and the viewer in the zip. The preview shows those same files, so what the owner approves is what the public gets.
-- **The viewer** (`viewer/`, `src/viewer.ts`) is a second Angular project that shows the tree with the same components as Aner. `pnpm build` builds both and puts the viewer in `dist/aner/browser/viewer`. With `pnpm start` there is no viewer, so try publishing on a finished build.
+- **`site-package/`** draws the photos again without what the camera wrote in them, and puts the tree and the photos in the file. The preview shows the same, so what the owner approves is what the public gets.
+- **`person-pages/`** writes a finished page for each person when the owner lets search engines in. They are made for whoever finds one in a search, and are written from the public copy only. The style is `viewer-image/people.css`, so it follows the image.
+- **The viewer** (`viewer/`, `src/viewer.ts`) is a second Angular project that shows the tree with the same components as Aner. `pnpm build` builds both and puts the viewer in `dist/aner/browser/viewer`, where it shows the preview. With `pnpm start` there is no viewer, so try publishing on a finished build.
+- **The image** (`viewer-image/`) is a small web server with the viewer. When it starts, `prepare.sh` unpacks the file, or fetches it from `TREE_URL`, and writes the name of the family and the address of the site into the pages. It refuses everything that is not made by Aner, because an ordinary GEDCOM file can tell about the living. Raise `siteFormat` in `published-site/constants.ts` and `known_format` in `prepare.sh` together, and only when an older viewer cannot read the file.
 - A component that can change the tree asks `Editor.canEdit` first. The viewer turns it off through `allowsEditing` in `editor/constants.ts`.
-- The viewer must work in any folder, without HTTPS and without rules on the host. Use relative links, and keep the parts of the address behind `#`.
+
+`node scripts/check-image.ts` builds the image and tries it. It needs Docker and a finished build. A release sends the image to `ghcr.io/captainduckay/aner-viewer`.
 
 ## Publishing aner.app
 
@@ -184,7 +187,8 @@ Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. 
 1. It checks and builds that commit.
 2. It sends that same build to Cloudflare.
 3. It waits until every file has reached Cloudflare's servers, and runs the browser tests against the live site.
-4. It tells search engines which pages have new words, through [IndexNow](https://www.indexnow.org). The key in `public/` is meant to be public; it shows that the site is ours.
+4. It sends the image with the viewer to GitHub's registry.
+5. It tells search engines which pages have new words, through [IndexNow](https://www.indexnow.org). The key in `public/` is meant to be public; it shows that the site is ours.
 
 To go back to an earlier version, run the workflow of that release again.
 

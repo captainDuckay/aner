@@ -58,6 +58,7 @@ export class PublishPage {
         title: this.#document.entry()?.title ?? '',
         includesNotes: true,
         includesPhotos: true,
+        allowsSearch: false,
       }),
     }),
     (path) => debounce(path.title, typingPauseMs),
@@ -118,10 +119,11 @@ export class PublishPage {
   protected readonly site = resource({
     params: () => {
       const tree = this.result();
-      return tree && tree.publicCount > 0 ? { tree, title: this.#title() } : undefined;
+      const choices = { title: this.#title(), allowsSearch: this.choices.allowsSearch().value() };
+      return tree && tree.publicCount > 0 ? { tree, choices } : undefined;
     },
-    loader: async ({ params: { tree, title }, abortSignal }) => {
-      const prepared = await this.package.prepare(tree, title, abortSignal);
+    loader: async ({ params: { tree, choices }, abortSignal }) => {
+      const prepared = await this.package.prepare(tree, choices, abortSignal);
       await this.package.preview(prepared);
       return prepared;
     },
@@ -160,8 +162,7 @@ export class PublishPage {
     if (!this.isReady() || !this.isApproved() || !this.site.hasValue()) return;
     this.isPacking.set(true);
     try {
-      const fileName = translate('publishPage.fileName', { title: this.#title() });
-      await this.package.download(this.site.value(), fileName);
+      await this.package.download(this.site.value());
       this.#notices.show(translate('publishPage.downloaded'));
     } catch {
       this.#notices.show(translate('publishPage.couldNotBePacked'));

@@ -30,7 +30,7 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 - [How to start a family tree](https://aner.app/how-to-start-a-family-tree/): six steps for beginners, from asking the oldest in the family to finding and citing records
 - [GEDCOM viewer](https://aner.app/gedcom-viewer/): what a GEDCOM file is, and how to open one without uploading it
 - [Move your tree](https://aner.app/move-your-tree/): how to export a tree and its photos from MyHeritage, Ancestry, Geni, Findmypast and FamilySearch
-- [Put your family tree on a website](https://aner.app/publish-your-tree/): how to make a read-only site without living people, and put it on your own web host
+- [Put your family tree on a website](https://aner.app/publish-your-tree/): how to make a read-only site without living people, run it with Docker, and let relatives find it through search engines
 - [Family tree templates](https://aner.app/family-tree-template/): blank ancestor charts, a fan chart and a family group sheet as free PDFs
 - [Print your family tree](https://aner.app/print-family-tree/): which paper a fan or a tree of 4 to 8 generations needs, and how to print it at home or as a poster
 - [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA

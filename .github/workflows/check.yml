@@ -28,6 +28,7 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps --only-shell chromium webkit
       - run: pnpm e2e
+      - run: node scripts/check-image.ts
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

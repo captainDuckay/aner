@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { BrowserContext, Page, expect, test } from '@playwright/test';
 import { readZip } from '../src/app/zip/functions';
 import { card, choose, openExample, withoutFilePickers } from './journeys';
 
-const siteAddress = 'http://family.example/tree/';
+const siteAddress = 'http://family.example/';
+const build = join(import.meta.dirname, '../dist/aner/browser');
 const types: Readonly<Record<string, string>> = {
   css: 'text/css',
   html: 'text/html',
@@ -11,6 +13,7 @@ const types: Readonly<Record<string, string>> = {
   js: 'text/javascript',
   json: 'application/json',
   svg: 'image/svg+xml',
+  woff2: 'font/woff2',
 };
 const pixel = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -29,11 +32,13 @@ const openPreview = async (page: Page): Promise<Page> => {
   return opened;
 };
 
-const downloadSite = async (page: Page): Promise<ReadonlyMap<string, Buffer>> => {
+const downloadFile = async (page: Page): Promise<ReadonlyMap<string, Buffer>> => {
   await page.getByRole('checkbox', { name: 'I have looked at the preview' }).check();
   const started = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download the website' }).click();
-  const zip = new Blob([await readFile(await (await started).path())]);
+  await page.getByRole('button', { name: 'Download the file' }).click();
+  const download = await started;
+  expect(download.suggestedFilename()).toBe('family.zip');
+  const zip = new Blob([await readFile(await download.path())]);
   const files = await Promise.all(
     (await readZip(zip)).map(async (entry) => {
       const content = Buffer.from(await (await entry.read()).arrayBuffer());
@@ -43,7 +48,12 @@ const downloadSite = async (page: Page): Promise<ReadonlyMap<string, Buffer>> =>
   return new Map(files);
 };
 
-// An ordinary web host: without https, in a folder, and with nothing but the files.
+// Serves the viewer with the file beside it, as the image does. scripts/check-image.ts tries the image.
+const readViewerFile = (path: string): Promise<Buffer | undefined> =>
+  readFile(join(build, 'viewer', path))
+    .catch(() => readFile(join(build, path)))
+    .catch(() => undefined);
+
 const host = async (
   context: BrowserContext,
   files: ReadonlyMap<string, Buffer>,
@@ -59,7 +69,7 @@ const host = async (
       return route.abort();
     }
     const path = url.slice(siteAddress.length) || 'index.html';
-    const body = files.get(path);
+    const body = files.get(path) ?? (await readViewerFile(path));
     return body
       ? route.fulfill({ body, contentType: types[path.split('.').at(-1) ?? ''] })
       : route.fulfill({ status: 404 });
@@ -67,7 +77,10 @@ const host = async (
   return others;
 };
 
-test('a tree becomes a website without the living, on any web host', async ({ page, browser }) => {
+test('a tree becomes a website without the living, and people can be found by name', async ({
+  page,
+  browser,
+}) => {
   test.setTimeout(60_000);
   await withoutFilePickers(page);
   await openExample(page);
@@ -85,12 +98,17 @@ test('a tree becomes a website without the living, on any web host', async ({ pa
   await expect(card(preview, 'Aksel Linden')).toBeVisible();
   await expect(preview.getByText('Clara')).toHaveCount(0);
 
-  const files = await downloadSite(page);
+  await page.getByRole('checkbox', { name: 'Help people find the family' }).check();
+  const files = await downloadFile(page);
   const tree = files.get('tree.json')?.toString() ?? '';
   expect(tree).toContain('Aksel /Linden/');
   expect(tree).not.toContain('Clara');
   expect(tree).not.toContain('Aksel.png');
   expect([...files.keys()]).toContain('photos/1.jpg');
+  expect([...files.values()].map(String).join()).not.toMatch(/Clara|Jonas/);
+  const aksel = files.get('people/aksel-linden-I4.html')?.toString();
+  expect(aksel).toContain('<title>Aksel Linden (1930 – 2004), Ribe – ');
+  expect(aksel).toContain('src="../photos/1-small-1.jpg"');
 
   const context = await browser.newContext({ locale: 'da-DK', serviceWorkers: 'block' });
   const others = await host(context, files);
@@ -100,6 +118,7 @@ test('a tree becomes a website without the living, on any web host', async ({ pa
   await site.goto(siteAddress);
   await expect(card(site, 'Privat person').first()).toBeVisible();
   await expect(site).toHaveTitle(/Linden/);
+  await expect(site.getByRole('link', { name: 'Powered by aner.app' })).toBeVisible();
   await card(site, 'Aksel Linden').click();
   await site.getByRole('link', { name: 'Livshistorie' }).click();
   await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
@@ -115,6 +134,9 @@ test('a tree becomes a website without the living, on any web host', async ({ pa
   await expect(site.getByRole('button', { name: /Rediger|Tilføj|Skriv|Fjern/ })).toHaveCount(0);
   await site.getByRole('link', { name: 'Steder' }).first().click();
   await expect(site.getByRole('button', { name: /Varde/ }).first()).toBeVisible();
+  await site.goto(`${siteAddress}people/aksel-linden-I4.html`);
+  await site.getByRole('link', { name: 'See in the family tree' }).click();
+  await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
   expect(others).toEqual([]);
   expect(errors).toEqual([]);
   await context.close();
@@ -135,5 +157,16 @@ test('someone is only shown after a warning, and can be made private again', asy
   await expect(
     page.getByRole('checkbox', { name: 'I have looked at the preview' }),
   ).not.toBeChecked();
-  await expect(page.getByRole('button', { name: 'Download the website' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Download the file' })).toBeDisabled();
+});
+
+test('search engines are kept out unless the owner lets them in', async ({ page }) => {
+  await openExample(page);
+  await openPublishing(page);
+  await expect(
+    page.getByRole('checkbox', { name: 'Help people find the family' }),
+  ).not.toBeChecked();
+  const files = await downloadFile(page);
+  expect([...files.keys()]).toEqual(['tree.json']);
+  expect(JSON.parse(String(files.get('tree.json')))).toMatchObject({ allowsSearch: false });
 });

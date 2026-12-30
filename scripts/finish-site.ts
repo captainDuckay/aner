@@ -237,11 +237,10 @@ writeFileSync(
   ].join('\n'),
 );
 
-// People who publish their tree get this viewer with it. It is a site of its own, without the
-// parts that change a tree, and shares the large files with the rest of aner.app.
+// People who publish their tree run this viewer themselves, from the image in viewer-image/. It is a
+// site of its own, without the parts that change a tree. On aner.app it shows the preview.
 const viewerBuild = join(site, '../../viewer');
 const viewer = join(site, 'viewer');
-const sharedFolders = ['map', 'history', 'scenes'];
 
 const finishViewer = (html: string, textFiles: Readonly<Record<string, string>>): string => {
   const onlyForAner =
@@ -256,17 +255,3 @@ const viewerPage = join(viewer, frontPage);
 writeFileSync(viewerPage, finishViewer(readFileSync(viewerPage, 'utf8'), viewerTexts));
 for (const file of globSync('styles-*.css', { cwd: viewer })) rmSync(join(viewer, file));
 cpSync(join(viewerBuild, '3rdpartylicenses.txt'), join(viewer, 'licences.txt'));
-
-const listFilesIn = (folders: string): readonly string[] =>
-  globSync(folders, { cwd: site, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => relative(site, join(entry.parentPath, entry.name)))
-    .sort();
-
-writeFileSync(
-  join(viewer, 'files.json'),
-  JSON.stringify([
-    ...listFilesIn('viewer/**'),
-    ...sharedFolders.flatMap((folder) => listFilesIn(`${folder}/**`)),
-  ]),
-);

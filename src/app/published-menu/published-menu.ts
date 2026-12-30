@@ -1,14 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MsrBarChartIconComponent } from '@captains-chest/material-symbols-rounded-icons/bar-chart';
 import { MsrBook2IconComponent } from '@captains-chest/material-symbols-rounded-icons/book-2';
-import { MsrInfoIconComponent } from '@captains-chest/material-symbols-rounded-icons/info';
+import { MsrGroupIconComponent } from '@captains-chest/material-symbols-rounded-icons/group';
 import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-rounded-icons/library-books';
 import { MsrSettingsIconComponent } from '@captains-chest/material-symbols-rounded-icons/settings';
 import { MsrUnfoldMoreIconComponent } from '@captains-chest/material-symbols-rounded-icons/unfold-more';
-import { siteAddress } from '../language/constants';
 import { currentLocale, translate } from '../language/functions';
 import { Translate } from '../language/translate';
+import { PublishedFiles } from '../published-site/published-files';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -17,7 +17,7 @@ import { TreeStore } from '../tree-store/tree-store';
   imports: [
     MsrBarChartIconComponent,
     MsrBook2IconComponent,
-    MsrInfoIconComponent,
+    MsrGroupIconComponent,
     MsrLibraryBooksIconComponent,
     MsrSettingsIconComponent,
     MsrUnfoldMoreIconComponent,
@@ -30,8 +30,9 @@ import { TreeStore } from '../tree-store/tree-store';
 export class PublishedMenu {
   readonly #store = inject(TreeStore);
   readonly #entry = inject(TreeDocument).entry;
+  readonly #files = inject(PublishedFiles);
 
-  protected readonly anerAddress = siteAddress;
+  protected readonly hasPersonPages = resource({ loader: () => this.#files.hasPersonPages() });
   protected readonly title = computed(() => this.#entry()?.title);
   protected readonly published = computed(() =>
     translate('publishedTree.updated', {

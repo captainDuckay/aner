@@ -65,8 +65,39 @@ jobs:
         env:
           PAGES: ${{ needs.deploy.outputs.changed-pages }}
 
+  image:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/aner/browser
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: viewer-image/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          pull: true
+          push: true
+          tags: |
+            ghcr.io/captainduckay/aner-viewer:latest
+            ghcr.io/captainduckay/aner-viewer:${{ github.ref_name }}
+
   report:
-    needs: [check, deploy, verify]
+    needs: [check, deploy, verify, image]
     if: failure() && github.actor == 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5

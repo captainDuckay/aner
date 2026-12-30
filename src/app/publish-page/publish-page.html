@@ -76,6 +76,19 @@
       </section>
 
       <section>
+        <h2>{{ 'publishPage.searchEngines' | translate }}</h2>
+        <label class="choice">
+          <input
+            type="checkbox"
+            aria-describedby="what-search-means"
+            [formField]="choices.allowsSearch"
+          />
+          {{ 'publishPage.allowSearch' | translate }}
+        </label>
+        <p id="what-search-means">{{ 'publishPage.whatSearchMeans' | translate }}</p>
+      </section>
+
+      <section>
         <h2>{{ 'publishPage.lookAtItFirst' | translate }}</h2>
         <p>{{ 'publishPage.whatToLookFor' | translate }}</p>
         <div role="status">

@@ -73,6 +73,10 @@ li {
   margin: 14px 0;
 }
 
+h2 + .choice {
+  margin-top: 8px;
+}
+
 .choice {
   display: flex;
   align-items: baseline;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { Media } from '../family-tree/models';
-import { listPhotos, nameSite, placeOnSite } from './functions';
+import { listPhotos } from './functions';
 
 const media = (file: string, crop?: Media['crop']): Media => ({
   key: file,
@@ -26,21 +26,5 @@ describe('listPhotos', () => {
       ['a.jpg', ['a.jpg|', 'a.jpg|1,2,3,4']],
       ['b.jpg', ['b.jpg|']],
     ]);
-  });
-});
-
-describe('nameSite', () => {
-  it('writes the name as text, whatever is in it', () => {
-    expect(nameSite('<title>Aner</title>', '<b>$& Søn</b>')).toBe(
-      '<title>&lt;b&gt;$&amp; Søn&lt;/b&gt;</title>',
-    );
-  });
-});
-
-describe('placeOnSite', () => {
-  it('puts the viewer at the top, beside the shared files', () => {
-    expect(
-      ['viewer/index.html', 'viewer/media/a.woff2', 'map/2/land.json'].map(placeOnSite),
-    ).toEqual(['index.html', 'media/a.woff2', 'map/2/land.json']);
   });
 });

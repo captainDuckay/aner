@@ -2,28 +2,22 @@ import { Injectable, inject, signal } from '@angular/core';
 import { buildFamilyTree } from '../family-tree/functions';
 import { offerDownload } from '../file-access/functions';
 import { writeGedcom } from '../gedcom/functions';
+import { describeSite, writePersonPages } from '../person-pages/functions';
 import { PhotoFile, StoredPhoto } from '../photo-archive/models';
 import { createThumbnail, listFiles, redrawPhoto } from '../photos/functions';
 import { Photos } from '../photos/photos';
-import { previewCache } from '../published-site/constants';
+import { previewCache, siteFormat } from '../published-site/constants';
 import { PublicTree } from '../publishing/models';
-import { fileNameFor } from '../tree-archive/functions';
 import { moveFiles } from '../tree-package/functions';
 import { checksumOf, writeZip } from '../zip/functions';
-import { fileList, photosFolder, viewerFolder } from './constants';
-import { isViewerPage, listContents, listPhotos, nameSite, placeOnSite } from './functions';
-import { PreparedSite, PublicPhoto, SiteFile } from './models';
+import { packageName, photosFolder, viewerFolder } from './constants';
+import { listContents, listPhotos } from './functions';
+import { PreparedSite, PublicPhoto, SiteChoices, SiteFile } from './models';
 
 interface DrawnPhoto {
   readonly large: Blob;
   readonly small: ReadonlyMap<string, Blob>;
 }
-
-const fetchFile = async (file: string): Promise<Blob> => {
-  const answer = await fetch(file, { cache: 'no-cache' });
-  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
-  return answer.blob();
-};
 
 @Injectable()
 export class SitePackage {
@@ -33,7 +27,11 @@ export class SitePackage {
   #drawn = new WeakMap<StoredPhoto['content'], DrawnPhoto>();
   #stored: Promise<ReadonlyMap<string, PhotoFile>> | undefined;
 
-  async prepare(tree: PublicTree, title: string, abort: AbortSignal): Promise<PreparedSite> {
+  async prepare(
+    tree: PublicTree,
+    { title, allowsSearch }: SiteChoices,
+    abort: AbortSignal,
+  ): Promise<PreparedSite> {
     const places = new Map(
       tree.photoFiles.map((file, index) => [file, `${photosFolder}/${index + 1}.jpg`]),
     );
@@ -59,11 +57,17 @@ export class SitePackage {
         photos.push({ path, content });
       }
     }
+    const records = tree.records.map((record) => moveFiles(record, places));
+    const published = buildFamilyTree(records);
     return {
+      tree: published,
       site: {
+        format: siteFormat,
+        allowsSearch,
         title,
+        description: describeSite(published, title),
         publishedAt: Date.now(),
-        gedcom: writeGedcom(tree.records.map((record) => moveFiles(record, places))),
+        gedcom: writeGedcom(records),
         photos: listFiles(tree.records).flatMap((file) => places.get(file) ?? []),
         thumbnails,
       },
@@ -85,27 +89,23 @@ export class SitePackage {
     await caches.delete(previewCache);
   }
 
-  async download(prepared: PreparedSite, fileName: string): Promise<void> {
-    const list = JSON.parse(await (await fetchFile(fileList)).text()) as readonly string[];
-    const viewer = await Promise.all(
-      list.map(async (file): Promise<SiteFile> => {
-        const content = await fetchFile(file);
-        return {
-          path: placeOnSite(file),
-          content: isViewerPage(file)
-            ? new Blob([nameSite(await content.text(), prepared.site.title)])
-            : content,
-        };
-      }),
-    );
+  async download(prepared: PreparedSite): Promise<void> {
+    const { site, tree } = prepared;
+    const pages = site.allowsSearch
+      ? writePersonPages({ tree, title: site.title, thumbnails: site.thumbnails })
+      : [];
+    const contents: readonly SiteFile[] = [
+      ...listContents(prepared),
+      ...pages.map(({ path, text }) => ({ path, content: new Blob([text]) })),
+    ];
     const files = await Promise.all(
-      [...viewer, ...listContents(prepared)].map(async ({ path, content }) => ({
+      contents.map(async ({ path, content }) => ({
         name: path,
         content,
         checksum: await checksumOf(content),
       })),
     );
-    offerDownload(fileNameFor(fileName, '.zip'), writeZip(files, new Date()));
+    offerDownload(packageName, writeZip(files, new Date()));
   }
 
   async #draw({ file, crops }: PublicPhoto): Promise<DrawnPhoto | undefined> {

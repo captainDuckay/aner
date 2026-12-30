@@ -201,6 +201,14 @@
     "photosBeingPrepared": {
       "one": "Preparing the last photo…",
       "other": "Preparing the photos, {count} left…"
+    },
+    "peopleInTree": {
+      "one": "{tree}: a family tree with {count} person.",
+      "other": "{tree}: a family tree with {count} people."
+    },
+    "peopleInTreeWithNames": {
+      "one": "{tree}: a family tree with {count} person, named {names}.",
+      "other": "{tree}: a family tree with {count} people, among them {names}."
     }
   },
   "about": {
@@ -1390,7 +1398,7 @@
     "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser.",
     "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them.",
     "publishYourFamilyTree": "How to publish your family tree on your own website",
-    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, and it works on an ordinary web host beside WordPress."
+    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, as one Docker image."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1674,7 +1682,7 @@
   },
   "publishPage": {
     "title": "Publish as a website",
-    "lead": "Get your tree as a finished website that everyone can look around in and nobody can change. You put it on your own web host. What is private is taken out here in your browser, before anything leaves it.",
+    "lead": "Get your tree as a file for a website that everyone can look around in and nobody can change. You run the website yourself with Docker. What is private is taken out here in your browser, before anything leaves it.",
     "howToPutItOnline": "How to put it online",
     "whoIsShown": "Who everyone can see",
     "summary": "{shown}, and {private}.",
@@ -1699,38 +1707,43 @@
     "preparing": "Preparing the website…",
     "openPreview": "Open the preview",
     "iHaveLooked": "I have looked at the preview, and everything in it may be seen by everyone.",
-    "download": "Download the website",
-    "fileName": "{title} (website)",
-    "downloaded": "Downloaded the website. Unpack it into an empty folder on your web host.",
-    "couldNotBePacked": "The website could not be put together. Check your connection, and try again.",
+    "download": "Download the file",
+    "downloaded": "Downloaded family.zip. Give it to the website, and start it again.",
+    "couldNotBePacked": "The file could not be put together. Try again.",
     "couldNotBePrepared": "This browser could not show the preview. It may be in a private window.",
-    "nobodyToShow": "Everyone in this tree is private, so there is nothing to publish yet."
+    "nobodyToShow": "Everyone in this tree is private, so there is nothing to publish yet.",
+    "searchEngines": "Search engines",
+    "allowSearch": "Help people find the family through Google and other search engines",
+    "whatSearchMeans": "Everyone shown in full gets a page of their own, made to be found by name. Without this, the website asks search engines to stay away, but anyone who has the address can still open it."
   },
   "publishedTree": {
     "notHere": "There is no tree here",
     "tryAgainLater": "It may be on its way. Try again in a little while.",
     "updated": "Updated {date}",
-    "madeWithAner": "Made with Aner"
+    "poweredBy": "Powered by aner.app",
+    "everyone": "Everyone from A to Z"
   },
   "publishYourTree": {
     "heading": "Put your family tree on your own website",
-    "introduction": "Aner can turn your tree into a finished website. It needs no database and no program on the web host, so it works almost anywhere, also beside a site you already have.",
-    "makeIt": "Make the website",
+    "introduction": "Aner can turn your tree into a website that you run yourself. It is a Docker image with everything in it: no database, no accounts, and nothing to set up but your own file.",
+    "makeFile": "Make the file",
     "openMenu": "Open your tree in <link>Aner</link>, and choose <strong>Publish as a website</strong> in the menu beside its name.",
     "seeWhoIsPrivate": "See who is private, and which texts are left out.",
     "lookAtPreview": "Open the preview, and look around in it as a stranger would.",
-    "downloadIt": "Download the website. It is one zip file.",
-    "putItOnline": "Put it on your web host",
-    "makeSubdomain": "Create a subdomain in the control panel of your web host, such as tree.example.com, and let it point to a new, empty folder. A folder inside the site you have works too, such as example.com/tree.",
-    "uploadIt": "Upload the zip file to that folder with the file manager, and unpack it there. If the file manager cannot unpack, do it on your computer and upload what was in it.",
-    "indexIsAtTop": "Check that the file index.html is at the top of the folder, and not one folder further in. Then remove the zip file.",
-    "openAddress": "Open the address. The tree is there.",
-    "wordpressIsNotTouched": "WordPress and other systems on the same web host are not touched, as long as the folder is a new one.",
-    "noWebHost": "If you have no web host",
-    "cloudflarePages": "Cloudflare Pages is one that takes the zip file as it is, and is free for a site like this. Create an account, and follow <link>their guide to uploading a finished site</link>. You get an address from them, and can use your own domain as well.",
-    "updateIt": "When the tree has grown",
-    "replaceFiles": "The website does not follow along by itself. Download it again, delete what is in the folder, and unpack the new one there. Then nobody you have taken out is left behind, and you get the newest version of Aner as well.",
-    "keepYourFile": "The website is a copy with things left out. Keep saving your own file.",
+    "downloadIt": "Download the file. It is called <code>family.zip</code>.",
+    "startIt": "Start the website",
+    "putFileBeside": "Put <code>family.zip</code> in a folder on your server, and this beside it as <code>compose.yaml</code>:",
+    "runCompose": "Run <code>docker compose up -d</code>, and open port 8080. Let the web server or tunnel you already use give it an address with https.",
+    "siteUrl": "<code>SITE_URL</code> is the address people use. Search engines need it, and so do links that are shared.",
+    "treeUrl": "If the file lies somewhere else, set <code>TREE_URL</code> to its address and leave out <code>volumes</code>. The website fetches it when it starts.",
+    "onlyAnersFile": "Only the file from Aner works. An ordinary GEDCOM file is refused, because it can tell about the living.",
+    "updateIt": "Keep it up to date",
+    "whenTreeHasGrown": "When the tree has grown: download the file again, replace the old one, and run <code>docker compose restart</code>.",
+    "whenAnerIsNewer": "When there is a new version of the website: run <code>docker compose pull</code> and <code>docker compose up -d</code>. Your file is not touched.",
+    "keepYourFile": "The file for the website is a copy with things left out. Keep saving your own file.",
+    "beFound": "Be found by relatives you do not know",
+    "chooseSearch": "You choose whether search engines may show the website. If they may, everyone shown in full gets a page of their own with their name, dates, places and family, and Google is told what it is about.",
+    "tellGoogle": "To be found sooner, add the address to <link>Google Search Console</link>, and give it <code>sitemap.xml</code>. A rare name in a small town can come first. A common one competes with many others, and nobody can promise a place.",
     "whatIsLeftOut": "What Aner leaves out",
     "peopleLeftOut": "Everyone who may be alive, and everyone who died within the last 10 years. Someone without dates counts as alive, unless their relatives show that they lived long ago.",
     "familiesLeftOut": "What is recorded about a couple when one of them is private, such as the wedding.",
@@ -1742,5 +1755,13 @@
     "readNotes": "Aner looks for names. A note can tell about a living person without naming them, and a photo can show one.",
     "youAreResponsible": "What you publish is your responsibility. The GDPR and the rules about photos apply to you, and people can ask you to remove what is about them. Read more about <link>privacy and family trees</link>.",
     "askWhenInDoubt": "When in doubt, leave it out. What has been on the web can have been copied."
+  },
+  "personPages": {
+    "everyone": "Everyone from A to Z",
+    "inFamilyTree": "{person} in the family tree “{tree}”.",
+    "seeInTree": "See in the family tree",
+    "openTree": "Open the family tree",
+    "withoutSurname": "Without a surname",
+    "notes": "Notes"
   }
 }

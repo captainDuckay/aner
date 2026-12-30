@@ -2,29 +2,34 @@
   [heading]="'publishYourTree.heading' | translate"
   [introduction]="'publishYourTree.introduction' | translate"
 >
-  <h2>{{ 'publishYourTree.makeIt' | translate }}</h2>
+  <h2>{{ 'publishYourTree.makeFile' | translate }}</h2>
   <ol>
     <li app-phrase="publishYourTree.openMenu" [links]="{ link: './' }"></li>
     <li>{{ 'publishYourTree.seeWhoIsPrivate' | translate }}</li>
     <li>{{ 'publishYourTree.lookAtPreview' | translate }}</li>
-    <li>{{ 'publishYourTree.downloadIt' | translate }}</li>
+    <li app-phrase="publishYourTree.downloadIt"></li>
   </ol>
 
-  <h2>{{ 'publishYourTree.putItOnline' | translate }}</h2>
-  <ol>
-    <li>{{ 'publishYourTree.makeSubdomain' | translate }}</li>
-    <li>{{ 'publishYourTree.uploadIt' | translate }}</li>
-    <li>{{ 'publishYourTree.indexIsAtTop' | translate }}</li>
-    <li>{{ 'publishYourTree.openAddress' | translate }}</li>
-  </ol>
-  <p>{{ 'publishYourTree.wordpressIsNotTouched' | translate }}</p>
-
-  <h2>{{ 'publishYourTree.noWebHost' | translate }}</h2>
-  <p app-phrase="publishYourTree.cloudflarePages" [links]="{ link: uploadGuideUrl }"></p>
+  <h2>{{ 'publishYourTree.startIt' | translate }}</h2>
+  <p app-phrase="publishYourTree.putFileBeside"></p>
+  <pre tabindex="0"><code>{{ composeFile }}</code></pre>
+  <p app-phrase="publishYourTree.runCompose"></p>
+  <ul>
+    <li app-phrase="publishYourTree.siteUrl"></li>
+    <li app-phrase="publishYourTree.treeUrl"></li>
+    <li>{{ 'publishYourTree.onlyAnersFile' | translate }}</li>
+  </ul>
 
   <h2>{{ 'publishYourTree.updateIt' | translate }}</h2>
-  <p>{{ 'publishYourTree.replaceFiles' | translate }}</p>
+  <ul>
+    <li app-phrase="publishYourTree.whenTreeHasGrown"></li>
+    <li app-phrase="publishYourTree.whenAnerIsNewer"></li>
+  </ul>
   <p>{{ 'publishYourTree.keepYourFile' | translate }}</p>
+
+  <h2>{{ 'publishYourTree.beFound' | translate }}</h2>
+  <p>{{ 'publishYourTree.chooseSearch' | translate }}</p>
+  <p app-phrase="publishYourTree.tellGoogle" [links]="{ link: searchConsoleUrl }"></p>
 
   <h2>{{ 'publishYourTree.whatIsLeftOut' | translate }}</h2>
   <ul>

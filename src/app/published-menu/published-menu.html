@@ -14,11 +14,11 @@
   <a [routerLink]="links().numbers"
     ><msr-bar-chart-icon /> {{ 'familyNumbers.title' | translate }}</a
   >
+  @if (hasPersonPages.value()) {
+    <a href="people/"><msr-group-icon /> {{ 'publishedTree.everyone' | translate }}</a>
+  }
   <hr />
   <button type="button" popovertarget="settings">
     <msr-settings-icon /> {{ 'settings.title' | translate }}
   </button>
-  <a [href]="anerAddress" target="_blank" rel="noopener"
-    ><msr-info-icon /> {{ 'publishedTree.madeWithAner' | translate }}</a
-  >
 </div>

@@ -18,6 +18,11 @@ export class PublishedFiles {
     return this.#site;
   }
 
+  // The preview has none, because they are first written when the file is downloaded.
+  async hasPersonPages(): Promise<boolean> {
+    return !!(await this.readSite())?.allowsSearch && !(await findInPreview(siteFile));
+  }
+
   async read(path: string): Promise<Blob | undefined> {
     return (await this.#fetch(path))?.blob();
   }

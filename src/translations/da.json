@@ -201,6 +201,14 @@
     "photosBeingPrepared": {
       "one": "Gør det sidste billede klar…",
       "other": "Gør billederne klar, {count} tilbage…"
+    },
+    "peopleInTree": {
+      "one": "{tree}: et slægtstræ med {count} person.",
+      "other": "{tree}: et slægtstræ med {count} personer."
+    },
+    "peopleInTreeWithNames": {
+      "one": "{tree}: et slægtstræ med {count} person ved navn {names}.",
+      "other": "{tree}: et slægtstræ med {count} personer, blandt andre {names}."
     }
   },
   "about": {
@@ -1390,7 +1398,7 @@
     "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser.",
     "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra.",
     "publishYourFamilyTree": "Sådan udgiver du dit slægtstræ på din egen hjemmeside",
-    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis, uden database, og den virker på et almindeligt webhotel ved siden af WordPress."
+    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis, uden database og som ét Docker-image."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1674,7 +1682,7 @@
   },
   "publishPage": {
     "title": "Udgiv som hjemmeside",
-    "lead": "Få dit træ som en færdig hjemmeside, som alle kan se sig om i, og ingen kan rette i. Du lægger den på dit eget webhotel. Det private bliver taget ud her i din browser, før noget forlader den.",
+    "lead": "Få dit træ som en fil til en hjemmeside, som alle kan se sig om i, og ingen kan rette i. Du kører selv hjemmesiden med Docker. Det private bliver taget ud her i din browser, før noget forlader den.",
     "howToPutItOnline": "Sådan lægger du den på nettet",
     "whoIsShown": "Hvem alle kan se",
     "summary": "{shown}, og {private}.",
@@ -1699,38 +1707,43 @@
     "preparing": "Gør hjemmesiden klar…",
     "openPreview": "Åbn forhåndsvisningen",
     "iHaveLooked": "Jeg har set forhåndsvisningen, og alle må se det, der er i den.",
-    "download": "Hent hjemmesiden",
-    "fileName": "{title} (hjemmeside)",
-    "downloaded": "Hjemmesiden er hentet. Pak den ud i en tom mappe på dit webhotel.",
-    "couldNotBePacked": "Hjemmesiden kunne ikke samles. Se efter, om du har forbindelse, og prøv igen.",
+    "download": "Hent filen",
+    "downloaded": "family.zip er hentet. Giv den til hjemmesiden, og start den igen.",
+    "couldNotBePacked": "Filen kunne ikke samles. Prøv igen.",
     "couldNotBePrepared": "Browseren kunne ikke vise forhåndsvisningen. Måske er det et privat vindue.",
-    "nobodyToShow": "Alle i træet er private, så der er ikke noget at udgive endnu."
+    "nobodyToShow": "Alle i træet er private, så der er ikke noget at udgive endnu.",
+    "searchEngines": "Søgemaskiner",
+    "allowSearch": "Hjælp folk med at finde slægten gennem Google og andre søgemaskiner",
+    "whatSearchMeans": "Alle, der vises med alt, får deres egen side, som er lavet til at blive fundet på navnet. Uden dette beder hjemmesiden søgemaskinerne om at holde sig væk, men alle, der har adressen, kan stadig åbne den."
   },
   "publishedTree": {
     "notHere": "Der er ikke noget træ her",
     "tryAgainLater": "Måske er det på vej. Prøv igen om lidt.",
     "updated": "Opdateret {date}",
-    "madeWithAner": "Lavet med Aner"
+    "poweredBy": "Powered by aner.app",
+    "everyone": "Alle fra A til Å"
   },
   "publishYourTree": {
     "heading": "Læg dit slægtstræ på din egen hjemmeside",
-    "introduction": "Aner kan lave dit træ til en færdig hjemmeside. Den kræver hverken database eller programmer på webhotellet, så den virker næsten overalt, også ved siden af en hjemmeside, du allerede har.",
-    "makeIt": "Lav hjemmesiden",
+    "introduction": "Aner kan lave dit træ til en hjemmeside, som du selv kører. Den er et Docker-image med det hele i: ingen database, ingen konti og ikke andet at sætte op end din egen fil.",
+    "makeFile": "Lav filen",
     "openMenu": "Åbn dit træ i <link>Aner</link>, og vælg <strong>Udgiv som hjemmeside</strong> i menuen ved træets navn.",
     "seeWhoIsPrivate": "Se, hvem der er private, og hvilke tekster der er udeladt.",
     "lookAtPreview": "Åbn forhåndsvisningen, og se dig om, som en fremmed ville gøre.",
-    "downloadIt": "Hent hjemmesiden. Den er én zip-fil.",
-    "putItOnline": "Læg den på dit webhotel",
-    "makeSubdomain": "Opret et subdomæne i webhotellets kontrolpanel, for eksempel slaegt.eksempel.dk, og lad det pege på en ny, tom mappe. En mappe på den hjemmeside, du har, virker også, for eksempel eksempel.dk/slaegt.",
-    "uploadIt": "Læg zip-filen i mappen med webhotellets filhåndtering, og pak den ud dér. Kan filhåndteringen ikke pakke ud, så gør det på din computer, og læg indholdet op.",
-    "indexIsAtTop": "Se efter, at filen index.html ligger øverst i mappen og ikke i en mappe længere inde. Fjern så zip-filen.",
-    "openAddress": "Åbn adressen. Træet er der.",
-    "wordpressIsNotTouched": "WordPress og andre systemer på samme webhotel bliver ikke rørt, så længe mappen er ny.",
-    "noWebHost": "Hvis du ikke har et webhotel",
-    "cloudflarePages": "Cloudflare Pages er et af dem, der tager imod zip-filen, som den er, og det er gratis til en side som denne. Opret en konto, og følg <link>deres vejledning i at lægge en færdig side op</link>. Du får en adresse af dem og kan også bruge dit eget domæne.",
-    "updateIt": "Når træet er vokset",
-    "replaceFiles": "Hjemmesiden følger ikke med af sig selv. Hent den igen, slet det, der ligger i mappen, og pak den nye ud dér. Så bliver ingen, du har taget ud, liggende, og du får også den nyeste udgave af Aner.",
-    "keepYourFile": "Hjemmesiden er en kopi, hvor noget er udeladt. Bliv ved med at gemme din egen fil.",
+    "downloadIt": "Hent filen. Den hedder <code>family.zip</code>.",
+    "startIt": "Start hjemmesiden",
+    "putFileBeside": "Læg <code>family.zip</code> i en mappe på din server, og læg dette ved siden af som <code>compose.yaml</code>:",
+    "runCompose": "Kør <code>docker compose up -d</code>, og åbn port 8080. Lad den webserver eller tunnel, du allerede bruger, give den en adresse med https.",
+    "siteUrl": "<code>SITE_URL</code> er den adresse, folk bruger. Søgemaskiner har brug for den, og det har links, der bliver delt, også.",
+    "treeUrl": "Ligger filen et andet sted, så sæt <code>TREE_URL</code> til dens adresse, og udelad <code>volumes</code>. Hjemmesiden henter den, når den starter.",
+    "onlyAnersFile": "Kun filen fra Aner virker. En almindelig GEDCOM-fil bliver afvist, for den kan fortælle om nulevende.",
+    "updateIt": "Hold den ved lige",
+    "whenTreeHasGrown": "Når træet er vokset: Hent filen igen, læg den i stedet for den gamle, og kør <code>docker compose restart</code>.",
+    "whenAnerIsNewer": "Når der er en ny udgave af hjemmesiden: Kør <code>docker compose pull</code> og <code>docker compose up -d</code>. Din fil bliver ikke rørt.",
+    "keepYourFile": "Filen til hjemmesiden er en kopi, hvor noget er udeladt. Bliv ved med at gemme din egen fil.",
+    "beFound": "Bliv fundet af slægtninge, du ikke kender",
+    "chooseSearch": "Du vælger, om søgemaskiner må vise hjemmesiden. Må de det, får alle, der vises med alt, deres egen side med navn, datoer, steder og familie, og Google får at vide, hvad den handler om.",
+    "tellGoogle": "Tilføj adressen i <link>Google Search Console</link>, og giv den <code>sitemap.xml</code>, så går det hurtigere. Et sjældent navn i en lille by kan komme øverst. Et almindeligt har mange at konkurrere med, og ingen kan love en plads.",
     "whatIsLeftOut": "Det udelader Aner",
     "peopleLeftOut": "Alle, der kan være i live, og alle, der er døde inden for de sidste 10 år. En person uden datoer regnes for levende, medmindre slægtninge viser, at det er længe siden.",
     "familiesLeftOut": "Det, der står om et par, når en af dem er privat, for eksempel brylluppet.",
@@ -1742,5 +1755,13 @@
     "readNotes": "Aner leder efter navne. En note kan fortælle om en nulevende uden at nævne navnet, og et billede kan vise en.",
     "youAreResponsible": "Du har ansvaret for det, du udgiver. GDPR og reglerne om billeder gælder for dig, og folk kan bede dig fjerne det, der handler om dem. Læs mere om <link>privatliv og slægtstræer</link>.",
     "askWhenInDoubt": "Er du i tvivl, så lad være. Det, der har ligget på nettet, kan være kopieret."
+  },
+  "personPages": {
+    "everyone": "Alle fra A til Å",
+    "inFamilyTree": "{person} i slægtstræet »{tree}«.",
+    "seeInTree": "Se i slægtstræet",
+    "openTree": "Åbn slægtstræet",
+    "withoutSurname": "Uden efternavn",
+    "notes": "Noter"
   }
 }
