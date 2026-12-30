@@ -135,7 +135,7 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(site.getByText('Dette er forhåndsvisningen')).toHaveCount(0);
   await card(site, 'Aksel Linden').click();
   await site.getByRole('link', { name: 'Livshistorie' }).click();
-  await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
+  await expect(site.getByRole('heading', { name: 'Aksel Linden', level: 1 })).toBeVisible();
   await expect(site.getByRole('button', { name: 'Billede af Aksel Linden' }).last()).toBeVisible();
   await expect
     .poll(() =>
@@ -159,7 +159,7 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(site.getByText('Ret et navn her')).toHaveCount(0);
   await site.goto(`${siteAddress}people/aksel-linden-I4.html`);
   await site.getByRole('link', { name: 'See in the family tree' }).click();
-  await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
+  await expect(site.getByRole('heading', { name: 'Aksel Linden', level: 1 })).toBeVisible();
   expect(others).toEqual([]);
   expect(errors).toEqual([]);
   await context.close();
