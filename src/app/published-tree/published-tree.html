@@ -1,0 +1,36 @@
+@if (store.tree()) {
+  <header app-published-header class="no-print"></header>
+  <main>
+    @if (store.focus()) {
+      <router-outlet />
+      @if (store.selected(); as person) {
+        <aside
+          app-person-summary
+          class="no-print"
+          [person]="person"
+          animate.enter="panel-enter"
+          animate.leave="panel-leave"
+        ></aside>
+      }
+    } @else {
+      <div class="message">
+        <h2>{{ 'workspace.thisPersonIsNotIn' | translate }}</h2>
+        <a class="button is-primary" [routerLink]="startLink()">{{
+          'workspace.goToStartPerson' | translate
+        }}</a>
+      </div>
+    }
+  </main>
+  <nav
+    app-main-nav
+    class="bottom-nav no-print"
+    [attr.aria-label]="'common.views' | translate"
+  ></nav>
+} @else if (store.hasFailed()) {
+  <div class="message">
+    <h1>{{ 'publishedTree.notHere' | translate }}</h1>
+    <p>{{ 'publishedTree.tryAgainLater' | translate }}</p>
+  </div>
+} @else {
+  <p class="message" role="status">{{ 'workspace.openingTree' | translate }}</p>
+}

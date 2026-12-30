@@ -1,0 +1,32 @@
+@if (isLong()) {
+  <input
+    type="search"
+    autocomplete="off"
+    [attr.aria-label]="'personSearch.findPerson' | translate"
+    [placeholder]="'personSearch.findPerson' | translate"
+    [formField]="search.text"
+  />
+}
+<ul>
+  @for (entry of shown(); track entry.person.id) {
+    <li>
+      <app-person-link [person]="entry.person" [opensProfile]="true" [showsEvidence]="false" />
+      <span class="reason">{{ reasonLabels[entry.reason] | translate }}</span>
+      <button
+        type="button"
+        class="button"
+        [attr.aria-label]="'publishPage.showAnywayWho' | translate: { person: entry.person.name }"
+        (click)="release.emit(entry.person)"
+      >
+        {{ 'publishPage.showAnyway' | translate }}
+      </button>
+    </li>
+  } @empty {
+    <li class="reason">{{ 'common.noOneByThatName' | translate }}</li>
+  }
+</ul>
+@if (hiddenCount() > 0) {
+  <button type="button" class="button" (click)="showMore()">
+    {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+  </button>
+}

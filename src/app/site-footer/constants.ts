@@ -10,6 +10,7 @@ export const readingPages: readonly { readonly address: string; readonly title: 
     { address: 'move-your-tree/', title: 'siteFooter.moveYourTree' },
     { address: 'family-tree-template/', title: 'siteFooter.blankChartsToPrint' },
     { address: 'print-family-tree/', title: 'siteFooter.printYourTree' },
+    { address: 'publish-your-tree/', title: 'siteFooter.publishYourTree' },
     { address: 'cousin-chart/', title: 'siteFooter.cousinChart' },
     { address: 'nordic-surnames/', title: 'siteFooter.whatSurnamesTell' },
     { address: 'free-archives/', title: 'siteFooter.freeArchives' },

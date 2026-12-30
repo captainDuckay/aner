@@ -1,0 +1,19 @@
+:host {
+  padding: 24px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+p {
+  margin: 12px 0 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px;
+  margin-top: 24px;
+}

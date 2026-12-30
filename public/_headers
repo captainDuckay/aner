@@ -19,6 +19,9 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
   X-Robots-Tag: noindex
 
+/viewer/*
+  X-Robots-Tag: noindex
+
 /map/*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 

@@ -1,0 +1,29 @@
+import { Injectable } from '@angular/core';
+import { previewCache, siteFile } from './constants';
+import { PublishedSite } from './models';
+
+const findInPreview = async (path: string): Promise<Response | undefined> => {
+  if (!('caches' in globalThis)) return undefined;
+  return caches.match(path, { cacheName: previewCache });
+};
+
+// The files of the owner, beside the viewer on their site. On aner.app they are the ones being
+// previewed, which never left the browser.
+@Injectable({ providedIn: 'root' })
+export class PublishedFiles {
+  #site: Promise<PublishedSite | undefined> | undefined;
+
+  readSite(): Promise<PublishedSite | undefined> {
+    this.#site ??= this.#fetch(siteFile, 'no-cache').then((answer) => answer?.json());
+    return this.#site;
+  }
+
+  async read(path: string): Promise<Blob | undefined> {
+    return (await this.#fetch(path))?.blob();
+  }
+
+  async #fetch(path: string, cache?: RequestCache): Promise<Response | undefined> {
+    const answer = (await findInPreview(path)) ?? (await fetch(path, { cache }));
+    return answer.ok ? answer : undefined;
+  }
+}

@@ -11,7 +11,9 @@ import {
   parentsIn,
   parentsOf,
   partnershipsOf,
+  privateName,
   siblingsOf,
+  unknownName,
 } from '../family-tree/functions';
 import { Family, FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
 import { ParentKind } from '../family-tree/types';
@@ -57,7 +59,7 @@ const inWords = (count: number): string => {
 };
 
 const isNamed = (person: Person): boolean =>
-  ![translate('living.living'), translate('familyTree.nameUnknown')].includes(callName(person));
+  ![translate('living.living'), unknownName(), privateName()].includes(callName(person));
 
 // More children may be missing from the tree, so one child is named and not counted.
 const describeChildren = (children: readonly Person[]): string => {

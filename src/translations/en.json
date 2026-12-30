@@ -181,6 +181,26 @@
     "yearsBeforeBirth": {
       "one": ", a year before {name} was born",
       "other": ", {count} years before {name} was born"
+    },
+    "peopleShown": {
+      "one": "{count} person is shown in full",
+      "other": "{count} people are shown in full"
+    },
+    "peoplePrivate": {
+      "one": "{count} is private",
+      "other": "{count} are private"
+    },
+    "photosLeftOut": {
+      "one": "{count} photo is left out, because someone private is in it, or because it could not be opened.",
+      "other": "{count} photos are left out, because someone private is in them, or because they could not be opened."
+    },
+    "filesLeftOut": {
+      "one": "{count} recording or document is left out, because Aner cannot see who it is about.",
+      "other": "{count} recordings and documents are left out, because Aner cannot see who they are about."
+    },
+    "photosBeingPrepared": {
+      "one": "Preparing the last photo…",
+      "other": "Preparing the photos, {count} left…"
     }
   },
   "about": {
@@ -678,7 +698,8 @@
     "nameAfterImmigration": "Name after immigrating",
     "professionalName": "Professional name",
     "alsoKnownAs": "Also known as",
-    "otherName": "Another kind"
+    "otherName": "Another kind",
+    "privatePerson": "Private person"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Free family tree templates to print",
@@ -1333,7 +1354,7 @@
     "peopleInTree": "The people in your tree",
     "householdExemption": "A family tree tells about other people too, and some of them are alive. The GDPR does not apply to what you do purely for yourself and your family (Article 2(2)(c)). It can apply if you publish the tree or use it in your work, and then you are the one responsible for it.",
     "deadInDenmark": "The GDPR is about the living. Some countries also protect the dead: in Denmark the rules apply for ten years after a death.",
-    "shareWithoutLiving": "Ask the living before you share what you know about them. In the menu of a tree you can download a copy without living people.",
+    "shareWithoutLiving": "Ask the living before you share what you know about them. In the menu of a tree you can download a copy without living people, or make <link>a website to publish</link>. Aner does not host it and does not get to see it.",
     "agents": "AI agents",
     "agentsPassOn": "Some browsers have an AI agent that can use Aner for you. It can read and edit the trees in your browser, and what it reads goes to the company behind it. What happens to it there is between you and that company.",
     "agentsAreYourChoice": "Aner tells you when an agent begins, shows you what it has changed, and lets you undo it. You can turn agents off under Settings.",
@@ -1344,7 +1365,9 @@
     "youCanComplain": "You can also complain to the data protection authority where you live. In Denmark that is <link>Datatilsynet</link>.",
     "whoIsBehind": "Who is behind Aner",
     "privatePerson": "Aner is made and run by a private person, captainDuckay on GitHub, and not by a company. <link>Write there</link> if you have a question about your privacy. What you write is public, so leave out anything personal.",
-    "lastChanged": "Last changed on 29 December 2026."
+    "lastChanged": "Last changed on 30 December 2026.",
+    "websiteToPublish": "The website you are making from a tree, without what is private",
+    "lookBeforeYouPublish": "So you can look at it before you publish it"
   },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM viewer: open a .ged file without uploading it",
@@ -1365,7 +1388,9 @@
     "danishAndNordicSurnames": "Danish and Nordic surnames: what -sen and -datter tell you",
     "howPatronymicsWorked": "How patronymics such as Jensen and Jensdatter worked, how to get from a surname to the father, and when names became fixed in Denmark, Norway, Sweden, Finland and Iceland.",
     "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser.",
-    "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them."
+    "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them.",
+    "publishYourFamilyTree": "How to publish your family tree on your own website",
+    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, and it works on an ordinary web host beside WordPress."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1486,7 +1511,8 @@
     "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>.",
     "whatSurnamesTell": "What surnames tell",
     "privacy": "Privacy",
-    "whatItWasLike": "What it was like back then"
+    "whatItWasLike": "What it was like back then",
+    "publishYourTree": "Publish your tree"
   },
   "sourceEntry": {
     "notUsed": "Not used",
@@ -1638,5 +1664,83 @@
   "yourTrees": {
     "yourTree": "Your tree",
     "yourTrees": "Your trees"
+  },
+  "publishing": {
+    "markedConfidential": "Marked as private in the tree",
+    "diedRecently": "Died within the last 10 years",
+    "deathWithoutDate": "Dead, but nothing says when",
+    "mayBeAlive": "May be alive",
+    "noDates": "Nothing says when they lived"
+  },
+  "publishPage": {
+    "title": "Publish as a website",
+    "lead": "Get your tree as a finished website that everyone can look around in and nobody can change. You put it on your own web host. What is private is taken out here in your browser, before anything leaves it.",
+    "howToPutItOnline": "How to put it online",
+    "whoIsShown": "Who everyone can see",
+    "summary": "{shown}, and {private}.",
+    "whoIsPrivate": "Private are those who may be alive, and those who died within the last 10 years. They are left out. Where the tree would fall apart without them, they are there as “Private person”, with nothing else about them.",
+    "showAnyway": "Show anyway",
+    "showAnywayWho": "Show anyway: {person}",
+    "showWho": "Show {person} to everyone?",
+    "everythingWillShow": "Everything the tree says about them will be on the website: name, dates, places, notes and photos.",
+    "askThemFirst": "If they are alive, ask them first. You are the one responsible for what you publish.",
+    "showEverything": "Show everything",
+    "isShown": "{person} will be on the website.",
+    "isPrivateAgain": "{person} is private again.",
+    "shownByYou": "Shown because you chose to",
+    "makePrivateAgain": "Make private again",
+    "textsLeftOut": "Texts that are left out",
+    "whyTextsAreLeftOut": "These seem to name someone private. If one of them does not, change the words in the tree.",
+    "whatToInclude": "What to include",
+    "nameOfSite": "Name of the website",
+    "includeNotes": "Notes",
+    "lookAtItFirst": "Look at it first",
+    "whatToLookFor": "The preview is the website itself, and only you can see it. Aner finds the names of private people in texts, but not everything that tells about them: “my sister in Odense” stays. Read the notes, and look at who is in the photos.",
+    "preparing": "Preparing the website…",
+    "openPreview": "Open the preview",
+    "iHaveLooked": "I have looked at the preview, and everything in it may be seen by everyone.",
+    "download": "Download the website",
+    "fileName": "{title} (website)",
+    "downloaded": "Downloaded the website. Unpack it into an empty folder on your web host.",
+    "couldNotBePacked": "The website could not be put together. Check your connection, and try again.",
+    "couldNotBePrepared": "This browser could not show the preview. It may be in a private window.",
+    "nobodyToShow": "Everyone in this tree is private, so there is nothing to publish yet."
+  },
+  "publishedTree": {
+    "notHere": "There is no tree here",
+    "tryAgainLater": "It may be on its way. Try again in a little while.",
+    "updated": "Updated {date}",
+    "madeWithAner": "Made with Aner"
+  },
+  "publishYourTree": {
+    "heading": "Put your family tree on your own website",
+    "introduction": "Aner can turn your tree into a finished website. It needs no database and no program on the web host, so it works almost anywhere, also beside a site you already have.",
+    "makeIt": "Make the website",
+    "openMenu": "Open your tree in <link>Aner</link>, and choose <strong>Publish as a website</strong> in the menu beside its name.",
+    "seeWhoIsPrivate": "See who is private, and which texts are left out.",
+    "lookAtPreview": "Open the preview, and look around in it as a stranger would.",
+    "downloadIt": "Download the website. It is one zip file.",
+    "putItOnline": "Put it on your web host",
+    "makeSubdomain": "Create a subdomain in the control panel of your web host, such as tree.example.com, and let it point to a new, empty folder. A folder inside the site you have works too, such as example.com/tree.",
+    "uploadIt": "Upload the zip file to that folder with the file manager, and unpack it there. If the file manager cannot unpack, do it on your computer and upload what was in it.",
+    "indexIsAtTop": "Check that the file index.html is at the top of the folder, and not one folder further in. Then remove the zip file.",
+    "openAddress": "Open the address. The tree is there.",
+    "wordpressIsNotTouched": "WordPress and other systems on the same web host are not touched, as long as the folder is a new one.",
+    "noWebHost": "If you have no web host",
+    "cloudflarePages": "Cloudflare Pages is one that takes the zip file as it is, and is free for a site like this. Create an account, and follow <link>their guide to uploading a finished site</link>. You get an address from them, and can use your own domain as well.",
+    "updateIt": "When the tree has grown",
+    "replaceFiles": "The website does not follow along by itself. Download it again, delete what is in the folder, and unpack the new one there. Then nobody you have taken out is left behind, and you get the newest version of Aner as well.",
+    "keepYourFile": "The website is a copy with things left out. Keep saving your own file.",
+    "whatIsLeftOut": "What Aner leaves out",
+    "peopleLeftOut": "Everyone who may be alive, and everyone who died within the last 10 years. Someone without dates counts as alive, unless their relatives show that they lived long ago.",
+    "familiesLeftOut": "What is recorded about a couple when one of them is private, such as the wedding.",
+    "textsLeftOut": "Notes, sources and other texts that name someone private.",
+    "photosLeftOut": "Photos that also belong to someone private, and what the camera wrote in the others, such as where they were taken.",
+    "filesLeftOut": "Recordings and PDF documents, because Aner cannot see who they are about.",
+    "ownWorkLeftOut": "Phone numbers, email addresses that have a field of their own, and where you have looked.",
+    "whatYouMustCheck": "What you must check yourself",
+    "readNotes": "Aner looks for names. A note can tell about a living person without naming them, and a photo can show one.",
+    "youAreResponsible": "What you publish is your responsibility. The GDPR and the rules about photos apply to you, and people can ask you to remove what is about them. Read more about <link>privacy and family trees</link>.",
+    "askWhenInDoubt": "When in doubt, leave it out. What has been on the web can have been copied."
   }
 }

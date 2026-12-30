@@ -10,8 +10,8 @@
     "node": "^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build && node scripts/finish-site.ts",
+    "start": "ng serve aner",
+    "build": "ng build aner && ng build viewer && node scripts/finish-site.ts",
     "test": "vp test run",
     "format": "vp fmt .",
     "e2e": "playwright test",

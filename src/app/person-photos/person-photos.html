@@ -1,8 +1,10 @@
 <div class="heading">
   <h2>{{ 'common.photos' | translate }}</h2>
-  <button type="button" class="quiet no-print" (click)="choose()">
-    {{ 'personPhotos.addPhotos' | translate }}
-  </button>
+  @if (editor.canEdit) {
+    <button type="button" class="quiet no-print" (click)="choose()">
+      {{ 'personPhotos.addPhotos' | translate }}
+    </button>
+  }
 </div>
 
 @if (pictures().length > 0) {
@@ -15,7 +17,7 @@
       </li>
     }
   </ul>
-} @else if (others().length === 0 && !missing()) {
+} @else if (editor.canEdit && others().length === 0 && !missing()) {
   <button type="button" class="place no-print" (click)="choose()">
     <msr-add-photo-alternate-icon aria-hidden="true" />
     @if (isOver()) {
@@ -44,15 +46,17 @@
   </p>
 }
 
-@if (missing()) {
+@if (editor.canEdit && missing()) {
   <p class="missing no-print">
     {{ missing() }}
     <button app-find-photos class="button"></button>
   </p>
 }
 
-<button type="button" class="quiet attach no-print" (click)="attach()">
-  {{ 'personPhotos.addRecordingOrDocument' | translate }}
-</button>
+@if (editor.canEdit) {
+  <button type="button" class="quiet attach no-print" (click)="attach()">
+    {{ 'personPhotos.addRecordingOrDocument' | translate }}
+  </button>
+}
 
 <dialog app-photo-viewer [(openKey)]="openKey" [pictures]="pictures()" [person]="person()"></dialog>

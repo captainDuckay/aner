@@ -74,7 +74,7 @@ body {
   margin: 0;
 }
 
-html:has(app-workspace) {
+html:has(app-workspace, app-published-tree) {
   overscroll-behavior: none;
 }
 

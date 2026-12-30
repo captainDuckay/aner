@@ -22,7 +22,7 @@ export class EventEntry {
   readonly personId = input.required<string>();
   readonly age = input('');
 
-  readonly #editor = inject(Editor);
+  protected readonly editor = inject(Editor);
   readonly #store = inject(TreeStore);
 
   protected readonly partner = computed(() => {
@@ -42,6 +42,6 @@ export class EventEntry {
 
   protected edit(): void {
     const { ownerId, index } = this.event();
-    this.#editor.open({ kind: 'event', personId: this.personId(), ownerId, index });
+    this.editor.open({ kind: 'event', personId: this.personId(), ownerId, index });
   }
 }

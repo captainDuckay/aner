@@ -10,6 +10,7 @@ import { MsrFlagIconComponent } from '@captains-chest/material-symbols-rounded-i
 import { MsrFolderOpenIconComponent } from '@captains-chest/material-symbols-rounded-icons/folder-open';
 import { MsrIosShareIconComponent } from '@captains-chest/material-symbols-rounded-icons/ios-share';
 import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-rounded-icons/library-books';
+import { MsrPublicIconComponent } from '@captains-chest/material-symbols-rounded-icons/public';
 import { MsrSaveIconComponent } from '@captains-chest/material-symbols-rounded-icons/save';
 import { MsrSettingsIconComponent } from '@captains-chest/material-symbols-rounded-icons/settings';
 import { MsrShieldPersonIconComponent } from '@captains-chest/material-symbols-rounded-icons/shield-person';
@@ -39,6 +40,7 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrFolderOpenIconComponent,
     MsrIosShareIconComponent,
     MsrLibraryBooksIconComponent,
+    MsrPublicIconComponent,
     MsrSaveIconComponent,
     MsrSettingsIconComponent,
     MsrShieldPersonIconComponent,
@@ -62,6 +64,7 @@ export class TreeMenu {
   protected readonly bookLink = computed(() => this.#store.linkTo('book', this.#store.focus()));
   protected readonly sourcesLink = computed(() => this.#store.linkTo('sources'));
   protected readonly numbersLink = computed(() => this.#store.linkTo('numbers'));
+  protected readonly publishLink = computed(() => this.#store.linkTo('publish'));
   protected readonly compareLink = computed(() => this.#store.linkTo('compare'));
 
   protected readonly missingPhotos = computed(() => this.#photos.missing().length);

@@ -38,7 +38,7 @@
   <h2>{{ 'privacy.peopleInTree' | translate }}</h2>
   <p>{{ 'privacy.householdExemption' | translate }}</p>
   <p>{{ 'privacy.deadInDenmark' | translate }}</p>
-  <p>{{ 'privacy.shareWithoutLiving' | translate }}</p>
+  <p app-phrase="privacy.shareWithoutLiving" [links]="{ link: 'publish-your-tree/' }"></p>
 
   <h2>{{ 'privacy.agents' | translate }}</h2>
   <p>{{ 'privacy.agentsPassOn' | translate }}</p>

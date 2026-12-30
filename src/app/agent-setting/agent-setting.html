@@ -1,0 +1,15 @@
+<legend>{{ 'settings.agents' | translate }}</legend>
+<div class="switch">
+  @for (choice of choices; track choice.value) {
+    <label>
+      <input
+        type="radio"
+        name="aner-agents"
+        [attr.value]="choice.value"
+        (change)="agents.choose(choice.value)"
+      />
+      {{ choice.name | translate }}
+    </label>
+  }
+</div>
+<p id="agents-help">{{ 'settings.agentsHelp' | translate }}</p>

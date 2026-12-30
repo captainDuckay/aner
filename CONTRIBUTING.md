@@ -167,6 +167,16 @@ To add a language:
 
 The pages in the new language are then built, and the language can be chosen in the settings.
 
+## Publishing a family tree
+
+"Publish as a website" makes a zip with a site the owner can put on any web host. Everything happens in the browser, and nothing is uploaded.
+
+- **`publishing/`** decides who is private and makes the public copy of the tree. It is the only thing between the living and the open internet. When in doubt it hides, and any change to it needs a test. Private people are left out, or kept as an empty "Private person" where they hold the family together.
+- **`site-package/`** draws the photos again without what the camera wrote in them, and puts the tree, the photos and the viewer in the zip. The preview shows those same files, so what the owner approves is what the public gets.
+- **The viewer** (`viewer/`, `src/viewer.ts`) is a second Angular project that shows the tree with the same components as Aner. `pnpm build` builds both and puts the viewer in `dist/aner/browser/viewer`. With `pnpm start` there is no viewer, so try publishing on a finished build.
+- A component that can change the tree asks `Editor.canEdit` first. The viewer turns it off through `allowsEditing` in `editor/constants.ts`.
+- The viewer must work in any folder, without HTTPS and without rules on the host. Use relative links, and keep the parts of the address behind `#`.
+
 ## Publishing aner.app
 
 Publish a release on GitHub, with a tag such as `v0.2.0` on a commit in `main`. The [Publish workflow](.github/workflows/publish.yml) does the rest:

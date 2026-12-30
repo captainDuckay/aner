@@ -1,0 +1,139 @@
+import { readFile } from 'node:fs/promises';
+import { BrowserContext, Page, expect, test } from '@playwright/test';
+import { readZip } from '../src/app/zip/functions';
+import { card, choose, openExample, withoutFilePickers } from './journeys';
+
+const siteAddress = 'http://family.example/tree/';
+const types: Readonly<Record<string, string>> = {
+  css: 'text/css',
+  html: 'text/html',
+  jpg: 'image/jpeg',
+  js: 'text/javascript',
+  json: 'application/json',
+  svg: 'image/svg+xml',
+};
+const pixel = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
+
+const openPublishing = async (page: Page): Promise<void> => {
+  await page.getByRole('button', { name: /people$/ }).click();
+  await page.getByRole('link', { name: 'Publish as a website' }).click();
+  await expect(page.getByRole('heading', { name: 'Publish as a website' })).toBeVisible();
+};
+
+const openPreview = async (page: Page): Promise<Page> => {
+  const opened = page.waitForEvent('popup');
+  await page.getByRole('link', { name: 'Open the preview' }).click();
+  return opened;
+};
+
+const downloadSite = async (page: Page): Promise<ReadonlyMap<string, Buffer>> => {
+  await page.getByRole('checkbox', { name: 'I have looked at the preview' }).check();
+  const started = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download the website' }).click();
+  const zip = new Blob([await readFile(await (await started).path())]);
+  const files = await Promise.all(
+    (await readZip(zip)).map(async (entry) => {
+      const content = Buffer.from(await (await entry.read()).arrayBuffer());
+      return [entry.name, content] as const;
+    }),
+  );
+  return new Map(files);
+};
+
+// An ordinary web host: without https, in a folder, and with nothing but the files.
+const host = async (
+  context: BrowserContext,
+  files: ReadonlyMap<string, Buffer>,
+): Promise<readonly string[]> => {
+  const others: string[] = [];
+  await context.route(/^https?:/, async (route) => {
+    const url = route
+      .request()
+      .url()
+      .replace(/[?#].*/, '');
+    if (!url.startsWith(siteAddress)) {
+      others.push(url);
+      return route.abort();
+    }
+    const path = url.slice(siteAddress.length) || 'index.html';
+    const body = files.get(path);
+    return body
+      ? route.fulfill({ body, contentType: types[path.split('.').at(-1) ?? ''] })
+      : route.fulfill({ status: 404 });
+  });
+  return others;
+};
+
+test('a tree becomes a website without the living, on any web host', async ({ page, browser }) => {
+  test.setTimeout(60_000);
+  await withoutFilePickers(page);
+  await openExample(page);
+  await card(page, 'Aksel Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await choose(page, 'Add photos', { name: 'Aksel.png', mimeType: 'image/png', buffer: pixel });
+  await expect(page.getByRole('img', { name: 'Photo of Aksel Linden' }).first()).toBeVisible();
+
+  await openPublishing(page);
+  await expect(page.getByText('41 people are shown in full, and 8 are private.')).toBeVisible();
+  await expect(page.getByText('Clara has the books')).toBeVisible();
+
+  const preview = await openPreview(page);
+  await expect(card(preview, 'Private person').first()).toBeVisible();
+  await expect(card(preview, 'Aksel Linden')).toBeVisible();
+  await expect(preview.getByText('Clara')).toHaveCount(0);
+
+  const files = await downloadSite(page);
+  const tree = files.get('tree.json')?.toString() ?? '';
+  expect(tree).toContain('Aksel /Linden/');
+  expect(tree).not.toContain('Clara');
+  expect(tree).not.toContain('Aksel.png');
+  expect([...files.keys()]).toContain('photos/1.jpg');
+
+  const context = await browser.newContext({ locale: 'da-DK', serviceWorkers: 'block' });
+  const others = await host(context, files);
+  const site = await context.newPage();
+  const errors: string[] = [];
+  site.on('pageerror', ({ message }) => errors.push(message));
+  await site.goto(siteAddress);
+  await expect(card(site, 'Privat person').first()).toBeVisible();
+  await expect(site).toHaveTitle(/Linden/);
+  await card(site, 'Aksel Linden').click();
+  await site.getByRole('link', { name: 'Livshistorie' }).click();
+  await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
+  await expect(site.getByRole('button', { name: 'Billede af Aksel Linden' }).last()).toBeVisible();
+  await expect
+    .poll(() =>
+      site
+        .getByRole('img', { name: 'Billede af Aksel Linden' })
+        .first()
+        .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await expect(site.getByRole('button', { name: /Rediger|Tilføj|Skriv|Fjern/ })).toHaveCount(0);
+  await site.getByRole('link', { name: 'Steder' }).first().click();
+  await expect(site.getByRole('button', { name: /Varde/ }).first()).toBeVisible();
+  expect(others).toEqual([]);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
+test('someone is only shown after a warning, and can be made private again', async ({ page }) => {
+  await openExample(page);
+  await openPublishing(page);
+  await page.getByRole('button', { name: 'Show anyway: Clara Linden' }).click();
+  const warning = page.getByRole('dialog', { name: 'Show Clara Linden to everyone?' });
+  await expect(warning.getByText('ask them first')).toBeVisible();
+  await warning.getByRole('button', { name: 'Show everything' }).click();
+  await expect(page.getByText('42 people are shown in full, and 7 are private.')).toBeVisible();
+
+  await page.getByRole('checkbox', { name: 'I have looked at the preview' }).check();
+  await page.getByRole('button', { name: 'Make private again' }).click();
+  await expect(page.getByText('41 people are shown in full, and 8 are private.')).toBeVisible();
+  await expect(
+    page.getByRole('checkbox', { name: 'I have looked at the preview' }),
+  ).not.toBeChecked();
+  await expect(page.getByRole('button', { name: 'Download the website' })).toBeDisabled();
+});

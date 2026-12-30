@@ -70,7 +70,7 @@ const collectReferences = (record: GedcomRecord): readonly string[] => [
 ];
 
 // Shared notes and sources can describe the people who were just hidden.
-const removeUnused = (records: GedcomRecords): GedcomRecords => {
+export const removeUnused = (records: GedcomRecords): GedcomRecords => {
   const byId = new Map(records.map((record) => [record.id, record]));
   const used = new Set(records.filter(({ tag }) => alwaysKeptTags.includes(tag)));
   for (const record of used) {
@@ -82,7 +82,7 @@ const removeUnused = (records: GedcomRecords): GedcomRecords => {
   return records.filter((record) => used.has(record));
 };
 
-const createPublicHead = (records: GedcomRecords, now: Date): GedcomRecords => {
+export const createPublicHead = (records: GedcomRecords, now: Date): GedcomRecords => {
   const version = childWithTag(
     records.find(({ tag }) => tag === 'HEAD'),
     'GEDC',

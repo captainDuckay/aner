@@ -92,6 +92,7 @@ export class TreeChart {
           orientation: this.orientation(),
           generations: this.generations(),
           toggledKeys: this.#toggledKeys(),
+          offersParents: this.editor.canEdit,
         })
       : undefined;
   });

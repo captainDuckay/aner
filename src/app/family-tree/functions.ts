@@ -47,6 +47,10 @@ import {
 import { Evidence, ParentKind, Sex, NameKind } from './types';
 
 export const unknownName = (): string => translate('familyTree.nameUnknown');
+export const privateName = (): string => translate('familyTree.privatePerson');
+
+export const isConfidential = (record: GedcomRecord): boolean =>
+  /privacy|confidential/i.test(valueOf(record, 'RESN'));
 
 type RecordIndex = ReadonlyMap<string, GedcomRecord>;
 
@@ -478,7 +482,8 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const nameRecord = childWithTag(record, 'NAME');
   const surname =
     /\/([^/]*)\//.exec(nameRecord?.value ?? '')?.[1].trim() ?? valueOf(nameRecord, 'SURN');
-  const name = formatName(nameRecord?.value ?? '') || unknownName();
+  const nameless = !nameRecord && isConfidential(record) ? privateName : unknownName;
+  const name = formatName(nameRecord?.value ?? '') || nameless();
   const partnerFamilyIds = orderFamilies(
     links.partnerFamilyIds.get(id),
     referencedIds(record, 'FAMS'),

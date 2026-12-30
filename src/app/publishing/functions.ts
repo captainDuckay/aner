@@ -1,0 +1,230 @@
+import { isConfidential, peopleWithIds } from '../family-tree/functions';
+import { FamilyTree, Person } from '../family-tree/models';
+import {
+  childWithTag,
+  childrenWithTag,
+  createRecord,
+  referencedId,
+  toPlainText,
+} from '../gedcom/functions';
+import { GedcomRecord } from '../gedcom/models';
+import { GedcomRecords } from '../gedcom/types';
+import { createPublicHead, removeUnused } from '../living/functions';
+import { listFiles } from '../photos/functions';
+import { isSearch } from '../searches/functions';
+import { changeRecord, setStartPerson, withChildren } from '../tree-editing/functions';
+import {
+  confidentialNotice,
+  familyLinkTags,
+  memberTags,
+  namePieceTags,
+  neverPublishedTags,
+  noteTags,
+  releasedTag,
+} from './constants';
+import { MentionFinder, createMentionFinders } from './mentions';
+import { PublicTree, PublishingChoices, WithheldText } from './models';
+import { findPrivatePeople } from './privacy';
+
+// The month of JAN is not someone called Jan, but a date can also be told in words.
+const isPlainDate = ({ tag, value }: GedcomRecord): boolean =>
+  tag === 'DATE' && !value.includes('(');
+
+export const isReleased = (record: GedcomRecord): boolean =>
+  childWithTag(record, releasedTag) !== undefined;
+
+export const setReleased = (
+  records: GedcomRecords,
+  personId: string,
+  isPublic: boolean,
+): GedcomRecords =>
+  changeRecord(records, personId, (record) =>
+    withChildren(record, [
+      ...record.children.filter(({ tag }) => tag !== releasedTag),
+      ...(isPublic ? [createRecord(releasedTag, 'Y')] : []),
+    ]),
+  );
+
+const isPointer = (value: string): boolean => /^@[^@#\s][^@]*@$/.test(value.trim());
+
+const pointsInto = (ids: { has(id: string): boolean }, { value }: GedcomRecord): boolean =>
+  isPointer(value) && ids.has(referencedId(value));
+
+const partnersIn = (family: GedcomRecord): readonly string[] =>
+  ['HUSB', 'WIFE'].flatMap((tag) =>
+    childrenWithTag(family, tag).map(({ value }) => referencedId(value)),
+  );
+
+const linksOnly = (record: GedcomRecord, tags: readonly string[]): GedcomRecords =>
+  record.children.filter(({ tag }) => tags.includes(tag)).map((link) => withChildren(link, []));
+
+// Someone private is only worth a place in the tree when they hold two parts of it together.
+const findUnneededPeople = (
+  tree: FamilyTree,
+  isPrivate: (id: string) => boolean,
+  startId: string | undefined,
+): ReadonlySet<string> => {
+  const familiesOf = new Map<string, Set<string>>();
+  const membersOf = new Map<string, Set<string>>();
+  for (const { id, fatherId, motherId, childIds } of tree.families.values()) {
+    const members = [fatherId, motherId, ...childIds].filter((member) => member !== undefined);
+    membersOf.set(id, new Set(members));
+    for (const member of members) {
+      familiesOf.set(member, (familiesOf.get(member) ?? new Set()).add(id));
+    }
+  }
+
+  const unneeded = new Set<string>();
+  const waiting = [...tree.people.keys()].filter(isPrivate);
+  for (const id of waiting) {
+    const families = familiesOf.get(id) ?? new Set();
+    if (unneeded.has(id) || id === startId || families.size > 1) continue;
+    unneeded.add(id);
+    for (const familyId of families) {
+      const members = membersOf.get(familyId);
+      members?.delete(id);
+      const [last, ...others] = members ?? [];
+      if (last === undefined || others.length > 0) continue;
+      familiesOf.get(last)?.delete(familyId);
+      if (isPrivate(last)) waiting.push(last);
+    }
+  }
+  return unneeded;
+};
+
+const collectPrivateFiles = (
+  records: GedcomRecords,
+  isPrivateRecord: (record: GedcomRecord) => boolean,
+): ReadonlySet<string> => {
+  const recordOf = new Map(records.map((record) => [record.id, record]));
+  const filesOf = (record: GedcomRecord): readonly string[] => [
+    ...listFiles([record]),
+    ...record.children.flatMap((child) => {
+      const target = child.tag === 'OBJE' ? recordOf.get(referencedId(child.value)) : undefined;
+      return target ? listFiles([target]) : filesOf(child);
+    }),
+  ];
+  return new Set(records.filter(isPrivateRecord).flatMap(filesOf));
+};
+
+const losesMeaningWithout: Readonly<Record<string, string>> = {
+  OBJE: 'TITL',
+  FILE: 'TITL',
+  SOUR: 'TITL',
+};
+
+const removeDangling = (record: GedcomRecord, ids: ReadonlySet<string>): GedcomRecord => {
+  let isChanged = false;
+  const children = record.children.flatMap((child) => {
+    if (isPointer(child.value) && !pointsInto(ids, child)) {
+      isChanged = true;
+      return [];
+    }
+    const kept = removeDangling(child, ids);
+    isChanged ||= kept !== child;
+    return [kept];
+  });
+  return isChanged ? withChildren(record, children) : record;
+};
+
+export const prepareForPublic = (
+  records: GedcomRecords,
+  tree: FamilyTree,
+  { now, startId, includesNotes, photoFiles }: PublishingChoices,
+): PublicTree => {
+  const reasons = findPrivatePeople(records, tree, now);
+  const isPrivate = (id: string): boolean => reasons.has(id);
+  const unneeded = findUnneededPeople(tree, isPrivate, startId);
+  const isPrivateFamily = (record: GedcomRecord): boolean =>
+    record.tag === 'FAM' && (isConfidential(record) || partnersIn(record).some(isPrivate));
+  const privateFiles = collectPrivateFiles(
+    records,
+    (record) => isPrivate(record.id ?? '') || isPrivateFamily(record),
+  );
+  const canShowFile = (file: string): boolean => photoFiles.has(file) && !privateFiles.has(file);
+  const findersFor = createMentionFinders(tree, isPrivate);
+  const withheldTexts: WithheldText[] = [];
+
+  const clean = (
+    record: GedcomRecord,
+    mentions: MentionFinder,
+    person: Person | undefined,
+  ): GedcomRecord | undefined => {
+    const { tag, value } = record;
+    const isLeftOut =
+      neverPublishedTags.includes(tag) ||
+      isConfidential(record) ||
+      pointsInto(reasons, record) ||
+      isSearch(record) ||
+      (!includesNotes && noteTags.includes(tag)) ||
+      (tag === 'FILE' && !canShowFile(value.trim()));
+    if (isLeftOut) return undefined;
+    const isOwnName = person !== undefined && namePieceTags.includes(tag);
+    if (!isOwnName && !isPlainDate(record) && !isPointer(value) && mentions(value)) {
+      withheldTexts.push({ person, text: toPlainText(value) });
+      return undefined;
+    }
+    const children = record.children.flatMap((child) => clean(child, mentions, person) ?? []);
+    const kept = withChildren(record, children);
+    const title = losesMeaningWithout[tag];
+    const hasLostTitle = childWithTag(record, title) && !childWithTag(kept, title);
+    const hasLostFiles =
+      tag === 'OBJE' && childWithTag(record, 'FILE') && !childWithTag(kept, 'FILE');
+    return hasLostTitle || hasLostFiles ? undefined : kept;
+  };
+
+  const cleanFamily = (record: GedcomRecord): GedcomRecord | undefined => {
+    if (isPrivateFamily(record)) {
+      const members = linksOnly(record, memberTags).filter((link) => !pointsInto(unneeded, link));
+      return members.length > 1 ? withChildren(record, members) : undefined;
+    }
+    const parents = peopleWithIds(tree, partnersIn(record));
+    const mentions = findersFor(parents);
+    return withChildren(
+      record,
+      record.children.flatMap((child) =>
+        memberTags.includes(child.tag) && pointsInto(reasons, child)
+          ? withChildren(child, [])
+          : (clean(child, mentions, parents[0]) ?? []),
+      ),
+    );
+  };
+
+  const cleanPerson = (record: GedcomRecord): GedcomRecord => {
+    const person = tree.people.get(record.id ?? '');
+    if (!person || isPrivate(person.id)) {
+      return withChildren(record, [
+        createRecord('RESN', confidentialNotice),
+        ...linksOnly(record, familyLinkTags),
+      ]);
+    }
+    const mentions = findersFor([person]);
+    return withChildren(
+      record,
+      record.children.flatMap((child) => clean(child, mentions, person) ?? []),
+    );
+  };
+
+  const mentionsAnyone = findersFor([]);
+  const cleaned = records.flatMap((record) => {
+    if (['HEAD', 'SUBM', 'SUBN'].includes(record.tag)) return [];
+    if (record.tag === 'TRLR') return [record];
+    if (record.tag === 'FAM') return cleanFamily(record) ?? [];
+    if (record.tag !== 'INDI') return clean(record, mentionsAnyone, undefined) ?? [];
+    return unneeded.has(record.id ?? '') ? [] : [cleanPerson(record)];
+  });
+
+  const ids = new Set(cleaned.flatMap(({ id }) => id ?? []));
+  const linked = cleaned.map((record) => removeDangling(record, ids));
+  const publicRecords = [...createPublicHead(records, now), ...removeUnused(linked)];
+
+  return {
+    records: startId && ids.has(startId) ? setStartPerson(publicRecords, startId) : publicRecords,
+    publicCount: tree.people.size - reasons.size,
+    privatePeople: [...reasons].flatMap(([id, reason]) =>
+      peopleWithIds(tree, [id]).map((person) => ({ person, reason, isLeftOut: unneeded.has(id) })),
+    ),
+    withheldTexts,
+    photoFiles: [...new Set(listFiles(publicRecords))],
+  };
+};

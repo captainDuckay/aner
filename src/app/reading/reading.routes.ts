@@ -11,6 +11,7 @@ import { NordicSurnames } from '../nordic-surnames/nordic-surnames';
 import { NotFound } from '../not-found/not-found';
 import { PrintFamilyTree } from '../print-family-tree/print-family-tree';
 import { Privacy } from '../privacy/privacy';
+import { PublishYourTree } from '../publish-your-tree/publish-your-tree';
 
 export const readingRoutes: Routes = [
   {
@@ -51,6 +52,14 @@ export const readingRoutes: Routes = [
     title: 'reading.howToPrintFamilyTree',
     data: {
       description: 'reading.howLargeThePaperMustBe',
+    },
+  },
+  {
+    path: 'publish-your-tree',
+    component: PublishYourTree,
+    title: 'reading.publishYourFamilyTree',
+    data: {
+      description: 'reading.howToPublishYourTree',
     },
   },
   {

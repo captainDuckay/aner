@@ -181,6 +181,26 @@
     "yearsBeforeBirth": {
       "one": ", året før {name} blev født",
       "other": ", {count} år før {name} blev født"
+    },
+    "peopleShown": {
+      "one": "{count} person vises med alt",
+      "other": "{count} personer vises med alt"
+    },
+    "peoplePrivate": {
+      "one": "{count} er privat",
+      "other": "{count} er private"
+    },
+    "photosLeftOut": {
+      "one": "{count} billede er udeladt, fordi en privat person er med, eller fordi det ikke kunne åbnes.",
+      "other": "{count} billeder er udeladt, fordi en privat person er med, eller fordi de ikke kunne åbnes."
+    },
+    "filesLeftOut": {
+      "one": "{count} optagelse eller dokument er udeladt, for Aner kan ikke se, hvem det handler om.",
+      "other": "{count} optagelser og dokumenter er udeladt, for Aner kan ikke se, hvem de handler om."
+    },
+    "photosBeingPrepared": {
+      "one": "Gør det sidste billede klar…",
+      "other": "Gør billederne klar, {count} tilbage…"
     }
   },
   "about": {
@@ -678,7 +698,8 @@
     "nameAfterImmigration": "Navn efter indvandring",
     "professionalName": "Navn i arbejdet",
     "alsoKnownAs": "Også kendt som",
-    "otherName": "Et andet slags"
+    "otherName": "Et andet slags",
+    "privatePerson": "Privat person"
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Gratis skabeloner til stamtræ og anetavle",
@@ -1333,7 +1354,7 @@
     "peopleInTree": "Personerne i dit træ",
     "householdExemption": "Et slægtstræ fortæller også om andre mennesker, og nogle af dem lever. GDPR gælder ikke for det, du kun gør for dig selv og din familie (artikel 2, stk. 2, litra c). Reglerne kan gælde, hvis du offentliggør træet eller bruger det i dit arbejde, og så er det dig, der har ansvaret for det.",
     "deadInDenmark": "GDPR handler om de levende. Nogle lande beskytter også de døde: I Danmark gælder reglerne i ti år efter et dødsfald.",
-    "shareWithoutLiving": "Spørg de nulevende, før du deler det, du ved om dem. I træets menu kan du hente en kopi uden nulevende personer.",
+    "shareWithoutLiving": "Spørg de nulevende, før du deler det, du ved om dem. I træets menu kan du hente en kopi uden nulevende personer eller lave <link>en hjemmeside, du kan udgive</link>. Aner har den ikke liggende og får den ikke at se.",
     "agents": "AI-agenter",
     "agentsPassOn": "Nogle browsere har en AI-agent, der kan bruge Aner for dig. Den kan læse og rette i træerne i din browser, og det, den læser, bliver sendt til firmaet bag den. Hvad der sker med det dér, er en sag mellem dig og firmaet.",
     "agentsAreYourChoice": "Aner siger til, når en agent går i gang, viser, hvad den har ændret, og lader dig fortryde det. Du kan slå agenter fra under Indstillinger.",
@@ -1344,7 +1365,9 @@
     "youCanComplain": "Du kan også klage til datatilsynet i det land, hvor du bor. I Danmark er det <link>Datatilsynet</link>.",
     "whoIsBehind": "Hvem der står bag Aner",
     "privatePerson": "Aner er lavet og drevet af en privatperson, captainDuckay på GitHub, og ikke af et firma. <link>Skriv der</link>, hvis du har et spørgsmål om dit privatliv. Det, du skriver, er offentligt, så lad være med at skrive noget personligt.",
-    "lastChanged": "Senest ændret 29. december 2026."
+    "lastChanged": "Sidst ændret den 30. december 2026.",
+    "websiteToPublish": "Den hjemmeside, du er ved at lave af et træ, uden det private",
+    "lookBeforeYouPublish": "Så du kan se den, før du udgiver den"
   },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
@@ -1365,7 +1388,9 @@
     "danishAndNordicSurnames": "Efternavne i Norden: hvad -sen og -datter fortæller",
     "howPatronymicsWorked": "Sådan virkede patronymer som Jensen og Jensdatter, sådan kommer du fra efternavnet til faren, og derfor hedder søskende noget forskelligt.",
     "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser.",
-    "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra."
+    "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra.",
+    "publishYourFamilyTree": "Sådan udgiver du dit slægtstræ på din egen hjemmeside",
+    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis, uden database, og den virker på et almindeligt webhotel ved siden af WordPress."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1486,7 +1511,8 @@
     "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>.",
     "whatSurnamesTell": "Hvad efternavne fortæller",
     "privacy": "Privatliv",
-    "whatItWasLike": "Hvordan det var dengang"
+    "whatItWasLike": "Hvordan det var dengang",
+    "publishYourTree": "Udgiv dit træ"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",
@@ -1638,5 +1664,83 @@
   "yourTrees": {
     "yourTree": "Dit træ",
     "yourTrees": "Dine træer"
+  },
+  "publishing": {
+    "markedConfidential": "Markeret som privat i træet",
+    "diedRecently": "Døde inden for de sidste 10 år",
+    "deathWithoutDate": "Død, men intet fortæller hvornår",
+    "mayBeAlive": "Kan være i live",
+    "noDates": "Intet fortæller, hvornår de levede"
+  },
+  "publishPage": {
+    "title": "Udgiv som hjemmeside",
+    "lead": "Få dit træ som en færdig hjemmeside, som alle kan se sig om i, og ingen kan rette i. Du lægger den på dit eget webhotel. Det private bliver taget ud her i din browser, før noget forlader den.",
+    "howToPutItOnline": "Sådan lægger du den på nettet",
+    "whoIsShown": "Hvem alle kan se",
+    "summary": "{shown}, og {private}.",
+    "whoIsPrivate": "Private er dem, der kan være i live, og dem, der er døde inden for de sidste 10 år. De bliver udeladt. Hvor træet ville falde fra hinanden uden dem, står de som »Privat person«, og der står ikke andet om dem.",
+    "showAnyway": "Vis alligevel",
+    "showAnywayWho": "Vis alligevel: {person}",
+    "showWho": "Skal alle kunne se {person}?",
+    "everythingWillShow": "Alt, hvad træet fortæller om personen, kommer på hjemmesiden: navn, datoer, steder, noter og billeder.",
+    "askThemFirst": "Hvis personen er i live, så spørg først. Det er dig, der har ansvaret for det, du udgiver.",
+    "showEverything": "Vis alt",
+    "isShown": "{person} kommer med på hjemmesiden.",
+    "isPrivateAgain": "{person} er privat igen.",
+    "shownByYou": "Vises, fordi du har valgt det",
+    "makePrivateAgain": "Gør privat igen",
+    "textsLeftOut": "Tekster, der er udeladt",
+    "whyTextsAreLeftOut": "De ser ud til at nævne en privat person. Gør en af dem ikke det, så skriv den om i træet.",
+    "whatToInclude": "Hvad skal med?",
+    "nameOfSite": "Hjemmesidens navn",
+    "includeNotes": "Noter",
+    "lookAtItFirst": "Se den først",
+    "whatToLookFor": "Forhåndsvisningen er selve hjemmesiden, og kun du kan se den. Aner finder navnene på private personer i teksterne, men ikke alt, hvad der fortæller om dem: »min søster i Odense« bliver stående. Læs noterne, og se efter, hvem der er på billederne.",
+    "preparing": "Gør hjemmesiden klar…",
+    "openPreview": "Åbn forhåndsvisningen",
+    "iHaveLooked": "Jeg har set forhåndsvisningen, og alle må se det, der er i den.",
+    "download": "Hent hjemmesiden",
+    "fileName": "{title} (hjemmeside)",
+    "downloaded": "Hjemmesiden er hentet. Pak den ud i en tom mappe på dit webhotel.",
+    "couldNotBePacked": "Hjemmesiden kunne ikke samles. Se efter, om du har forbindelse, og prøv igen.",
+    "couldNotBePrepared": "Browseren kunne ikke vise forhåndsvisningen. Måske er det et privat vindue.",
+    "nobodyToShow": "Alle i træet er private, så der er ikke noget at udgive endnu."
+  },
+  "publishedTree": {
+    "notHere": "Der er ikke noget træ her",
+    "tryAgainLater": "Måske er det på vej. Prøv igen om lidt.",
+    "updated": "Opdateret {date}",
+    "madeWithAner": "Lavet med Aner"
+  },
+  "publishYourTree": {
+    "heading": "Læg dit slægtstræ på din egen hjemmeside",
+    "introduction": "Aner kan lave dit træ til en færdig hjemmeside. Den kræver hverken database eller programmer på webhotellet, så den virker næsten overalt, også ved siden af en hjemmeside, du allerede har.",
+    "makeIt": "Lav hjemmesiden",
+    "openMenu": "Åbn dit træ i <link>Aner</link>, og vælg <strong>Udgiv som hjemmeside</strong> i menuen ved træets navn.",
+    "seeWhoIsPrivate": "Se, hvem der er private, og hvilke tekster der er udeladt.",
+    "lookAtPreview": "Åbn forhåndsvisningen, og se dig om, som en fremmed ville gøre.",
+    "downloadIt": "Hent hjemmesiden. Den er én zip-fil.",
+    "putItOnline": "Læg den på dit webhotel",
+    "makeSubdomain": "Opret et subdomæne i webhotellets kontrolpanel, for eksempel slaegt.eksempel.dk, og lad det pege på en ny, tom mappe. En mappe på den hjemmeside, du har, virker også, for eksempel eksempel.dk/slaegt.",
+    "uploadIt": "Læg zip-filen i mappen med webhotellets filhåndtering, og pak den ud dér. Kan filhåndteringen ikke pakke ud, så gør det på din computer, og læg indholdet op.",
+    "indexIsAtTop": "Se efter, at filen index.html ligger øverst i mappen og ikke i en mappe længere inde. Fjern så zip-filen.",
+    "openAddress": "Åbn adressen. Træet er der.",
+    "wordpressIsNotTouched": "WordPress og andre systemer på samme webhotel bliver ikke rørt, så længe mappen er ny.",
+    "noWebHost": "Hvis du ikke har et webhotel",
+    "cloudflarePages": "Cloudflare Pages er et af dem, der tager imod zip-filen, som den er, og det er gratis til en side som denne. Opret en konto, og følg <link>deres vejledning i at lægge en færdig side op</link>. Du får en adresse af dem og kan også bruge dit eget domæne.",
+    "updateIt": "Når træet er vokset",
+    "replaceFiles": "Hjemmesiden følger ikke med af sig selv. Hent den igen, slet det, der ligger i mappen, og pak den nye ud dér. Så bliver ingen, du har taget ud, liggende, og du får også den nyeste udgave af Aner.",
+    "keepYourFile": "Hjemmesiden er en kopi, hvor noget er udeladt. Bliv ved med at gemme din egen fil.",
+    "whatIsLeftOut": "Det udelader Aner",
+    "peopleLeftOut": "Alle, der kan være i live, og alle, der er døde inden for de sidste 10 år. En person uden datoer regnes for levende, medmindre slægtninge viser, at det er længe siden.",
+    "familiesLeftOut": "Det, der står om et par, når en af dem er privat, for eksempel brylluppet.",
+    "textsLeftOut": "Noter, kilder og andre tekster, der nævner en privat person.",
+    "photosLeftOut": "Billeder, som også hører til en privat person, og det, kameraet har skrevet i de andre, for eksempel hvor de er taget.",
+    "filesLeftOut": "Optagelser og PDF-dokumenter, for Aner kan ikke se, hvem de handler om.",
+    "ownWorkLeftOut": "Telefonnumre, mailadresser, der har deres eget felt, og hvor du har ledt.",
+    "whatYouMustCheck": "Det skal du selv se efter",
+    "readNotes": "Aner leder efter navne. En note kan fortælle om en nulevende uden at nævne navnet, og et billede kan vise en.",
+    "youAreResponsible": "Du har ansvaret for det, du udgiver. GDPR og reglerne om billeder gælder for dig, og folk kan bede dig fjerne det, der handler om dem. Læs mere om <link>privatliv og slægtstræer</link>.",
+    "askWhenInDoubt": "Er du i tvivl, så lad være. Det, der har ligget på nettet, kan være kopieret."
   }
 }

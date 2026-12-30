@@ -2,6 +2,7 @@ import { Component, computed, inject, input, model, signal } from '@angular/core
 import { MsrAddPhotoAlternateIconComponent } from '@captains-chest/material-symbols-rounded-icons/add-photo-alternate';
 import { MsrDraftIconComponent } from '@captains-chest/material-symbols-rounded-icons/draft';
 import { Attachment } from '../attachment/attachment';
+import { Editor } from '../editor/editor';
 import { Media, Person } from '../family-tree/models';
 import { chooseFiles } from '../file-access/functions';
 import { FindPhotos } from '../find-photos/find-photos';
@@ -39,6 +40,7 @@ export class PersonPhotos {
   readonly person = input.required<Person>();
   readonly openKey = model<string>();
 
+  protected readonly editor = inject(Editor);
   readonly #import = inject(PhotoImport);
   readonly #photos = inject(Photos);
 
@@ -84,7 +86,7 @@ export class PersonPhotos {
   }
 
   protected onDragOver(event: DragEvent): void {
-    if (!event.dataTransfer?.types.includes('Files')) return;
+    if (!this.editor.canEdit || !event.dataTransfer?.types.includes('Files')) return;
     event.preventDefault();
     this.isOver.set(true);
   }
@@ -94,6 +96,7 @@ export class PersonPhotos {
   }
 
   protected onDrop(event: DragEvent): void {
+    if (!this.editor.canEdit) return;
     event.preventDefault();
     this.isOver.set(false);
     void this.#add([...(event.dataTransfer?.files ?? [])]);

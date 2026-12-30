@@ -51,6 +51,7 @@
   <button type="button" (click)="export.downloadWithoutLiving()">
     <msr-shield-person-icon /> {{ 'treeMenu.downloadWithoutLivingPeople' | translate }}
   </button>
+  <a [routerLink]="publishLink()"><msr-public-icon /> {{ 'publishPage.title' | translate }}</a>
   @if (missingPhotos()) {
     <hr />
     <button app-find-photos></button>

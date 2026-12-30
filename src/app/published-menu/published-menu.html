@@ -1,0 +1,24 @@
+<button type="button" class="trigger" popovertarget="tree-menu">
+  <span class="names">
+    <strong>{{ title() }}</strong>
+    <small>{{ published() }}</small>
+  </span>
+  <msr-unfold-more-icon aria-hidden="true" />
+</button>
+
+<div #menu class="menu" id="tree-menu" popover (click)="menu.hidePopover()">
+  <a [routerLink]="links().book"><msr-book-2-icon /> {{ 'familyBook.title' | translate }}</a>
+  <a [routerLink]="links().sources"
+    ><msr-library-books-icon /> {{ 'common.sources' | translate }}</a
+  >
+  <a [routerLink]="links().numbers"
+    ><msr-bar-chart-icon /> {{ 'familyNumbers.title' | translate }}</a
+  >
+  <hr />
+  <button type="button" popovertarget="settings">
+    <msr-settings-icon /> {{ 'settings.title' | translate }}
+  </button>
+  <a [href]="anerAddress" target="_blank" rel="noopener"
+    ><msr-info-icon /> {{ 'publishedTree.madeWithAner' | translate }}</a
+  >
+</div>

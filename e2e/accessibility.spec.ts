@@ -9,6 +9,7 @@ const readingPages = [
   'move-your-tree/',
   'family-tree-template/',
   'print-family-tree/',
+  'publish-your-tree/',
   'cousin-chart/',
   'nordic-surnames/',
   'free-archives/',
@@ -29,6 +30,7 @@ const views = [
   'book',
   'sources',
   'numbers',
+  'publish',
   'times',
   'person',
 ];

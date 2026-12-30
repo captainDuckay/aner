@@ -25,13 +25,15 @@
         <p class="story">{{ story() }}</p>
       }
       <div class="actions no-print">
-        <button
-          type="button"
-          class="button is-primary"
-          (click)="editor.open({ kind: 'person', personId: person.id })"
-        >
-          <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
-        </button>
+        @if (editor.canEdit) {
+          <button
+            type="button"
+            class="button is-primary"
+            (click)="editor.open({ kind: 'person', personId: person.id })"
+          >
+            <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
+          </button>
+        }
         <a class="button" [routerLink]="links().ancestors">
           <msr-account-tree-icon aria-hidden="true" /> {{ 'common.ancestors' | translate }}
         </a>
@@ -91,30 +93,36 @@
               ></li>
             }
           } @empty {
-            <li class="none">{{ 'personProfile.nothingIsRecordedYetStart' | translate }}</li>
+            @if (editor.canEdit) {
+              <li class="none">{{ 'personProfile.nothingIsRecordedYetStart' | translate }}</li>
+            }
           }
         </ol>
-        <button type="button" class="button no-print" (click)="addEvent(person.id)">
-          <msr-add-icon aria-hidden="true" /> {{ 'common.addSomethingThatHappened' | translate }}
-        </button>
+        @if (editor.canEdit) {
+          <button type="button" class="button no-print" (click)="addEvent(person.id)">
+            <msr-add-icon aria-hidden="true" /> {{ 'common.addSomethingThatHappened' | translate }}
+          </button>
+        }
       </section>
 
       <div class="side">
         <section>
           <div class="heading">
             <h2>{{ 'personProfile.family' | translate }}</h2>
-            <button
-              type="button"
-              class="quiet no-print"
-              [attr.aria-pressed]="isConnecting()"
-              (click)="isConnecting.set(!isConnecting())"
-            >
-              @if (isConnecting()) {
-                <span>{{ 'personProfile.done' | translate }}</span>
-              } @else {
-                <span>{{ 'personProfile.fixConnections' | translate }}</span>
-              }
-            </button>
+            @if (editor.canEdit) {
+              <button
+                type="button"
+                class="quiet no-print"
+                [attr.aria-pressed]="isConnecting()"
+                (click)="isConnecting.set(!isConnecting())"
+              >
+                @if (isConnecting()) {
+                  <span>{{ 'personProfile.done' | translate }}</span>
+                } @else {
+                  <span>{{ 'personProfile.fixConnections' | translate }}</span>
+                }
+              </button>
+            }
           </div>
           <app-relatives [person]="person" [opensProfile]="true" [canDisconnect]="isConnecting()" />
           @if (isConnecting()) {
@@ -126,84 +134,102 @@
               {{ 'personProfile.mergeWithSomeone' | translate }}
             </button>
           }
-          <app-add-relatives class="no-print" [person]="person" />
+          @if (editor.canEdit) {
+            <app-add-relatives class="no-print" [person]="person" />
+          }
         </section>
-        <section [class.no-print]="person.otherNames.length === 0">
-          <div class="heading">
-            <h2>{{ 'personProfile.otherNames' | translate }}</h2>
-            <button
-              type="button"
-              class="quiet no-print"
-              (click)="editor.open({ kind: 'name', personId: person.id, index: undefined })"
-            >
-              {{ 'nameForm.addName' | translate }}
-            </button>
-          </div>
-          @for (other of person.otherNames; track $index) {
-            <p class="other-name">
-              <span>{{ other.name }}</span>
-              @if (other.kind) {
-                <small>{{ other.kind }}</small>
-              }
-              @if (other.index !== undefined) {
+        @if (editor.canEdit || person.otherNames.length > 0) {
+          <section [class.no-print]="person.otherNames.length === 0">
+            <div class="heading">
+              <h2>{{ 'personProfile.otherNames' | translate }}</h2>
+              @if (editor.canEdit) {
                 <button
                   type="button"
                   class="quiet no-print"
-                  [attr.aria-label]="'nameForm.editThis' | translate: { name: other.name }"
-                  (click)="editor.open({ kind: 'name', personId: person.id, index: other.index })"
+                  (click)="editor.open({ kind: 'name', personId: person.id, index: undefined })"
                 >
-                  {{ 'common.edit' | translate }}
+                  {{ 'nameForm.addName' | translate }}
                 </button>
               }
-            </p>
-          } @empty {
-            <p class="none">{{ 'personProfile.whatElseWereTheyCalled' | translate }}</p>
-          }
-        </section>
-        <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>
-        <section [class.no-print]="person.notes.length === 0">
-          <div class="heading">
-            <h2>{{ 'personProfile.notes' | translate }}</h2>
-            <button
-              type="button"
-              class="quiet no-print"
-              (click)="editor.open({ kind: 'note', ownerId: person.id, index: newNoteIndex })"
-            >
-              {{ 'common.writeNote' | translate }}
-            </button>
-          </div>
-          @for (note of person.notes; track note.index) {
-            <p class="note">
-              <app-rich-text [text]="note.text" />
+            </div>
+            @for (other of person.otherNames; track $index) {
+              <p class="other-name">
+                <span>{{ other.name }}</span>
+                @if (other.kind) {
+                  <small>{{ other.kind }}</small>
+                }
+                @if (editor.canEdit && other.index !== undefined) {
+                  <button
+                    type="button"
+                    class="quiet no-print"
+                    [attr.aria-label]="'nameForm.editThis' | translate: { name: other.name }"
+                    (click)="editor.open({ kind: 'name', personId: person.id, index: other.index })"
+                  >
+                    {{ 'common.edit' | translate }}
+                  </button>
+                }
+              </p>
+            } @empty {
+              <p class="none">{{ 'personProfile.whatElseWereTheyCalled' | translate }}</p>
+            }
+          </section>
+        }
+        @if (editor.canEdit || person.media.length > 0) {
+          <section app-person-photos [(openKey)]="openPhotoKey" [person]="person"></section>
+        }
+        @if (editor.canEdit || person.notes.length > 0) {
+          <section [class.no-print]="person.notes.length === 0">
+            <div class="heading">
+              <h2>{{ 'personProfile.notes' | translate }}</h2>
+              @if (editor.canEdit) {
+                <button
+                  type="button"
+                  class="quiet no-print"
+                  (click)="editor.open({ kind: 'note', ownerId: person.id, index: newNoteIndex })"
+                >
+                  {{ 'common.writeNote' | translate }}
+                </button>
+              }
+            </div>
+            @for (note of person.notes; track note.index) {
+              <p class="note">
+                <app-rich-text [text]="note.text" />
+                @if (editor.canEdit) {
+                  <button
+                    type="button"
+                    class="quiet no-print"
+                    (click)="editor.open({ kind: 'note', ownerId: person.id, index: note.index })"
+                  >
+                    {{ 'common.edit' | translate }}
+                  </button>
+                }
+              </p>
+            } @empty {
+              <p class="none">{{ 'personProfile.whatDidTheyLookLike' | translate }}</p>
+            }
+          </section>
+        }
+        @if (editor.canEdit) {
+          <section [class.no-print]="person.searches.length === 0">
+            <div class="heading">
+              <h2>{{ 'personProfile.whereYouHaveLooked' | translate }}</h2>
               <button
                 type="button"
                 class="quiet no-print"
-                (click)="editor.open({ kind: 'note', ownerId: person.id, index: note.index })"
+                (click)="
+                  editor.open({ kind: 'search', personId: person.id, index: newSearchIndex })
+                "
               >
-                {{ 'common.edit' | translate }}
+                {{ 'personProfile.writeItDown' | translate }}
               </button>
-            </p>
-          } @empty {
-            <p class="none">{{ 'personProfile.whatDidTheyLookLike' | translate }}</p>
-          }
-        </section>
-        <section [class.no-print]="person.searches.length === 0">
-          <div class="heading">
-            <h2>{{ 'personProfile.whereYouHaveLooked' | translate }}</h2>
-            <button
-              type="button"
-              class="quiet no-print"
-              (click)="editor.open({ kind: 'search', personId: person.id, index: newSearchIndex })"
-            >
-              {{ 'personProfile.writeItDown' | translate }}
-            </button>
-          </div>
-          @for (search of person.searches; track search.index) {
-            <app-search-entry [search]="search" [personId]="person.id" />
-          } @empty {
-            <p class="none">{{ 'personProfile.lookedAndFoundNothing' | translate }}</p>
-          }
-        </section>
+            </div>
+            @for (search of person.searches; track search.index) {
+              <app-search-entry [search]="search" [personId]="person.id" />
+            } @empty {
+              <p class="none">{{ 'personProfile.lookedAndFoundNothing' | translate }}</p>
+            }
+          </section>
+        }
         @for (couple of couples(); track couple.family.id) {
           <section>
             <h2>{{ couple.title }}</h2>

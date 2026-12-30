@@ -13,6 +13,7 @@ import { MsrArrowBackIconComponent } from '@captains-chest/material-symbols-roun
 import { MsrArrowForwardIconComponent } from '@captains-chest/material-symbols-rounded-icons/arrow-forward';
 import { MsrCheckIconComponent } from '@captains-chest/material-symbols-rounded-icons/check';
 import { MsrCloseIconComponent } from '@captains-chest/material-symbols-rounded-icons/close';
+import { Editor } from '../editor/editor';
 import { Media, Person } from '../family-tree/models';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -47,6 +48,7 @@ export class PhotoViewer {
   readonly openKey = model<string>();
 
   readonly #document = inject(TreeDocument);
+  readonly #editor = inject(Editor);
   readonly #photos = inject(Photos);
 
   protected readonly label = computed(() => translate('common.photo'));
@@ -64,6 +66,9 @@ export class PhotoViewer {
   );
   protected readonly isMain = computed(
     () => this.#photos.portraitOf(this.person())?.key === this.openKey(),
+  );
+  protected readonly canEdit = computed(
+    () => this.#editor.canEdit && this.media()?.index !== undefined,
   );
   protected readonly isOwn = computed(() => this.media()?.ownerId === this.person().id);
   protected readonly isLarge = linkedSignal({ source: this.openKey, computation: () => false });
@@ -92,7 +97,7 @@ export class PhotoViewer {
   protected saveCaption(event?: Event): void {
     event?.preventDefault();
     const [media, caption] = [this.media(), this.draft().caption.trim()];
-    if (media?.index === undefined || caption === media.title) return;
+    if (!this.canEdit() || media?.index === undefined || caption === media.title) return;
     const { ownerId, index } = media;
     this.#document.edit(translate('photoViewer.savedCaption'), (records) =>
       captionPhoto(records, ownerId, index, caption),

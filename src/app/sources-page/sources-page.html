@@ -2,7 +2,7 @@
   <h1>{{ 'common.sources' | translate }}</h1>
   @if (hasSources()) {
     <p class="lead">{{ lead() }}</p>
-    @if (repeated()) {
+    @if (editor.canEdit && repeated()) {
       <div class="tidy">
         <p>{{ repeated() }}</p>
         <button type="button" class="button" (click)="joinRepeated()">
@@ -10,7 +10,7 @@
         </button>
       </div>
     }
-    @if (unused()) {
+    @if (editor.canEdit && unused()) {
       <div class="tidy">
         <p>{{ unused() }}</p>
         <button type="button" class="button" (click)="removeUnused()">

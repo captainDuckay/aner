@@ -114,6 +114,23 @@ describe('drawChart', () => {
     expect([shownIn(closed), shownIn(opened)]).toEqual([0, 2]);
   });
 
+  it('offers no empty places for parents to someone who can only look', () => {
+    const onlyMother = buildFamilyTree(
+      parseRecords(
+        '0 @I1@ INDI\n1 FAMC @F1@\n0 @I2@ INDI\n1 FAMS @F1@\n0 @F1@ FAM\n1 WIFE @I2@\n1 CHIL @I1@',
+      ),
+    );
+    const [start] = onlyMother.people.values();
+    const { cards } = drawChart('ancestors', onlyMother, start, {
+      ...options('horizontal'),
+      offersParents: false,
+    });
+    expect(cards.map(({ person }) => person?.id)).toEqual(['I1', 'I2']);
+    expect(cards.flatMap(({ toggles }) => toggles).some(({ addsParents }) => addsParents)).toBe(
+      false,
+    );
+  });
+
   it('offers the other parents where the parents are shown', () => {
     const adopted = buildFamilyTree(
       parseRecords(

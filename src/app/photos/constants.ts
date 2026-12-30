@@ -34,6 +34,7 @@ export const fileTypes: Readonly<Record<string, string>> = {
 };
 
 export const thumbnailSidePx = 240;
+export const publishedSidePx = 2400;
 export const thumbnailType = 'image/jpeg';
 export const thumbnailQuality = 0.82;
 export const thumbnailPaper = '#ffffff';

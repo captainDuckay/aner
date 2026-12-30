@@ -9,7 +9,7 @@
   background: var(--surface);
 }
 
-app-tree-menu {
+.menu {
   flex: 0 1 auto;
   min-width: 0;
 }
@@ -62,7 +62,7 @@ app-person-search {
     display: none;
   }
 
-  app-tree-menu {
+  .menu {
     flex: 1;
   }
 
@@ -87,7 +87,7 @@ app-person-search {
 }
 
 @media (max-height: 480px) and (min-width: 761px) {
-  app-tree-menu {
+  .menu {
     flex: 0 0 auto;
     max-width: 128px;
   }

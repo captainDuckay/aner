@@ -6,6 +6,7 @@ import { MsrGroupIconComponent } from '@captains-chest/material-symbols-rounded-
 import { MsrLocationOnIconComponent } from '@captains-chest/material-symbols-rounded-icons/location-on';
 import { MsrSignpostIconComponent } from '@captains-chest/material-symbols-rounded-icons/signpost';
 import { MsrTimelineIconComponent } from '@captains-chest/material-symbols-rounded-icons/timeline';
+import { Editor } from '../editor/editor';
 import { translate } from '../language/functions';
 import { chartViews } from '../tree-route/constants';
 import { TreeRoute } from '../tree-route/tree-route';
@@ -18,6 +19,7 @@ import { TreeStore } from '../tree-store/tree-store';
   styleUrl: './main-nav.scss',
 })
 export class MainNav {
+  readonly #editor = inject(Editor);
   readonly #store = inject(TreeStore);
   readonly #route = inject(TreeRoute);
 
@@ -60,6 +62,8 @@ export class MainNav {
         view: 'next',
         isActive: current === 'next',
       },
-    ].map((item) => ({ ...item, link: this.#store.linkTo(item.view, focus) }));
+    ]
+      .filter(({ view }) => this.#editor.canEdit || view !== 'next')
+      .map((item) => ({ ...item, link: this.#store.linkTo(item.view, focus) }));
   });
 }

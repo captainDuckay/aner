@@ -1,0 +1,43 @@
+<app-reading
+  [heading]="'publishYourTree.heading' | translate"
+  [introduction]="'publishYourTree.introduction' | translate"
+>
+  <h2>{{ 'publishYourTree.makeIt' | translate }}</h2>
+  <ol>
+    <li app-phrase="publishYourTree.openMenu" [links]="{ link: './' }"></li>
+    <li>{{ 'publishYourTree.seeWhoIsPrivate' | translate }}</li>
+    <li>{{ 'publishYourTree.lookAtPreview' | translate }}</li>
+    <li>{{ 'publishYourTree.downloadIt' | translate }}</li>
+  </ol>
+
+  <h2>{{ 'publishYourTree.putItOnline' | translate }}</h2>
+  <ol>
+    <li>{{ 'publishYourTree.makeSubdomain' | translate }}</li>
+    <li>{{ 'publishYourTree.uploadIt' | translate }}</li>
+    <li>{{ 'publishYourTree.indexIsAtTop' | translate }}</li>
+    <li>{{ 'publishYourTree.openAddress' | translate }}</li>
+  </ol>
+  <p>{{ 'publishYourTree.wordpressIsNotTouched' | translate }}</p>
+
+  <h2>{{ 'publishYourTree.noWebHost' | translate }}</h2>
+  <p app-phrase="publishYourTree.cloudflarePages" [links]="{ link: uploadGuideUrl }"></p>
+
+  <h2>{{ 'publishYourTree.updateIt' | translate }}</h2>
+  <p>{{ 'publishYourTree.replaceFiles' | translate }}</p>
+  <p>{{ 'publishYourTree.keepYourFile' | translate }}</p>
+
+  <h2>{{ 'publishYourTree.whatIsLeftOut' | translate }}</h2>
+  <ul>
+    <li>{{ 'publishYourTree.peopleLeftOut' | translate }}</li>
+    <li>{{ 'publishYourTree.familiesLeftOut' | translate }}</li>
+    <li>{{ 'publishYourTree.textsLeftOut' | translate }}</li>
+    <li>{{ 'publishYourTree.photosLeftOut' | translate }}</li>
+    <li>{{ 'publishYourTree.filesLeftOut' | translate }}</li>
+    <li>{{ 'publishYourTree.ownWorkLeftOut' | translate }}</li>
+  </ul>
+
+  <h2>{{ 'publishYourTree.whatYouMustCheck' | translate }}</h2>
+  <p>{{ 'publishYourTree.readNotes' | translate }}</p>
+  <p app-phrase="publishYourTree.youAreResponsible" [links]="{ link: 'privacy/' }"></p>
+  <p>{{ 'publishYourTree.askWhenInDoubt' | translate }}</p>
+</app-reading>

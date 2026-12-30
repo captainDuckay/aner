@@ -1,0 +1,118 @@
+<article>
+  <h1>{{ 'publishPage.title' | translate }}</h1>
+  <p class="lead">{{ 'publishPage.lead' | translate }}</p>
+  <p>
+    <a href="publish-your-tree/" target="_blank">{{
+      'publishPage.howToPutItOnline' | translate
+    }}</a>
+  </p>
+
+  @if (result(); as result) {
+    <section>
+      <h2>{{ 'publishPage.whoIsShown' | translate }}</h2>
+      <p class="summary">{{ summary() }}</p>
+      <p>{{ 'publishPage.whoIsPrivate' | translate }}</p>
+      @if (result.privatePeople.length > 0) {
+        <app-private-people [people]="result.privatePeople" (release)="toRelease.set($event)" />
+      }
+      @if (released().length > 0) {
+        <h3>{{ 'publishPage.shownByYou' | translate }}</h3>
+        <ul>
+          @for (person of released(); track person.id) {
+            <li>
+              <span>{{ person.name }}</span>
+              <button type="button" class="button" (click)="setReleased(person, false)">
+                {{ 'publishPage.makePrivateAgain' | translate }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    @if (texts().length > 0) {
+      <section>
+        <h2>{{ 'publishPage.textsLeftOut' | translate }}</h2>
+        <p>{{ 'publishPage.whyTextsAreLeftOut' | translate }}</p>
+        <ul>
+          @for (entry of texts(); track $index) {
+            <li class="text">
+              <strong>{{ entry.person?.name ?? ('common.source' | translate) }}</strong>
+              <span>{{ entry.text }}</span>
+            </li>
+          }
+        </ul>
+        @if (hiddenTexts() > 0) {
+          <button type="button" class="button" (click)="showMoreTexts()">
+            {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenTexts() } }}
+          </button>
+        }
+      </section>
+    }
+
+    @if (result.publicCount > 0) {
+      <section>
+        <h2>{{ 'publishPage.whatToInclude' | translate }}</h2>
+        <label class="field">
+          {{ 'publishPage.nameOfSite' | translate }}
+          <input type="text" autocomplete="off" [formField]="choices.title" />
+        </label>
+        <label class="choice">
+          <input type="checkbox" [formField]="choices.includesNotes" />
+          {{ 'publishPage.includeNotes' | translate }}
+        </label>
+        @if (hasPhotos()) {
+          <label class="choice">
+            <input type="checkbox" [formField]="choices.includesPhotos" />
+            {{ 'common.photos' | translate }}
+          </label>
+        }
+        @if (photosLeftOut()) {
+          <p>{{ photosLeftOut() }}</p>
+        }
+        @if (filesLeftOut()) {
+          <p>{{ filesLeftOut() }}</p>
+        }
+      </section>
+
+      <section>
+        <h2>{{ 'publishPage.lookAtItFirst' | translate }}</h2>
+        <p>{{ 'publishPage.whatToLookFor' | translate }}</p>
+        <div role="status">
+          @if (site.error()) {
+            <p>{{ 'publishPage.couldNotBePrepared' | translate }}</p>
+          } @else if (!isReady()) {
+            <p>{{ preparing() }}</p>
+          }
+        </div>
+        @if (isReady()) {
+          <a class="button" [href]="viewerFolder" target="_blank">
+            <msr-open-in-new-icon aria-hidden="true" />
+            {{ 'publishPage.openPreview' | translate }}
+          </a>
+          <label class="choice approval">
+            <input
+              type="checkbox"
+              [checked]="isApproved()"
+              (change)="isApproved.set(!isApproved())"
+            />
+            {{ 'publishPage.iHaveLooked' | translate }}
+          </label>
+          <button
+            type="button"
+            class="button is-primary"
+            [disabled]="!isApproved() || isPacking()"
+            (click)="download()"
+          >
+            <msr-download-icon aria-hidden="true" />
+            {{ 'publishPage.download' | translate }}
+          </button>
+        }
+      </section>
+    } @else {
+      <p>{{ 'publishPage.nobodyToShow' | translate }}</p>
+    }
+  }
+</article>
+
+<dialog app-release-dialog [(person)]="toRelease" (confirm)="setReleased($event, true)"></dialog>

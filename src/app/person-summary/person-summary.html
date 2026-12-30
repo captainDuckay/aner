@@ -29,13 +29,15 @@
   <a class="button is-primary" [routerLink]="profileLink()">
     <msr-person-icon aria-hidden="true" /> {{ 'personSummary.lifeStory' | translate }}
   </a>
-  <button
-    type="button"
-    class="button"
-    (click)="editor.open({ kind: 'person', personId: person().id })"
-  >
-    <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
-  </button>
+  @if (editor.canEdit) {
+    <button
+      type="button"
+      class="button"
+      (click)="editor.open({ kind: 'person', personId: person().id })"
+    >
+      <msr-edit-icon aria-hidden="true" /> {{ 'common.edit' | translate }}
+    </button>
+  }
   <a class="button" [routerLink]="centreLink()" queryParamsHandling="preserve">
     <msr-center-focus-strong-icon aria-hidden="true" /> {{ 'personSummary.centre' | translate }}
   </a>
@@ -53,4 +55,6 @@
 }
 
 <app-relatives [person]="person()" [choosesParents]="true" />
-<app-add-relatives [person]="person()" />
+@if (editor.canEdit) {
+  <app-add-relatives [person]="person()" />
+}

@@ -1,2 +1,5 @@
 /da / 301
 /da/* /:splat 301
+/viewer/map/* /map/:splat 301
+/viewer/history/* /history/:splat 301
+/viewer/scenes/* /scenes/:splat 301

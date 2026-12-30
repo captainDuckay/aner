@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
+import { Editor } from '../editor/editor';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import {
@@ -23,6 +24,7 @@ const fewSources = 12;
 export class SourcesPage {
   readonly source = input<string>();
 
+  protected readonly editor = inject(Editor);
   readonly #document = inject(TreeDocument);
 
   readonly #sources = computed(() => {

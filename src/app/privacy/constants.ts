@@ -4,6 +4,7 @@ export const keptInBrowser: readonly KeptItem[] = [
   { what: 'privacy.treesAndPhotos', why: 'privacy.goOnWhereYouStopped' },
   { what: 'privacy.choices', why: 'privacy.chooseOnce' },
   { what: 'privacy.hasTrees', why: 'privacy.showTreesAtOnce' },
+  { what: 'privacy.websiteToPublish', why: 'privacy.lookBeforeYouPublish' },
   { what: 'privacy.copyOfSite', why: 'privacy.worksOffline' },
 ];
 

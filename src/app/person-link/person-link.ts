@@ -14,6 +14,7 @@ export class PersonLink {
   readonly person = input.required<Person>();
   readonly role = input('');
   readonly opensProfile = input(false);
+  readonly showsEvidence = input(true);
 
   readonly #store = inject(TreeStore);
 

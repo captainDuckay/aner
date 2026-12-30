@@ -6,7 +6,7 @@ import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeRoute } from '../tree-route/tree-route';
 import { unusedForMs } from './constants';
-import { canBeKept, createThumbnail, findPortrait, listFiles } from './functions';
+import { canBeKept, createThumbnail, describeCrop, findPortrait, listFiles } from './functions';
 import { Picture } from './models';
 
 const noFiles: ReadonlySet<string> = new Set();
@@ -90,7 +90,7 @@ export class Photos {
     const treeId = this.#route.treeId();
     if (!treeId) return undefined;
     if (!isSmall) return (await this.#archive.read(treeId, file))?.content;
-    const key = [treeId, file, crop ? Object.values(crop).join() : ''] as const;
+    const key = [treeId, file, describeCrop(crop)] as const;
     return (await this.#archive.readThumbnail(key)) ?? this.#makeThumbnail(key, crop);
   }
 

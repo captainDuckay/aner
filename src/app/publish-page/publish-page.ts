@@ -1,0 +1,172 @@
+import {
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
+} from '@angular/core';
+import { FormField, debounce, form } from '@angular/forms/signals';
+import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
+import { MsrOpenInNewIconComponent } from '@captains-chest/material-symbols-rounded-icons/open-in-new';
+import { peopleWithIds } from '../family-tree/functions';
+import { Person } from '../family-tree/models';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
+import { Notices } from '../notices/notices';
+import { isPicture } from '../photos/functions';
+import { Photos } from '../photos/photos';
+import { PrivatePeople } from '../private-people/private-people';
+import { isReleased, prepareForPublic, setReleased } from '../publishing/functions';
+import { ReleaseDialog } from '../release-dialog/release-dialog';
+import { viewerFolder } from '../site-package/constants';
+import { SitePackage } from '../site-package/site-package';
+import { TreeDocument } from '../tree-document/tree-document';
+import { TreeStore } from '../tree-store/tree-store';
+
+const typingPauseMs = 400;
+const textsPerPage = 8;
+
+@Component({
+  selector: 'app-publish-page',
+  imports: [
+    FormField,
+    MsrDownloadIconComponent,
+    MsrOpenInNewIconComponent,
+    PrivatePeople,
+    ReleaseDialog,
+    Translate,
+  ],
+  providers: [SitePackage],
+  templateUrl: './publish-page.html',
+  styleUrl: './publish-page.scss',
+})
+export class PublishPage {
+  readonly #document = inject(TreeDocument);
+  readonly #notices = inject(Notices);
+  readonly #photos = inject(Photos);
+  readonly #store = inject(TreeStore);
+  protected readonly package = inject(SitePackage);
+
+  protected readonly viewerFolder = viewerFolder;
+  protected readonly toRelease = signal<Person | undefined>(undefined);
+  protected readonly choices = form(
+    linkedSignal({
+      source: () => this.#document.entry()?.id,
+      computation: () => ({
+        title: this.#document.entry()?.title ?? '',
+        includesNotes: true,
+        includesPhotos: true,
+      }),
+    }),
+    (path) => debounce(path.title, typingPauseMs),
+  );
+
+  readonly #pictures = computed(
+    () => new Set([...this.#photos.stored()].filter((file) => isPicture({ file, format: '' }))),
+  );
+  protected readonly hasPhotos = computed(() => this.#pictures().size > 0);
+  protected readonly result = computed(() => {
+    const tree = this.#document.tree();
+    return (
+      tree &&
+      prepareForPublic(this.#document.records(), tree, {
+        now: new Date(),
+        startId: this.#store.startPerson()?.id,
+        includesNotes: this.choices.includesNotes().value(),
+        photoFiles: this.choices.includesPhotos().value() ? this.#pictures() : new Set(),
+      })
+    );
+  });
+
+  protected readonly released = computed(() => {
+    const tree = this.#document.tree();
+    const ids = this.#document
+      .records()
+      .filter(isReleased)
+      .map(({ id }) => id);
+    return tree ? peopleWithIds(tree, ids) : [];
+  });
+  protected readonly summary = computed(() => {
+    const { publicCount = 0, privatePeople = [] } = this.result() ?? {};
+    return translate('publishPage.summary', {
+      shown: translate('counts.peopleShown', { count: publicCount }),
+      private: translate('counts.peoplePrivate', { count: privatePeople.length }),
+    });
+  });
+  readonly #textLimit = signal(textsPerPage);
+  protected readonly texts = computed(() =>
+    (this.result()?.withheldTexts ?? []).slice(0, this.#textLimit()),
+  );
+  protected readonly hiddenTexts = computed(
+    () => (this.result()?.withheldTexts.length ?? 0) - this.texts().length,
+  );
+  protected readonly photosLeftOut = computed(() => {
+    if (!this.choices.includesPhotos().value()) return '';
+    const count = this.#pictures().size - (this.result()?.photoFiles.length ?? 0);
+    return count > 0 ? translate('counts.photosLeftOut', { count }) : '';
+  });
+  protected readonly filesLeftOut = computed(() => {
+    const count = this.#photos.stored().size - this.#pictures().size;
+    return count > 0 ? translate('counts.filesLeftOut', { count }) : '';
+  });
+
+  readonly #title = computed(
+    () => this.choices.title().value().trim() || translate('common.familyTree'),
+  );
+  protected readonly site = resource({
+    params: () => {
+      const tree = this.result();
+      return tree && tree.publicCount > 0 ? { tree, title: this.#title() } : undefined;
+    },
+    loader: async ({ params: { tree, title }, abortSignal }) => {
+      const prepared = await this.package.prepare(tree, title, abortSignal);
+      await this.package.preview(prepared);
+      return prepared;
+    },
+  });
+  protected readonly isReady = computed(() => this.site.hasValue() && !this.site.isLoading());
+  protected readonly preparing = computed(() => {
+    const count = this.package.photosLeft();
+    return count > 0
+      ? translate('counts.photosBeingPrepared', { count })
+      : translate('publishPage.preparing');
+  });
+  protected readonly isApproved = linkedSignal({
+    source: () => (this.isReady() ? this.site.value() : undefined),
+    computation: () => false,
+  });
+  protected readonly isPacking = signal(false);
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
+  }
+
+  protected showMoreTexts(): void {
+    this.#textLimit.update((limit) => limit + textsPerPage);
+  }
+
+  protected setReleased(person: Person, isPublic: boolean): void {
+    this.#document.edit(
+      translate(isPublic ? 'publishPage.isShown' : 'publishPage.isPrivateAgain', {
+        person: person.name,
+      }),
+      (records) => setReleased(records, person.id, isPublic),
+    );
+  }
+
+  protected async download(): Promise<void> {
+    if (!this.isReady() || !this.isApproved() || !this.site.hasValue()) return;
+    this.isPacking.set(true);
+    try {
+      const fileName = translate('publishPage.fileName', { title: this.#title() });
+      await this.package.download(this.site.value(), fileName);
+      this.#notices.show(translate('publishPage.downloaded'));
+    } catch {
+      this.#notices.show(translate('publishPage.couldNotBePacked'));
+    } finally {
+      this.isPacking.set(false);
+    }
+  }
+}

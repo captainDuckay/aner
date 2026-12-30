@@ -19,7 +19,7 @@
     <img app-photo [media]="media" [alt]="description()" />
   </button>
   <footer>
-    @if (media.index !== undefined) {
+    @if (canEdit()) {
       <form (submit)="saveCaption($event)">
         <input
           type="text"
@@ -57,16 +57,16 @@
           <msr-arrow-forward-icon />
         </button>
       }
-      @if (isMain()) {
+      @if (canEdit() && isMain()) {
         <span class="main"
           ><msr-check-icon aria-hidden="true" /> {{ 'photoViewer.mainPhoto' | translate }}</span
         >
-      } @else if (isOwn() && media.index !== undefined) {
+      } @else if (isOwn() && canEdit()) {
         <button type="button" (click)="makeMain()">
           {{ 'photoViewer.useAsMainPhoto' | translate }}
         </button>
       }
-      @if (media.index !== undefined) {
+      @if (canEdit()) {
         <button type="button" (click)="remove()">{{ 'common.remove' | translate }}</button>
       }
     </div>

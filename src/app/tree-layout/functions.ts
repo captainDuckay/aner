@@ -173,8 +173,8 @@ const isOpen = (
 const isOfferOpen = (
   key: string,
   path: string,
-  { toggledKeys }: Pick<ChartOptions, 'toggledKeys'>,
-): boolean => (path === '') !== toggledKeys.has(key);
+  { toggledKeys, offersParents = true }: ChartOptions,
+): boolean => offersParents && (path === '') !== toggledKeys.has(key);
 
 const findOtherParents = (
   tree: FamilyTree,
@@ -201,6 +201,7 @@ const buildAncestorBranch = (
   const open =
     !isRepeat && (hasParents ? isOpen(key, path.length, options) : isOfferOpen(key, path, options));
   const nextSeen = [...seen, person.id];
+  const { offersParents = true } = options;
 
   const slotFor = (parent: Person | undefined, step: string): Branch<AncestorSlot> => {
     const parentPath = path + step;
@@ -230,19 +231,25 @@ const buildAncestorBranch = (
       path,
       person,
       missing: undefined,
-      toggle: isRepeat
-        ? undefined
-        : {
-            key,
-            isOpen: open,
-            hiddenCount: open ? 0 : ancestorsOf(tree, person).length - 1,
-            addsParents: !hasParents,
-            edge,
-          },
+      toggle:
+        isRepeat || !(hasParents || offersParents)
+          ? undefined
+          : {
+              key,
+              isOpen: open,
+              hiddenCount: open ? 0 : ancestorsOf(tree, person).length - 1,
+              addsParents: !hasParents,
+              edge,
+            },
       otherParents: open ? findOtherParents(tree, person, edge) : undefined,
     },
     breadth,
-    children: open ? [slotFor(father, 'f'), slotFor(mother, 'm')] : [],
+    children: open
+      ? [
+          ...(father || offersParents ? [slotFor(father, 'f')] : []),
+          ...(mother || offersParents ? [slotFor(mother, 'm')] : []),
+        ]
+      : [],
   };
 };
 

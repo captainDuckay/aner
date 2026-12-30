@@ -59,6 +59,7 @@ export interface ChartOptions {
   readonly orientation: Orientation;
   readonly generations: number;
   readonly toggledKeys: ReadonlySet<string>;
+  readonly offersParents?: boolean;
 }
 
 export interface Branch<T> {

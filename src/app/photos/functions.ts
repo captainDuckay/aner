@@ -8,6 +8,7 @@ import {
   fileTypes,
   folders,
   photoFolder,
+  publishedSidePx,
   thumbnailPaper,
   thumbnailQuality,
   thumbnailSidePx,
@@ -159,11 +160,16 @@ const cutWithin = ({ left, top, width, height }: Crop, { width: right, height: b
   };
 };
 
-export const createThumbnail = async (content: Blob, crop: Crop | undefined): Promise<Blob> => {
-  const bitmap = await createImageBitmap(content);
-  const whole = { left: 0, top: 0, width: bitmap.width, height: bitmap.height };
-  const { left, top, width, height } = crop ? cutWithin(crop, bitmap) : whole;
-  const scale = Math.min(1, thumbnailSidePx / Math.min(width, height));
+export const describeCrop = (crop: Crop | undefined): string =>
+  crop ? Object.values(crop).join() : '';
+
+export const thumbnailName = (file: string, crop: string): string => `${file}|${crop}`;
+
+const drawPart = (
+  bitmap: ImageBitmap,
+  { left, top, width, height }: Crop,
+  scale: number,
+): Promise<Blob> => {
   const canvas = new OffscreenCanvas(Math.ceil(width * scale), Math.ceil(height * scale));
   const context = canvas.getContext('2d');
   if (!context) throw new Error('This browser cannot make small pictures');
@@ -173,4 +179,19 @@ export const createThumbnail = async (content: Blob, crop: Crop | undefined): Pr
   context.drawImage(bitmap, left, top, width, height, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   return canvas.convertToBlob({ type: thumbnailType, quality: thumbnailQuality });
+};
+
+const allOf = ({ width, height }: Size): Crop => ({ left: 0, top: 0, width, height });
+
+export const createThumbnail = async (content: Blob, crop: Crop | undefined): Promise<Blob> => {
+  const bitmap = await createImageBitmap(content);
+  const part = crop ? cutWithin(crop, bitmap) : allOf(bitmap);
+  return drawPart(bitmap, part, Math.min(1, thumbnailSidePx / Math.min(part.width, part.height)));
+};
+
+// Drawing a photo again leaves out what the camera wrote in it, such as where it was taken.
+export const redrawPhoto = async (content: Blob): Promise<Blob> => {
+  const bitmap = await createImageBitmap(content);
+  const longestSide = Math.max(bitmap.width, bitmap.height);
+  return drawPart(bitmap, allOf(bitmap), Math.min(1, publishedSidePx / longestSide));
 };

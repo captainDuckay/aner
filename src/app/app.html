@@ -1,13 +1,6 @@
 <router-outlet />
-<dialog app-settings></dialog>
-
-<div class="notice" role="status">
-  @if (notice(); as notice) {
-    <p animate.enter="notice-enter" animate.leave="notice-leave">
-      {{ notice.text }}
-      @if (notice.actionLabel) {
-        <button type="button" (click)="act()">{{ notice.actionLabel }}</button>
-      }
-    </p>
-  }
-</div>
+<dialog app-settings>
+  <fieldset app-agent-setting></fieldset>
+  <a href="privacy/">{{ 'settings.privacy' | translate }}</a>
+</dialog>
+<app-notice-bar />

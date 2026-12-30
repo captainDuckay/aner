@@ -9,5 +9,7 @@
   }
   <span class="name">{{ person().name }}</span>
   <span class="years">{{ person().lifespan }}</span>
-  <app-evidence-mark [evidence]="person().evidence" />
+  @if (showsEvidence()) {
+    <app-evidence-mark [evidence]="person().evidence" />
+  }
 </a>
