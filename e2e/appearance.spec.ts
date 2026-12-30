@@ -8,14 +8,13 @@ const canvas = (page: Page): Promise<string> =>
 
 const firstPaint = async (page: Page): Promise<string> => {
   await page.addInitScript(() => {
-    requestAnimationFrame(() => {
-      Object.assign(window, {
-        firstCanvas: getComputedStyle(document.documentElement).colorScheme,
-      });
+    const firstCanvas = new Promise((resolve) => {
+      requestAnimationFrame(() => resolve(getComputedStyle(document.documentElement).colorScheme));
     });
+    Object.assign(window, { firstCanvas });
   });
   await page.reload();
-  return page.evaluate(() => (window as unknown as { firstCanvas: string }).firstCanvas);
+  return page.evaluate(() => (window as unknown as { firstCanvas: Promise<string> }).firstCanvas);
 };
 
 test.use({ colorScheme: 'light' });
