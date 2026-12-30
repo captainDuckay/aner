@@ -3,6 +3,7 @@ name: Publish
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -63,3 +64,19 @@ jobs:
       - run: node scripts/tell-search-engines.ts
         env:
           PAGES: ${{ needs.deploy.outputs.changed-pages }}
+
+  report:
+    needs: [check, deploy, verify]
+    if: failure() && github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - run: |
+          gh issue create --assignee "$GITHUB_REPOSITORY_OWNER" \
+            --title "Publishing $GITHUB_REF_NAME failed" \
+            --body "The release with updated packages did not get through: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

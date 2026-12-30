@@ -191,6 +191,15 @@ The files with a code in their name are kept for a minute only, although they ne
 
 Never publish a second address with the same site, such as `workers.dev`, for the same reason.
 
+## Updating packages
+
+[Dependabot](.github/dependabot.yml) looks for new versions every week, and waits until a version is seven days old. Security fixes do not wait.
+
+- **Minor and patch versions** come in one pull request. When Check is green, the [Release updates workflow](.github/workflows/release-updates.yml) merges it and publishes the next patch version, such as `v0.2.1`. That release holds everything on `main`, so do not leave work there that is not ready for visitors. If publishing fails, an issue is opened.
+- **Major versions** and new versions of the GitHub actions wait for someone to merge them.
+- **Vite+** is updated by hand, because `vite` and `vite-plus` in `pnpm-workspace.yaml` have to be a pair that belongs together.
+- **TypeScript** and `@types/node` get only the versions that Angular and our Node.js can use. Raise them by hand along with those.
+
 ## Adding a free archive
 
 Archives are listed by country in [`src/app/archives/constants.ts`](src/app/archives/constants.ts). An archive belongs there when anyone can use it for free and it holds original records or an index to them.
