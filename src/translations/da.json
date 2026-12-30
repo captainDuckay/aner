@@ -806,7 +806,6 @@
     "about": "omkring {years}",
     "relativeDied": "{role} død",
     "relativeBorn": "{role} født",
-    "partnerDied": "Partner død",
     "onDate": " den {date}",
     "inYear": " i {date}",
     "betweenDates": " mellem {start} og {end}",
@@ -835,7 +834,9 @@
     "lessThanDay": "under et døgn",
     "lessThanYear": "under et år",
     "old": ", {age} gammel",
-    "relativeBaptised": "{role} døbt"
+    "relativeBaptised": "{role} døbt",
+    "relativeBuried": "{role} begravet",
+    "relativeCremated": "{role} kremeret"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Skub til siden for at se, hvem der levede",

@@ -806,7 +806,6 @@
     "about": "about {years}",
     "relativeDied": "{role} died",
     "relativeBorn": "{role} born",
-    "partnerDied": "Partner died",
     "onDate": " on {date}",
     "inYear": " in {date}",
     "betweenDates": " between {start} and {end}",
@@ -835,7 +834,9 @@
     "lessThanDay": "less than a day",
     "lessThanYear": "less than a year",
     "old": ", {age} old",
-    "relativeBaptised": "{role} baptised"
+    "relativeBaptised": "{role} baptised",
+    "relativeBuried": "{role} buried",
+    "relativeCremated": "{role} cremated"
   },
   "lifelineChart": {
     "slideSidewaysToSeeWho": "Slide sideways to see who was alive",

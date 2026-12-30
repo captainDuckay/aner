@@ -181,4 +181,26 @@ describe('listMoments', () => {
       'Daughter baptised',
     ]);
   });
+
+  it('tells of a burial or a cremation when the death of a relative is not recorded', () => {
+    const family = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 SEX F\n1 BIRT\n2 DATE 1845\n1 FAMC @F1@\n1 FAMS @F2@',
+          '0 @I2@ INDI\n1 NAME Hans /Holm/\n1 SEX M\n1 BURI\n2 DATE 1850\n1 FAMS @F1@',
+          '0 @I3@ INDI\n1 NAME Bo /Holm/\n1 SEX M\n1 CREM\n2 DATE 1890\n1 FAMC @F1@',
+          '0 @I4@ INDI\n1 NAME Carl /Lund/\n1 SEX M\n1 BURI\n2 DATE 1895\n1 FAMS @F2@',
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@\n1 CHIL @I3@',
+          '0 @F2@ FAM\n1 HUSB @I4@\n1 WIFE @I1@',
+        ].join('\n'),
+      ),
+    );
+    const [anna] = family.people.values();
+    expect(listMoments(family, anna).map(({ title }) => title)).toEqual([
+      'Birth',
+      'Father buried',
+      'Brother cremated',
+      'Partner buried',
+    ]);
+  });
 });

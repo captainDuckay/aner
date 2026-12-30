@@ -145,6 +145,12 @@ const describeArrival = (event: LifeEvent | undefined, role: string): string =>
     ? translate('lifeStory.relativeBaptised', { role })
     : translate('lifeStory.relativeBorn', { role });
 
+const describePassing = (event: LifeEvent | undefined, role: string): string => {
+  if (event?.tag === 'BURI') return translate('lifeStory.relativeBuried', { role });
+  if (event?.tag === 'CREM') return translate('lifeStory.relativeCremated', { role });
+  return translate('lifeStory.relativeDied', { role });
+};
+
 const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[] => {
   const moment = (relative: Person, event: LifeEvent | undefined, title: string) =>
     isWithinLife(person, event)
@@ -163,11 +169,7 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
   const partnerships = partnershipsOf(tree, person);
   const deathOf = (parent: Person | undefined, kind: ParentKind) =>
     parent
-      ? moment(
-          parent,
-          parent.death,
-          translate('lifeStory.relativeDied', { role: describeParent(parent, kind) }),
-        )
+      ? moment(parent, parent.death, describePassing(parent.death, describeParent(parent, kind)))
       : [];
   return [
     ...deathOf(father, kinds.father),
@@ -187,11 +189,17 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
       );
       return [
         ...moment(sibling, sibling.birth, describeArrival(sibling.birth, role)),
-        ...moment(sibling, sibling.death, translate('lifeStory.relativeDied', { role })),
+        ...moment(sibling, sibling.death, describePassing(sibling.death, role)),
       ];
     }),
     ...partnerships.flatMap(({ family, partner, children }) => [
-      ...(partner ? moment(partner, partner.death, translate('lifeStory.partnerDied')) : []),
+      ...(partner
+        ? moment(
+            partner,
+            partner.death,
+            describePassing(partner.death, translate('common.partner')),
+          )
+        : []),
       ...children.flatMap((child) => {
         const role = bySex(
           child.sex,
@@ -203,7 +211,7 @@ const relativeMoments = (tree: FamilyTree, person: Person): readonly LifeMoment[
           ...(kindOfParent(child, family, person.id) === 'birth'
             ? moment(child, child.birth, describeArrival(child.birth, role))
             : []),
-          ...moment(child, child.death, translate('lifeStory.relativeDied', { role })),
+          ...moment(child, child.death, describePassing(child.death, role)),
         ];
       }),
     ]),
