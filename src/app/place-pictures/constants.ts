@@ -2,7 +2,9 @@ import type { Language } from '../language/types';
 import type { PlacePicture } from './models';
 import type { PictureTitles } from './types';
 
-export const pictureFolder = 'scenes/1';
+export const pictureFolder = 'scenes/2';
+
+export const wideScreen = '(min-width: 1000px)';
 
 export const loadPictureTitles: Readonly<
   Record<Language, () => Promise<{ readonly default: PictureTitles }>>
@@ -493,11 +495,12 @@ export const placePictures: readonly PlacePicture[] = [
   {
     id: 'bergenInlet',
     by: 'J.C. Dahl',
-    year: 1835,
+    year: 1836,
     site: 'commons',
-    file: 'Johan Christian Dahl - Bergen seen from the Northern Inlet - Bergens våg - KODE Art Museums and Composer Homes - BB.M.00981.jpg',
+    file: 'Johan Christian Dahl - Bergen seen from the northern Inlet - NG.M.01624 - National Museum of Art, Architecture and Design.jpg',
     at: [60.39, 5.32],
     reachKm: 30,
+    trim: 0.012,
   },
   {
     id: 'bergenHarbour',

@@ -56,7 +56,7 @@ export class ChapterSection {
   });
   protected readonly credit = computed(() => {
     const [picture, titles] = [this.picture(), this.#pictures.titles()];
-    if (!picture || !titles || !this.#pictures.addressOf(picture.id)) return undefined;
+    if (!picture || !titles) return undefined;
     const { id, by = translate('chapterSection.unknownPhotographer'), year } = picture;
     return { values: { title: titles[id], by, year }, links: { link: linkToPicture(picture) } };
   });

@@ -5,19 +5,16 @@
   pointer-events: none;
 }
 
-img {
+div {
   --beside-text: 0.46;
   --behind-text: rgb(0 0 0 / 43%);
   --half-of-text: 430px;
 
   position: sticky;
   top: 0;
-  display: block;
-  width: 100%;
   height: min(100%, 100cqb);
-  object-fit: cover;
-  opacity: calc(var(--beside-text) * var(--picture));
-  transition: opacity 0.7s ease-out;
+  background: center / cover no-repeat;
+  opacity: var(--beside-text);
   mask:
     linear-gradient(transparent, #000 160px calc(100% - 160px), transparent),
     linear-gradient(
@@ -27,15 +24,40 @@ img {
       #000
     );
   mask-composite: intersect;
+}
 
-  @starting-style {
+// The preview shows until the picture has arrived. The picture starts out just as blurred, and is
+// then slowly brought into focus.
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+
+  &.is-sharp {
+    opacity: 1;
+    animation:
+      appear 0.5s linear,
+      focus 1.8s cubic-bezier(0.3, 0.6, 0.2, 1);
+  }
+}
+
+@keyframes appear {
+  from {
     opacity: 0;
   }
 }
 
+@keyframes focus {
+  from {
+    filter: blur(64px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  img {
-    transition: none;
+  img.is-sharp {
+    animation: none;
   }
 }
 

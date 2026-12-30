@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { PlacePicture } from '../place-pictures/models';
 import { PictureFiles } from '../place-pictures/picture-files';
 
@@ -12,5 +12,7 @@ export class ChapterPicture {
 
   readonly #files = inject(PictureFiles);
 
+  protected readonly preview = computed(() => `url(${this.#files.previewOf(this.picture().id)})`);
   protected readonly address = computed(() => this.#files.addressOf(this.picture().id));
+  protected readonly isSharp = linkedSignal({ source: this.address, computation: () => false });
 }

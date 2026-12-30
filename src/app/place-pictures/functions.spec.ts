@@ -5,6 +5,7 @@ import { project } from '../projection/functions';
 import { worldWidth } from '../world-map/constants';
 import { pictureFolder, placePictures } from './constants';
 import { choosePicture, choosePictures, linkToPicture } from './functions';
+import previews from './previews.json';
 import { PictureData } from './types';
 
 const ribe = [55.328, 8.766] as const;
@@ -86,16 +87,23 @@ describe('choosePictures', () => {
 });
 
 describe('placePictures', () => {
-  const file = `public/${pictureFolder}/pictures.json`;
-  const data = JSON.parse(readFileSync(file, 'utf8')) as PictureData;
+  const ids = placePictures.map(({ id }) => id);
 
-  it('has a small picture for each of them, and no other', () => {
-    expect(Object.keys(data)).toEqual(placePictures.map(({ id }) => id));
-    for (const { id } of placePictures) {
-      const picture = Buffer.from(data[id], 'base64');
-      expect(picture.subarray(4, 12).toString(), id).toBe('ftypavif');
-      expect(picture.length, id).toBeLessThan(40_000);
-    }
+  it.each([
+    ['small', 2_000_000],
+    ['large', 10_000_000],
+  ])('has a %s picture for each of them, and no other', (size, mostBytes) => {
+    const file = readFileSync(`public/${pictureFolder}/${size}.json`, 'utf8');
+    const data = JSON.parse(file) as PictureData;
+    expect(Object.keys(data)).toEqual(ids);
+    expect(file.length).toBeLessThan(mostBytes);
+    for (const id of ids)
+      expect(Buffer.from(data[id], 'base64').subarray(4, 12).toString(), id).toBe('ftypavif');
+  });
+
+  it('has a tiny preview for each of them', () => {
+    expect(Object.keys(previews)).toEqual(ids);
+    expect(JSON.stringify(previews).length).toBeLessThan(120_000);
   });
 
   it('leads to where each picture is from', () => {

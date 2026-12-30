@@ -1,3 +1,5 @@
-@if (address(); as address) {
-  <img [src]="address" alt="" />
-}
+<div [style.background-image]="preview()">
+  @if (address(); as address) {
+    <img [src]="address" [class.is-sharp]="isSharp()" alt="" (load)="isSharp.set(true)" />
+  }
+</div>

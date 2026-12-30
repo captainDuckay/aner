@@ -10,12 +10,7 @@ const axeSource = readFileSync(
 
 export const findProblems = async (page: Page): Promise<readonly string[]> => {
   await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter(({ timeline }) => timeline instanceof DocumentTimeline)
-        .map(({ finished }) => finished.catch(() => undefined)),
-    ),
+    Promise.all(document.getAnimations().map(({ finished }) => finished.catch(() => undefined))),
   );
   await page.evaluate(axeSource);
   const { violations } = await page.evaluate<AxeResults>(

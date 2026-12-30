@@ -1,40 +1,14 @@
 :host {
-  --peek: 144px;
-  --reading-line: 25%;
-  --space-between: 48px;
-  --unread: var(--muted);
-
-  // These can be read at 4.5:1 even where the picture behind them is black, or white in the dark.
-  --read-muted: light-dark(#45524e, #a9b8b3);
-  --read-link: light-dark(#174f98, #7db6f5);
-  --picture: 1;
-
   flex: 1;
   min-width: 0;
   overflow: auto;
   container-type: size;
-  scroll-padding-bottom: var(--peek);
-
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-snap-type: y mandatory;
-
-    // With mandatory, Page Down in Firefox jumps over a part of a chapter taller than the window.
-    @supports (-moz-appearance: none) {
-      scroll-snap-type: y proximity;
-    }
-
-    // Away from Apple's devices, WebKit takes a mouse wheel to the next place to snap to from
-    // anywhere in a chapter, and skips the text between. Only Apple has -apple-system-body.
-    @supports (-webkit-hyphens: none) and (not (font: -apple-system-body)) {
-      scroll-snap-type: none;
-    }
-  }
 }
 
 article {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-between);
+  gap: 48px;
   max-width: 860px;
   margin: 0 auto;
   padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) 72px;
@@ -62,100 +36,14 @@ h1 {
 
 @media screen {
   section {
-    --muted: var(--read-muted);
-    --link: var(--read-link);
+    // These can be read at 4.5:1 even where the picture behind them is black, or white in the dark.
+    --muted: light-dark(#45524e, #a9b8b3);
+    --link: light-dark(#174f98, #7db6f5);
 
     position: relative;
     isolation: isolate;
     align-content: start;
     min-height: 30cqb;
-    scroll-snap-align: start;
-
-    &:first-of-type {
-      scroll-margin-top: 100vmax;
-    }
-
-    &:last-of-type:not(:first-of-type) {
-      min-height: 100cqb;
-    }
-  }
-
-  section::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    pointer-events: none;
-  }
-
-  section:last-of-type::after {
-    scroll-snap-align: end;
-    content: '';
-  }
-
-  // Safari goes to the next chapter after any scroll past the last place to snap to, so that place is
-  // where the next chapter fills half the window. It has to be there, and be margin rather than
-  // padding, or a small scroll up from it goes to the top of the chapter
-  // (https://bugs.webkit.org/show_bug.cgi?id=253196). Only Safari knows -webkit-hyphens.
-  @supports (-webkit-hyphens: none) {
-    :host {
-      --peek: calc(50cqb + var(--space-between));
-
-      scroll-padding-bottom: 0;
-    }
-
-    section {
-      scroll-margin-bottom: var(--peek);
-
-      &:not(:last-of-type)::after {
-        height: min(100% + 1px, 100cqb - var(--peek));
-        scroll-snap-align: start;
-        content: '';
-      }
-
-      &:first-of-type:not(:last-of-type)::after {
-        height: calc(100cqb - var(--peek));
-      }
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    section {
-      color: var(--ink);
-      animation: read linear;
-      animation-timeline: view(var(--reading-line) calc(100% - var(--reading-line)));
-      animation-range: cover 0% cover calc(100% + var(--space-between));
-
-      &:not(:focus-within) {
-        --ink: var(--unread);
-        --muted: var(--unread);
-        --link: var(--unread);
-        --surface: var(--canvas);
-        --picture: 0;
-      }
-
-      &:first-of-type {
-        animation-fill-mode: backwards;
-      }
-
-      &:last-of-type {
-        animation-fill-mode: forwards;
-      }
-
-      &:only-of-type {
-        animation-fill-mode: both;
-      }
-    }
-  }
-}
-
-@keyframes read {
-  from,
-  to {
-    --ink: inherit;
-    --muted: var(--read-muted);
-    --link: var(--read-link);
-    --surface: inherit;
-    --picture: inherit;
   }
 }
 

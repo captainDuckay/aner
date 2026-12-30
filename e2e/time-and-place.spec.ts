@@ -43,79 +43,35 @@ test('a life is told through its places, from the page about a person', async ({
   ).toBeVisible();
 });
 
-test('one chapter is read at a time, and the page snaps from one to the next', async ({
-  page,
-  browserName,
-}) => {
-  await openExample(page);
-  await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/I8'));
-  const view = page.locator('app-time-and-place');
-  const varde = page.locator('section').filter({ hasText: '1898–1921' });
-  const ribe = page.locator('section').filter({ hasText: '1921–1969' });
-  const isGrey = (chapter: typeof ribe): Promise<boolean> =>
-    chapter.evaluate(
-      (section) =>
-        getComputedStyle(section).color !==
-        getComputedStyle(section.parentElement ?? section).color,
-    );
-  const pictureBehind = (chapter: typeof ribe): Promise<number> =>
-    chapter.locator('img').evaluate((picture) => Number(getComputedStyle(picture).opacity));
-  const distanceTo = (chapter: typeof ribe): Promise<number> =>
-    chapter.evaluate((section) => {
-      const scroller = section.closest('app-time-and-place');
-      return section.getBoundingClientRect().top - (scroller?.getBoundingClientRect().top ?? 0);
+test.describe('while the pictures are on their way', () => {
+  // The offline worker would fetch them itself, where the test cannot hold them back.
+  test.use({ serviceWorkers: 'block' });
+
+  test('a blurred picture is there at once, and the sharp one takes over', async ({ page }) => {
+    let sendPictures = (): void => undefined;
+    const isTime = new Promise<void>((resolve) => (sendPictures = resolve));
+    await page.route('**/scenes/**', async (route) => {
+      await isTime;
+      await route.continue();
     });
-  const rest = async (): Promise<number> => {
-    const before = await distanceTo(ribe);
-    await page.waitForTimeout(150);
-    const after = await distanceTo(ribe);
-    return before === after ? after : rest();
-  };
+    await openExample(page);
+    await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/I8'));
+    const picture = page.locator('app-chapter-picture').first();
+    await expect(picture.locator('div')).toHaveCSS('background-image', /^url\("data:image\/webp/);
+    await expect(picture.locator('img')).toHaveCount(0);
 
-  await expect.poll(() => isGrey(ribe)).toBe(true);
-  expect(await isGrey(varde)).toBe(false);
-  await expect.poll(() => pictureBehind(varde)).toBeCloseTo(0.46);
-  await expect.poll(() => pictureBehind(ribe)).toBe(0);
+    sendPictures();
+    await expect(picture.locator('img')).toHaveCSS('opacity', '1');
+    expect(await picture.locator('img').evaluate(widthOf)).toBeGreaterThan(2000);
+  });
+});
 
-  const { height = 0 } = (await view.boundingBox()) ?? {};
-  await view.hover();
-  await page.mouse.wheel(0, 200);
-  await expect.poll(() => view.evaluate(({ scrollTop }) => scrollTop)).toBe(200);
-
-  if (browserName === 'webkit' && process.platform !== 'darwin') {
-    await page.mouse.wheel(0, await distanceTo(ribe));
-    await expect.poll(() => isGrey(ribe)).toBe(false);
-    expect(await isGrey(varde)).toBe(true);
-    return;
-  }
-
-  await page.mouse.wheel(0, (await distanceTo(ribe)) - height * 0.65);
-  await expect.poll(() => distanceTo(ribe)).toBeLessThan(height);
-  expect(await rest()).toBeGreaterThan(height * 0.6);
-  expect(await isGrey(ribe)).toBe(true);
-
-  await page.mouse.wheel(0, (await distanceTo(ribe)) - height / 4);
-  await expect.poll(() => distanceTo(ribe)).toBeCloseTo(0, 0);
-  await expect.poll(() => isGrey(ribe)).toBe(false);
-  expect(await isGrey(varde)).toBe(true);
-  await expect.poll(() => pictureBehind(ribe)).toBeCloseTo(0.46);
-  await expect.poll(() => pictureBehind(varde)).toBe(0);
-
-  await page.mouse.wheel(0, -height * 0.6);
-  await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(height / 2);
-  await expect.poll(() => isGrey(varde)).toBe(false);
-  const end = await rest();
-  expect(end).toBeLessThan(height);
-  await page.mouse.wheel(0, -60);
-  await expect.poll(() => distanceTo(ribe)).toBeGreaterThan(end);
-  expect(await rest()).toBeCloseTo(end + 60, -1);
-
-  await ribe.getByRole('link').first().focus();
-  for (const _ of [1, 2, 3, 4]) {
-    await page.keyboard.press('PageDown');
-    await rest();
-  }
-  await expect(page.getByRole('link', { name: 'How it works' })).toBeInViewport();
+test('a phone gets the small pictures', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openExample(page);
+  const pictures = page.waitForRequest(/scenes/);
+  await page.goto(page.url().replace(/[^/]+\/[^/]+$/, 'times/I8'));
+  expect((await pictures).url()).toContain('/small.json');
 });
 
 test('the story of the places asks nobody else, and works without a connection', async ({
@@ -144,7 +100,7 @@ test('the story of the places asks nobody else, and works without a connection',
     .poll(() => page.locator('app-chapter-picture img').first().evaluate(widthOf))
     .toBeGreaterThan(1000);
   expect(new Set(requests.map(({ pathname }) => pathname).filter(isPicture))).toEqual(
-    new Set(['/scenes/1/pictures.json']),
+    new Set(['/scenes/2/large.json']),
   );
   const { origin } = new URL(page.url());
   expect(requests.filter((url) => url.origin !== origin && url.protocol !== 'blob:')).toEqual([]);
