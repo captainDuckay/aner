@@ -2,6 +2,9 @@ import { Injectable, inject, signal } from '@angular/core';
 import { buildFamilyTree } from '../family-tree/functions';
 import { offerDownload } from '../file-access/functions';
 import { writeGedcom } from '../gedcom/functions';
+import { fileList, frontPage } from '../finished-site/constants';
+import { finishSite } from '../finished-site/functions';
+import { unknownAddress } from '../person-pages/constants';
 import { describeSite, writePersonPages } from '../person-pages/functions';
 import { PhotoFile, StoredPhoto } from '../photo-archive/models';
 import { createThumbnail, listFiles, redrawPhoto } from '../photos/functions';
@@ -11,8 +14,8 @@ import { Preview } from '../published-site/models';
 import { PublicTree } from '../publishing/models';
 import { moveFiles } from '../tree-package/functions';
 import { checksumOf, writeZip } from '../zip/functions';
-import { packageName, photosFolder, viewerFolder } from './constants';
-import { listContents, listPhotos } from './functions';
+import { packageName, photosFolder, viewerFolder, websiteName } from './constants';
+import { listContents, listPhotos, toFile } from './functions';
 import { PreparedSite, PublicPhoto, SiteChoices, SiteFile } from './models';
 
 interface DrawnPhoto {
@@ -84,7 +87,7 @@ export class SitePackage {
         cache.put(viewerFolder + path, new Response(content)),
       ),
     );
-    await cache.put(viewerFolder + previewFile, Response.json(preview));
+    await this.rememberChoices(preview);
   }
 
   async readPreview(): Promise<Preview | undefined> {
@@ -95,15 +98,62 @@ export class SitePackage {
     await caches.delete(previewCache);
   }
 
-  async download(prepared: PreparedSite): Promise<void> {
-    const { site, tree } = prepared;
-    const pages = site.allowsSearch
-      ? writePersonPages({ tree, title: site.title, thumbnails: site.thumbnails })
-      : [];
-    const contents: readonly SiteFile[] = [
+  async rememberChoices(preview: Preview): Promise<void> {
+    const cache = await caches.open(previewCache);
+    await cache.put(viewerFolder + previewFile, Response.json(preview));
+  }
+
+  async downloadForDocker(prepared: PreparedSite): Promise<void> {
+    await this.#pack(packageName, [
       ...listContents(prepared),
-      ...pages.map(({ path, text }) => ({ path, content: new Blob([text]) })),
+      ...this.#writePages(prepared, unknownAddress),
+    ]);
+  }
+
+  // Everything a host needs to show the website, and how many files that is.
+  async downloadWebsite(prepared: PreparedSite, address: string | undefined): Promise<number> {
+    const { site } = prepared;
+    const personPages = this.#writePages(prepared, address);
+    const viewer = await this.#fetchViewer();
+    const page = await viewer.find(({ path }) => path === frontPage)?.content.text();
+    if (!page) throw new Error('The viewer has no front page');
+    const finished = finishSite({
+      site,
+      address,
+      page,
+      personPages: personPages.map(({ path }) => path),
+    });
+    const files = [
+      ...viewer.filter(({ path }) => path !== frontPage),
+      ...finished.map(toFile),
+      ...listContents(prepared),
+      ...personPages,
     ];
+    await this.#pack(websiteName, files);
+    return files.length;
+  }
+
+  #writePages({ site, tree }: PreparedSite, address: string | undefined): readonly SiteFile[] {
+    const { title, thumbnails, allowsSearch } = site;
+    return allowsSearch ? writePersonPages({ tree, title, address, thumbnails }).map(toFile) : [];
+  }
+
+  async #fetchViewer(): Promise<readonly SiteFile[]> {
+    const read = async (path: string): Promise<Response> => {
+      const answer = await fetch(path, { cache: 'no-cache' });
+      if (!answer.ok) throw new Error(`${path} could not be fetched`);
+      return answer;
+    };
+    const paths: readonly string[] = await (await read(viewerFolder + fileList)).json();
+    return Promise.all(
+      paths.map(async (path) => ({
+        path: path.replace(viewerFolder, ''),
+        content: await (await read(path)).blob(),
+      })),
+    );
+  }
+
+  async #pack(name: string, contents: readonly SiteFile[]): Promise<void> {
     const files = await Promise.all(
       contents.map(async ({ path, content }) => ({
         name: path,
@@ -111,7 +161,7 @@ export class SitePackage {
         checksum: await checksumOf(content),
       })),
     );
-    offerDownload(packageName, writeZip(files, new Date()));
+    offerDownload(name, writeZip(files, new Date()));
   }
 
   async #draw({ file, crops }: PublicPhoto): Promise<DrawnPhoto | undefined> {

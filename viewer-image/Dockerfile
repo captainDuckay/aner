@@ -8,8 +8,6 @@ COPY dist/aner/browser/viewer /viewer
 COPY dist/aner/browser/map /viewer/map
 COPY dist/aner/browser/history /viewer/history
 COPY dist/aner/browser/scenes /viewer/scenes
-COPY viewer-image/people.css /viewer/people.css
-RUN cp /viewer/media/familjen-grotesk-latin-wght-normal-*.woff2 /viewer/family.woff2
 USER nginx
 
 EXPOSE 8080

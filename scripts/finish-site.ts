@@ -254,4 +254,12 @@ const viewerTexts = await keepUsedTexts(viewer, readOutputs(viewerBuild));
 const viewerPage = join(viewer, frontPage);
 writeFileSync(viewerPage, finishViewer(readFileSync(viewerPage, 'utf8'), viewerTexts));
 for (const file of globSync('styles-*.css', { cwd: viewer })) rmSync(join(viewer, file));
+cpSync(join(import.meta.dirname, '../viewer-image/people.css'), join(viewer, 'people.css'));
+cpSync(join(viewer, findMainFont(viewer)), join(viewer, 'family.woff2'));
 cpSync(join(viewerBuild, '3rdpartylicenses.txt'), join(viewer, 'licences.txt'));
+
+// A finished website is put together in the browser, from the same files as the image.
+const websiteFiles = globSync(['viewer/**/*.*', 'map/**/*.*', 'history/**/*.*', 'scenes/**/*.*'], {
+  cwd: site,
+}).sort();
+writeFileSync(join(viewer, 'files.json'), JSON.stringify(websiteFiles));

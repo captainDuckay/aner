@@ -10,6 +10,8 @@ export interface PublishedSite {
 }
 
 export interface PublishingForm {
+  readonly host: 'docker' | 'finished';
+  readonly address: string;
   readonly title: string;
   readonly includesNotes: boolean;
   readonly includesPhotos: boolean;

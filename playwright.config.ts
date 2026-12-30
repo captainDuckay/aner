@@ -1,6 +1,6 @@
 import { Project, defineConfig } from '@playwright/test';
 
-const port = 4173;
+const port = Number(process.env['PORT'] ?? 4173);
 const liveUrl = process.env['E2E_URL'];
 const chromium: Project = { name: 'chromium', use: { browserName: 'chromium' } };
 const webkit: Project = { name: 'webkit', use: { browserName: 'webkit' } };

@@ -6,9 +6,20 @@
   <ol>
     <li app-phrase="publishYourTree.openMenu" [links]="{ link: './' }"></li>
     <li>{{ 'publishYourTree.seeWhoIsPrivate' | translate }}</li>
+    <li>{{ 'publishYourTree.chooseHost' | translate }}</li>
     <li>{{ 'publishYourTree.lookAtPreview' | translate }}</li>
-    <li app-phrase="publishYourTree.downloadIt"></li>
+    <li>{{ 'publishYourTree.downloadIt' | translate }}</li>
   </ol>
+
+  <h2>{{ 'publishYourTree.onCloudflare' | translate }}</h2>
+  <p>{{ 'publishYourTree.whyCloudflare' | translate }}</p>
+  <ol>
+    <li app-phrase="publishYourTree.openCloudflare" [links]="{ link: cloudflareUrl }"></li>
+    <li app-phrase="publishYourTree.dropIt"></li>
+    <li app-phrase="publishYourTree.addAddress"></li>
+  </ol>
+  <p app-phrase="publishYourTree.manyFiles"></p>
+  <p>{{ 'publishYourTree.otherHosts' | translate }}</p>
 
   <h2>{{ 'publishYourTree.startIt' | translate }}</h2>
   <p app-phrase="publishYourTree.putFileBeside"></p>
@@ -22,6 +33,7 @@
 
   <h2>{{ 'publishYourTree.updateIt' | translate }}</h2>
   <ul>
+    <li app-phrase="publishYourTree.updateCloudflare"></li>
     <li app-phrase="publishYourTree.whenTreeHasGrown"></li>
     <li app-phrase="publishYourTree.whenAnerIsNewer"></li>
   </ul>

@@ -61,8 +61,8 @@ if [ "$allows_search" = true ]; then
     echo '<url><loc>https://address.invalid/</loc></url>'
     echo '<url><loc>https://address.invalid/people/</loc></url>'
     # A sitemap may hold 50,000 addresses, and the lists lead to everybody else.
-    find "$site/people" -name '*.html' ! -name index.html | sort | head -n 49000 |
-      sed "s|^$site/\(.*\)$|<url><loc>https://address.invalid/\1</loc></url>|"
+    find "$site/people" -mindepth 2 -name index.html | sort | head -n 49000 |
+      sed "s|^$site/\(.*\)index.html$|<url><loc>https://address.invalid/\1</loc></url>|"
     echo '</urlset>'
   } >"$site/sitemap.xml"
 else

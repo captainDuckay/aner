@@ -12,24 +12,11 @@ import { currentLanguage, currentLocale, joinInWords, translate } from '../langu
 import { tellLife } from '../life-story/functions';
 import { describeCrop, findPortrait, thumbnailName } from '../photos/functions';
 import { publishedTreeId } from '../published-site/constants';
-import { normaliseForSearch } from '../text/functions';
-import {
-  longestDescription,
-  mostPages,
-  peoplePerList,
-  personPagesFolder,
-  unknownAddress,
-} from './constants';
+import { escapeHtml, normaliseForSearch } from '../text/functions';
+import { longestDescription, mostPages, peoplePerList, personPagesFolder } from './constants';
 import { Page, PersonPagesInput, Relatives, TextFile } from './models';
 
 type PagePaths = ReadonlyMap<string, string>;
-
-const escapeHtml = (text: string): string =>
-  text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
 
 const shorten = (text: string): string =>
   text.length <= longestDescription
@@ -62,11 +49,14 @@ const toIsoDate = (date: GedcomDate | undefined): string | undefined => {
     : year;
 };
 
-const pageAddress = (path: string): string =>
-  `${unknownAddress}${path.replace(/index\.html$/, '')}`;
+const addressOf = (site: string | undefined, path: string): string | undefined =>
+  site && `${site}${path.replace(/index\.html$/, '')}`;
+
+// Every page is the index of a folder, because some hosts leave out .html in the address.
+const pathToFolder = (path: string): string => '../'.repeat(path.split('/').length - 2) || './';
 
 const describeForSearch = (
-  tree: FamilyTree,
+  { tree, address }: PersonPagesInput,
   person: Person,
   paths: PagePaths,
   picture: string | undefined,
@@ -74,7 +64,7 @@ const describeForSearch = (
   const refer = (relative: Person | undefined) => {
     const path = relative && paths.get(relative.id);
     return relative && isNamed(relative)
-      ? { '@type': 'Person', name: relative.name, url: path && pageAddress(path) }
+      ? { '@type': 'Person', name: relative.name, url: path && addressOf(address, path) }
       : undefined;
   };
   const referAll = (people: readonly (Person | undefined)[]) => {
@@ -97,7 +87,7 @@ const describeForSearch = (
     deathDate: person.death?.tag === 'DEAT' ? toIsoDate(person.death.date) : undefined,
     deathPlace: person.death?.tag === 'DEAT' ? place(person.death) : undefined,
     jobTitle: person.occupation || undefined,
-    image: picture && `${unknownAddress}${picture}`,
+    image: picture && addressOf(address, picture),
     parent: referAll([father, mother]),
     spouse: referAll(partnerships.map(({ partner }) => partner)),
     children: referAll(partnerships.flatMap(({ children }) => children)),
@@ -105,8 +95,13 @@ const describeForSearch = (
   };
 };
 
-const writePage = (site: string, page: Page): TextFile => {
-  const address = pageAddress(page.path);
+const writePage = (
+  { title: site, address: siteAddress }: PersonPagesInput,
+  page: Page,
+): TextFile => {
+  const address = addressOf(siteAddress, page.path);
+  const folder = pathToFolder(page.path);
+  const picture = page.picture && addressOf(siteAddress, page.picture);
   const meta = (kind: 'name' | 'property', name: string, content: string): string =>
     `<meta ${kind}="${name}" content="${escapeHtml(content)}" />`;
   return {
@@ -119,23 +114,23 @@ const writePage = (site: string, page: Page): TextFile => {
       `<title>${escapeHtml(page.title)}</title>`,
       '<meta name="viewport" content="width=device-width, initial-scale=1" />',
       meta('name', 'description', page.description),
-      `<link rel="canonical" href="${address}" />`,
-      '<link rel="icon" type="image/svg+xml" href="../icon.svg" />',
-      '<link rel="stylesheet" href="../people.css" />',
+      address && `<link rel="canonical" href="${address}" />`,
+      `<link rel="icon" type="image/svg+xml" href="${folder}../icon.svg" />`,
+      `<link rel="stylesheet" href="${folder}../people.css" />`,
       meta('property', 'og:type', page.facts ? 'profile' : 'website'),
       meta('property', 'og:site_name', site),
       meta('property', 'og:title', page.title),
       meta('property', 'og:description', page.description),
-      meta('property', 'og:url', address),
-      page.picture && meta('property', 'og:image', `${unknownAddress}${page.picture}`),
+      address && meta('property', 'og:url', address),
+      picture && meta('property', 'og:image', picture),
       page.facts &&
         `<script type="application/ld+json">${JSON.stringify(page.facts).replaceAll('<', '\\u003c')}</script>`,
       '</head>',
       '<body>',
-      page.facts && `<header><a href="../">${escapeHtml(site)}</a></header>`,
+      page.facts && `<header><a href="${folder}../">${escapeHtml(site)}</a></header>`,
       `<main>${page.body}</main>`,
       '<footer>',
-      `<a href="./">${escapeHtml(translate('personPages.everyone'))}</a>`,
+      `<a href="${folder}">${escapeHtml(translate('personPages.everyone'))}</a>`,
       `<a href="https://aner.app/">${escapeHtml(translate('publishedTree.poweredBy'))}</a>`,
       '</footer>',
       '</body>',
@@ -147,11 +142,11 @@ const writePage = (site: string, page: Page): TextFile => {
   };
 };
 
-const linkToPerson = (person: Person, paths: PagePaths): string => {
-  const path = paths.get(person.id);
+const linkToPerson = (person: Person, paths: PagePaths, folder: string): string => {
+  const page = paths.get(person.id)?.replace(`${personPagesFolder}/`, folder);
   const name = escapeHtml(person.name);
   const years = person.lifespan ? ` <small>${escapeHtml(person.lifespan)}</small>` : '';
-  return `${path ? `<a href="${path.replace(`${personPagesFolder}/`, '')}">${name}</a>` : name}${years}`;
+  return `${page ? `<a href="${page.replace(/index\.html$/, '')}">${name}</a>` : name}${years}`;
 };
 
 const listRelatives = (tree: FamilyTree, person: Person): readonly Relatives[] => {
@@ -188,11 +183,13 @@ const writeEvent = ({ label, detail, date, place, notes }: LifeEvent): string =>
 };
 
 const writePerson = (
-  { tree, title, thumbnails }: PersonPagesInput,
+  input: PersonPagesInput,
   person: Person,
   path: string,
   paths: PagePaths,
 ): TextFile => {
+  const { tree, title, thumbnails } = input;
+  const folder = pathToFolder(path);
   const portrait = findPortrait(person, () => true);
   const small = portrait && thumbnails[thumbnailName(portrait.file, describeCrop(portrait.crop))];
   const photoOf = translate('common.photoOf', { person: person.name });
@@ -202,17 +199,17 @@ const writePerson = (
   const name = `${person.name}${years}`;
   const section = (heading: string, content: string): string =>
     content && `<section><h2>${escapeHtml(heading)}</h2>${content}</section>`;
-  const treeAddress = `../#/tree/${publishedTreeId}/person/${encodeURIComponent(person.id)}`;
-  return writePage(title, {
+  const treeAddress = `${folder}../#/tree/${publishedTreeId}/person/${encodeURIComponent(person.id)}`;
+  return writePage(input, {
     path,
     title: `${[name, town].filter(Boolean).join(', ')} – ${title}`,
     description: shorten(
       story || translate('personPages.inFamilyTree', { person: name, tree: title }),
     ),
     picture: small && portrait.file,
-    facts: describeForSearch(tree, person, paths, small && portrait.file),
+    facts: describeForSearch(input, person, paths, small && portrait.file),
     body: [
-      small && `<img src="../${escapeHtml(small)}" alt="${escapeHtml(photoOf)}" />`,
+      small && `<img src="${folder}../${escapeHtml(small)}" alt="${escapeHtml(photoOf)}" />`,
       `<h1>${escapeHtml(person.name)}</h1>`,
       person.lifespan && `<p class="years">${escapeHtml(person.lifespan)}</p>`,
       story && `<p class="story">${escapeHtml(story)}</p>`,
@@ -228,7 +225,7 @@ const writePerson = (
           .map(
             ({ label, people }) =>
               `<h3>${escapeHtml(label)}</h3><ul>${people
-                .map((relative) => `<li>${linkToPerson(relative, paths)}</li>`)
+                .map((relative) => `<li>${linkToPerson(relative, paths, folder)}</li>`)
                 .join('')}</ul>`,
           )
           .join(''),
@@ -242,7 +239,7 @@ const writePerson = (
 };
 
 const listPath = (index: number): string =>
-  `${personPagesFolder}/${index === 0 ? 'index' : `list-${index + 1}`}.html`;
+  `${personPagesFolder}/${index === 0 ? '' : `list-${index + 1}/`}index.html`;
 
 const commonSurnames = (people: readonly Person[], count: number): readonly string[] =>
   [...Map.groupBy(people, ({ surname }) => surname)]
@@ -266,21 +263,24 @@ export const describeSite = (tree: FamilyTree, title: string): string =>
   `${title}. ${describeTree(tree)}`;
 
 const writeLists = (
-  { tree, title }: PersonPagesInput,
+  input: PersonPagesInput,
   people: readonly Person[],
   paths: PagePaths,
 ): readonly TextFile[] => {
+  const { tree, title } = input;
   const parts = Array.from({ length: Math.ceil(people.length / peoplePerList) }, (_, index) =>
     people.slice(index * peoplePerList, (index + 1) * peoplePerList),
   );
   const heading = translate('personPages.everyone');
-  const links = parts.map((part, index) => {
+  const linkToList = (part: readonly Person[], index: number, folder: string): string => {
     const range = [part[0], part[part.length - 1]].map(({ surname, name }) => surname || name);
-    const href = index === 0 ? './' : listPath(index).replace(`${personPagesFolder}/`, '');
-    return `<a href="${href}">${escapeHtml([...new Set(range)].join(' – '))}</a>`;
-  });
-  return parts.map((part, index) =>
-    writePage(title, {
+    const page = index === 0 ? folder : `${folder}list-${index + 1}/`;
+    return `<a href="${page}">${escapeHtml([...new Set(range)].join(' – '))}</a>`;
+  };
+  return parts.map((part, index) => {
+    const folder = pathToFolder(listPath(index));
+    const links = parts.map((other, place) => linkToList(other, place, folder));
+    return writePage(input, {
       path: listPath(index),
       title: `${heading}${index > 0 ? ` (${index + 1})` : ''} – ${title}`,
       description: shorten(describeSite(tree, title)),
@@ -288,16 +288,16 @@ const writeLists = (
       facts: undefined,
       body: [
         `<h1>${escapeHtml(title)}</h1><p>${escapeHtml(describeTree(tree))}</p>`,
-        `<p><a class="button" href="../">${escapeHtml(translate('personPages.openTree'))}</a></p>`,
+        `<p><a class="button" href="${folder}../">${escapeHtml(translate('personPages.openTree'))}</a></p>`,
         parts.length > 1 ? `<nav>${links.join(' ')}</nav>` : '',
         ...[...Map.groupBy(part, ({ surname }) => surname)].map(
           ([surname, family]) =>
             `<section><h2>${escapeHtml(surname || translate('personPages.withoutSurname'))}</h2>` +
-            `<ul>${family.map((person) => `<li>${linkToPerson(person, paths)}</li>`).join('')}</ul></section>`,
+            `<ul>${family.map((person) => `<li>${linkToPerson(person, paths, folder)}</li>`).join('')}</ul></section>`,
         ),
       ].join(''),
-    }),
-  );
+    });
+  });
 };
 
 // Finished pages that search engines can read, with one for everybody there is something to tell of.
@@ -310,7 +310,7 @@ export const writePersonPages = (input: PersonPagesInput): readonly TextFile[] =
     .filter((person) => hasSomethingToTell(input.tree, person))
     .slice(0, mostPages);
   const paths = new Map(
-    told.map((person) => [person.id, `${personPagesFolder}/${nameOfPage(person)}.html`]),
+    told.map((person) => [person.id, `${personPagesFolder}/${nameOfPage(person)}/index.html`]),
   );
   return [
     ...writeLists(input, people, paths),

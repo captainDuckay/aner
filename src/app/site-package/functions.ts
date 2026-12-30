@@ -1,5 +1,6 @@
 import { Media } from '../family-tree/models';
 import { describeCrop, thumbnailName } from '../photos/functions';
+import { TextFile } from '../person-pages/models';
 import { siteFile } from '../published-site/constants';
 import { PreparedSite, PublicPhoto, SiteFile } from './models';
 
@@ -16,6 +17,8 @@ export const listPhotos = (media: readonly Media[]): readonly PublicPhoto[] =>
       ).values(),
     ],
   }));
+
+export const toFile = ({ path, text }: TextFile): SiteFile => ({ path, content: new Blob([text]) });
 
 export const listContents = ({ site, photos }: PreparedSite): readonly SiteFile[] => [
   { path: siteFile, content: new Blob([JSON.stringify(site)], { type: 'application/json' }) },

@@ -11,13 +11,17 @@ const family = [
   '0 @F1@ FAM\n1 WIFE @I2@\n1 CHIL @I1@\n1 CHIL @I3@',
 ].join('\n');
 
-const write = (gedcom: string, title = 'Ærø & co') => {
+const write = (
+  gedcom: string,
+  title = 'Ærø & co',
+  address: string | undefined = 'https://family.example/',
+) => {
   const tree = buildFamilyTree(parseRecords(gedcom));
-  const pages = writePersonPages({ tree, title, thumbnails: {} });
+  const pages = writePersonPages({ tree, title, address, thumbnails: {} });
   return new Map(pages.map(({ path, text }) => [path, text]));
 };
 const pages = write(family);
-const soren = pages.get('people/soren-aero-I1.html') ?? '';
+const soren = pages.get('people/soren-aero-I1/index.html') ?? '';
 const factsIn = (page: string) =>
   JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(page)?.[1] ?? '{}');
 
@@ -25,8 +29,8 @@ describe('writePersonPages', () => {
   it('gives a page to those there is something to tell of, and to nobody private', () => {
     expect([...pages.keys()]).toEqual([
       'people/index.html',
-      'people/ane-aero-I2.html',
-      'people/soren-aero-I1.html',
+      'people/ane-aero-I2/index.html',
+      'people/soren-aero-I1/index.html',
     ]);
     expect([...pages.values()].join()).not.toContain('Private person');
     expect(pages.get('people/index.html')).toContain('Only Name');
@@ -34,8 +38,8 @@ describe('writePersonPages', () => {
 
   it('puts the name, the years and the town in the title', () => {
     expect(soren).toContain('<title>Søren Ærø (1830 – c. 1904), Ribe – Ærø &amp; co</title>');
-    expect(soren).toContain('<a href="ane-aero-I2.html">Ane Ærø</a>');
-    expect(soren).toContain('href="../#/tree/family/person/I1"');
+    expect(soren).toContain('<a href="../ane-aero-I2/">Ane Ærø</a>');
+    expect(soren).toContain('href="../../#/tree/family/person/I1"');
   });
 
   it('tells search engines only the dates that are certain', () => {
@@ -43,13 +47,25 @@ describe('writePersonPages', () => {
       name: 'Søren Ærø',
       birthDate: '1830-11-09',
       birthPlace: { name: 'Ribe, Denmark' },
-      parent: [{ name: 'Ane Ærø', url: 'https://address.invalid/people/ane-aero-I2.html' }],
+      parent: [{ name: 'Ane Ærø', url: 'https://family.example/people/ane-aero-I2/' }],
     });
     expect(factsIn(soren)).not.toHaveProperty('deathDate');
   });
 
+  it('says nothing that needs the address when it is not known', () => {
+    const unplaced = writePersonPages({
+      tree: buildFamilyTree(parseRecords(family)),
+      title: 'Ærø',
+      address: undefined,
+      thumbnails: {},
+    });
+    const all = unplaced.map(({ text }) => text).join('');
+    expect(all).not.toMatch(/canonical|og:url|undefined/);
+    expect(all).toContain('"name":"Ane Ærø"');
+  });
+
   it('writes what is in the tree as text', () => {
-    const ane = pages.get('people/ane-aero-I2.html') ?? '';
+    const ane = pages.get('people/ane-aero-I2/index.html') ?? '';
     expect(ane).toContain('&quot;yes&quot;');
     expect(ane).not.toContain('<b>');
     const nasty = write('0 @I1@ INDI\n1 NAME </script><i>x\n1 BIRT\n2 DATE 1801');
@@ -62,8 +78,8 @@ describe('writePersonPages', () => {
       (_, index) => `0 @I${index}@ INDI\n1 NAME A /Name${String(index).padStart(3, '0')}/`,
     );
     const lists = write(many.join('\n'));
-    expect([...lists.keys()]).toEqual(['people/index.html', 'people/list-2.html']);
-    expect(lists.get('people/list-2.html')).toContain('<a href="./">Name000 – Name499</a>');
+    expect([...lists.keys()]).toEqual(['people/index.html', 'people/list-2/index.html']);
+    expect(lists.get('people/list-2/index.html')).toContain('<a href="../">Name000 – Name499</a>');
   });
 });
 

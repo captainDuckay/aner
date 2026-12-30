@@ -16,15 +16,15 @@ const docker = (...parts: readonly string[]): string =>
 
 const makePackage = (name: string, site: object): string => {
   const content = join(folder, name);
-  mkdirSync(join(content, 'people'), { recursive: true });
+  mkdirSync(join(content, 'people/ane-I1'), { recursive: true });
   mkdirSync(join(content, 'photos'));
   writeFileSync(join(content, 'tree.json'), JSON.stringify(site));
   writeFileSync(join(content, 'index.html'), 'not the viewer');
   writeFileSync(join(content, 'photos/1.jpg'), 'photo');
   writeFileSync(join(content, 'people/index.html'), '<title>Everyone</title>');
   writeFileSync(
-    join(content, 'people/ane-I1.html'),
-    '<link rel="canonical" href="https://address.invalid/people/ane-I1.html" />',
+    join(content, 'people/ane-I1/index.html'),
+    '<link rel="canonical" href="https://address.invalid/people/ane-I1/" />',
   );
   const file = `${content}.zip`;
   execFileSync('zip', ['-q', '-r', '-0', file, '.'], { cwd: content });
@@ -79,10 +79,10 @@ try {
   assert.match(page, /<link rel="canonical" href="https:\/\/family\.example\.com\/" \/>/);
   assert.match(page, /<app-root>/);
   assert.equal((await fetch(open)).headers.get('x-robots-tag'), null);
-  assert.match(await read(`${open}people/ane-I1.html`), /https:\/\/family\.example\.com\/people\//);
+  assert.match(await read(`${open}people/ane-I1/`), /https:\/\/family\.example\.com\/people\//);
   assert.match(await read(`${open}robots.txt`), /https:\/\/family\.example\.com\/sitemap\.xml/);
   const sitemap = await read(`${open}sitemap.xml`);
-  assert.match(sitemap, /<loc>https:\/\/family\.example\.com\/people\/ane-I1\.html<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/family\.example\.com\/people\/ane-I1\/<\/loc>/);
   assert.equal(await read(`${open}photos/1.jpg`), 'photo');
   await Promise.all(['people.css', 'family.woff2', 'tree.json'].map((file) => read(open + file)));
 

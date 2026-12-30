@@ -1398,7 +1398,7 @@
     "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser.",
     "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them.",
     "publishYourFamilyTree": "How to publish your family tree on your own website",
-    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, as one Docker image."
+    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, on Cloudflare or with Docker."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1684,7 +1684,7 @@
   },
   "publishPage": {
     "title": "Publish as a website",
-    "lead": "Get your tree as a file for a website that everyone can look around in and nobody can change. You run the website yourself with Docker. What is private is taken out here in your browser, before anything leaves it.",
+    "lead": "Get your tree as a website that everyone can look around in and nobody can change. You put it online yourself, on Cloudflare or with Docker. What is private is taken out here in your browser, before anything leaves it.",
     "howToPutItOnline": "How to put it online",
     "whoIsShown": "Who everyone can see",
     "summary": "{shown}, and {private}.",
@@ -1716,7 +1716,17 @@
     "nobodyToShow": "Everyone in this tree is private, so there is nothing to publish yet.",
     "searchEngines": "Search engines",
     "allowSearch": "Help people find the family through Google and other search engines",
-    "whatSearchMeans": "Everyone shown in full gets a page of their own, made to be found by name. Without this, the website asks search engines to stay away, but anyone who has the address can still open it."
+    "whatSearchMeans": "Everyone shown in full gets a page of their own, made to be found by name. Without this, the website asks search engines to stay away, but anyone who has the address can still open it.",
+    "whereItWillBe": "Where it will be",
+    "docker": "On a server of your own, with Docker",
+    "whatDockerMeans": "You get family.zip. You can update the website later without making a new file.",
+    "finished": "On Cloudflare, or another host for finished websites",
+    "whatFinishedMeans": "You get website.zip with the whole website in it. There is no server to look after, but you make the file again to get a new version.",
+    "address": "Address of the website",
+    "whatAddressMeans": "Search engines need it, and so do links that are shared. If you do not have it yet, add it later and make the file again. With Docker, it is set on the server.",
+    "wrongAddress": "This is not an address. It should look like https://family.example.com.",
+    "downloadedWebsite": "Downloaded website.zip. Upload it to your host, and the website is online.",
+    "downloadedLarge": "Downloaded website.zip. It has more than 1,000 files, so see in the guide how to upload it to Cloudflare."
   },
   "previewBar": {
     "isPreview": "This is the preview.",
@@ -1732,21 +1742,21 @@
   },
   "publishYourTree": {
     "heading": "Put your family tree on your own website",
-    "introduction": "Aner can turn your tree into a website that you run yourself. It is a Docker image with everything in it: no database, no accounts, and nothing to set up but your own file.",
+    "introduction": "Aner can turn your tree into a website of your own. Upload it to Cloudflare, or run it yourself with Docker. There is no database, and nobody has to sign in.",
     "makeFile": "Make the file",
     "openMenu": "Open your tree in <link>Aner</link>, and choose <strong>Publish as a website</strong> in the menu beside its name.",
     "seeWhoIsPrivate": "See who is private, and which texts are left out.",
     "lookAtPreview": "Open the preview, and look around in it as a stranger would.",
-    "downloadIt": "Download the file. It is called <code>family.zip</code>.",
-    "startIt": "Start the website",
+    "downloadIt": "Download the file.",
+    "startIt": "Or run it with Docker",
     "putFileBeside": "Put <code>family.zip</code> in a folder on your server, and this beside it as <code>compose.yaml</code>:",
     "runCompose": "Run <code>docker compose up -d</code>, and open port 8080. Let the web server or tunnel you already use give it an address with https.",
     "siteUrl": "<code>SITE_URL</code> is the address people use. Search engines need it, and so do links that are shared.",
     "treeUrl": "If the file lies somewhere else, set <code>TREE_URL</code> to its address and leave out <code>volumes</code>. The website fetches it when it starts.",
     "onlyAnersFile": "Only the file from Aner works. An ordinary GEDCOM file is refused, because it can tell about the living.",
     "updateIt": "Keep it up to date",
-    "whenTreeHasGrown": "When the tree has grown: download the file again, replace the old one, and run <code>docker compose restart</code>.",
-    "whenAnerIsNewer": "When there is a new version of the website: run <code>docker compose pull</code> and <code>docker compose up -d</code>. Your file is not touched.",
+    "whenTreeHasGrown": "With Docker, when the tree has grown: download the file again, replace the old one, and run <code>docker compose restart</code>.",
+    "whenAnerIsNewer": "With Docker, when there is a new version of the website: run <code>docker compose pull</code> and <code>docker compose up -d</code>. Your file is not touched.",
     "keepYourFile": "The file for the website is a copy with things left out. Keep saving your own file.",
     "beFound": "Be found by relatives you do not know",
     "chooseSearch": "You choose whether search engines may show the website. If they may, everyone shown in full gets a page of their own with their name, dates, places and family, and Google is told what it is about.",
@@ -1761,7 +1771,16 @@
     "whatYouMustCheck": "What you must check yourself",
     "readNotes": "Aner looks for names. A note can tell about a living person without naming them, and a photo can show one.",
     "youAreResponsible": "What you publish is your responsibility. The GDPR and the rules about photos apply to you, and people can ask you to remove what is about them. Read more about <link>privacy and family trees</link>.",
-    "askWhenInDoubt": "When in doubt, leave it out. What has been on the web can have been copied."
+    "askWhenInDoubt": "When in doubt, leave it out. What has been on the web can have been copied.",
+    "onCloudflare": "Put it on Cloudflare",
+    "whyCloudflare": "This is the easiest way. A free account is enough, and there is no server to look after.",
+    "openCloudflare": "Sign in to <link>Cloudflare</link>. Under <strong>Workers & Pages</strong>, choose <strong>Create application</strong>, <strong>Get started</strong> and <strong>Drag and drop your files</strong>.",
+    "dropIt": "Give the project a name, drop <code>website.zip</code> on the page, and choose <strong>Deploy site</strong>. The address ends in <code>pages.dev</code>.",
+    "addAddress": "If the family should be found in searches, write that address in Aner, and download the file again. In Cloudflare, choose <strong>Create a new deployment</strong>, and drop the new file.",
+    "manyFiles": "Cloudflare takes up to 1,000 files this way. A large tree with a page for each person has more. Then unpack the file in a folder called <code>website</code>, and run <code>npx wrangler pages deploy website</code>.",
+    "otherHosts": "Other hosts for finished websites work too. Unpack the file, and upload everything in it.",
+    "updateCloudflare": "On Cloudflare: download the file again, choose <strong>Create a new deployment</strong>, and drop it there. The file always has the newest version of the website.",
+    "chooseHost": "Choose where the website will be."
   },
   "personPages": {
     "everyone": "Everyone from A to Z",
@@ -1770,5 +1789,8 @@
     "openTree": "Open the family tree",
     "withoutSurname": "Without a surname",
     "notes": "Notes"
+  },
+  "finishedSite": {
+    "notHere": "There is nothing at this address"
   }
 }

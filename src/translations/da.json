@@ -1398,7 +1398,7 @@
     "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser.",
     "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra.",
     "publishYourFamilyTree": "Sådan udgiver du dit slægtstræ på din egen hjemmeside",
-    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis, uden database og som ét Docker-image."
+    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis og uden database, hos Cloudflare eller med Docker."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1684,7 +1684,7 @@
   },
   "publishPage": {
     "title": "Udgiv som hjemmeside",
-    "lead": "Få dit træ som en fil til en hjemmeside, som alle kan se sig om i, og ingen kan rette i. Du kører selv hjemmesiden med Docker. Det private bliver taget ud her i din browser, før noget forlader den.",
+    "lead": "Få dit træ som en hjemmeside, som alle kan se sig om i, og ingen kan rette i. Du lægger den selv på nettet, hos Cloudflare eller med Docker. Det private bliver taget ud her i din browser, før noget forlader den.",
     "howToPutItOnline": "Sådan lægger du den på nettet",
     "whoIsShown": "Hvem alle kan se",
     "summary": "{shown}, og {private}.",
@@ -1716,7 +1716,17 @@
     "nobodyToShow": "Alle i træet er private, så der er ikke noget at udgive endnu.",
     "searchEngines": "Søgemaskiner",
     "allowSearch": "Hjælp folk med at finde slægten gennem Google og andre søgemaskiner",
-    "whatSearchMeans": "Alle, der vises med alt, får deres egen side, som er lavet til at blive fundet på navnet. Uden dette beder hjemmesiden søgemaskinerne om at holde sig væk, men alle, der har adressen, kan stadig åbne den."
+    "whatSearchMeans": "Alle, der vises med alt, får deres egen side, som er lavet til at blive fundet på navnet. Uden dette beder hjemmesiden søgemaskinerne om at holde sig væk, men alle, der har adressen, kan stadig åbne den.",
+    "whereItWillBe": "Hvor den skal ligge",
+    "docker": "På din egen server med Docker",
+    "whatDockerMeans": "Du får family.zip. Du kan opdatere hjemmesiden senere uden at lave en ny fil.",
+    "finished": "Hos Cloudflare eller et andet sted til færdige hjemmesider",
+    "whatFinishedMeans": "Du får website.zip med hele hjemmesiden i. Der er ingen server at passe, men du skal lave filen igen for at få en ny udgave.",
+    "address": "Hjemmesidens adresse",
+    "whatAddressMeans": "Søgemaskiner har brug for den, og det har links, der bliver delt, også. Har du den ikke endnu, så tilføj den senere, og lav filen igen. Med Docker bliver den sat på serveren.",
+    "wrongAddress": "Det er ikke en adresse. Den skal ligne https://family.example.com.",
+    "downloadedWebsite": "website.zip er hentet. Læg den op, hvor hjemmesiden skal ligge, så er den på nettet.",
+    "downloadedLarge": "website.zip er hentet. Der er mere end 1.000 filer i den, så se i vejledningen, hvordan du lægger den op hos Cloudflare."
   },
   "previewBar": {
     "isPreview": "Dette er forhåndsvisningen.",
@@ -1732,21 +1742,21 @@
   },
   "publishYourTree": {
     "heading": "Læg dit slægtstræ på din egen hjemmeside",
-    "introduction": "Aner kan lave dit træ til en hjemmeside, som du selv kører. Den er et Docker-image med det hele i: ingen database, ingen konti og ikke andet at sætte op end din egen fil.",
+    "introduction": "Aner kan lave dit træ til din egen hjemmeside. Læg den op hos Cloudflare, eller kør den selv med Docker. Der er ingen database, og ingen skal logge ind.",
     "makeFile": "Lav filen",
     "openMenu": "Åbn dit træ i <link>Aner</link>, og vælg <strong>Udgiv som hjemmeside</strong> i menuen ved træets navn.",
     "seeWhoIsPrivate": "Se, hvem der er private, og hvilke tekster der er udeladt.",
     "lookAtPreview": "Åbn forhåndsvisningen, og se dig om, som en fremmed ville gøre.",
-    "downloadIt": "Hent filen. Den hedder <code>family.zip</code>.",
-    "startIt": "Start hjemmesiden",
+    "downloadIt": "Hent filen.",
+    "startIt": "Eller kør den med Docker",
     "putFileBeside": "Læg <code>family.zip</code> i en mappe på din server, og læg dette ved siden af som <code>compose.yaml</code>:",
     "runCompose": "Kør <code>docker compose up -d</code>, og åbn port 8080. Lad den webserver eller tunnel, du allerede bruger, give den en adresse med https.",
     "siteUrl": "<code>SITE_URL</code> er den adresse, folk bruger. Søgemaskiner har brug for den, og det har links, der bliver delt, også.",
     "treeUrl": "Ligger filen et andet sted, så sæt <code>TREE_URL</code> til dens adresse, og udelad <code>volumes</code>. Hjemmesiden henter den, når den starter.",
     "onlyAnersFile": "Kun filen fra Aner virker. En almindelig GEDCOM-fil bliver afvist, for den kan fortælle om nulevende.",
     "updateIt": "Hold den ved lige",
-    "whenTreeHasGrown": "Når træet er vokset: Hent filen igen, læg den i stedet for den gamle, og kør <code>docker compose restart</code>.",
-    "whenAnerIsNewer": "Når der er en ny udgave af hjemmesiden: Kør <code>docker compose pull</code> og <code>docker compose up -d</code>. Din fil bliver ikke rørt.",
+    "whenTreeHasGrown": "Med Docker, når træet er vokset: Hent filen igen, læg den i stedet for den gamle, og kør <code>docker compose restart</code>.",
+    "whenAnerIsNewer": "Med Docker, når der er en ny udgave af hjemmesiden: Kør <code>docker compose pull</code> og <code>docker compose up -d</code>. Din fil bliver ikke rørt.",
     "keepYourFile": "Filen til hjemmesiden er en kopi, hvor noget er udeladt. Bliv ved med at gemme din egen fil.",
     "beFound": "Bliv fundet af slægtninge, du ikke kender",
     "chooseSearch": "Du vælger, om søgemaskiner må vise hjemmesiden. Må de det, får alle, der vises med alt, deres egen side med navn, datoer, steder og familie, og Google får at vide, hvad den handler om.",
@@ -1761,7 +1771,16 @@
     "whatYouMustCheck": "Det skal du selv se efter",
     "readNotes": "Aner leder efter navne. En note kan fortælle om en nulevende uden at nævne navnet, og et billede kan vise en.",
     "youAreResponsible": "Du har ansvaret for det, du udgiver. GDPR og reglerne om billeder gælder for dig, og folk kan bede dig fjerne det, der handler om dem. Læs mere om <link>privatliv og slægtstræer</link>.",
-    "askWhenInDoubt": "Er du i tvivl, så lad være. Det, der har ligget på nettet, kan være kopieret."
+    "askWhenInDoubt": "Er du i tvivl, så lad være. Det, der har ligget på nettet, kan være kopieret.",
+    "onCloudflare": "Læg den hos Cloudflare",
+    "whyCloudflare": "Det er den letteste måde. En gratis konto er nok, og der er ingen server at passe.",
+    "openCloudflare": "Log ind hos <link>Cloudflare</link>. Under <strong>Workers & Pages</strong> vælger du <strong>Create application</strong>, <strong>Get started</strong> og <strong>Drag and drop your files</strong>.",
+    "dropIt": "Giv projektet et navn, slip <code>website.zip</code> på siden, og vælg <strong>Deploy site</strong>. Adressen ender på <code>pages.dev</code>.",
+    "addAddress": "Skal slægten kunne findes i søgninger, så skriv adressen i Aner, og hent filen igen. Hos Cloudflare vælger du <strong>Create a new deployment</strong> og slipper den nye fil.",
+    "manyFiles": "Cloudflare tager op til 1.000 filer på den måde. Et stort træ med en side til hver person har flere. Pak så filen ud i en mappe, der hedder <code>website</code>, og kør <code>npx wrangler pages deploy website</code>.",
+    "otherHosts": "Andre steder til færdige hjemmesider virker også. Pak filen ud, og læg alt i den op.",
+    "updateCloudflare": "Hos Cloudflare: Hent filen igen, vælg <strong>Create a new deployment</strong>, og slip den der. Den nyeste udgave af hjemmesiden er altid i filen.",
+    "chooseHost": "Vælg, hvor hjemmesiden skal ligge."
   },
   "personPages": {
     "everyone": "Alle fra A til Å",
@@ -1770,5 +1789,8 @@
     "openTree": "Åbn slægtstræet",
     "withoutSurname": "Uden efternavn",
     "notes": "Noter"
+  },
+  "finishedSite": {
+    "notHere": "Der er ikke noget på denne adresse"
   }
 }

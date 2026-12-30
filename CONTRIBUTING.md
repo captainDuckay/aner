@@ -169,13 +169,14 @@ The pages in the new language are then built, and the language can be chosen in 
 
 ## Publishing a family tree
 
-The owner runs the website, and Aner hosts nothing. "Publish as a website" makes `family.zip` in the browser, and the owner gives that file to a Docker image that has the viewer in it. The viewer can then be updated without the family, and the family without the viewer.
+The owner runs the website, and Aner hosts nothing. "Publish as a website" makes one of two files in the browser. `family.zip` has only the family, and the owner gives it to a Docker image that has the viewer in it, so the two can be updated without each other. `website.zip` has the viewer too, ready for Cloudflare or another host that only takes finished files.
 
 - **`publishing/`** decides who is private and makes the public copy of the tree. It is the only thing between the living and the open internet. When in doubt it hides, and any change to it needs a test. Private people are left out, or kept as an empty "Private person" where they hold the family together.
 - **`site-package/`** draws the photos again without what the camera wrote in them, and puts the tree and the photos in the file. The preview shows the same, so what the owner approves is what the public gets.
 - **`person-pages/`** writes a finished page for each person when the owner lets search engines in. They are made for whoever finds one in a search, and are written from the public copy only. The style is `viewer-image/people.css`, so it follows the image.
 - **The viewer** (`viewer/`, `src/viewer.ts`) is a second Angular project that shows the tree with the same components as Aner. `pnpm build` builds both and puts the viewer in `dist/aner/browser/viewer`, where it shows the preview. With `pnpm start` there is no viewer, so try publishing on a finished build.
 - **The image** (`viewer-image/`) is a small web server with the viewer. When it starts, `prepare.sh` unpacks the file, or fetches it from `TREE_URL`, and writes the name of the family and the address of the site into the pages. It refuses everything that is not made by Aner, because an ordinary GEDCOM file can tell about the living. Raise `siteFormat` in `published-site/constants.ts` and `known_format` in `prepare.sh` together, and only when an older viewer cannot read the file.
+- **`finished-site/`** does in the browser what `prepare.sh` and `site.conf` do in the image: it writes the name and the address in the front page, the headers, `robots.txt` and the sitemap. Change both together. The files of the viewer come from `viewer/files.json`, which `scripts/finish-site.ts` makes. Cloudflare takes 1,000 files when they are dropped in its dashboard, and no file above 25 MiB.
 - A component that can change the tree asks `Editor.canEdit` first. The viewer turns it off through `allowsEditing` in `editor/constants.ts`.
 
 `node scripts/check-image.ts` builds the image and tries it. It needs Docker and a finished build. A release sends the image to `ghcr.io/captainduckay/aner-viewer`.

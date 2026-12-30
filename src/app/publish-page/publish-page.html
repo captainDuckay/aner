@@ -89,6 +89,57 @@
       </section>
 
       <section>
+        <h2 id="where-it-will-be">{{ 'publishPage.whereItWillBe' | translate }}</h2>
+        <div role="radiogroup" aria-labelledby="where-it-will-be">
+          <label class="choice">
+            <input
+              type="radio"
+              value="docker"
+              aria-describedby="what-docker-means"
+              [formField]="choices.host"
+            />
+            {{ 'publishPage.docker' | translate }}
+          </label>
+          <p id="what-docker-means" class="meaning">
+            {{ 'publishPage.whatDockerMeans' | translate }}
+          </p>
+          <label class="choice">
+            <input
+              type="radio"
+              value="finished"
+              aria-describedby="what-finished-means"
+              [formField]="choices.host"
+            />
+            {{ 'publishPage.finished' | translate }}
+          </label>
+          <p id="what-finished-means" class="meaning">
+            {{ 'publishPage.whatFinishedMeans' | translate }}
+          </p>
+        </div>
+        <label class="field">
+          {{ 'publishPage.address' | translate }}
+          <input
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="https://family.example.com"
+            aria-describedby="what-address-means"
+            [attr.aria-invalid]="hasWrongAddress()"
+            [formField]="choices.address"
+          />
+        </label>
+        <p id="what-address-means" [class.is-wrong]="hasWrongAddress()">
+          @if (hasWrongAddress()) {
+            {{ 'publishPage.wrongAddress' | translate }}
+          } @else {
+            {{ 'publishPage.whatAddressMeans' | translate }}
+          }
+        </p>
+      </section>
+
+      <section>
         <h2>{{ 'publishPage.lookAtItFirst' | translate }}</h2>
         <p>{{ 'publishPage.whatToLookFor' | translate }}</p>
         @if (!site.error()) {
@@ -116,7 +167,7 @@
           <button
             type="button"
             class="button is-primary"
-            [disabled]="!isApproved() || isPacking()"
+            [disabled]="!isApproved() || isPacking() || hasWrongAddress()"
             (click)="download()"
           >
             <msr-download-icon aria-hidden="true" />

@@ -2,15 +2,18 @@ import {
   Component,
   DestroyRef,
   computed,
+  effect,
   inject,
   linkedSignal,
   resource,
   signal,
   untracked,
 } from '@angular/core';
-import { FormField, debounce, form } from '@angular/forms/signals';
+import { FormField, debounce, disabled, form } from '@angular/forms/signals';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
 import { MsrOpenInNewIconComponent } from '@captains-chest/material-symbols-rounded-icons/open-in-new';
+import { mostFilesToDrop } from '../finished-site/constants';
+import { readAddress } from '../finished-site/functions';
 import { peopleWithIds } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { translate } from '../language/functions';
@@ -62,9 +65,14 @@ export class PublishPage {
         includesNotes: true,
         includesPhotos: true,
         allowsSearch: false,
+        host: 'docker',
+        address: '',
       }),
     }),
-    (path) => debounce(path.title, typingPauseMs),
+    (path) => {
+      debounce(path.title, typingPauseMs);
+      disabled(path.address, ({ valueOf }) => valueOf(path.host) === 'docker');
+    },
   );
 
   readonly #pictures = computed(
@@ -145,9 +153,18 @@ export class PublishPage {
     computation: () => false,
   });
   protected readonly isPacking = signal(false);
+  protected readonly isForDocker = computed(() => this.choices.host().value() === 'docker');
+  readonly #address = computed(() => readAddress(this.choices.address().value()));
+  protected readonly hasWrongAddress = computed(
+    () => !this.isForDocker() && this.#address() === undefined,
+  );
 
   constructor() {
     void this.#recallChoices();
+    effect(() => {
+      const form = this.choices().value();
+      if (this.isReady()) void this.package.rememberChoices({ page: location.hash, form });
+    });
     inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
   }
 
@@ -186,10 +203,20 @@ export class PublishPage {
 
   protected async download(): Promise<void> {
     if (!this.isReady() || !this.isApproved() || !this.site.hasValue()) return;
+    if (this.hasWrongAddress()) return;
     this.isPacking.set(true);
     try {
-      await this.package.download(this.site.value());
-      this.#notices.show(translate('publishPage.downloaded'));
+      if (this.isForDocker()) {
+        await this.package.downloadForDocker(this.site.value());
+        this.#notices.show(translate('publishPage.downloaded'));
+      } else {
+        const site = this.site.value();
+        const count = await this.package.downloadWebsite(site, this.#address() || undefined);
+        const isLarge = count > mostFilesToDrop;
+        this.#notices.show(
+          translate(isLarge ? 'publishPage.downloadedLarge' : 'publishPage.downloadedWebsite'),
+        );
+      }
     } catch {
       this.#notices.show(translate('publishPage.couldNotBePacked'));
     } finally {

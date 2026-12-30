@@ -1,3 +1,4 @@
+export const cloudflareUrl = 'https://dash.cloudflare.com/?to=/:account/workers-and-pages';
 export const searchConsoleUrl = 'https://search.google.com/search-console/about';
 export const composeFile = `services:
   family:
