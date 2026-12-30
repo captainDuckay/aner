@@ -6,6 +6,7 @@ import {
   linkedSignal,
   resource,
   signal,
+  untracked,
 } from '@angular/core';
 import { FormField, debounce, form } from '@angular/forms/signals';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
@@ -18,6 +19,7 @@ import { Notices } from '../notices/notices';
 import { isPicture } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { PrivatePeople } from '../private-people/private-people';
+import { PublishingForm } from '../published-site/models';
 import { isReleased, prepareForPublic, setReleased } from '../publishing/functions';
 import { ReleaseDialog } from '../release-dialog/release-dialog';
 import { viewerFolder } from '../site-package/constants';
@@ -54,7 +56,7 @@ export class PublishPage {
   protected readonly choices = form(
     linkedSignal({
       source: () => this.#document.entry()?.id,
-      computation: () => ({
+      computation: (): PublishingForm => ({
         title: this.#document.entry()?.title ?? '',
         includesNotes: true,
         includesPhotos: true,
@@ -116,15 +118,20 @@ export class PublishPage {
   readonly #title = computed(
     () => this.choices.title().value().trim() || translate('common.familyTree'),
   );
+  readonly #hasRecalledChoices = signal(false);
   protected readonly site = resource({
     params: () => {
+      if (!this.#hasRecalledChoices()) return undefined;
       const tree = this.result();
       const choices = { title: this.#title(), allowsSearch: this.choices.allowsSearch().value() };
       return tree && tree.publicCount > 0 ? { tree, choices } : undefined;
     },
     loader: async ({ params: { tree, choices }, abortSignal }) => {
       const prepared = await this.package.prepare(tree, choices, abortSignal);
-      await this.package.preview(prepared);
+      await this.package.preview(prepared, {
+        page: location.hash,
+        form: untracked(this.choices().value),
+      });
       return prepared;
     },
   });
@@ -142,7 +149,15 @@ export class PublishPage {
   protected readonly isPacking = signal(false);
 
   constructor() {
+    void this.#recallChoices();
     inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
+  }
+
+  // The preview may have been opened in this same tab, and then the page starts over afterwards.
+  async #recallChoices(): Promise<void> {
+    const preview = await this.package.readPreview().catch(() => undefined);
+    if (preview?.page === location.hash) this.choices().value.set(preview.form);
+    this.#hasRecalledChoices.set(true);
   }
 
   protected showMoreTexts(): void {

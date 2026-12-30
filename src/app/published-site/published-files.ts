@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { previewCache, siteFile } from './constants';
-import { PublishedSite } from './models';
+import { previewCache, previewFile, siteFile } from './constants';
+import { Preview, PublishedSite } from './models';
 
 const findInPreview = async (path: string): Promise<Response | undefined> => {
   if (!('caches' in globalThis)) return undefined;
@@ -21,6 +21,11 @@ export class PublishedFiles {
   // The preview has none, because they are first written when the file is downloaded.
   async hasPersonPages(): Promise<boolean> {
     return !!(await this.readSite())?.allowsSearch && !(await findInPreview(siteFile));
+  }
+
+  async findPublishPage(): Promise<string | undefined> {
+    const preview: Preview | undefined = await (await findInPreview(previewFile))?.json();
+    return preview?.page;
   }
 
   async read(path: string): Promise<Blob | undefined> {

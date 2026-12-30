@@ -97,6 +97,9 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(card(preview, 'Private person').first()).toBeVisible();
   await expect(card(preview, 'Aksel Linden')).toBeVisible();
   await expect(preview.getByText('Clara')).toHaveCount(0);
+  const closed = preview.waitForEvent('close');
+  await preview.getByRole('link', { name: 'Back to Aner' }).click();
+  await closed;
 
   await page.getByRole('checkbox', { name: 'Help people find the family' }).check();
   const files = await downloadFile(page);
@@ -119,6 +122,7 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(card(site, 'Privat person').first()).toBeVisible();
   await expect(site).toHaveTitle(/Linden/);
   await expect(site.getByRole('link', { name: 'Powered by aner.app' })).toBeVisible();
+  await expect(site.getByText('Dette er forhåndsvisningen')).toHaveCount(0);
   await card(site, 'Aksel Linden').click();
   await site.getByRole('link', { name: 'Livshistorie' }).click();
   await expect(site.getByRole('heading', { name: 'Aksel Linden' })).toBeVisible();
@@ -169,4 +173,28 @@ test('search engines are kept out unless the owner lets them in', async ({ page 
   const files = await downloadFile(page);
   expect([...files.keys()]).toEqual(['tree.json']);
   expect(JSON.parse(String(files.get('tree.json')))).toMatchObject({ allowsSearch: false });
+});
+
+test('a preview in the same tab leads back to the same choices', async ({ page }) => {
+  await openExample(page);
+  await openPublishing(page);
+  await page.getByRole('checkbox', { name: 'Notes' }).uncheck();
+  await page.getByRole('textbox', { name: 'Name of the website' }).fill('Our family');
+  const publishPage = page.url();
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const preview = await caches.match('viewer/preview.json');
+        return (await preview?.json())?.form.title;
+      }),
+    )
+    .toBe('Our family');
+  await page.goto('/viewer/');
+  await expect(page).toHaveTitle(/Our family/);
+  await page.getByRole('link', { name: 'Back to Aner' }).click();
+  await expect(page).toHaveURL(publishPage);
+  await expect(page.getByRole('checkbox', { name: 'Notes' })).not.toBeChecked();
+  await expect(page.getByRole('textbox', { name: 'Name of the website' })).toHaveValue(
+    'Our family',
+  );
 });

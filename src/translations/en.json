@@ -1716,6 +1716,11 @@
     "allowSearch": "Help people find the family through Google and other search engines",
     "whatSearchMeans": "Everyone shown in full gets a page of their own, made to be found by name. Without this, the website asks search engines to stay away, but anyone who has the address can still open it."
   },
+  "previewBar": {
+    "isPreview": "This is the preview.",
+    "onlyYouCanSeeIt": "Only you can see it.",
+    "back": "Back to Aner"
+  },
   "publishedTree": {
     "notHere": "There is no tree here",
     "tryAgainLater": "It may be on its way. Try again in a little while.",

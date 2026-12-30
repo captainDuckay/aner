@@ -1,4 +1,5 @@
 export const siteFile = 'tree.json';
+export const previewFile = 'preview.json';
 export const publishedTreeId = 'family';
 
 // The image refuses a newer format than the one it knows, so raise this when old ones cannot read it.

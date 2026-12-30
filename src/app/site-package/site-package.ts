@@ -6,7 +6,8 @@ import { describeSite, writePersonPages } from '../person-pages/functions';
 import { PhotoFile, StoredPhoto } from '../photo-archive/models';
 import { createThumbnail, listFiles, redrawPhoto } from '../photos/functions';
 import { Photos } from '../photos/photos';
-import { previewCache, siteFormat } from '../published-site/constants';
+import { previewCache, previewFile, siteFormat } from '../published-site/constants';
+import { Preview } from '../published-site/models';
 import { PublicTree } from '../publishing/models';
 import { moveFiles } from '../tree-package/functions';
 import { checksumOf, writeZip } from '../zip/functions';
@@ -75,7 +76,7 @@ export class SitePackage {
     };
   }
 
-  async preview(prepared: PreparedSite): Promise<void> {
+  async preview(prepared: PreparedSite, preview: Preview): Promise<void> {
     await this.forgetPreview();
     const cache = await caches.open(previewCache);
     await Promise.all(
@@ -83,6 +84,11 @@ export class SitePackage {
         cache.put(viewerFolder + path, new Response(content)),
       ),
     );
+    await cache.put(viewerFolder + previewFile, Response.json(preview));
+  }
+
+  async readPreview(): Promise<Preview | undefined> {
+    return (await caches.match(viewerFolder + previewFile, { cacheName: previewCache }))?.json();
   }
 
   async forgetPreview(): Promise<void> {

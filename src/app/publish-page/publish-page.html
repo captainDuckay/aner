@@ -99,7 +99,7 @@
           }
         </div>
         @if (isReady()) {
-          <a class="button" [href]="viewerFolder" target="_blank">
+          <a class="button" [href]="viewerFolder" target="_blank" rel="opener">
             <msr-open-in-new-icon aria-hidden="true" />
             {{ 'publishPage.openPreview' | translate }}
           </a>

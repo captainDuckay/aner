@@ -1716,6 +1716,11 @@
     "allowSearch": "Hjælp folk med at finde slægten gennem Google og andre søgemaskiner",
     "whatSearchMeans": "Alle, der vises med alt, får deres egen side, som er lavet til at blive fundet på navnet. Uden dette beder hjemmesiden søgemaskinerne om at holde sig væk, men alle, der har adressen, kan stadig åbne den."
   },
+  "previewBar": {
+    "isPreview": "Dette er forhåndsvisningen.",
+    "onlyYouCanSeeIt": "Kun du kan se den.",
+    "back": "Tilbage til Aner"
+  },
   "publishedTree": {
     "notHere": "Der er ikke noget træ her",
     "tryAgainLater": "Måske er det på vej. Prøv igen om lidt.",

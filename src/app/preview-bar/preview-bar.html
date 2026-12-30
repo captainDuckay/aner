@@ -1,0 +1,9 @@
+@if (page.value(); as page) {
+  <p>
+    <strong>{{ 'previewBar.isPreview' | translate }}</strong>
+    <span>{{ 'previewBar.onlyYouCanSeeIt' | translate }}</span>
+  </p>
+  <a [href]="'../' + page" (click)="goBack($event)">
+    <msr-arrow-back-icon aria-hidden="true" /> {{ 'previewBar.back' | translate }}
+  </a>
+}
