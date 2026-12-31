@@ -12,6 +12,7 @@ import { NotFound } from '../not-found/not-found';
 import { PrintFamilyTree } from '../print-family-tree/print-family-tree';
 import { Privacy } from '../privacy/privacy';
 import { PublishYourTree } from '../publish-your-tree/publish-your-tree';
+import { WhyIMadeAner } from '../why-i-made-aner/why-i-made-aner';
 
 export const readingRoutes: Routes = [
   {
@@ -100,6 +101,14 @@ export const readingRoutes: Routes = [
     title: 'common.freeAlternativeToMyheritageFor',
     data: {
       description: 'reading.anerIsFreeOpenSource',
+    },
+  },
+  {
+    path: 'why-i-made-aner',
+    component: WhyIMadeAner,
+    title: 'reading.whyIMadeAner',
+    data: {
+      description: 'reading.whyAnerIsFree',
     },
   },
   {

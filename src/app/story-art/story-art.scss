@@ -1,0 +1,176 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guide {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.code-note {
+  fill: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+}
+
+.wire {
+  stroke: var(--connector);
+  stroke-width: 2.2;
+
+  rect {
+    fill: var(--surface);
+  }
+}
+
+.wash {
+  fill: var(--family);
+  opacity: 0.13;
+}
+
+.strand {
+  stroke: var(--family);
+  stroke-width: 6.5;
+}
+
+.flourish {
+  stroke: var(--family);
+  stroke-width: 2.6;
+}
+
+.wave {
+  stroke: var(--connector);
+  stroke-width: 2.5;
+  opacity: 0.65;
+}
+
+.halo {
+  fill: var(--family);
+  opacity: 0.18;
+}
+
+.node {
+  fill: var(--family);
+}
+
+.socket {
+  fill: var(--surface);
+  stroke: var(--family);
+  stroke-width: 4.5;
+}
+
+.hub {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.emblem {
+  fill: var(--ink);
+}
+
+.sanctuary-aura {
+  fill: color-mix(in oklab, var(--line-mf) 9%, transparent);
+}
+
+.sanctuary-ring-outer {
+  stroke: var(--connector);
+  stroke-width: 1.8;
+}
+
+.sanctuary-ring {
+  fill: var(--canvas);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.seal-outer,
+.seal-inner {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+
+.seal-arc {
+  stroke: var(--family);
+  stroke-width: 3;
+}
+
+.seal-table {
+  fill: currentColor;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :host([data-scene='origin']) {
+    .draw-1 {
+      stroke-dasharray: 1;
+      animation: draw-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+    }
+
+    .draw-2 {
+      stroke-dasharray: 1;
+      animation: draw-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+    }
+
+    .draw-3 {
+      stroke-dasharray: 1;
+      animation: draw-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+    }
+
+    .draw-4 {
+      stroke-dasharray: 1;
+      animation: draw-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.42s backwards;
+    }
+  }
+
+  .float-a {
+    animation: drift 7s ease-in-out infinite alternate;
+  }
+
+  .float-b {
+    animation: drift 9s ease-in-out -3s infinite alternate;
+  }
+
+  .float-c {
+    animation: drift 8s ease-in-out -5s infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    :host(:not([data-scene='origin'])) :is(.draw-1, .draw-2, .draw-3, .draw-4) {
+      stroke-dasharray: 1;
+      animation: draw-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-4px);
+  }
+
+  to {
+    transform: translateY(4px);
+  }
+}

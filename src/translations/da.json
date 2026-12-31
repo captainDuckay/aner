@@ -1389,7 +1389,8 @@
     "privatePerson": "Aner er lavet og drevet af en privatperson, captainDuckay på GitHub, og ikke af et firma. <link>Skriv der</link>, hvis du har et spørgsmål om dit privatliv. Det, du skriver, er offentligt, så lad være med at skrive noget personligt.",
     "lastChanged": "Sidst ændret den 30. december 2026.",
     "websiteToPublish": "Den hjemmeside, du er ved at lave af et træ, uden det private",
-    "lookBeforeYouPublish": "Så du kan se den, før du udgiver den"
+    "lookBeforeYouPublish": "Så du kan se den, før du udgiver den",
+    "whyIMadeAner": "<link>Derfor lavede jeg Aner</link> fortæller historien bag."
   },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
@@ -1412,7 +1413,9 @@
     "whatAnerKeeps": "Hvad Aner gemmer, hvad webhotellet ser, og hvad GDPR siger om dit slægtstræ. Ingen konto, ingen cookies, og dit træ bliver i din browser.",
     "whatPlacesWereLike": "Hvordan der var i sognet eller byen, da dine aner boede der, og hvad der skete imens. Sådan fortæller Aner om det, og her kommer tallene fra.",
     "publishYourFamilyTree": "Sådan udgiver du dit slægtstræ på din egen hjemmeside",
-    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis og uden database, hos Cloudflare eller med Docker."
+    "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis og uden database, hos Cloudflare eller med Docker.",
+    "whyIMadeAner": "Derfor lavede jeg Aner, et gratis slægtstræ med åben kildekode",
+    "whyAnerIsFree": "Udvikleren bag Aner fortæller, hvorfor det er gratis, åbent og privat: om at miste kontrollen over sit slægtstræ, om kærlighed til håndværket og om ikke at tvinge nogen."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1534,7 +1537,8 @@
     "whatSurnamesTell": "Hvad efternavne fortæller",
     "privacy": "Privatliv",
     "whatItWasLike": "Hvordan det var dengang",
-    "publishYourTree": "Udgiv dit træ"
+    "publishYourTree": "Udgiv dit træ",
+    "whyIMadeAner": "Derfor lavede jeg Aner"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",
@@ -1835,5 +1839,25 @@
   },
   "unkeptPages": {
     "howToKeep": "Åbn hver side, gem den som PDF, eller tag et billede af den, og tilføj det her. Kopien følger med træet, når du gemmer filen."
+  },
+  "whyIMadeAner": {
+    "heading": "Derfor lavede jeg Aner",
+    "subscriptionWasRunningOut": "Mit abonnement på MyHeritage var ved at udløbe, og jeg tog et godt kig på det træ, jeg havde liggende der. Det meste var Smart Matches: links til det, andre mennesker mente om min familie. Det er godt fundet på, men jeg følte ikke, at jeg havde kontrol over mit eget træ.",
+    "letAnAiLoose": "Så jeg slap en AI løs på internettet for at undersøge min slægt. Den kom tilbage med langt mere, end jeg havde i forvejen, og med kilder, der bakkede det op. Pludselig manglede jeg et sted at have det hele.",
+    "startedBuilding": "Jeg er softwareudvikler, og jeg elsker et stort projekt. Slægtstræer har allerede et fælles filformat, GEDCOM, og det er velkendt, hvad et slægtsprogram skal kunne. Jeg lagde to og to sammen, gik i gang med at bygge mit eget sted og tilføjede det, jeg havde savnet: Alt er gratis, og alt er privat.",
+    "openSourceAndCraft": "Open source og håndværk",
+    "creativePlayground": "Hele mit liv har jeg støttet open source: Vi hjælper hinanden og giver lidt tilbage til fællesskabet. <strong>For mig er internettet en kreativ legeplads, hvor folk kan boltre sig frit som kunstnere.</strong> Jeg har dyb respekt for folk, der bruger deres fritid på at modde et spil, bare fordi de elsker håndværket.",
+    "joyFromHelping": "Nogle vil gerne tjene penge på det, de finder på, og held og lykke til dem. Jeg er ikke en af dem. Min glæde kommer af at hjælpe andre og af at få anerkendelse for et ordentligt stykke arbejde.",
+    "onePersonWithAnIdea": "AI sætter bare mere fart på den side af internettet. Ét menneske med en idé kan nu bygge det, der før krævede et helt firma. Aner er mit bidrag til den verden: Det er gratis at bruge, og <link>kildekoden er åben</link>. Brug den, lav den om, eller byg noget bedre ud af den.",
+    "motivateDontEnforce": "Motivation frem for tvang",
+    "myMotto": "<strong>»Hellere motivere end tvinge« har altid været mit motto.</strong> Alt for ofte prøver software at presse folk ned i kasser, som er tegnet af nogen, der hverken kender dem eller deres situation: konti, du skal oprette, abonnementer, der binder dig, og stive regler lavet af folk, der er sikre på, at de ved bedst.",
+    "theOpposite": "Jeg ville have, at Aner skulle være det modsatte. Det giver dig værktøjer og foreslår, hvor du kan lede næste gang, uden at tvinge dig ned ad én bestemt vej. Der er ingen konto, du skal oprette, og ingen betalingsmur, der venter længere fremme. Dit træ ligger i en standardfil, så hvis du en dag hellere vil bruge et andet program, kan du bare tage det med dig og gå.",
+    "simpleAndPrivate": "Enkelt og privat",
+    "simplestRoute": "Internettet lever og ånder, med op- og nedture, og der er ingen, der for alvor styrer det. Jeg er udvikler, ikke jurist, og jeg tror på at holde tingene enkle. I stedet for at samle folks slægtstræer på en server og slås med alle reglerne om at opbevare personoplysninger valgte jeg den enkleste vej: <strong>Aner får slet ikke dit træ at se.</strong>",
+    "asAEuropean": "Alt bliver i din browser og i en fil, der er din. Europa beder om mere privatliv på nettet, og som europæer er jeg glad for at bygge det på den måde.",
+    "whatItCosts": "Hvad det koster",
+    "noProfit": "Jeg vil ikke tjene penge på Aner. Hosting og AI-værktøjer koster dog penge, så hvis nogen har lyst til at hjælpe med at dække udgifterne, sætter jeg altid pris på det. Det køber ikke nogen adgang til din familie, for den adgang har jeg heller ikke selv.",
+    "notSilent": "Og hvis ingen gør det, betaler jeg det gerne selv. <strong>Det vil jeg hellere end at tie stille med min kunst.</strong>",
+    "signature": "Nicki"
   }
 }
