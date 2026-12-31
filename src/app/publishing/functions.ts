@@ -130,7 +130,7 @@ const removeDangling = (record: GedcomRecord, ids: ReadonlySet<string>): GedcomR
 };
 
 const saysNothing = ({ value, children }: GedcomRecord): boolean =>
-  ['', 'Y'].includes(value) &&
+  ['', 'Y'].includes(value.trim()) &&
   children.every((child) => changeDateTags.includes(child.tag) || saysNothing(child));
 
 // The day on an empty fact would tell that something about it is withheld.

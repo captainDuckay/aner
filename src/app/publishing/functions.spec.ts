@@ -300,7 +300,7 @@ describe('when something was added', () => {
   ])('is not told for a fact when %s was all it said, and is withheld', (_, lines) => {
     const { written } = publish([
       ...dated.slice(0, 5),
-      '1 RESI',
+      '1 RESI ',
       ...lines,
       '2 _ANERADDED 8 JUN 2026',
       '1 OCCU Weaver',
