@@ -1,6 +1,6 @@
-import { SavedTree } from '../tree-archive/models';
+import { StoredTree } from '../tree-archive/models';
 
 export interface HomeState {
-  readonly trees: readonly SavedTree[];
+  readonly trees: readonly StoredTree[];
   readonly isLeaving: boolean;
 }

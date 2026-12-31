@@ -1,11 +1,11 @@
 @if (isAsking()) {
   <p>
-    <span app-phrase="savedTree.removeFromThisBrowser" [values]="{ tree: tree().title }"></span
+    <span app-phrase="storedTree.removeFromThisBrowser" [values]="{ tree: tree().title }"></span
     >&ngsp;
     @if (isOnlyHere()) {
-      <span>{{ 'savedTree.itHasChangesYouHave' | translate }}</span>
+      <span>{{ 'storedTree.itHasChangesYouHave' | translate }}</span>
     } @else {
-      <span>{{ 'savedTree.yourOwnFileIsNot' | translate }}</span>
+      <span>{{ 'storedTree.yourOwnFileIsNot' | translate }}</span>
     }
   </p>
   <div class="answers">
@@ -13,21 +13,23 @@
       {{ 'common.remove' | translate }}
     </button>
     <button type="button" class="button" (click)="isAsking.set(false)">
-      {{ 'savedTree.keep' | translate }}
+      {{ 'storedTree.keep' | translate }}
     </button>
   </div>
 } @else {
   <a [routerLink]="['/tree', tree().id]">
     <strong>{{ tree().title }}</strong>
-    <span>{{ 'savedTree.changed' | translate: { people: people(), changedOn: changedOn() } }}</span>
+    <span>{{
+      'storedTree.changed' | translate: { people: people(), changedOn: changedOn() }
+    }}</span>
     @if (isOnlyHere()) {
-      <span class="warning">{{ 'savedTree.changesOnlyInThisBrowser' | translate }}</span>
+      <span class="warning">{{ 'storedTree.changesOnlyInThisBrowser' | translate }}</span>
     }
   </a>
   <button
     type="button"
     class="remove"
-    [attr.aria-label]="'savedTree.remove' | translate: { tree: tree().title }"
+    [attr.aria-label]="'storedTree.remove' | translate: { tree: tree().title }"
     (click)="isAsking.set(true)"
   >
     <msr-delete-icon />

@@ -1,7 +1,7 @@
 import { FamilyTree, Person } from '../family-tree/models';
 import { parentsOf } from '../family-tree/functions';
 import { descendantsInOrder } from '../kinship/functions';
-import { SeparateFamilies, StartFamily, StartSuggestion } from './models';
+import { SeparateFamilies, SeparateFamily, StartSuggestion } from './models';
 
 const suggestionCount = 6;
 const choicesPerFamily = 3;
@@ -129,7 +129,7 @@ const describeFamily = (
   people: readonly Person[],
   parents: ParentIndex,
   startId: string | undefined,
-): StartFamily => {
+): SeparateFamily => {
   const current = people.find(({ id }) => id === startId);
   const famous = bestTold(people);
   const eldest = people.find((person) => hasChildren(tree, person) && !parents.get(person)?.length);

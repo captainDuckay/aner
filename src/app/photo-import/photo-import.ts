@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Citation } from '../family-tree/models';
+import { Reference } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
@@ -77,10 +77,10 @@ export class PhotoImport {
     );
   }
 
-  async keepCopies(citation: Citation, files: readonly File[]): Promise<void> {
+  async keepCopies(reference: Reference, files: readonly File[]): Promise<void> {
     const tree = this.#document.tree();
-    const count = tree ? findSameReferences(tree, citation).length : 1;
-    const source = citation.title;
+    const count = tree ? findSameReferences(tree, reference).length : 1;
+    const source = reference.title;
     const description =
       count > 1
         ? translate('photoImport.keptCopyForFacts', {
@@ -91,7 +91,7 @@ export class PhotoImport {
     await this.#add(
       files,
       () => description,
-      (records, added) => addCopies(records, citation, added),
+      (records, added) => addCopies(records, reference, added),
     );
   }
 

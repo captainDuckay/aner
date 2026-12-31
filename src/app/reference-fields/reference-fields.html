@@ -3,7 +3,7 @@
   <input
     type="text"
     autocomplete="off"
-    [placeholder]="'citationFields.churchBookCensusLetterPerson' | translate"
+    [placeholder]="'referenceFields.churchBookCensusLetterPerson' | translate"
     [attr.list]="'sources-' + position()"
     [formField]="fields().title"
   />
@@ -14,12 +14,12 @@
   }
 </datalist>
 <label class="field">
-  {{ 'citationFields.pageEntryOrLink' | translate }}
+  {{ 'referenceFields.pageEntryOrLink' | translate }}
   <input type="text" autocomplete="off" [formField]="fields().page" />
 </label>
 <button
   type="button"
-  [attr.aria-label]="'citationFields.removeThisSource' | translate"
+  [attr.aria-label]="'referenceFields.removeThisSource' | translate"
   [title]="'common.remove' | translate"
   (click)="remove.emit()"
 >

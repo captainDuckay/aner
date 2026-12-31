@@ -54,13 +54,13 @@ export class Relatives {
       return;
     }
     this.#store.chooseParents(person.id, familyId);
-    const [tree, focus] = [this.#store.shownTree(), this.#store.shownFocus()];
+    const [tree, centre] = [this.#store.shownTree(), this.#store.shownCentre()];
     const view = this.#store.chartView();
     const hasAncestors = view !== 'descendants';
     const isShown =
       tree &&
-      focus &&
-      ancestorsOf(tree, focus).some((ancestor) => ancestor.person.id === person.id);
+      centre &&
+      ancestorsOf(tree, centre).some((ancestor) => ancestor.person.id === person.id);
     if (hasAncestors && isShown) return;
     void this.#router.navigate([...this.#store.linkTo(hasAncestors ? view : defaultView, person)], {
       queryParamsHandling: 'preserve',

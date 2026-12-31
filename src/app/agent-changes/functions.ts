@@ -18,7 +18,7 @@ import {
   customEventTag,
   emptyEvent,
   emptyPerson,
-  newCitationIndex,
+  newReferenceIndex,
   newNoteIndex,
   newSearchIndex,
 } from '../tree-editing/constants';
@@ -268,9 +268,9 @@ export const planEvent = (
     ...rest,
     tag,
     customLabel: label ?? base.customLabel,
-    citations: [
-      ...base.citations,
-      ...sources.map(({ title, page = '' }) => ({ index: newCitationIndex, title, page })),
+    references: [
+      ...base.references,
+      ...sources.map(({ title, page = '' }) => ({ index: newReferenceIndex, title, page })),
     ],
   };
   const name = draft.customLabel || translate(eventLabels[tag] ?? 'common.event');

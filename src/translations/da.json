@@ -148,7 +148,7 @@
     },
     "repeatedSources": {
       "one": "{count} kilde findes en gang til med præcis de samme oplysninger.",
-      "other": "{count} ekstra kopier af kilder med præcis de samme oplysninger."
+      "other": "{count} gentagne kilder med præcis de samme oplysninger som andre."
     },
     "unusedSources": {
       "one": "{count} kilde bliver ikke brugt.",
@@ -442,7 +442,7 @@
   "chartSwitch": {
     "kindOfChart": "Slags diagram"
   },
-  "citationFields": {
+  "referenceFields": {
     "churchBookCensusLetterPerson": "Kirkebog, folketælling, et brev, en person",
     "pageEntryOrLink": "Side, opslag eller link",
     "removeThisSource": "Fjern denne kilde"
@@ -673,9 +673,9 @@
     "sourceCited": "Kilde angivet",
     "sourceInNote": "Kilde i en note",
     "onlyOtherTrees": "Kun andres slægtstræer",
-    "atLeastOneRecordIs": "Mindst én kilde er knyttet til som en rigtig kildehenvisning.",
-    "sourceIsWrittenInNote": "Der står en kilde i en note, men den er ikke knyttet til som kildehenvisning.",
-    "onlyCitationsPointToOther": "De eneste kildehenvisninger peger på andres slægtstræer.",
+    "atLeastOneRecordIs": "Mindst én kilde er knyttet til med en rigtig henvisning.",
+    "sourceIsWrittenInNote": "Der står en kilde i en note, men den er ikke knyttet til med en henvisning.",
+    "onlyReferencesPointToOther": "De eneste henvisninger peger på andres slægtstræer.",
     "nothingInThisFileSays": "Intet i filen siger, hvor oplysningerne kommer fra.",
     "baptisedShort": "døbt {birth}",
     "buriedShort": "begr. {death}",
@@ -1481,7 +1481,7 @@
     "thisBrowserCouldNotStore": "Browseren kunne ikke gemme dine seneste ændringer. Gem filen nu, før du lukker siden.",
     "yourChangesAreStoredIn": "Dine ændringer er gemt i denne browser. Browsere kan slette det, de gemmer, så gem filen, når du er færdig."
   },
-  "savedTree": {
+  "storedTree": {
     "removeFromThisBrowser": "Fjern <strong>{tree}</strong> fra denne browser?",
     "itHasChangesYouHave": "Der er ændringer, du ikke har hentet. De går tabt.",
     "yourOwnFileIsNot": "Din egen fil bliver ikke rørt.",
@@ -1563,13 +1563,13 @@
   "sourcesPage": {
     "lead": "Træet bygger på {sources}. Åbn en af dem for at se alt, hvad den fortæller om familien.",
     "correctHere": "Ret et navn her, så er det rigtigt overalt.",
-    "mergeRepeated": "Saml kopierne",
+    "mergeRepeated": "Saml gentagne kilder",
     "removeUnused": "Fjern ubrugte",
     "findSource": "Find en kilde",
     "noSourceMatches": "Ingen kilder passer.",
     "noSourcesYet": "Her er ingen kilder endnu.",
     "whereSourcesComeFrom": "Når du tilføjer noget, der skete, så skriv, hvor du ved det fra. Så står kilden her med alt, hvad den fortæller om familien.",
-    "mergedRepeated": "Kopierne er samlet",
+    "mergedRepeated": "De gentagne kilder er samlet",
     "removedUnused": "De ubrugte kilder er fjernet"
   },
   "startChoice": {
@@ -1680,7 +1680,6 @@
     "thisTreeIsNotIn": "Træet er ikke i denne browser",
     "treesAreOnlyKeptOn": "Træer gemmes kun på den enhed, hvor du åbnede dem. Har du filen, så åbn den igen.",
     "openingTree": "Åbner træet…",
-    "hourglass": "Timeglas",
     "compare": "Sammenlign"
   },
   "worldMap": {

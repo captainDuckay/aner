@@ -100,24 +100,24 @@ const describeEvent = (open: OpenTree, event: LifeEvent) => {
     detail: shorten(event.detail),
     partner: partner && nameBriefly(partner),
     notes: event.notes.map(({ text }) => shorten(text)),
-    sources: event.citations.map(describeCitation),
+    sources: event.references.map(describeReference),
   });
 };
 
-const describeCitation = ({
+const describeReference = ({
   title,
   page,
   text,
   link,
-  isCopiedFromTree,
+  isOtherPeoplesTree,
   copies,
-}: LifeEvent['citations'][number]) =>
+}: LifeEvent['references'][number]) =>
   withoutEmpty({
     title,
     page: shorten(page),
     text: shorten(text),
     link,
-    isOnlyAnotherTree: isCopiedFromTree || undefined,
+    isOnlyAnotherTree: isOtherPeoplesTree || undefined,
     hasSavedCopy: copies.length > 0 || undefined,
   });
 
@@ -144,7 +144,7 @@ export const describePerson = (open: OpenTree, person: Person) => {
     ),
     events: person.events.map((event) => describeEvent(open, event)),
     notes: person.notes.map(({ text }) => shorten(text)),
-    sources: person.citations.map(describeCitation),
+    sources: person.references.map(describeReference),
     searches: person.searches.map(({ place, result, date }) =>
       withoutEmpty({ place, result: shorten(result), date: date?.text }),
     ),

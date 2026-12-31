@@ -160,9 +160,9 @@ export const hasCopies = (records: GedcomRecords): boolean =>
 
 const alwaysKeptTags = ['INDI', 'FAM', 'TRLR'];
 
-const collectReferences = (record: GedcomRecord): readonly string[] => [
+const collectPointers = (record: GedcomRecord): readonly string[] => [
   referencedId(record.value),
-  ...record.children.flatMap(collectReferences),
+  ...record.children.flatMap(collectPointers),
 ];
 
 // Shared notes and sources can describe the people who were just hidden.
@@ -170,7 +170,7 @@ const removeUnused = (records: GedcomRecords): GedcomRecords => {
   const byId = new Map(records.map((record) => [record.id, record]));
   const used = new Set(records.filter(({ tag }) => alwaysKeptTags.includes(tag)));
   for (const record of used) {
-    for (const id of collectReferences(record)) {
+    for (const id of collectPointers(record)) {
       const target = id ? byId.get(id) : undefined;
       if (target) used.add(target);
     }

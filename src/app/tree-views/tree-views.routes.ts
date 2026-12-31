@@ -14,7 +14,7 @@ export const treeViews: Routes = [
     path: 'hourglass/:id',
     component: TreeChart,
     data: { kind: 'hourglass' },
-    title: 'workspace.hourglass',
+    title: 'common.bothWays',
   },
   {
     path: 'descendants/:id',

@@ -119,7 +119,7 @@ describe('takePeople', () => {
   it('brings the sources and notes along, and reuses the ones that are here', () => {
     const { person } = personNamed(takeAllPeople(), 'Karen Lund');
     expect(person.notes.map(({ text }) => text)).toEqual(['She could read.']);
-    expect(person.birth?.citations).toMatchObject([{ title: 'Ribe church book', page: 'No. 4' }]);
+    expect(person.birth?.references).toMatchObject([{ title: 'Ribe church book', page: 'No. 4' }]);
     expect(writeGedcom(takeAllPeople()).match(/ribe church book/gi)).toHaveLength(1);
   });
 
@@ -164,7 +164,7 @@ describe('takeDifferences', () => {
     const all = details.flatMap(({ differences }) => differences);
     const taken = takeDifferences(mine, theirs, pairs, all);
     const { tree, person } = personNamed(taken, 'Anna Holm');
-    expect(person.birth).toMatchObject({ place: 'Ribe', citations: [{ title: 'Family bible' }] });
+    expect(person.birth).toMatchObject({ place: 'Ribe', references: [{ title: 'Family bible' }] });
     expect(parentsOf(tree, person).father?.birth?.date?.text).toBe('12 Jun 1870');
     expect(writeGedcom(taken)).toContain('1 NAME At home');
     expect(compare(taken).details).toEqual([]);

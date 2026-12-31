@@ -6,7 +6,7 @@ import { createRelationFinder } from '../kinship/functions';
 import { suggestStartPeople } from '../start-person/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { readStartPersonId } from '../tree-editing/functions';
-import { startPersonAlias, viewsWithFocus } from '../tree-route/constants';
+import { startPersonAlias, viewsWithCentre } from '../tree-route/constants';
 import { TreeRoute } from '../tree-route/tree-route';
 
 @Injectable({ providedIn: 'root' })
@@ -29,7 +29,7 @@ export class TreeStore {
     const chosen = readStartPersonId(this.#document.records());
     return tree.people.get(chosen ?? '') ?? this.startSuggestions()[0]?.person;
   });
-  readonly focus = computed<Person | undefined>(() => {
+  readonly centre = computed<Person | undefined>(() => {
     const id = this.#route.personId() ?? startPersonAlias;
     return id === startPersonAlias ? this.startPerson() : this.tree()?.people.get(id);
   });
@@ -42,7 +42,7 @@ export class TreeStore {
     const tree = this.tree();
     return tree && withChosenParents(tree, this.#chosenParents());
   });
-  readonly shownFocus = computed(() => this.shownTree()?.people.get(this.focus()?.id ?? ''));
+  readonly shownCentre = computed(() => this.shownTree()?.people.get(this.centre()?.id ?? ''));
   readonly selected = computed<Person | undefined>(() =>
     this.tree()?.people.get(this.#route.selectedId() ?? ''),
   );
@@ -68,7 +68,7 @@ export class TreeStore {
   }
 
   show(id: string): void {
-    if (viewsWithFocus.includes(this.#route.view())) this.#selectById(id);
+    if (viewsWithCentre.includes(this.#route.view())) this.#selectById(id);
   }
 
   leave(id: string): void {

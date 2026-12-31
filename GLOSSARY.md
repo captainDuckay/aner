@@ -125,8 +125,8 @@ Something the **Owner** could find out or put right, worked out from what the **
 _Avoid_: Task, hint, match
 
 **Research Log**:
-Where the **Owner** has looked for a person, also when nothing was found.
-_Avoid_: Search, search history
+Where the **Owner** has looked for a person, also when nothing was found. Each entry is a search, and looking someone up in the **Tree** is to find them.
+_Avoid_: Search history
 
 **Addition**:
 What was new or corrected about a person or a **Family** on one day. It never tells what was there before, or what was removed.

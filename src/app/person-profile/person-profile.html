@@ -239,16 +239,16 @@
             @for (note of couple.family.notes; track note.index) {
               <p class="note"><app-rich-text [text]="note.text" /></p>
             }
-            @for (citation of couple.family.citations; track citation.index) {
-              <details app-source-note [citation]="citation"></details>
+            @for (reference of couple.family.references; track reference.index) {
+              <details app-source-note [reference]="reference"></details>
             }
           </section>
         }
-        @if (person.citations.length > 0) {
+        @if (person.references.length > 0) {
           <section>
             <h2>{{ 'personProfile.sourcesAboutPerson' | translate }}</h2>
-            @for (citation of person.citations; track citation.index) {
-              <details app-source-note [citation]="citation"></details>
+            @for (reference of person.references; track reference.index) {
+              <details app-source-note [reference]="reference"></details>
             }
           </section>
         }

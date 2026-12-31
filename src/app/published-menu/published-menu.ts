@@ -59,7 +59,7 @@ export class PublishedMenu {
     return this.#lastLook.hasNews() && this.#additions().some(({ date }) => isSince(date, since));
   });
   protected readonly links = computed(() => ({
-    book: this.#store.linkTo('book', this.#store.focus()),
+    book: this.#store.linkTo('book', this.#store.centre()),
     additions: this.#store.linkTo('additions'),
     sources: this.#store.linkTo('sources'),
     numbers: this.#store.linkTo('numbers'),

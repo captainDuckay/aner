@@ -10,7 +10,7 @@ import {
 import { GedcomRecords } from '../gedcom/types';
 import { complete, openDatabase, settle } from '../indexed-db/functions';
 import { PhotoArchive } from '../photo-archive/photo-archive';
-import { ArchiveChange, OpenedTree, SavedTree, TreeContent } from './models';
+import { ArchiveChange, OpenedTree, StoredTree, TreeContent } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class TreeArchive {
@@ -23,7 +23,7 @@ export class TreeArchive {
   readonly lastChange = this.#lastChange.asReadonly();
 
   readonly #trees = resource({ loader: () => this.list() });
-  readonly savedTrees = computed(() => {
+  readonly storedTrees = computed(() => {
     if (this.#trees.hasValue()) return this.#trees.value();
     return this.#trees.error() ? [] : undefined;
   });
@@ -36,9 +36,9 @@ export class TreeArchive {
     inject(DestroyRef).onDestroy(() => this.#channel.close());
   }
 
-  async list(): Promise<readonly SavedTree[]> {
+  async list(): Promise<readonly StoredTree[]> {
     const transaction = await this.#begin('readonly');
-    const trees = await settle<SavedTree[]>(transaction.objectStore(entryStore).getAll());
+    const trees = await settle<StoredTree[]>(transaction.objectStore(entryStore).getAll());
     if (trees.length > 0) localStorage.setItem(returningKey, 'yes');
     else localStorage.removeItem(returningKey);
     return trees.sort((a, b) => b.changedAt - a.changedAt);
@@ -47,14 +47,14 @@ export class TreeArchive {
   async read(id: string): Promise<OpenedTree | undefined> {
     const transaction = await this.#begin('readonly');
     const [entry, gedcom] = await Promise.all([
-      settle<SavedTree | undefined>(transaction.objectStore(entryStore).get(id)),
+      settle<StoredTree | undefined>(transaction.objectStore(entryStore).get(id)),
       settle<string | undefined>(transaction.objectStore(contentStore).get(id)),
     ]);
     if (!entry || gedcom === undefined) return undefined;
     return { entry, gedcom, records: this.#handOver(gedcom) };
   }
 
-  async save(entry: SavedTree, content?: TreeContent): Promise<void> {
+  async save(entry: StoredTree, content?: TreeContent): Promise<void> {
     const transaction = await this.#begin('readwrite');
     transaction.objectStore(entryStore).put(entry);
     if (content) transaction.objectStore(contentStore).put(content.gedcom, entry.id);

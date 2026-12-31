@@ -1,17 +1,12 @@
 <summary>
   <msr-chevron-right-icon aria-hidden="true" />
-  <span>{{ 'counts.unkeptPages' | translate: { count: references().length } }}</span>
+  <span>{{ 'counts.unkeptPages' | translate: { count: unkept().length } }}</span>
 </summary>
 @if (isOpen()) {
   <p>{{ 'unkeptPages.howToKeep' | translate }}</p>
   <ul>
-    @for (reference of shown(); track reference.key) {
-      <li
-        app-unkept-page
-        app-copy-drop
-        [reference]="reference"
-        [citation]="reference.citation"
-      ></li>
+    @for (unkept of shown(); track unkept.key) {
+      <li app-unkept-page app-copy-drop [unkept]="unkept" [reference]="unkept.reference"></li>
     }
   </ul>
   @if (hiddenCount() > 0) {

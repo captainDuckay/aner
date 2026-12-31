@@ -23,7 +23,7 @@ export class TimeAndPlace {
 
   // The guide is on aner.app, and not on the sites that people publish.
   protected readonly guideAddress = `${inject(Editor).canEdit ? '' : siteAddress}what-was-it-like-back-then/`;
-  protected readonly person = this.#store.focus;
+  protected readonly person = this.#store.centre;
   protected readonly name = computed(() => this.person()?.givenName || this.person()?.name);
   protected readonly profileLink = computed(() => this.#store.linkTo('person', this.person()));
   protected readonly chapters = computed(() => {

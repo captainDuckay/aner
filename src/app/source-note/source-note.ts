@@ -5,7 +5,7 @@ import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-r
 import { MsrOpenInNewIconComponent } from '@captains-chest/material-symbols-rounded-icons/open-in-new';
 import { CopyDrop } from '../copy-drop/copy-drop';
 import { Editor } from '../editor/editor';
-import { Citation } from '../family-tree/models';
+import { Reference } from '../family-tree/models';
 import { KeepCopy } from '../keep-copy/keep-copy';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -33,29 +33,29 @@ import { TreeStore } from '../tree-store/tree-store';
   ],
   templateUrl: './source-note.html',
   styleUrl: './source-note.scss',
-  hostDirectives: [{ directive: CopyDrop, inputs: ['citation'] }],
+  hostDirectives: [{ directive: CopyDrop, inputs: ['reference'] }],
 })
 export class SourceNote {
-  readonly citation = input.required<Citation>();
+  readonly reference = input.required<Reference>();
 
   protected readonly editor = inject(Editor);
   readonly #photos = inject(Photos);
   readonly #store = inject(TreeStore);
 
   protected readonly sourcesLink = computed(() => this.#store.linkTo('sources'));
-  protected readonly site = computed(() => describeUrl(this.citation().link));
+  protected readonly site = computed(() => describeUrl(this.reference().link));
   protected readonly openKey = signal<string | undefined>(undefined);
   protected readonly pictures = computed(() =>
-    this.citation()
+    this.reference()
       .copies.filter((copy) => isPicture(copy) && this.#photos.stored().has(copy.file))
-      .map((copy) => ({ ...copy, title: copy.title || this.citation().title })),
+      .map((copy) => ({ ...copy, title: copy.title || this.reference().title })),
   );
   protected readonly isOnlyOnline = computed(() => {
-    const { copies, isCopiedFromTree } = this.citation();
-    return copies.length === 0 && !isCopiedFromTree && findPageUrl(this.citation()) !== '';
+    const { copies, isOtherPeoplesTree } = this.reference();
+    return copies.length === 0 && !isOtherPeoplesTree && findPageUrl(this.reference()) !== '';
   });
   protected readonly origin = computed(() => {
-    const { publisher, isCopiedFromTree } = this.citation();
-    return isCopiedFromTree ? translate('sourceNote.anotherFamilyTreeNotRecord') : publisher;
+    const { publisher, isOtherPeoplesTree } = this.reference();
+    return isOtherPeoplesTree ? translate('sourceNote.anotherFamilyTreeNotRecord') : publisher;
   });
 }

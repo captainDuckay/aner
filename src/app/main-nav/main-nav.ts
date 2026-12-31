@@ -30,7 +30,7 @@ export class MainNav {
 
   protected readonly items = computed(() => {
     const current = this.#route.view();
-    const focus = this.#store.focus();
+    const centre = this.#store.centre();
     return [
       {
         label: translate('common.tree'),
@@ -64,6 +64,6 @@ export class MainNav {
       },
     ]
       .filter(({ view }) => this.#editor.canEdit || view !== 'next')
-      .map((item) => ({ ...item, link: this.#store.linkTo(item.view, focus) }));
+      .map((item) => ({ ...item, link: this.#store.linkTo(item.view, centre) }));
   });
 }

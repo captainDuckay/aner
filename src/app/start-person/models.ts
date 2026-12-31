@@ -10,7 +10,7 @@ export interface FamilyChoice extends StartSuggestion {
   readonly descendantCount: number;
 }
 
-export interface StartFamily {
+export interface SeparateFamily {
   readonly key: string;
   readonly name: string;
   readonly peopleCount: number;
@@ -18,6 +18,6 @@ export interface StartFamily {
 }
 
 export interface SeparateFamilies {
-  readonly families: readonly StartFamily[];
+  readonly families: readonly SeparateFamily[];
   readonly alone: readonly Person[];
 }

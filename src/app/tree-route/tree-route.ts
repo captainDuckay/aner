@@ -2,7 +2,7 @@ import { Injectable, computed, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRouteSnapshot, NavigationEnd, Params, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { defaultView, viewsWithFocus } from './constants';
+import { defaultView, viewsWithCentre } from './constants';
 
 interface RouteState {
   readonly view: string;
@@ -42,6 +42,6 @@ export class TreeRoute {
   readonly lastChartView = linkedSignal<string, string>({
     source: this.view,
     computation: (view, previous) =>
-      viewsWithFocus.includes(view) ? view : (previous?.value ?? defaultView),
+      viewsWithCentre.includes(view) ? view : (previous?.value ?? defaultView),
   });
 }

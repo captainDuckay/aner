@@ -13,4 +13,4 @@ export type NameKind =
   | 'aka'
   | 'other';
 
-export type Evidence = 'cited' | 'noted' | 'copied' | 'none';
+export type Evidence = 'cited' | 'noted' | 'otherTrees' | 'none';

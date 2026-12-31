@@ -59,7 +59,7 @@ export class PersonProfile {
   protected readonly editor = inject(Editor);
   protected readonly newNoteIndex = newNoteIndex;
   protected readonly newSearchIndex = newSearchIndex;
-  protected readonly person = this.store.focus;
+  protected readonly person = this.store.centre;
   readonly #personId = computed(() => this.person()?.id);
   protected readonly openPhotoKey = linkedSignal<string | undefined, string | undefined>({
     source: this.#personId,
@@ -99,7 +99,7 @@ export class PersonProfile {
     const [tree, person] = [this.store.tree(), this.person()];
     if (!tree || !person) return [];
     return partnershipsOf(tree, person)
-      .filter(({ family }) => family.notes.length + family.citations.length > 0)
+      .filter(({ family }) => family.notes.length + family.references.length > 0)
       .map(({ family, partner }) => ({
         family,
         title: partner

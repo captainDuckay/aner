@@ -134,13 +134,13 @@ const findMissingDates = (person: Person, isRecent: boolean): readonly Finding[]
 };
 
 const findMissingSource = (person: Person): readonly Finding[] =>
-  person.evidence === 'none' || person.evidence === 'copied'
+  person.evidence === 'none' || person.evidence === 'otherTrees'
     ? [
         {
           name: 'source',
           title: translate('nextSteps.whereDoFactsAboutCome', { person: person.name }),
           reason:
-            person.evidence === 'copied'
+            person.evidence === 'otherTrees'
               ? translate('nextSteps.onlySourcesAreOtherPeoples')
               : translate('nextSteps.writeDownRecordPersonWho'),
         },

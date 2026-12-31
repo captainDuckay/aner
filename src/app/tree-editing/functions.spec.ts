@@ -8,7 +8,7 @@ import {
 } from '../family-tree/functions';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
-import { emptyEvent, emptyPerson, newCitationIndex, newNoteIndex } from './constants';
+import { emptyEvent, emptyPerson, newReferenceIndex, newNoteIndex } from './constants';
 import {
   addRelative,
   canBeRelative,
@@ -154,7 +154,7 @@ describe('saveEvent', () => {
     date: '1845',
     place: 'Ribe',
     note: 'Aged 12',
-    citations: [{ index: newCitationIndex, title: 'Census 1845', page: 'Page 4' }],
+    references: [{ index: newReferenceIndex, title: 'Census 1845', page: 'Page 4' }],
   };
   const position = (records: GedcomRecords) =>
     findRecord(records, 'I1')?.children.findIndex(({ tag }) => tag === 'CENS') ?? -1;
@@ -168,7 +168,7 @@ describe('saveEvent', () => {
       date: '1845',
       place: 'Ribe',
       note: 'Aged 12',
-      citations: [{ title: 'Census 1845', page: 'Page 4' }],
+      references: [{ title: 'Census 1845', page: 'Page 4' }],
     });
   });
 
@@ -191,8 +191,8 @@ describe('saveEvent', () => {
 
   it('removes a source and a note that were cleared', () => {
     const index = position(saved);
-    const cleared = saveEvent(saved, 'I1', index, { ...event, note: '', citations: [] });
-    expect(personIn(cleared, 'I1').events[0]).toMatchObject({ notes: [], citations: [] });
+    const cleared = saveEvent(saved, 'I1', index, { ...event, note: '', references: [] });
+    expect(personIn(cleared, 'I1').events[0]).toMatchObject({ notes: [], references: [] });
   });
 });
 
@@ -212,19 +212,19 @@ describe('saving an event with a source that has no name', () => {
   const draft = readEventDraft(file, 'I1', 1) ?? emptyEvent;
 
   it('calls it what its reference says, and keeps it as it was', () => {
-    expect(draft.citations).toMatchObject([{ title: '1881 Census' }]);
+    expect(draft.references).toMatchObject([{ title: '1881 Census' }]);
     expect(writeGedcom(saveEvent(file, 'I1', 1, { ...draft, date: '1882' }))).toBe(
       writeGedcom(file).replace('DATE 1881', 'DATE 1882'),
     );
   });
 
   it('keeps its link and reference when it gets a name', () => {
-    const [citation] = draft.citations;
-    const renamed = { ...draft, citations: [{ ...citation, title: 'England census 1881' }] };
-    expect(personIn(saveEvent(file, 'I1', 1, renamed), 'I1').events[0].citations).toMatchObject([
+    const [reference] = draft.references;
+    const renamed = { ...draft, references: [{ ...reference, title: 'England census 1881' }] };
+    expect(personIn(saveEvent(file, 'I1', 1, renamed), 'I1').events[0].references).toMatchObject([
       {
         title: 'England census 1881',
-        page: citation.page,
+        page: reference.page,
         link: 'https://www.findmypast.co.uk/transcript?id=1',
       },
     ]);

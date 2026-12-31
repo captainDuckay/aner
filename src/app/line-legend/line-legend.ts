@@ -17,9 +17,9 @@ export class LineLegend {
   readonly #store = inject(TreeStore);
 
   protected readonly entries = computed(() => {
-    const [tree, focus] = [this.#store.shownTree(), this.#store.shownFocus()];
-    if (!tree || !focus || !this.hasLines()) return [];
-    const grandparents = grandparentsByLine(tree, focus);
+    const [tree, centre] = [this.#store.shownTree(), this.#store.shownCentre()];
+    if (!tree || !centre || !this.hasLines()) return [];
+    const grandparents = grandparentsByLine(tree, centre);
     return familyLines.flatMap((line) => {
       const person = grandparents.get(line);
       return person ? [{ line, person, label: describeAncestor(person.sex, line) }] : [];

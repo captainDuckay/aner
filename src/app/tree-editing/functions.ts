@@ -2,7 +2,7 @@ import { changeDateTags } from '../change-dates/constants';
 import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
-import { titleOfCitation } from '../family-tree/functions';
+import { titleOfReference } from '../family-tree/functions';
 import { FamilyTree, ParentKinds, Person } from '../family-tree/models';
 import { AssociateRole, Sex } from '../family-tree/types';
 import {
@@ -33,7 +33,7 @@ import {
 } from './constants';
 import {
   ChildLink,
-  CitationDraft,
+  ReferenceDraft,
   EventDraft,
   PersonDraft,
   RelativeLink,
@@ -517,8 +517,8 @@ export const saveSearch = (
     return index < 0 ? addChild(person, search) : replaceChildAt(person, index, search);
   });
 
-const sourceTitle = (records: GedcomRecords, citation: GedcomRecord): string =>
-  titleOfCitation(citation, findRecord(records, referencedId(citation.value)));
+const sourceTitle = (records: GedcomRecords, reference: GedcomRecord): string =>
+  titleOfReference(reference, findRecord(records, referencedId(reference.value)));
 
 export const readEventDraft = (
   records: GedcomRecords,
@@ -535,7 +535,7 @@ export const readEventDraft = (
     date: describeStoredDate(dateOf(event)),
     place: readPlace(event),
     note: note ? readNoteText(records, note) : '',
-    citations: event.children.flatMap((child, position) =>
+    references: event.children.flatMap((child, position) =>
       child.tag === 'SOUR'
         ? [
             {
@@ -558,9 +558,9 @@ const findSourceId = (records: GedcomRecords, title: string): string | undefined
 
 const ensureSources = (
   records: GedcomRecords,
-  citations: readonly CitationDraft[],
+  references: readonly ReferenceDraft[],
 ): GedcomRecords =>
-  citations.reduce((current, { title }) => {
+  references.reduce((current, { title }) => {
     const name = title.trim();
     if (!name || findSourceId(current, name)) return current;
     const source = createRecord('SOUR', '', [createRecord('TITL', name)], nextId(current, 'S'));
@@ -569,15 +569,15 @@ const ensureSources = (
 
 const isSameSource = (
   records: GedcomRecords,
-  citation: GedcomRecord | undefined,
-  { title }: CitationDraft,
-): boolean => citation !== undefined && sourceTitle(records, citation) === title.trim();
+  reference: GedcomRecord | undefined,
+  { title }: ReferenceDraft,
+): boolean => reference !== undefined && sourceTitle(records, reference) === title.trim();
 
 // A source without a name keeps its link and reference when it is given one. What was kept as proof
 // stays with the fact, whatever the source is called.
-const pointCitation = (
+const pointReference = (
   records: GedcomRecords,
-  draft: CitationDraft,
+  draft: ReferenceDraft,
   current: GedcomRecord | undefined,
 ): GedcomRecord => {
   if (current && isSameSource(records, current, draft)) return current;
@@ -587,32 +587,32 @@ const pointCitation = (
     : createRecord('SOUR', source, current ? childrenWithTag(current, 'OBJE') : []);
 };
 
-const writeCitation = (
+const writeReference = (
   records: GedcomRecords,
-  draft: CitationDraft,
+  draft: ReferenceDraft,
   current: GedcomRecord | undefined,
 ): GedcomRecord | undefined => {
   const { title, page } = draft;
   if (!title.trim()) return undefined;
-  const citation = pointCitation(records, draft, current);
-  return page.trim() === toPlainText(valueOf(citation, 'PAGE'))
-    ? citation
-    : setChildValue(citation, 'PAGE', page.trim());
+  const reference = pointReference(records, draft, current);
+  return page.trim() === toPlainText(valueOf(reference, 'PAGE'))
+    ? reference
+    : setChildValue(reference, 'PAGE', page.trim());
 };
 
-const writeCitations = (
+const writeReferences = (
   records: GedcomRecords,
   event: GedcomRecord,
-  drafts: readonly CitationDraft[],
+  drafts: readonly ReferenceDraft[],
 ): GedcomRecord => {
   const kept = event.children.flatMap((child, position) => {
     if (child.tag !== 'SOUR') return [child];
     const draft = drafts.find(({ index }) => index === position);
-    return (draft && writeCitation(records, draft, child)) ?? [];
+    return (draft && writeReference(records, draft, child)) ?? [];
   });
   const added = drafts
     .filter(({ index }) => index < 0)
-    .flatMap((draft) => writeCitation(records, draft, undefined) ?? []);
+    .flatMap((draft) => writeReference(records, draft, undefined) ?? []);
   return withChildren(event, [...kept, ...added]);
 };
 
@@ -622,7 +622,7 @@ const writeEvent = (
   draft: EventDraft,
 ): GedcomRecord => {
   const base = current ?? createRecord(draft.tag);
-  const cited = writeCitations(records, base, draft.citations);
+  const cited = writeReferences(records, base, draft.references);
   const noteIndex = cited.children.findIndex(({ tag }) => noteTags.includes(tag));
   const noted = setNoteAt(records, cited, noteIndex, draft.note);
   const dated = setPlace(setDate(noted, draft.date), draft.place);
@@ -643,8 +643,8 @@ export const saveEvent = (
   draft: EventDraft,
 ): GedcomRecords => {
   const before = index === undefined ? undefined : findRecord(records, ownerId)?.children[index];
-  const renamed = draft.citations.filter(
-    (citation) => !isSameSource(records, before?.children[citation.index], citation),
+  const renamed = draft.references.filter(
+    (reference) => !isSameSource(records, before?.children[reference.index], reference),
   );
   const prepared = ensureSources(records, renamed);
   return changeRecord(prepared, ownerId, (owner) => {

@@ -2,7 +2,7 @@
   <app-preview-bar class="no-print" />
   <header app-published-header class="no-print"></header>
   <main>
-    @if (store.focus()) {
+    @if (store.centre()) {
       <router-outlet />
       @if (store.selected(); as person) {
         <aside

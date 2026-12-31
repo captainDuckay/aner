@@ -1,4 +1,4 @@
-@if (document.hasUnkeptChanges() || document.hasSaveFailed() || export.onlyLacksPhotos()) {
+@if (document.hasUnsavedChanges() || document.hasSaveFailed() || export.onlyLacksPhotos()) {
   <span class="state" [class.is-alarming]="document.hasSaveFailed()" [title]="explanation()">
     {{ state() }}
   </span>

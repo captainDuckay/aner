@@ -148,7 +148,7 @@
     },
     "repeatedSources": {
       "one": "{count} source is here once more, with exactly the same details.",
-      "other": "{count} extra copies of sources with exactly the same details."
+      "other": "{count} repeated sources, with exactly the same details as others."
     },
     "unusedSources": {
       "one": "{count} source is not used anywhere.",
@@ -228,7 +228,7 @@
     "theyAllLetYouTake": "They all let you take your tree with you, as a file that ends in <code>.ged</code>. Menus move around now and then, so look for the word GEDCOM.",
     "whatComesAlongAndWhat": "What comes along, and what does not",
     "yourFileStaysYours": "Your file stays yours",
-    "treeIsReadAndKept": "The tree is read and kept in your own browser. Aner never sends it anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it keeps.",
+    "treeIsReadAndKept": "The tree is read and stored in your own browser. Aner never sends it anywhere, so nobody can match it with others or sell it. Save the file when you are done, because a browser can clear what it stores.",
     "nothingToSignUpFor": "Nothing to sign up for",
     "thereIsNoAccountNo": "There is no account, no subscription and no limit on how many people you add.",
     "youCanAlwaysLeave": "You can always leave",
@@ -442,7 +442,7 @@
   "chartSwitch": {
     "kindOfChart": "Kind of chart"
   },
-  "citationFields": {
+  "referenceFields": {
     "churchBookCensusLetterPerson": "Church book, census, a letter, a person",
     "pageEntryOrLink": "Page, entry or link",
     "removeThisSource": "Remove this source"
@@ -673,9 +673,9 @@
     "sourceCited": "Source cited",
     "sourceInNote": "Source in a note",
     "onlyOtherTrees": "Only other trees",
-    "atLeastOneRecordIs": "At least one record is attached as a real source citation.",
-    "sourceIsWrittenInNote": "A source is written in a note, but not attached as a citation.",
-    "onlyCitationsPointToOther": "The only citations point to other people’s family trees.",
+    "atLeastOneRecordIs": "At least one record is attached as a real reference to a source.",
+    "sourceIsWrittenInNote": "A source is written in a note, but not attached as a reference.",
+    "onlyReferencesPointToOther": "The only references point to other people’s family trees.",
     "nothingInThisFileSays": "Nothing in this file says where the facts come from.",
     "baptisedShort": "bap. {birth}",
     "buriedShort": "bur. {death}",
@@ -1350,12 +1350,12 @@
   },
   "privacy": {
     "title": "Privacy and GDPR",
-    "introduction": "Your tree is in your own browser, and Aner never gets to see it. This page says what is kept where, who can see what, and which rights you have.",
+    "introduction": "Your tree is in your own browser, and Aner never gets to see it. This page says what is stored where, who can see what, and which rights you have.",
     "inShort": "In short",
     "noAccount": "There is no account, no advertising and no cookies, and Aner does not follow what you do.",
-    "treeIsKeptByYou": "Your trees, photos and settings are kept in your own browser. They are not sent to Aner.",
+    "treeIsKeptByYou": "Your trees, photos and settings are stored in your own browser. They are not sent to Aner.",
     "hostSeesVisit": "The site is delivered by Cloudflare, which sees your IP address, as every web host does.",
-    "keptInBrowser": "What is kept in your browser",
+    "keptInBrowser": "What is stored in your browser",
     "what": "What",
     "why": "Why",
     "treesAndPhotos": "Your trees, with photos, recordings and documents",
@@ -1481,7 +1481,7 @@
     "thisBrowserCouldNotStore": "This browser could not store your latest changes. Save the file now, before you close the page.",
     "yourChangesAreStoredIn": "Your changes are stored in this browser. Browsers can clear what they store, so save the file when you are done."
   },
-  "savedTree": {
+  "storedTree": {
     "removeFromThisBrowser": "Remove <strong>{tree}</strong> from this browser?",
     "itHasChangesYouHave": "It has changes you have not downloaded. They will be gone.",
     "yourOwnFileIsNot": "Your own file is not touched.",
@@ -1563,13 +1563,13 @@
   "sourcesPage": {
     "lead": "The tree builds on {sources}. Open one to see everything it tells about the family.",
     "correctHere": "Correct a name here, and it is right everywhere.",
-    "mergeRepeated": "Merge copies",
+    "mergeRepeated": "Merge repeated sources",
     "removeUnused": "Remove unused",
     "findSource": "Find a source",
     "noSourceMatches": "No source matches.",
     "noSourcesYet": "There are no sources yet.",
     "whereSourcesComeFrom": "When you add something that happened, write where you know it from. Then the source shows up here with everything it tells about the family.",
-    "mergedRepeated": "Merged the copies",
+    "mergedRepeated": "Merged the repeated sources",
     "removedUnused": "Removed the unused sources"
   },
   "startChoice": {
@@ -1678,9 +1678,8 @@
     "theyMayHaveBeenRemoved": "They may have been removed, or got another number in a newer file.",
     "goToStartPerson": "Go to the start person",
     "thisTreeIsNotIn": "This tree is not in this browser",
-    "treesAreOnlyKeptOn": "Trees are only kept on the device where you opened them. If you have the file, open it again.",
+    "treesAreOnlyKeptOn": "Trees are only stored on the device where you opened them. If you have the file, open it again.",
     "openingTree": "Opening the tree…",
-    "hourglass": "Hourglass",
     "compare": "Compare"
   },
   "worldMap": {

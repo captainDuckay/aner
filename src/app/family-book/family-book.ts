@@ -63,7 +63,7 @@ export class FamilyBook {
     const hidden = this.#withoutPrivate();
     return hidden ? buildFamilyTree(hidden.records) : this.#store.tree();
   });
-  readonly #start = computed(() => this.tree()?.people.get(this.#store.focus()?.id ?? ''));
+  readonly #start = computed(() => this.tree()?.people.get(this.#store.centre()?.id ?? ''));
   protected readonly deepest = computed(() => {
     const [tree, start] = [this.tree(), this.#start()];
     if (!tree || !start) return 0;
@@ -96,7 +96,7 @@ export class FamilyBook {
     (['ancestors', 'descendants'] as const).map((kind) => ({
       kind,
       label: translate(`common.${kind}`),
-      link: this.#linkTo(kind, this.#store.focus()),
+      link: this.#linkTo(kind, this.#store.centre()),
     })),
   );
   // A book of descendants is empty when it begins with the youngest in the family.

@@ -5,7 +5,7 @@ import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-round
 import { MsrDraftIconComponent } from '@captains-chest/material-symbols-rounded-icons/draft';
 import { describeLongDay } from '../additions/functions';
 import { Editor } from '../editor/editor';
-import { Citation, SourceCopy } from '../family-tree/models';
+import { Reference, SourceCopy } from '../family-tree/models';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { Photo } from '../photo/photo';
@@ -29,7 +29,7 @@ import { TreeDocument } from '../tree-document/tree-document';
 })
 export class SourceCopyEntry {
   readonly copy = input.required<SourceCopy>();
-  readonly citation = input.required<Citation>();
+  readonly reference = input.required<Reference>();
   readonly openPicture = output();
 
   protected readonly editor = inject(Editor);
@@ -52,7 +52,7 @@ export class SourceCopyEntry {
 
   protected remove(position: number): void {
     this.#document.edit(translate('attachment.removed', { name: this.name() }), (records) =>
-      removeCopy(records, this.citation(), position),
+      removeCopy(records, this.reference(), position),
     );
   }
 }

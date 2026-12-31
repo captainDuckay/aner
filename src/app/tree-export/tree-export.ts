@@ -33,7 +33,7 @@ export class TreeExport {
   readonly linkedFileName = computed(() => this.#document.entry()?.file?.handle.name);
   readonly hasPhotos = computed(() => this.#photos.stored().size > 0);
   readonly onlyLacksPhotos = computed(
-    () => this.#document.hasUnkeptPhotos() && !this.#document.hasUnkeptChanges(),
+    () => this.#document.hasUnsavedPhotos() && !this.#document.hasUnsavedChanges(),
   );
   readonly isVersion7 = computed(() => usesVersion7(this.#document.records()));
   readonly #newerFile = signal<File | undefined>(undefined);
@@ -82,7 +82,7 @@ export class TreeExport {
   async download(includesPhotos = this.hasPhotos()): Promise<void> {
     const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
     offerDownload(name, await this.#createFile(includesPhotos));
-    this.#document.markKept({ includesPhotos });
+    this.#document.markSaved({ includesPhotos });
     this.#notices.show(translate('treeExport.downloadedKeepFileSomewhereSafe'));
   }
 
@@ -155,13 +155,13 @@ export class TreeExport {
     const isStillLinked = this.#document.entry()?.file === linked;
     if (!file || !isStillLinked || file.lastModified <= linked.modifiedAt) return;
     this.#newerFile.set(file);
-    if (!this.#document.hasUnkeptChanges()) await this.useNewerFile();
+    if (!this.#document.hasUnsavedChanges()) await this.useNewerFile();
   }
 
   async #writeTo(handle: FileSystemFileHandle): Promise<void> {
     const includesPhotos = isPackage(handle.name);
     const file = await writeToFile(handle, await this.#createFile(includesPhotos));
-    this.#document.markKept({
+    this.#document.markSaved({
       file: { handle, modifiedAt: file.lastModified },
       includesPhotos,
     });

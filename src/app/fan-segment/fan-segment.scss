@@ -20,8 +20,8 @@
     --tint: var(--evidence-noted);
   }
 
-  &[data-evidence='copied'] {
-    --tint: var(--evidence-copied);
+  &[data-evidence='otherTrees'] {
+    --tint: var(--evidence-other-trees);
   }
 
   &[data-evidence='none'] {

@@ -490,13 +490,13 @@ export class AgentTools {
 
   #describeTree() {
     const open = this.#current.read();
-    const onScreen = this.#store.selected() ?? this.#store.focus();
+    const onScreen = this.#store.selected() ?? this.#store.centre();
     return {
       title: this.#document.entry()?.title,
       ...describeTree(open),
       view: this.#route.view(),
       personOnScreen: onScreen && { id: onScreen.id, name: onScreen.name },
-      hasChangesOnlyInThisBrowser: this.#document.hasUnkeptChanges(),
+      hasChangesOnlyInThisBrowser: this.#document.hasUnsavedChanges(),
     };
   }
 

@@ -57,7 +57,7 @@ export class MergeForm {
     const removed = people?.find((person) => person !== kept);
     if (!kept || !removed) return;
     this.#editor.close();
-    if (this.#store.focus()?.id === removed.id) this.#store.select(kept);
+    if (this.#store.centre()?.id === removed.id) this.#store.select(kept);
     this.#document.edit(translate('mergeForm.isNowOnePerson', { person: kept.name }), (records) =>
       mergePeople(records, kept.id, removed.id),
     );

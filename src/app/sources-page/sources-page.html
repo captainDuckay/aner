@@ -24,7 +24,7 @@
       </div>
     }
     @if (editor.canEdit && unkept().length > 0) {
-      <details app-unkept-pages [references]="unkept()"></details>
+      <details app-unkept-pages [unkept]="unkept()"></details>
     }
     @if (isLong()) {
       <input

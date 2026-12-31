@@ -4,7 +4,7 @@ import { findFilePickers, isCancelled, treeFileTypes } from '../file-access/func
 import { currentLanguage, translate } from '../language/functions';
 import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
-import { SavedTree } from '../tree-archive/models';
+import { StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { defaultView, startPersonAlias } from '../tree-route/constants';
 import { examples } from './constants';
@@ -105,7 +105,7 @@ export class TreeImport {
     return read;
   }
 
-  async #findOpened(handle: FileSystemFileHandle): Promise<SavedTree | undefined> {
+  async #findOpened(handle: FileSystemFileHandle): Promise<StoredTree | undefined> {
     const trees = await this.#archive.list();
     const matches = await Promise.all(
       trees.map(async ({ file }) => (await file?.handle.isSameEntry(handle)) ?? false),
@@ -115,18 +115,18 @@ export class TreeImport {
 
   async #keep(
     { content, peopleCount, hasStartPerson, photos }: ReadTree,
-    source: Pick<SavedTree, 'title' | 'fileName' | 'file'>,
-    isKeptElsewhere = true,
+    source: Pick<StoredTree, 'title' | 'fileName' | 'file'>,
+    isSavedElsewhere = true,
   ): Promise<string> {
     const now = Date.now();
     const id = crypto.randomUUID().slice(0, 8);
-    const entry: SavedTree = {
+    const entry: StoredTree = {
       ...source,
       id,
       peopleCount,
       createdAt: now,
       changedAt: now,
-      keptAt: isKeptElsewhere ? now : 0,
+      keptAt: isSavedElsewhere ? now : 0,
     };
     if (photos.length > 0) await this.#photos.save(id, photos);
     await this.#archive.save(entry, content);

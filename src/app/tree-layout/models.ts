@@ -35,7 +35,7 @@ export interface ChartCard {
   readonly missing: MissingParent | undefined;
   readonly x: number;
   readonly y: number;
-  readonly role: 'focus' | 'relative' | 'partner';
+  readonly role: 'centre' | 'relative' | 'partner';
   readonly line: FamilyLine | undefined;
   readonly toggles: readonly CardToggle[];
   readonly otherParents: OtherParents | undefined;

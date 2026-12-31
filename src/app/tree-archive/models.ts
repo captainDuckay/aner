@@ -1,12 +1,13 @@
 import { GedcomRecords } from '../gedcom/types';
 
-export interface SavedTree {
+export interface StoredTree {
   readonly id: string;
   readonly title: string;
   readonly fileName: string;
   readonly peopleCount: number;
   readonly createdAt: number;
   readonly changedAt: number;
+  // When it was saved to a file. The name stays, because trees are stored in browsers with it.
   readonly keptAt: number;
   readonly photosChangedAt?: number;
   readonly photosKeptAt?: number;
@@ -24,7 +25,7 @@ export interface TreeContent {
 }
 
 export interface OpenedTree {
-  readonly entry: SavedTree;
+  readonly entry: StoredTree;
   readonly gedcom: string;
   readonly records: GedcomRecords | undefined;
 }

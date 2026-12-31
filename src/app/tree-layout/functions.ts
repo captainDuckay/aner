@@ -285,7 +285,7 @@ const drawAncestors = (
       person: data.person,
       missing: data.missing,
       ...cardAt(axis, { breadth: centre - placed.centre, depth: depthOf(axis, depth) }),
-      role: depth === 0 ? 'focus' : 'relative',
+      role: depth === 0 ? 'centre' : 'relative',
       line: lineOf(data.path),
       toggles: data.toggle ? [data.toggle] : [],
       otherParents: data.otherParents,
@@ -398,7 +398,7 @@ const drawDescendants = (
         breadth: personCentre(household, position) - origin,
         depth: depthOf(axis, household.depth),
       }),
-      role: position > 0 ? 'partner' : household.depth === 0 ? 'focus' : 'relative',
+      role: position > 0 ? 'partner' : household.depth === 0 ? 'centre' : 'relative',
       line: undefined,
       toggles: position === 0 && household.data.toggle ? [household.data.toggle] : [],
       otherParents: undefined,
@@ -445,15 +445,15 @@ const drawDescendants = (
 };
 
 const mergeFocusCards = (ancestors: Part, descendants: Part): Part => {
-  const focus = ancestors.cards[0];
+  const centreCard = ancestors.cards[0];
   return {
     cards: descendants.cards
       .map((card) =>
-        card.role === 'focus'
+        card.role === 'centre'
           ? {
               ...card,
-              toggles: [...card.toggles, ...focus.toggles],
-              otherParents: focus.otherParents,
+              toggles: [...card.toggles, ...centreCard.toggles],
+              otherParents: centreCard.otherParents,
             }
           : card,
       )

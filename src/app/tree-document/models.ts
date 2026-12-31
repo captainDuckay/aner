@@ -7,7 +7,7 @@ export interface History {
   readonly future: readonly GedcomRecords[];
 }
 
-export interface KeptCopy {
+export interface SavedFile {
   readonly file?: LinkedFile;
   readonly includesPhotos: boolean;
 }

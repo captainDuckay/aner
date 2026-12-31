@@ -21,7 +21,7 @@
   <ul>
     @for (choice of trees(); track choice.tree.id) {
       <li>
-        <button type="button" (click)="comparison.openSaved(choice.tree)">
+        <button type="button" (click)="comparison.openStored(choice.tree)">
           <strong>{{ choice.tree.title }}</strong>
           <span>{{ choice.people }}</span>
         </button>

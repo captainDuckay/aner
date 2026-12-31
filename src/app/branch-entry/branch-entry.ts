@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Branch } from '../comparison/models';
+import { MissingBranch } from '../comparison/models';
 import { joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { TreeComparison } from '../tree-comparison/tree-comparison';
@@ -14,7 +14,7 @@ import { mostNames, mostNamesInButton } from './constants';
   styleUrl: './branch-entry.scss',
 })
 export class BranchEntry {
-  readonly branch = input.required<Branch>();
+  readonly branch = input.required<MissingBranch>();
 
   readonly #comparison = inject(TreeComparison);
   readonly #store = inject(TreeStore);
@@ -66,7 +66,7 @@ export class BranchEntry {
     this.#add(this.#nearest());
   }
 
-  #add(people: Branch['people']): void {
+  #add(people: MissingBranch['people']): void {
     const description =
       people.length === 1
         ? translate('common.added', { what: people[0].name })

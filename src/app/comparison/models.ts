@@ -26,7 +26,7 @@ export interface BranchLink {
   readonly isParent: boolean;
 }
 
-export interface Branch {
+export interface MissingBranch {
   readonly key: string;
   readonly links: readonly BranchLink[];
   readonly people: readonly Person[];
@@ -36,7 +36,7 @@ export interface Branch {
 export interface Comparison {
   readonly pairs: TreePairs;
   readonly details: readonly PersonDifferences[];
-  readonly branches: readonly Branch[];
+  readonly branches: readonly MissingBranch[];
   readonly onlyHere: readonly Person[];
   readonly unconnected: readonly Person[];
 }

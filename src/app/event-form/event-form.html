@@ -39,16 +39,16 @@
 <section>
   <h3>{{ 'eventForm.howDoYouKnow' | translate }}</h3>
   <ul>
-    @for (citation of fields.citations; track $index) {
+    @for (reference of fields.references; track $index) {
       <li
-        app-citation-fields
-        [fields]="citation"
+        app-reference-fields
+        [fields]="reference"
         [position]="$index"
-        (remove)="removeCitation($index)"
+        (remove)="removeReference($index)"
       ></li>
     }
   </ul>
-  <button type="button" class="button" (click)="addCitation()">
+  <button type="button" class="button" (click)="addReference()">
     <msr-add-icon /> {{ 'common.addSource' | translate }}
   </button>
 </section>

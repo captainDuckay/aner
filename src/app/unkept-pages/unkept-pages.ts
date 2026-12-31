@@ -2,7 +2,7 @@ import { Component, computed, input, signal } from '@angular/core';
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { CopyDrop } from '../copy-drop/copy-drop';
 import { Translate } from '../language/translate';
-import { Reference } from '../source-copies/models';
+import { UnkeptReference } from '../source-copies/models';
 import { UnkeptPage } from '../unkept-page/unkept-page';
 
 const pagesAtATime = 20;
@@ -15,12 +15,12 @@ const pagesAtATime = 20;
   host: { '(toggle)': "isOpen.set($event.newState === 'open')" },
 })
 export class UnkeptPages {
-  readonly references = input.required<readonly Reference[]>();
+  readonly unkept = input.required<readonly UnkeptReference[]>();
 
   protected readonly isOpen = signal(false);
   readonly #limit = signal(pagesAtATime);
-  protected readonly shown = computed(() => this.references().slice(0, this.#limit()));
-  protected readonly hiddenCount = computed(() => this.references().length - this.shown().length);
+  protected readonly shown = computed(() => this.unkept().slice(0, this.#limit()));
+  protected readonly hiddenCount = computed(() => this.unkept().length - this.shown().length);
 
   protected showMore(): void {
     this.#limit.update((limit) => limit + pagesAtATime);

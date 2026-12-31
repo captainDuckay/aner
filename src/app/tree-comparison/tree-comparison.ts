@@ -12,7 +12,7 @@ import { PhotoArchive } from '../photo-archive/photo-archive';
 import { listFiles, nameNewFile } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { titleFromFileName } from '../tree-archive/functions';
-import { SavedTree } from '../tree-archive/models';
+import { StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { RecordChange } from '../tree-editing/types';
@@ -79,7 +79,7 @@ export class TreeComparison {
     });
   }
 
-  async openSaved({ id, title }: SavedTree): Promise<void> {
+  async openStored({ id, title }: StoredTree): Promise<void> {
     await this.#read(title, async () => {
       const [opened, files] = await Promise.all([
         this.#archive.read(id),

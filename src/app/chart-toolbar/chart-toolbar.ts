@@ -18,6 +18,6 @@ export class ChartToolbar {
   protected readonly store = inject(TreeStore);
   protected readonly startLink = computed(() => this.store.linkTo(this.view()));
   protected readonly isAtStart = computed(
-    () => this.store.focus()?.id === this.store.startPerson()?.id,
+    () => this.store.centre()?.id === this.store.startPerson()?.id,
   );
 }

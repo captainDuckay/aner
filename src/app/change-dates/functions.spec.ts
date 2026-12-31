@@ -91,7 +91,7 @@ describe('dateChanges', () => {
       news((records) =>
         saveEvent(records, 'I1', 1, {
           ...(readEventDraft(records, 'I1', 1) ?? birth),
-          citations: [
+          references: [
             { index: 1, title: 'Church book', page: '' },
             { index: -1, title: 'Census', page: '' },
           ],

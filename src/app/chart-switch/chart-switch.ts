@@ -33,7 +33,7 @@ export class ChartSwitch {
     charts.map((chart) => ({
       ...chart,
       isActive: chart.view === this.#route.view(),
-      link: this.#store.linkTo(chart.view, this.#store.focus()),
+      link: this.#store.linkTo(chart.view, this.#store.centre()),
     })),
   );
 }

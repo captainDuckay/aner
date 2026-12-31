@@ -1,5 +1,5 @@
 import { peopleWithIds, sortByBirth, unknownName } from '../family-tree/functions';
-import { Citation, Family, FamilyTree, LifeEvent, Note, Person } from '../family-tree/models';
+import { Reference, Family, FamilyTree, LifeEvent, Note, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { bySex } from '../kinship-words/functions';
 import { translate } from '../language/functions';
@@ -8,7 +8,7 @@ import { TreePairs } from '../matching/models';
 import { baseNameOf, describeKind } from '../photos/functions';
 import { normaliseForSearch } from '../text/functions';
 import { onceTags } from './constants';
-import { Branch, BranchLink, Comparison, Difference, PersonDifferences } from './models';
+import { MissingBranch, BranchLink, Comparison, Difference, PersonDifferences } from './models';
 import { Agreement } from './types';
 
 type Finding = Omit<Difference, 'key' | 'to'> & { readonly toPath: readonly number[] };
@@ -99,18 +99,18 @@ const findSameEvent = (theirs: LifeEvent, mine: readonly LifeEvent[]): LifeEvent
   return alike.find(fits) ?? (onceTags.includes(theirs.tag) ? alike[0] : undefined);
 };
 
-const describeCitation = ({ title, page }: Citation): string =>
+const describeReference = ({ title, page }: Reference): string =>
   [title, page].filter(Boolean).join(', ');
 
-const findNewCitations = (
-  mine: readonly Citation[],
-  theirs: readonly Citation[],
-): readonly Citation[] => {
+const findNewReferences = (
+  mine: readonly Reference[],
+  theirs: readonly Reference[],
+): readonly Reference[] => {
   if (theirs.length === 0) return [];
-  const known = new Set(mine.map(describeCitation).map(normaliseForSearch));
-  return theirs.filter((citation) => {
-    const text = normaliseForSearch(describeCitation(citation));
-    if (citation.isCopiedFromTree || !text || known.has(text)) return false;
+  const known = new Set(mine.map(describeReference).map(normaliseForSearch));
+  return theirs.filter((reference) => {
+    const text = normaliseForSearch(describeReference(reference));
+    if (reference.isOtherPeoplesTree || !text || known.has(text)) return false;
     known.add(text);
     return true;
   });
@@ -125,8 +125,8 @@ const findNewNotes = (mine: readonly Note[], theirs: readonly Note[]): readonly 
 };
 
 const findNewRemarks = (
-  mine: { readonly citations: readonly Citation[]; readonly notes: readonly Note[] },
-  theirs: { readonly citations: readonly Citation[]; readonly notes: readonly Note[] },
+  mine: { readonly references: readonly Reference[]; readonly notes: readonly Note[] },
+  theirs: { readonly references: readonly Reference[]; readonly notes: readonly Note[] },
   subject: string,
   ownerId: string,
   [fromPath, toPath]: readonly [readonly number[], readonly number[]],
@@ -145,8 +145,8 @@ const findNewRemarks = (
     part: undefined,
   });
   return [
-    ...findNewCitations(mine.citations, theirs.citations).map((citation) =>
-      add(translate('common.source'), describeCitation(citation), citation.index),
+    ...findNewReferences(mine.references, theirs.references).map((reference) =>
+      add(translate('common.source'), describeReference(reference), reference.index),
     ),
     ...findNewNotes(mine.notes, theirs.notes).map(({ text, index }) =>
       add(translate('common.note'), text, index),
@@ -391,7 +391,7 @@ const findBranches = (
   theirs: FamilyTree,
   { people, disagreeingFamilies }: TreePairs,
   lineIds: ReadonlySet<string>,
-): readonly Branch[] => {
+): readonly MissingBranch[] => {
   const seen = new Set<string>();
   const collect = (nearest: readonly Person[]): readonly Person[] => {
     const found = nearest.filter(({ id }) => !seen.has(id));

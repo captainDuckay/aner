@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { MsrAddIconComponent } from '@captains-chest/material-symbols-rounded-icons/add';
-import { CitationFields } from '../citation-fields/citation-fields';
+import { ReferenceFields } from '../reference-fields/reference-fields';
 import { DateField } from '../date-field/date-field';
 import { EditorActions } from '../editor-actions/editor-actions';
 import { Editor } from '../editor/editor';
@@ -10,10 +10,10 @@ import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { PlaceField } from '../place-field/place-field';
 import { TreeDocument } from '../tree-document/tree-document';
-import { customEventTag, emptyEvent, newCitationIndex } from '../tree-editing/constants';
+import { customEventTag, emptyEvent, newReferenceIndex } from '../tree-editing/constants';
 import { takeKnownCopies } from '../source-copies/functions';
 import { readEventDraft, removeChildAt, saveEvent } from '../tree-editing/functions';
-import { CitationDraft, EventDraft } from '../tree-editing/models';
+import { ReferenceDraft, EventDraft } from '../tree-editing/models';
 import {
   applyChoice,
   chooseTag,
@@ -23,17 +23,17 @@ import {
   splitChoice,
 } from './functions';
 
-const blankCitation: CitationDraft = { index: newCitationIndex, title: '', page: '' };
+const blankReference: ReferenceDraft = { index: newReferenceIndex, title: '', page: '' };
 
-const nameSource = (citation: CitationDraft): CitationDraft =>
-  !citation.title.trim() && citation.page.trim()
-    ? { ...citation, title: translate('common.untitledSource') }
-    : citation;
+const nameSource = (reference: ReferenceDraft): ReferenceDraft =>
+  !reference.title.trim() && reference.page.trim()
+    ? { ...reference, title: translate('common.untitledSource') }
+    : reference;
 
 @Component({
   selector: 'form[app-event-form]',
   imports: [
-    CitationFields,
+    ReferenceFields,
     DateField,
     EditorActions,
     FormField,
@@ -68,14 +68,14 @@ export class EventForm {
       stored ?? {
         ...emptyEvent,
         tag: this.tag() ?? emptyEvent.tag,
-        citations: [blankCitation],
+        references: [blankReference],
       }
     );
   });
   readonly #draft = linkedSignal(() => {
-    const { tag: _, citations, ...facts } = this.#original();
+    const { tag: _, references, ...facts } = this.#original();
     const choice = joinChoice(this.ownerId(), chooseTag(this.#original()));
-    return { ...facts, choice, citations: [...citations] };
+    return { ...facts, choice, references: [...references] };
   });
   protected readonly fields = form(this.#draft);
 
@@ -92,21 +92,21 @@ export class EventForm {
     detailLabelOf(this.#chosenTag(), this.#original().detail),
   );
 
-  protected addCitation(): void {
-    this.fields.citations().value.update((citations) => [...citations, blankCitation]);
+  protected addReference(): void {
+    this.fields.references().value.update((references) => [...references, blankReference]);
   }
 
-  protected removeCitation(position: number): void {
+  protected removeReference(position: number): void {
     this.fields
-      .citations()
-      .value.update((citations) => citations.filter((_, index) => index !== position));
+      .references()
+      .value.update((references) => references.filter((_, index) => index !== position));
   }
 
   protected save(event: Event): void {
     event.preventDefault();
-    const { choice, citations, ...facts } = this.#draft();
+    const { choice, references, ...facts } = this.#draft();
     const { ownerId, tag } = splitChoice(choice);
-    const draft = applyChoice({ ...facts, tag, citations: citations.map(nameSource) }, tag);
+    const draft = applyChoice({ ...facts, tag, references: references.map(nameSource) }, tag);
     const label = draft.customLabel.trim() || translate(eventLabels[draft.tag]);
     this.#document.edit(translate('eventForm.saved', { label: label.toLowerCase() }), (records) =>
       takeKnownCopies(saveEvent(records, ownerId, this.index(), draft), ownerId),

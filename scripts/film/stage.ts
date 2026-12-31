@@ -195,7 +195,7 @@ const gridPlace = (index: number): Point => {
 
 const buildTree = async (): Promise<Scene & { readonly tap: Point; readonly row: Element[] }> => {
   const app = openApp(`#/${linden}/hourglass/start`, 1700, 1500);
-  const clara = await until(() => inApp(app, '[app-person-card].is-focus')[0]);
+  const clara = await until(() => inApp(app, '[app-person-card].is-centre')[0]);
   const isTop = (element: Element) => element.getBoundingClientRect().top < topOfRow + 2;
   const all = inApp(app, '[app-person-card]');
   const topOfRow = Math.min(...all.map((element) => element.getBoundingClientRect().top));

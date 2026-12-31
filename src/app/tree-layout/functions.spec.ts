@@ -55,12 +55,12 @@ describe('drawChart', () => {
     expect(overlappingPairs(chart, orientation)).toEqual([]);
   });
 
-  it('shows every ancestor and keeps the focus person centred on the origin', () => {
+  it('shows every ancestor and keeps the centre person on the origin', () => {
     const chart = drawChart('ancestors', tree, personWithId('I1'), options('horizontal'));
     expect(chart.cards.filter(({ person }) => person)).toHaveLength(tree.people.size);
-    const focus = chart.cards.find(({ role }) => role === 'focus');
-    expect(focus?.x).toBe(-cardSizes.horizontal.width / 2);
-    expect(focus?.y).toBe(-cardSizes.horizontal.height / 2);
+    const centreCard = chart.cards.find(({ role }) => role === 'centre');
+    expect(centreCard?.x).toBe(-cardSizes.horizontal.width / 2);
+    expect(centreCard?.y).toBe(-cardSizes.horizontal.height / 2);
   });
 
   it('hides generations past the limit, counts them, and opens one on request', () => {

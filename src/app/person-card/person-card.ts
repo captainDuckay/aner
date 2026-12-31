@@ -12,7 +12,7 @@ import { Photos } from '../photos/photos';
   styleUrl: './person-card.scss',
   host: {
     type: 'button',
-    '[class.is-focus]': 'isFocus()',
+    '[class.is-centre]': 'isCentre()',
     '[class.is-partner]': 'isPartner()',
     '[class.is-selected]': 'isSelected()',
     '[attr.aria-pressed]': 'isSelected()',
@@ -21,7 +21,7 @@ import { Photos } from '../photos/photos';
 })
 export class PersonCard {
   readonly person = input.required<Person>();
-  readonly isFocus = input(false);
+  readonly isCentre = input(false);
   readonly isPartner = input(false);
   readonly isSelected = input(false);
   readonly isRepeated = input(false);

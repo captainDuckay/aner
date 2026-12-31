@@ -46,9 +46,9 @@ export class TreeChart {
   protected readonly editor = inject(Editor);
 
   protected readonly mostGenerations = computed(() => {
-    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
-    return tree && focus
-      ? generationsThatFit(this.kind(), tree, focus, maxGenerations)
+    const [tree, centre] = [this.store.shownTree(), this.store.shownCentre()];
+    return tree && centre
+      ? generationsThatFit(this.kind(), tree, centre, maxGenerations)
       : maxGenerations;
   });
   protected readonly generations = computed(() =>
@@ -63,7 +63,7 @@ export class TreeChart {
   protected readonly cardSize = computed(() => cardSizes[this.orientation()]);
   protected readonly anchor = computed(() => chartAnchors[this.kind()][this.orientation()]);
   protected readonly viewKey = computed(() =>
-    [this.kind(), this.store.focus()?.id, this.generations(), this.orientation()].join('|'),
+    [this.kind(), this.store.centre()?.id, this.generations(), this.orientation()].join('|'),
   );
 
   readonly #toggledKeys = linkedSignal<
@@ -72,13 +72,13 @@ export class TreeChart {
   >({
     source: () => ({ viewKey: this.viewKey(), selectedId: this.store.selected()?.id }),
     computation: ({ viewKey, selectedId }, previous) => {
-      const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
+      const [tree, centre] = [this.store.shownTree(), this.store.shownCentre()];
       const toggledKeys = previous?.source.viewKey === viewKey ? previous.value : noKeys;
-      if (!tree || !focus || this.kind() === 'descendants') return toggledKeys;
+      if (!tree || !centre || this.kind() === 'descendants') return toggledKeys;
       const selected = tree.people.get(selectedId ?? '');
       const { father, mother } =
         selected && this.store.hasChosenParents(selected.id) ? parentsOf(tree, selected) : {};
-      return revealAncestor(tree, focus, father?.id ?? mother?.id ?? selectedId, {
+      return revealAncestor(tree, centre, father?.id ?? mother?.id ?? selectedId, {
         generations: this.generations(),
         toggledKeys,
       });
@@ -86,9 +86,9 @@ export class TreeChart {
   });
 
   protected readonly chart = computed(() => {
-    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
-    return tree && focus
-      ? drawChart(this.kind(), tree, focus, {
+    const [tree, centre] = [this.store.shownTree(), this.store.shownCentre()];
+    return tree && centre
+      ? drawChart(this.kind(), tree, centre, {
           orientation: this.orientation(),
           generations: this.generations(),
           toggledKeys: this.#toggledKeys(),

@@ -33,7 +33,7 @@
   @for (note of event().notes; track note.index) {
     <p class="note"><app-rich-text [text]="note.text" /></p>
   }
-  @for (citation of event().citations; track $index) {
-    <details app-source-note [citation]="citation"></details>
+  @for (reference of event().references; track $index) {
+    <details app-source-note [reference]="reference"></details>
   }
 </div>

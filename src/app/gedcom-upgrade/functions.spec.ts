@@ -11,14 +11,14 @@ const head = '0 HEAD\n1 SOUR MyProgram\n1 GEDC\n2 VERS 5.5.1\n2 FORM LINEAGE-LIN
 const upgraded = (...lines: readonly string[]): string =>
   writeGedcom(upgradeToVersion7(parseRecords([head, ...lines, '0 TRLR'].join('\n'))));
 
-const tellEvent = ({ label, detail, date, place, age, notes, citations }: LifeEvent) => [
+const tellEvent = ({ label, detail, date, place, age, notes, references }: LifeEvent) => [
   label,
   detail,
   date?.text,
   place,
   age,
   notes.map(({ text }) => text),
-  citations.map(({ title, page, text }) => [title, page, text]),
+  references.map(({ title, page, text }) => [title, page, text]),
 ];
 const tellPerson = (person: Person) => ({
   name: person.name,
@@ -30,7 +30,7 @@ const tellPerson = (person: Person) => ({
   parentKinds: [...person.parentKinds],
   partners: person.partnerFamilyIds,
   ties: person.associates.map(({ personId, role, text }) => [personId, role ?? text]),
-  citations: person.citations.map(({ title, page }) => [title, page]),
+  references: person.references.map(({ title, page }) => [title, page]),
   media: person.media.map(({ file, title, isPreferred }) => [file, title, isPreferred]),
 });
 const tellTree = (records: GedcomRecords) =>

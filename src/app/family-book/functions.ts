@@ -5,7 +5,7 @@ import {
   siblingsOf,
   sortByBirth,
 } from '../family-tree/functions';
-import { Citation, FamilyTree, LifeEvent, Person } from '../family-tree/models';
+import { Reference, FamilyTree, LifeEvent, Person } from '../family-tree/models';
 import {
   ancestorsOf,
   describeAncestor,
@@ -28,18 +28,18 @@ import {
 export const numberOf = (path: string): number =>
   path.split('').reduce((number, step) => number * 2 + (step === 'm' ? 1 : 0), 1);
 
-const keyOf = ({ title, page, text }: Citation): string => [title, page, text].join('\n');
+const keyOf = ({ title, page, text }: Reference): string => [title, page, text].join('\n');
 
-const isOriginal = ({ isCopiedFromTree }: Citation): boolean => !isCopiedFromTree;
+const isOriginal = ({ isOtherPeoplesTree }: Reference): boolean => !isOtherPeoplesTree;
 
 const listSources = (people: readonly Person[]): readonly BookSource[] => {
-  const citations = people
+  const references = people
     .flatMap((person) => [
-      ...person.citations,
-      ...person.events.flatMap((event) => event.citations),
+      ...person.references,
+      ...person.events.flatMap((event) => event.references),
     ])
     .filter(isOriginal);
-  const unique = new Map(citations.map((citation) => [keyOf(citation), citation]));
+  const unique = new Map(references.map((reference) => [keyOf(reference), reference]));
   return [...unique].map(([key, { title, page, text }], index) => ({
     key,
     number: index + 1,
@@ -59,8 +59,8 @@ const createTeller = (
 ) => {
   const sources = listSources(people);
   const numbers = new Map(sources.map(({ key, number }) => [key, number]));
-  const findNumbers = (citations: readonly Citation[]) => [
-    ...new Set(citations.flatMap((citation) => numbers.get(keyOf(citation)) ?? [])),
+  const findNumbers = (references: readonly Reference[]) => [
+    ...new Set(references.flatMap((reference) => numbers.get(keyOf(reference)) ?? [])),
   ];
   const tell = (person: Person, number: string, relation: string): BookPerson => ({
     person,
@@ -69,9 +69,9 @@ const createTeller = (
     story: hiddenIds.has(person.id) ? '' : tellLife(tree, person),
     events: person.events
       .filter(saysSomething)
-      .map((event) => ({ event, sources: findNumbers(event.citations) })),
+      .map((event) => ({ event, sources: findNumbers(event.references) })),
     notes: person.notes,
-    sources: findNumbers(person.citations),
+    sources: findNumbers(person.references),
   });
   return { sources, tell };
 };

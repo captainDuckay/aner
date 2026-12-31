@@ -12,7 +12,7 @@ const describe = (tree: FamilyTree, person: Person): ReadonlyMap<string, string>
   const { father, mother } = parentsOf(tree, person);
   const partnerships = partnershipsOf(tree, person);
   const events = [...person.events, ...partnerships.flatMap(({ family }) => family.events)];
-  const sources = person.citations.length + events.flatMap(({ citations }) => citations).length;
+  const sources = person.references.length + events.flatMap(({ references }) => references).length;
   const names = (people: readonly (Person | undefined)[]) =>
     joinInWords(people.filter(isDefined).map(({ name }) => name));
   return new Map([

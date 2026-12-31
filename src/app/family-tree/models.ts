@@ -14,7 +14,7 @@ export interface Search {
   readonly date: GedcomDate | undefined;
 }
 
-export interface Citation extends RecordPlace {
+export interface Reference extends RecordPlace {
   readonly index: number;
   readonly sourceId: string | undefined;
   readonly title: string;
@@ -22,7 +22,7 @@ export interface Citation extends RecordPlace {
   readonly page: string;
   readonly text: string;
   readonly link: string;
-  readonly isCopiedFromTree: boolean;
+  readonly isOtherPeoplesTree: boolean;
   readonly copies: readonly SourceCopy[];
 }
 
@@ -45,7 +45,7 @@ export interface LifeEvent {
   readonly age: string;
   readonly cause: string;
   readonly notes: readonly Note[];
-  readonly citations: readonly Citation[];
+  readonly references: readonly Reference[];
   readonly partnerId: string | undefined;
 }
 
@@ -93,7 +93,7 @@ export interface Family {
   readonly parentKinds: ReadonlyMap<string, Partial<ParentKinds>>;
   readonly events: readonly LifeEvent[];
   readonly notes: readonly Note[];
-  readonly citations: readonly Citation[];
+  readonly references: readonly Reference[];
   readonly media: readonly Media[];
 }
 
@@ -120,7 +120,7 @@ export interface Person {
   readonly occupation: string;
   readonly notes: readonly Note[];
   readonly searches: readonly Search[];
-  readonly citations: readonly Citation[];
+  readonly references: readonly Reference[];
   readonly media: readonly Media[];
   readonly parentFamilyIds: readonly string[];
   readonly parentKinds: ReadonlyMap<string, ParentKinds>;

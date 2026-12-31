@@ -28,9 +28,9 @@ export class PlacesPage {
   protected readonly describeYears = describeYears;
 
   readonly #members = computed<readonly FamilyMember[]>(() => {
-    const [tree, focus] = [this.store.shownTree(), this.store.shownFocus()];
-    if (!tree || !focus) return [];
-    const ancestors = ancestorsOf(tree, focus);
+    const [tree, centre] = [this.store.shownTree(), this.store.shownCentre()];
+    if (!tree || !centre) return [];
+    const ancestors = ancestorsOf(tree, centre);
     const lines = new Map(ancestors.map(({ person, line }) => [person.id, line]));
     const selected = tree.people.get(this.store.selected()?.id ?? '');
     const people = this.showsEveryone()
@@ -60,11 +60,11 @@ export class PlacesPage {
     return person ? findJourney(this.places() ?? [], person.id) : [];
   });
   protected readonly viewKey = computed(
-    () => `${this.store.focus()?.id}|${this.showsEveryone()}|${this.places() !== undefined}`,
+    () => `${this.store.centre()?.id}|${this.showsEveryone()}|${this.places() !== undefined}`,
   );
 
   protected readonly chosenKey = linkedSignal<string | undefined, string | undefined>({
-    source: () => this.store.focus()?.id,
+    source: () => this.store.centre()?.id,
     computation: () => undefined,
   });
   protected readonly chosen = computed<FamilyPlace | undefined>(() =>

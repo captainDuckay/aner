@@ -1,31 +1,31 @@
 <summary>
   <msr-library-books-icon [ariaLabel]="'common.source' | translate" />
-  <span class="title">{{ citation().title }}</span>
+  <span class="title">{{ reference().title }}</span>
   <msr-chevron-right-icon />
   @if (origin()) {
     <span class="origin">{{ origin() }}</span>
   }
 </summary>
 <div class="body">
-  @if (citation().page) {
-    <p><app-rich-text [text]="citation().page" /></p>
+  @if (reference().page) {
+    <p><app-rich-text [text]="reference().page" /></p>
   }
-  @if (citation().text) {
-    <p><app-rich-text [text]="citation().text" /></p>
+  @if (reference().text) {
+    <p><app-rich-text [text]="reference().text" /></p>
   }
-  @if (citation().link; as link) {
+  @if (reference().link; as link) {
     <a [href]="link" target="_blank" rel="noopener noreferrer">
       {{ 'sourceNote.seeRecord' | translate: { site: site() } }}
       <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
     </a>
   }
-  @if (citation().copies.length > 0) {
+  @if (reference().copies.length > 0) {
     <ul class="no-print">
-      @for (copy of citation().copies; track copy.key) {
+      @for (copy of reference().copies; track copy.key) {
         <li
           app-source-copy
           [copy]="copy"
-          [citation]="citation()"
+          [reference]="reference()"
           (openPicture)="openKey.set(copy.key)"
         ></li>
       }
@@ -36,10 +36,10 @@
       @if (isOnlyOnline()) {
         <p>{{ 'sourceNote.pageMayDisappear' | translate }}</p>
       }
-      <button app-keep-copy class="button" [citation]="citation()"></button>
+      <button app-keep-copy class="button" [reference]="reference()"></button>
     </div>
   }
-  @if (citation().sourceId; as id) {
+  @if (reference().sourceId; as id) {
     <a class="no-print" [routerLink]="sourcesLink()" [queryParams]="{ source: id }">{{
       'sourceNote.everythingFromSource' | translate
     }}</a>

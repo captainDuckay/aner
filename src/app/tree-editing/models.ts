@@ -12,7 +12,7 @@ export interface PersonDraft {
   readonly deathPlace: string;
 }
 
-export interface CitationDraft {
+export interface ReferenceDraft {
   readonly index: number;
   readonly title: string;
   readonly page: string;
@@ -25,7 +25,7 @@ export interface EventDraft {
   readonly date: string;
   readonly place: string;
   readonly note: string;
-  readonly citations: readonly CitationDraft[];
+  readonly references: readonly ReferenceDraft[];
 }
 
 export interface SearchDraft {

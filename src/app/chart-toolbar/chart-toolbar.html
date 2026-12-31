@@ -1,7 +1,7 @@
 @if (hasSwitch()) {
   <nav app-chart-switch></nav>
 }
-<h1>{{ store.focus()?.name }}</h1>
+<h1>{{ store.centre()?.name }}</h1>
 @if (!isAtStart()) {
   <a class="button" [routerLink]="startLink()" queryParamsHandling="preserve">
     <msr-home-icon aria-hidden="true" />

@@ -14,8 +14,8 @@
     --evidence: var(--evidence-noted);
   }
 
-  &[data-evidence='copied'] {
-    --evidence: var(--evidence-copied);
+  &[data-evidence='otherTrees'] {
+    --evidence: var(--evidence-other-trees);
   }
 
   &[data-evidence='none'] {

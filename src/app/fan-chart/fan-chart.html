@@ -29,7 +29,7 @@
       [bounds]="fan.bounds"
       [anchor]="anchor"
       [viewKey]="viewKey()"
-      [pictureName]="store.focus()?.name"
+      [pictureName]="store.centre()?.name"
       [target]="selectedSegment()?.centre"
       [targetKey]="store.selected()?.id"
       [smallestStartScale]="smallestScale"
@@ -53,16 +53,16 @@
           <path class="selection no-print" [attr.d]="segment.shape" />
         }
       </svg>
-      @if (store.focus(); as focus) {
+      @if (store.centre(); as centre) {
         <button
           type="button"
           class="centre"
           [style.--radius.px]="centreRadius"
-          [class.is-selected]="focus.id === store.selected()?.id"
-          (click)="store.select(focus)"
+          [class.is-selected]="centre.id === store.selected()?.id"
+          (click)="store.select(centre)"
         >
-          <strong>{{ focus.name }}</strong>
-          <span>{{ focus.lifespan }}</span>
+          <strong>{{ centre.name }}</strong>
+          <span>{{ centre.lifespan }}</span>
         </button>
       }
     </app-pan-zoom>

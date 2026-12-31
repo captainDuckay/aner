@@ -47,7 +47,7 @@ describe('buildFamilyTree', () => {
     ['1 NOTE <p>Kildebevis:</p><p>Fødte 1822</p>', 'noted'],
     ['1 BIRT\n2 NOTE KB 1941-1960 Holmby', 'noted'],
     ['1 NOTE Død 12. december 1842', 'none'],
-    ['1 SOUR x\n2 EVEN Smart Matching', 'copied'],
+    ['1 SOUR x\n2 EVEN Smart Matching', 'otherTrees'],
     ['1 BIRT\n2 DATE 1820', 'none'],
   ])('rates the evidence of %j as %s', (lines, evidence) => {
     expect(readPerson(lines).evidence).toBe(evidence);
@@ -99,7 +99,7 @@ describe('buildFamilyTree', () => {
 
 describe('sources', () => {
   const linkIn = (lines: string) =>
-    readPerson(`1 CENS\n2 SOUR Census\n${lines}`).events[0].citations[0].link;
+    readPerson(`1 CENS\n2 SOUR Census\n${lines}`).events[0].references[0].link;
 
   it('leads to the record, however the program that wrote the file says where it is', () => {
     expect(linkIn('3 _LINK https://search.ancestry.com/collections/7602/records/9')).toBe(
@@ -117,7 +117,7 @@ describe('sources', () => {
     ['PAGE Year: 1901; Census Place: London, Ontario; Page: 8', 'Census 1901'],
     ['PAGE Page 8', 'Untitled source'],
   ])('calls a source without a name what its reference says: %s', (reference, title) => {
-    expect(readPerson(`1 CENS\n2 SOUR\n3 ${reference}`).events[0].citations).toMatchObject([
+    expect(readPerson(`1 CENS\n2 SOUR\n3 ${reference}`).events[0].references).toMatchObject([
       { title },
     ]);
   });

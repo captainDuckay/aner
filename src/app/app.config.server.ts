@@ -32,6 +32,6 @@ export const serverConfig: ApplicationConfig = {
     provideServerRendering(withRoutes(serverRoutes)),
     { provide: LocationStrategy, useClass: PrerenderLocation },
     { provide: TitleStrategy, useClass: PageHead },
-    { provide: TreeArchive, useValue: { savedTrees: () => undefined } },
+    { provide: TreeArchive, useValue: { storedTrees: () => undefined } },
   ],
 };

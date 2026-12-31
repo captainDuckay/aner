@@ -63,7 +63,7 @@ export class TreeMenu {
     translate('counts.people', { count: this.document.tree()?.people.size ?? 0 }),
   );
   protected readonly welcomeLink = computed(() => ['/tree', this.#route.treeId() ?? '', 'welcome']);
-  protected readonly bookLink = computed(() => this.#store.linkTo('book', this.#store.focus()));
+  protected readonly bookLink = computed(() => this.#store.linkTo('book', this.#store.centre()));
   protected readonly sourcesLink = computed(() => this.#store.linkTo('sources'));
   protected readonly additionsLink = computed(() => this.#store.linkTo('additions'));
   protected readonly numbersLink = computed(() => this.#store.linkTo('numbers'));

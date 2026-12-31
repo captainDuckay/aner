@@ -81,18 +81,18 @@ export const nameKindLabels: Readonly<Record<NameKind, TranslationKey>> = {
 export const evidenceLabels: Readonly<Record<Evidence, TranslationKey>> = {
   cited: 'familyTree.sourceCited',
   noted: 'familyTree.sourceInNote',
-  copied: 'familyTree.onlyOtherTrees',
+  otherTrees: 'familyTree.onlyOtherTrees',
   none: 'common.noSource',
 };
 
 export const evidenceExplanations: Readonly<Record<Evidence, TranslationKey>> = {
   cited: 'familyTree.atLeastOneRecordIs',
   noted: 'familyTree.sourceIsWrittenInNote',
-  copied: 'familyTree.onlyCitationsPointToOther',
+  otherTrees: 'familyTree.onlyReferencesPointToOther',
   none: 'familyTree.nothingInThisFileSays',
 };
 
-export const evidenceLevels: readonly Evidence[] = ['cited', 'noted', 'copied', 'none'];
+export const evidenceLevels: readonly Evidence[] = ['cited', 'noted', 'otherTrees', 'none'];
 
 export const bothByBirth: ParentKinds = { father: 'birth', mother: 'birth' };
 

@@ -1,6 +1,6 @@
 import { Directive, inject, input, signal } from '@angular/core';
 import { Editor } from '../editor/editor';
-import { Citation } from '../family-tree/models';
+import { Reference } from '../family-tree/models';
 import { PhotoImport } from '../photo-import/photo-import';
 
 @Directive({
@@ -13,7 +13,7 @@ import { PhotoImport } from '../photo-import/photo-import';
   },
 })
 export class CopyDrop {
-  readonly citation = input.required<Citation>();
+  readonly reference = input.required<Reference>();
 
   readonly #editor = inject(Editor);
   readonly #import = inject(PhotoImport);
@@ -30,6 +30,6 @@ export class CopyDrop {
     const files = [...(event.dataTransfer?.files ?? [])];
     if (!this.#editor.canEdit || files.length === 0) return;
     event.preventDefault();
-    void this.#import.keepCopies(this.citation(), files);
+    void this.#import.keepCopies(this.reference(), files);
   }
 }

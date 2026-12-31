@@ -19,7 +19,7 @@ export const emptyEvent: EventDraft = {
   date: '',
   place: '',
   note: '',
-  citations: [],
+  references: [],
 };
 
 export const customEventTag = 'EVEN';
@@ -53,7 +53,7 @@ export const personEventTags: readonly string[] = [
 export const coupleEventTags: readonly string[] = ['ENGA', 'MARB', 'MARR', 'DIV', customEventTag];
 
 export const newNoteIndex = -1;
-export const newCitationIndex = -1;
+export const newReferenceIndex = -1;
 export const newSearchIndex = -1;
 export const dismissedTag = '_ANERSKIP';
 

@@ -125,20 +125,20 @@ const moveMediaOut = (link: GedcomRecord, upgrade: Upgrade): GedcomRecord => {
   return { ...withChildren(link, link.children.filter(isAboutLink)), value: pointerTo(id) };
 };
 
-const moveSourceOut = (citation: GedcomRecord, upgrade: Upgrade): GedcomRecord => {
-  const title = citation.value.trim();
-  if (!title) return { ...citation, value: voidPointer };
+const moveSourceOut = (reference: GedcomRecord, upgrade: Upgrade): GedcomRecord => {
+  const title = reference.value.trim();
+  if (!title) return { ...reference, value: voidPointer };
   const known = upgrade.sources.get(title);
   const id = known ?? upgrade.newId('SOUR');
   if (!known) {
     upgrade.sources.set(title, id);
     upgrade.added.push(createRecord('SOUR', '', [createRecord('TITL', title)], id));
   }
-  return { ...citation, value: pointerTo(id) };
+  return { ...reference, value: pointerTo(id) };
 };
 
-const upgradeCitation = (citation: GedcomRecord, upgrade: Upgrade): GedcomRecord => {
-  const linked = isPointer(citation.value) ? citation : moveSourceOut(citation, upgrade);
+const upgradeReference = (reference: GedcomRecord, upgrade: Upgrade): GedcomRecord => {
+  const linked = isPointer(reference.value) ? reference : moveSourceOut(reference, upgrade);
   const texts = pick(linked, 'TEXT');
   if (texts.length === 0) return linked;
   const data = childWithTag(linked, 'DATA') ?? createRecord('DATA');
@@ -346,7 +346,7 @@ const upgradeShape = (
     case 'OBJE':
       return [isPointer(value) ? record : moveMediaOut(record, upgrade)];
     case 'SOUR':
-      return [parent?.tag === 'HEAD' ? record : upgradeCitation(record, upgrade)];
+      return [parent?.tag === 'HEAD' ? record : upgradeReference(record, upgrade)];
     case 'REPO':
       return [value.trim() ? record : { ...record, value: voidPointer }];
     case 'ROMN':

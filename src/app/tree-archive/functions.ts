@@ -1,11 +1,11 @@
 import { usesVersion7 } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
-import { SavedTree } from './models';
+import { StoredTree } from './models';
 
-export const hasUnkeptChanges = ({ changedAt, keptAt }: SavedTree): boolean => changedAt > keptAt;
+export const hasUnsavedChanges = ({ changedAt, keptAt }: StoredTree): boolean => changedAt > keptAt;
 
-export const hasUnkeptPhotos = ({ photosChangedAt = 0, photosKeptAt = 0 }: SavedTree): boolean =>
+export const hasUnsavedPhotos = ({ photosChangedAt = 0, photosKeptAt = 0 }: StoredTree): boolean =>
   photosChangedAt > photosKeptAt;
 
 export const titleFromFileName = (fileName: string): string => {
