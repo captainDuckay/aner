@@ -23,6 +23,8 @@ pnpm e2e           # browser tests, run against the last build
 
 The GEDCOM records are the only truth. Everything else is worked out from them.
 
+[GLOSSARY.md](GLOSSARY.md) has the words to use for all of it, and [docs/adr/](docs/adr/) tells why a few things are the way they are.
+
 | Step                                                        | Where                                                                                 |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Bytes to text                                               | `encoding/`                                                                           |
