@@ -213,6 +213,14 @@
     "notes": {
       "one": "{count} note",
       "other": "{count} notes"
+    },
+    "unkeptPages": {
+      "one": "{count} reference leads to a page on the web, and nothing is kept here if it disappears.",
+      "other": "{count} references lead to pages on the web, and nothing is kept here if they disappear."
+    },
+    "withOthers": {
+      "one": "{person} and {count} other",
+      "other": "{person} and {count} others"
     }
   },
   "about": {
@@ -1219,7 +1227,9 @@
     "thisBrowserCannotShowSave": "This browser cannot show {files}. Save it as a JPEG or a PDF and try again.",
     "noneOfPhotosWereThere": "None of them were there. Try the folder your other program saved them in.",
     "foundOf": "Found {count} of {photos}",
-    "thisBrowserHasNoRoom": "This browser has no room for this. Nothing was added."
+    "thisBrowserHasNoRoom": "This browser has no room for this. Nothing was added.",
+    "keptCopy": "Kept a copy from {source}",
+    "keptCopyForFacts": "Kept a copy from {source}, for {facts} with the same reference"
   },
   "photoViewer": {
     "caption": "Caption",
@@ -1544,7 +1554,8 @@
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Another family tree, not a record",
     "everythingFromSource": "Everything from this source",
-    "seeRecord": "See the record at {site}"
+    "seeRecord": "See the record at {site}",
+    "pageMayDisappear": "This page can disappear from the web. Save it as a PDF or take a picture of it, and keep it here."
   },
   "sources": {
     "aboutThePerson": "About the person"
@@ -1731,7 +1742,9 @@
     "wrongAddress": "This is not an address. It should look like https://family.example.com.",
     "downloadedWebsite": "Downloaded website.zip. Upload it to your host, and the website is online.",
     "downloadedLarge": "Downloaded website.zip. It has more than 1,000 files, so see in the guide how to upload it to Cloudflare.",
-    "whatAdditionsMean": "A list of what is new, so the family can follow along. It also shows on which days you worked on the tree."
+    "whatAdditionsMean": "A list of what is new, so the family can follow along. It also shows on which days you worked on the tree.",
+    "includeCopies": "Copies of sources",
+    "whatCopiesMean": "A page from a source can name people who are alive, and some archives do not let others publish their pictures. Look at every copy first. PDF documents are never included."
   },
   "previewBar": {
     "isPreview": "This is the preview.",
@@ -1786,7 +1799,8 @@
     "otherHosts": "Other hosts for finished websites work too. Unpack the file, and upload everything in it.",
     "updateCloudflare": "On Cloudflare: download the file again, open the project, and upload it there. The file always has the newest version of the website.",
     "chooseHost": "Choose where the website will be.",
-    "showWhatIsNew": "When you publish again, <strong>Latest additions</strong> in the menu of the website shows what is new. Those who have been there before see it marked. That is remembered in their own browser, and nobody is told."
+    "showWhatIsNew": "When you publish again, <strong>Latest additions</strong> in the menu of the website shows what is new. Those who have been there before see it marked. That is remembered in their own browser, and nobody is told.",
+    "copiesLeftOut": "Copies of sources, unless you choose to include them. A page can name others, and an archive can have a say in who may publish it."
   },
   "personPages": {
     "everyone": "Everyone from A to Z",
@@ -1811,5 +1825,16 @@
     "familyTies": "Family ties",
     "nothingYet": "Nothing yet. From now on, what you add and correct shows up here with its date.",
     "nothingHere": "Nothing has been added yet."
+  },
+  "keepCopy": {
+    "keep": "Keep a copy"
+  },
+  "sourceCopy": {
+    "look": "Look at {name}",
+    "addedOn": "Added {day}",
+    "notHere": "The file is not here."
+  },
+  "unkeptPages": {
+    "howToKeep": "Open each page, save it as a PDF or take a picture of it, and add it here. The copy follows your tree when you save the file."
   }
 }

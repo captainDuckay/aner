@@ -1,4 +1,5 @@
 import { GedcomDate } from '../dates/models';
+import { RecordPlace } from '../gedcom/models';
 import { AssociateRole, Evidence, ParentKind, Sex } from './types';
 
 export interface Note {
@@ -13,7 +14,7 @@ export interface Search {
   readonly date: GedcomDate | undefined;
 }
 
-export interface Citation {
+export interface Citation extends RecordPlace {
   readonly index: number;
   readonly sourceId: string | undefined;
   readonly title: string;
@@ -22,6 +23,7 @@ export interface Citation {
   readonly text: string;
   readonly link: string;
   readonly isCopiedFromTree: boolean;
+  readonly copies: readonly SourceCopy[];
 }
 
 export interface Position {
@@ -70,6 +72,12 @@ export interface Media {
   readonly format: string;
   readonly isPreferred: boolean;
   readonly crop: Crop | undefined;
+}
+
+// What a source said, kept with the tree. It has no position when it belongs to the source itself.
+export interface SourceCopy extends Media {
+  readonly position: number | undefined;
+  readonly addedOn: GedcomDate | undefined;
 }
 
 export interface ParentKinds {

@@ -68,6 +68,22 @@ export const replaceChildAt = (
     }),
   );
 
+export const findAt = (
+  record: GedcomRecord | undefined,
+  [index, ...rest]: readonly number[],
+): GedcomRecord | undefined =>
+  index === undefined ? record : findAt(record?.children[index], rest);
+
+export const changeAt = (
+  record: GedcomRecord,
+  [index, ...rest]: readonly number[],
+  change: (record: GedcomRecord) => GedcomRecord,
+): GedcomRecord => {
+  if (index === undefined) return change(record);
+  const child = record.children[index];
+  return child ? replaceChildAt(record, index, changeAt(child, rest, change)) : record;
+};
+
 export const setChildValue = (record: GedcomRecord, tag: string, value: string): GedcomRecord => {
   const index = record.children.findIndex((child) => child.tag === tag);
   if (index < 0) return value ? addChild(record, createRecord(tag, value)) : record;
@@ -557,7 +573,8 @@ const isSameSource = (
   { title }: CitationDraft,
 ): boolean => citation !== undefined && sourceTitle(records, citation) === title.trim();
 
-// A source without a name keeps its link and reference when it is given one.
+// A source without a name keeps its link and reference when it is given one. What was kept as proof
+// stays with the fact, whatever the source is called.
 const pointCitation = (
   records: GedcomRecords,
   draft: CitationDraft,
@@ -567,7 +584,7 @@ const pointCitation = (
   const source = pointerTo(findSourceId(records, draft.title.trim()) ?? '');
   return current && ['', voidPointer].includes(current.value)
     ? { ...current, value: source }
-    : createRecord('SOUR', source);
+    : createRecord('SOUR', source, current ? childrenWithTag(current, 'OBJE') : []);
 };
 
 const writeCitation = (

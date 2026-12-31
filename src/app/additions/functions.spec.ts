@@ -49,6 +49,19 @@ describe('listAdditions', () => {
     ]);
   });
 
+  it('tells about a copy that was kept of a source', () => {
+    expect(
+      tell(
+        ...karen,
+        '1 BIRT',
+        '2 SOUR Church book',
+        '3 OBJE',
+        '4 FILE page-7.pdf',
+        '4 _ANERADDED 3 JUN 2026',
+      ),
+    ).toEqual([['3 Jun 2026', 'Karen + 1 file']]);
+  });
+
   it('names both in a couple', () => {
     expect(tell(...karen, ...peder, ...family, '1 MARR', '2 _ANERADDED 3 JUN 2026')).toEqual([
       ['3 Jun 2026', 'Peder & Karen + marriage'],

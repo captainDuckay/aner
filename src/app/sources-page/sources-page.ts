@@ -9,15 +9,17 @@ import {
   removeUnusedSources,
 } from '../source-editing/functions';
 import { SourceEntry } from '../source-entry/source-entry';
+import { listUnkept } from '../source-copies/functions';
 import { filterSources, listSources } from '../sources/functions';
 import { TreeDocument } from '../tree-document/tree-document';
+import { UnkeptPages } from '../unkept-pages/unkept-pages';
 
 const sourcesPerPage = 40;
 const fewSources = 12;
 
 @Component({
   selector: 'app-sources-page',
-  imports: [FormField, SourceEntry, Translate],
+  imports: [FormField, SourceEntry, Translate, UnkeptPages],
   templateUrl: './sources-page.html',
   styleUrl: './sources-page.scss',
 })
@@ -53,6 +55,10 @@ export class SourcesPage {
   protected readonly repeated = computed(() => {
     const count = countRepeatedSources(this.#document.records());
     return count > 0 ? translate('counts.repeatedSources', { count }) : '';
+  });
+  protected readonly unkept = computed(() => {
+    const tree = this.#document.tree();
+    return tree ? listUnkept(tree) : [];
   });
   protected readonly unused = computed(() => {
     const count = this.#sources().filter(({ isUsed }) => !isUsed).length;

@@ -1,12 +1,16 @@
 import { Injectable, inject } from '@angular/core';
+import { Citation } from '../family-tree/models';
+import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
 import { PhotoSource, StoredPhoto } from '../photo-archive/models';
 import { addPhotos } from '../photo-editing/functions';
+import { NewPhoto } from '../photo-editing/models';
 import { documentType } from '../photos/constants';
 import {
   baseNameOf,
   countFiles,
+  isPicture,
   isRecording,
   matchFiles,
   nameNewFile,
@@ -14,6 +18,7 @@ import {
   withoutExtension,
 } from '../photos/functions';
 import { Photos } from '../photos/photos';
+import { addCopies, findSameReferences } from '../source-copies/functions';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { checksumOf, readZip } from '../zip/functions';
@@ -58,7 +63,44 @@ export class PhotoImport {
   readonly #photos = inject(Photos);
 
   async addTo(ownerId: string, files: readonly File[]): Promise<void> {
-    const added: { file: string; type: string; title: string; source: PhotoSource }[] = [];
+    await this.#add(
+      files,
+      (what) => translate('common.added', { what }),
+      (records, added) =>
+        addPhotos(
+          records,
+          ownerId,
+          added.map((photo) =>
+            isPicture({ file: photo.file, format: '' }) ? { ...photo, title: '' } : photo,
+          ),
+        ),
+    );
+  }
+
+  async keepCopies(citation: Citation, files: readonly File[]): Promise<void> {
+    const tree = this.#document.tree();
+    const count = tree ? findSameReferences(tree, citation).length : 1;
+    const source = citation.title;
+    const description =
+      count > 1
+        ? translate('photoImport.keptCopyForFacts', {
+            source,
+            facts: translate('counts.facts', { count }),
+          })
+        : translate('photoImport.keptCopy', { source });
+    await this.#add(
+      files,
+      () => description,
+      (records, added) => addCopies(records, citation, added),
+    );
+  }
+
+  async #add(
+    files: readonly File[],
+    describe: (what: string) => string,
+    change: (records: GedcomRecords, added: readonly NewPhoto[]) => GedcomRecords,
+  ): Promise<void> {
+    const added: (Required<NewPhoto> & { readonly source: PhotoSource })[] = [];
     const unreadable: string[] = [];
     const missing = this.#photos.missing().map(({ file }) => file);
     const taken = new Set([...this.#photos.stored(), ...missing]);
@@ -72,7 +114,7 @@ export class PhotoImport {
       added.push({
         file: name,
         type: typeOf(name) || file.type,
-        title: file.type.startsWith('image/') ? '' : withoutExtension(baseNameOf(file.name)),
+        title: withoutExtension(baseNameOf(file.name)),
         source: { file: name, read: () => readPhoto(file) },
       });
     }
@@ -80,10 +122,8 @@ export class PhotoImport {
     if (!isKept) return;
     if (added.length > 0) {
       this.#document.edit(
-        translate('common.added', {
-          what: countFiles(added.map(({ file, type }) => ({ file, format: type }))),
-        }),
-        (records) => addPhotos(records, ownerId, added),
+        describe(countFiles(added.map(({ file, type }) => ({ file, format: type })))),
+        (records) => change(records, added),
       );
       this.#document.markPhotosChanged();
     }

@@ -213,6 +213,14 @@
     "notes": {
       "one": "{count} note",
       "other": "{count} noter"
+    },
+    "unkeptPages": {
+      "one": "{count} henvisning fører til en side på nettet, og her er intet gemt, hvis den forsvinder.",
+      "other": "{count} henvisninger fører til sider på nettet, og her er intet gemt, hvis de forsvinder."
+    },
+    "withOthers": {
+      "one": "{person} og {count} anden",
+      "other": "{person} og {count} andre"
     }
   },
   "about": {
@@ -1219,7 +1227,9 @@
     "thisBrowserCannotShowSave": "Browseren kan ikke vise {files}. Gem det som JPEG eller PDF, og prøv igen.",
     "noneOfPhotosWereThere": "Ingen af dem var der. Prøv den mappe, dit andet program gemte dem i.",
     "foundOf": "Fandt {count} af {photos}",
-    "thisBrowserHasNoRoom": "Browseren har ikke plads til det. Der er ikke tilføjet noget."
+    "thisBrowserHasNoRoom": "Browseren har ikke plads til det. Der er ikke tilføjet noget.",
+    "keptCopy": "Gemte en kopi fra {source}",
+    "keptCopyForFacts": "Gemte en kopi fra {source} til {facts} med samme henvisning"
   },
   "photoViewer": {
     "caption": "Billedtekst",
@@ -1544,7 +1554,8 @@
   "sourceNote": {
     "anotherFamilyTreeNotRecord": "Et andet slægtstræ, ikke en kilde",
     "everythingFromSource": "Alt fra denne kilde",
-    "seeRecord": "Se kilden hos {site}"
+    "seeRecord": "Se kilden hos {site}",
+    "pageMayDisappear": "Siden kan forsvinde fra nettet. Gem den som PDF, eller tag et billede af den, og læg det her."
   },
   "sources": {
     "aboutThePerson": "Om personen"
@@ -1731,7 +1742,9 @@
     "wrongAddress": "Det er ikke en adresse. Den skal ligne https://family.example.com.",
     "downloadedWebsite": "website.zip er hentet. Læg den op, hvor hjemmesiden skal ligge, så er den på nettet.",
     "downloadedLarge": "website.zip er hentet. Der er mere end 1.000 filer i den, så se i vejledningen, hvordan du lægger den op hos Cloudflare.",
-    "whatAdditionsMean": "En liste over det nye, så familien kan følge med. Den viser også, hvilke dage du har arbejdet på træet."
+    "whatAdditionsMean": "En liste over det nye, så familien kan følge med. Den viser også, hvilke dage du har arbejdet på træet.",
+    "includeCopies": "Kopier af kilder",
+    "whatCopiesMean": "En side fra en kilde kan nævne nulevende, og nogle arkiver tillader ikke, at andre udgiver deres billeder. Se hver kopi igennem først. PDF-dokumenter kommer aldrig med."
   },
   "previewBar": {
     "isPreview": "Dette er forhåndsvisningen.",
@@ -1786,7 +1799,8 @@
     "otherHosts": "Andre steder til færdige hjemmesider virker også. Pak filen ud, og læg alt i den op.",
     "updateCloudflare": "Hos Cloudflare: Hent filen igen, åbn projektet, og læg den op der. Den nyeste udgave af hjemmesiden er altid i filen.",
     "chooseHost": "Vælg, hvor hjemmesiden skal ligge.",
-    "showWhatIsNew": "Når du udgiver igen, viser <strong>Seneste tilføjelser</strong> i hjemmesidens menu, hvad der er nyt. De, der har været der før, ser det markeret. Det husker deres egen browser, og ingen får det at vide."
+    "showWhatIsNew": "Når du udgiver igen, viser <strong>Seneste tilføjelser</strong> i hjemmesidens menu, hvad der er nyt. De, der har været der før, ser det markeret. Det husker deres egen browser, og ingen får det at vide.",
+    "copiesLeftOut": "Kopier af kilder, medmindre du vælger at tage dem med. En side kan nævne andre, og et arkiv kan have noget at sige om, hvem der må udgive den."
   },
   "personPages": {
     "everyone": "Alle fra A til Å",
@@ -1811,5 +1825,16 @@
     "familyTies": "Familiebånd",
     "nothingYet": "Her er ikke noget endnu. Fra nu af står det, du tilføjer og retter, her med sin dato.",
     "nothingHere": "Der er ikke tilføjet noget endnu."
+  },
+  "keepCopy": {
+    "keep": "Gem en kopi her"
+  },
+  "sourceCopy": {
+    "look": "Se {name}",
+    "addedOn": "Tilføjet {day}",
+    "notHere": "Filen er ikke her."
+  },
+  "unkeptPages": {
+    "howToKeep": "Åbn hver side, gem den som PDF, eller tag et billede af den, og tilføj det her. Kopien følger med træet, når du gemmer filen."
   }
 }

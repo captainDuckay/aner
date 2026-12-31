@@ -1,0 +1,48 @@
+@if (!isHere()) {
+  <msr-draft-icon aria-hidden="true" />
+} @else if (isPicture()) {
+  <button
+    type="button"
+    class="picture"
+    [attr.aria-label]="'sourceCopy.look' | translate: { name: name() }"
+    (click)="openPicture.emit()"
+  >
+    <img app-photo alt="" [media]="copy()" [isSmall]="true" />
+  </button>
+} @else {
+  <msr-description-icon aria-hidden="true" />
+}
+<div>
+  @if (url() && !isHere()) {
+    <a [href]="url()" target="_blank" rel="noopener noreferrer">{{ name() }}</a>
+  } @else {
+    <span class="name">{{ name() }}</span>
+  }
+  @if (!isHere()) {
+    <small>{{ 'sourceCopy.notHere' | translate }}</small>
+  } @else if (day()) {
+    <small>{{ 'sourceCopy.addedOn' | translate: { day: day() } }}</small>
+  }
+</div>
+@if (isHere()) {
+  <a
+    class="tool"
+    [attr.href]="address.value()"
+    [attr.download]="fileName()"
+    [attr.aria-label]="'attachment.saveCopy' | translate: { name: name() }"
+    [title]="'attachment.saveCopy' | translate: { name: name() }"
+  >
+    <msr-download-icon />
+  </a>
+}
+@if (editor.canEdit && copy().position !== undefined) {
+  <button
+    type="button"
+    class="tool"
+    [attr.aria-label]="'attachment.remove' | translate: { name: name() }"
+    [title]="'attachment.remove' | translate: { name: name() }"
+    (click)="remove(copy().position!)"
+  >
+    <msr-delete-icon />
+  </button>
+}

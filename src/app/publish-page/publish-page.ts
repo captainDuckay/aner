@@ -24,10 +24,11 @@ import { Photos } from '../photos/photos';
 import { PrivatePeople } from '../private-people/private-people';
 import { PublishingForm } from '../published-site/models';
 import { isReleased, prepareForPublic, setReleased } from '../publishing/functions';
-import { PublicTree } from '../publishing/models';
+import { PublicTree, PublishingChoices } from '../publishing/models';
 import { ReleaseDialog } from '../release-dialog/release-dialog';
 import { viewerFolder } from '../site-package/constants';
 import { SitePackage } from '../site-package/site-package';
+import { listCopies } from '../source-copies/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -65,6 +66,7 @@ export class PublishPage {
         includesNotes: true,
         includesPhotos: true,
         includesAdditions: true,
+        includesCopies: false,
         allowsSearch: false,
         host: 'docker',
         address: '',
@@ -72,6 +74,7 @@ export class PublishPage {
     }),
     (path) => {
       debounce(path.title, typingPauseMs);
+      disabled(path.includesCopies, ({ valueOf }) => !valueOf(path.includesPhotos));
       disabled(path.address, ({ valueOf }) => valueOf(path.host) === 'docker');
     },
   );
@@ -80,20 +83,33 @@ export class PublishPage {
     () => new Set([...this.#photos.stored()].filter((file) => isPicture({ file, format: '' }))),
   );
   protected readonly hasPhotos = computed(() => this.#pictures().size > 0);
+  protected readonly hasCopies = computed(() => {
+    const tree = this.#document.tree();
+    return !!tree && listCopies(tree).some(({ file }) => this.#pictures().has(file));
+  });
   // What the page tells does not depend on the choices, so nothing moves when one is changed. A text
   // that names somebody private is left out whether or not the other notes are.
-  protected readonly overview = computed(() => this.#prepare(true, true, this.#pictures()));
+  protected readonly overview = computed(() =>
+    this.#prepare({
+      includesNotes: true,
+      includesAdditions: true,
+      includesCopies: true,
+      photoFiles: this.#pictures(),
+    }),
+  );
   readonly #result = computed(() => {
     const includesNotes = this.choices.includesNotes().value();
     const includesPhotos = this.choices.includesPhotos().value();
     const includesAdditions = this.choices.includesAdditions().value();
-    return includesNotes && includesPhotos && includesAdditions
+    const includesCopies = this.choices.includesCopies().value() || !this.hasCopies();
+    return includesNotes && includesPhotos && includesAdditions && includesCopies
       ? this.overview()
-      : this.#prepare(
+      : this.#prepare({
           includesNotes,
           includesAdditions,
-          includesPhotos ? this.#pictures() : new Set(),
-        );
+          includesCopies,
+          photoFiles: includesPhotos ? this.#pictures() : new Set(),
+        });
   });
 
   protected readonly released = computed(() => {
@@ -174,20 +190,14 @@ export class PublishPage {
     inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
   }
 
-  #prepare(
-    includesNotes: boolean,
-    includesAdditions: boolean,
-    photoFiles: ReadonlySet<string>,
-  ): PublicTree | undefined {
+  #prepare(choices: Omit<PublishingChoices, 'now' | 'startId'>): PublicTree | undefined {
     const tree = this.#document.tree();
     return (
       tree &&
       prepareForPublic(this.#document.records(), tree, {
         now: new Date(),
         startId: this.#store.startPerson()?.id,
-        includesNotes,
-        includesAdditions,
-        photoFiles,
+        ...choices,
       })
     );
   }

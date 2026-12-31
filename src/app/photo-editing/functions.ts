@@ -22,21 +22,17 @@ import { NewPhoto } from './models';
 const formatOf = (file: string): string =>
   (/\.(\w+)$/.exec(file)?.[1] ?? 'jpg').toLowerCase().replace('jpeg', 'jpg');
 
-const linkPhoto = (records: GedcomRecords, ownerId: string, link: GedcomRecord): GedcomRecords =>
-  changeRecord(records, ownerId, (owner) => addChild(owner, link));
-
-const addPhoto = (
+// Version 7 keeps a file in a record of its own. Older versions keep it where it is used.
+export const describeFile = (
   records: GedcomRecords,
-  ownerId: string,
   { file, type, title }: NewPhoto,
-): GedcomRecords => {
+): { readonly records: GedcomRecords; readonly link: GedcomRecord } => {
   if (!usesVersion7(records)) {
     const content = createRecord('FILE', file, [createRecord('FORM', formatOf(file))]);
-    return linkPhoto(
+    return {
       records,
-      ownerId,
-      setChildValue(createRecord('OBJE', '', [content]), 'TITL', title ?? ''),
-    );
+      link: setChildValue(createRecord('OBJE', '', [content]), 'TITL', title ?? ''),
+    };
   }
   const id = nextId(records, 'O');
   const content = setChildValue(
@@ -44,11 +40,15 @@ const addPhoto = (
     'TITL',
     title ?? '',
   );
-  return linkPhoto(
-    addRecord(records, createRecord('OBJE', '', [content], id)),
-    ownerId,
-    createRecord('OBJE', pointerTo(id)),
-  );
+  return {
+    records: addRecord(records, createRecord('OBJE', '', [content], id)),
+    link: createRecord('OBJE', pointerTo(id)),
+  };
+};
+
+const addPhoto = (records: GedcomRecords, ownerId: string, photo: NewPhoto): GedcomRecords => {
+  const described = describeFile(records, photo);
+  return changeRecord(described.records, ownerId, (owner) => addChild(owner, described.link));
 };
 
 export const addPhotos = (
@@ -111,6 +111,17 @@ export const preferPhoto = (
 const mentions = (record: GedcomRecord, pointer: string): boolean =>
   record.value === pointer || record.children.some((child) => mentions(child, pointer));
 
+export const removeUnusedFile = (
+  records: GedcomRecords,
+  link: GedcomRecord | undefined,
+): GedcomRecords => {
+  const pointer = link?.value ?? '';
+  const isStillUsed = !pointer || records.some((record) => mentions(record, pointer));
+  return isStillUsed
+    ? records
+    : records.filter(({ id, tag }) => tag !== 'OBJE' || id !== referencedId(pointer));
+};
+
 export const removePhoto = (
   records: GedcomRecords,
   ownerId: string,
@@ -120,9 +131,5 @@ export const removePhoto = (
   const remaining = changeRecord(records, ownerId, (owner) =>
     replaceChildAt(owner, index, undefined),
   );
-  const pointer = link?.value ?? '';
-  const isStillUsed = !pointer || remaining.some((record) => mentions(record, pointer));
-  return isStillUsed
-    ? remaining
-    : remaining.filter(({ id, tag }) => tag !== 'OBJE' || id !== referencedId(pointer));
+  return removeUnusedFile(remaining, link);
 };

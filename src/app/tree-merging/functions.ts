@@ -5,7 +5,14 @@ import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { TreePairs } from '../matching/models';
 import { dismissedTag } from '../tree-editing/constants';
-import { addChild, createIds, replaceChildAt, withChildren } from '../tree-editing/functions';
+import {
+  addChild,
+  changeAt,
+  createIds,
+  findAt,
+  replaceChildAt,
+  withChildren,
+} from '../tree-editing/functions';
 
 interface Import {
   readonly added: GedcomRecord[];
@@ -90,22 +97,6 @@ const startImport = (
 const insert = (records: GedcomRecords, added: GedcomRecords): GedcomRecords => {
   const end = records.findLastIndex(({ tag }) => tag !== 'TRLR') + 1;
   return [...records.slice(0, end), ...added, ...records.slice(end)];
-};
-
-const findAt = (
-  record: GedcomRecord | undefined,
-  [index, ...rest]: readonly number[],
-): GedcomRecord | undefined =>
-  index === undefined ? record : findAt(record?.children[index], rest);
-
-const changeAt = (
-  record: GedcomRecord,
-  [index, ...rest]: readonly number[],
-  change: (record: GedcomRecord) => GedcomRecord,
-): GedcomRecord => {
-  if (index === undefined) return change(record);
-  const child = record.children[index];
-  return child ? replaceChildAt(record, index, changeAt(child, rest, change)) : record;
 };
 
 const putPart = (record: GedcomRecord, part: GedcomRecord): GedcomRecord => {

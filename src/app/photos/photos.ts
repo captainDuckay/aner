@@ -2,6 +2,7 @@ import { Injectable, computed, effect, inject, resource, untracked } from '@angu
 import { Crop, Media, Person } from '../family-tree/models';
 import { PhotoFile, PhotoSource } from '../photo-archive/models';
 import { PhotoArchive } from '../photo-archive/photo-archive';
+import { listCopies } from '../source-copies/functions';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeRoute } from '../tree-route/tree-route';
@@ -27,9 +28,11 @@ export class Photos {
   );
   readonly missing = computed(() => {
     const stored = this.stored();
-    const people = [...(this.#document.tree()?.people.values() ?? [])];
-    const wanted = people
+    const tree = this.#document.tree();
+    if (!tree) return [];
+    const wanted = [...tree.people.values()]
       .flatMap(({ media }) => media)
+      .concat(listCopies(tree))
       .filter((media) => canBeKept(media) && !stored.has(media.file));
     return [...new Map(wanted.map((media) => [media.file, media])).values()];
   });

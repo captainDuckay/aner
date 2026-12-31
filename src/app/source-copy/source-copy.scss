@@ -1,0 +1,64 @@
+:host {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 4px;
+
+  > .msr-icon {
+    justify-self: center;
+    color: var(--muted);
+    font-size: 24px;
+  }
+}
+
+.picture {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--hover);
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+div {
+  display: grid;
+  padding: 4px 6px;
+  overflow-wrap: anywhere;
+}
+
+small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-size: 21px;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
+  }
+}

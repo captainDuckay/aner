@@ -1,0 +1,10 @@
+<strong>{{ reference().citation.title }}</strong>
+<span class="people">{{ people() }}</span>
+@if (page()) {
+  <span>{{ page() }}</span>
+}
+<a [href]="reference().url" target="_blank" rel="noopener noreferrer">
+  {{ 'sourceNote.seeRecord' | translate: { site: site() } }}
+  <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
+</a>
+<button app-keep-copy class="button" [citation]="reference().citation"></button>

@@ -23,6 +23,9 @@
         </button>
       </div>
     }
+    @if (editor.canEdit && unkept().length > 0) {
+      <details app-unkept-pages [references]="unkept()"></details>
+    }
     @if (isLong()) {
       <input
         type="search"

@@ -161,7 +161,7 @@ const dateFact = (before: GedcomRecord, after: GedcomRecord, dating: Dating): Ge
   const children = dateChildren(before.children, after.children, {
     ...dating,
     canDate: isPart,
-    dateChange: (previous, part) => putChange(previous, part, 'corrected', dating.day),
+    dateChange: (previous, part) => dateFact(previous, part, dating),
   });
   const fact = withChildren(after, children);
   const change = compareShells(before, after, dating.isSame);

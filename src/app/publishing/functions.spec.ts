@@ -13,6 +13,7 @@ const publish = (lines: readonly string[], choices: Partial<PublishingChoices> =
     startId: undefined,
     includesNotes: true,
     includesAdditions: true,
+    includesCopies: true,
     photoFiles: new Set(),
     ...choices,
   });
@@ -316,5 +317,44 @@ describe('when something was added', () => {
 
   it('is left out when the owner wants that', () => {
     expect(publish(dated, { includesAdditions: false }).written).not.toContain('_ANER');
+  });
+});
+
+describe('copies of sources', () => {
+  const lines = [
+    ...person('I1', 'Otto /Berg/', ...died('1960')),
+    '2 SOUR @S1@',
+    '3 PAGE Page 4',
+    '3 OBJE',
+    '4 FILE burial.jpg',
+    '4 _ANERADDED 31 DEC 2026',
+    '1 OBJE',
+    '2 FILE otto.jpg',
+    ...person('I2', 'Nora /Berg/', ...born('1988'), '1 SOUR @S2@'),
+    ...person('I3', 'Asta /Berg/', ...died('1970'), '1 SOUR @S2@'),
+    '0 @S1@ SOUR',
+    '1 TITL Church book',
+    '1 OBJE',
+    '2 FILE cover.jpg',
+    '0 @S2@ SOUR',
+    '1 TITL Letters',
+    '1 OBJE @O1@',
+    '0 @O1@ OBJE',
+    '1 FILE letter.jpg',
+    '1 SOUR @S2@',
+  ];
+  const photoFiles = new Set(['burial.jpg', 'otto.jpg', 'cover.jpg', 'letter.jpg']);
+
+  it('are left out unless they are wanted, and the reference stays', () => {
+    const { photoFiles: files, written } = publish(lines, { photoFiles, includesCopies: false });
+    expect(files).toEqual(['otto.jpg']);
+    expect(written).toContain('3 PAGE Page 4');
+    expect(written).not.toMatch(/burial|cover|letter|_ANERADDED/);
+  });
+
+  it('never show what a source about someone private has', () => {
+    const { photoFiles: files, written } = publish(lines, { photoFiles });
+    expect(files).toEqual(['burial.jpg', 'otto.jpg', 'cover.jpg']);
+    expect(written).not.toContain('letter.jpg');
   });
 });

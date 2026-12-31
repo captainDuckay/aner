@@ -16,6 +16,7 @@ export interface PublishingForm {
   readonly includesNotes: boolean;
   readonly includesPhotos: boolean;
   readonly includesAdditions: boolean;
+  readonly includesCopies: boolean;
   readonly allowsSearch: boolean;
 }
 

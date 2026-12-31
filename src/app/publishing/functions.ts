@@ -94,19 +94,25 @@ const findUnneededPeople = (
   return unneeded;
 };
 
+const fileHolderTags = ['OBJE', 'SOUR'];
+
 const collectPrivateFiles = (
   records: GedcomRecords,
   isPrivateRecord: (record: GedcomRecord) => boolean,
 ): ReadonlySet<string> => {
   const recordOf = new Map(records.map((record) => [record.id, record]));
-  const filesOf = (record: GedcomRecord): readonly string[] => [
-    ...listFiles([record]),
-    ...record.children.flatMap((child) => {
-      const target = child.tag === 'OBJE' ? recordOf.get(referencedId(child.value)) : undefined;
-      return target ? listFiles([target]) : filesOf(child);
-    }),
-  ];
-  return new Set(records.filter(isPrivateRecord).flatMap(filesOf));
+  const files = new Set<string>();
+  const seen = new Set<GedcomRecord>();
+  const visit = (record: GedcomRecord): void => {
+    if (seen.has(record)) return;
+    seen.add(record);
+    if (record.tag === 'FILE') files.add(record.value.trim());
+    const target = fileHolderTags.includes(record.tag) && recordOf.get(referencedId(record.value));
+    if (target) visit(target);
+    record.children.forEach(visit);
+  };
+  records.filter(isPrivateRecord).forEach(visit);
+  return files;
 };
 
 const losesMeaningWithout: Readonly<Record<string, string>> = {
@@ -145,7 +151,7 @@ const hideEmptyNews = (record: GedcomRecord): GedcomRecord =>
 export const prepareForPublic = (
   records: GedcomRecords,
   tree: FamilyTree,
-  { now, startId, includesNotes, includesAdditions, photoFiles }: PublishingChoices,
+  { now, startId, includesNotes, includesAdditions, includesCopies, photoFiles }: PublishingChoices,
 ): PublicTree => {
   const reasons = findPrivatePeople(records, tree, now);
   const isPrivate = (id: string): boolean => reasons.has(id);
@@ -182,7 +188,11 @@ export const prepareForPublic = (
       withheldTexts.push({ person, text: toPlainText(value) });
       return undefined;
     }
-    const children = record.children.flatMap((child) => clean(child, mentions, person) ?? []);
+    const children = record.children.flatMap((child) =>
+      tag === 'SOUR' && child.tag === 'OBJE' && !includesCopies
+        ? []
+        : (clean(child, mentions, person) ?? []),
+    );
     const kept = withChildren(record, children);
     const title = losesMeaningWithout[tag];
     const hasLostTitle = childWithTag(record, title) && !childWithTag(kept, title);

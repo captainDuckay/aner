@@ -33,6 +33,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | When something was added, and the list of it                | `change-dates/`, `additions/`                                                         |
 | Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
+| Copies of what a source said, kept with the reference       | `source-copies/`                                                                      |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
 | Finding places and drawing the map                          | `gazetteer/`, `family-places/`, `world-map/`                                          |
 | Telling about the time and the places of a life             | `life-chapters/`, `place-history/`, `world-events/`, `place-links/`                   |
@@ -143,11 +144,18 @@ Most programs write version 5.5.1, and some write 7.0. Aner reads both, and save
 - "Download a copy as GEDCOM 7" changes the shape of an older file as well, such as photos and shared notes (`gedcom-upgrade/`). What version 7 has no place for becomes an extension: a tag that starts with `_`. There is no way back to 5.5.1, because the older version cannot hold everything.
 - Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.
 
+## Copies of sources
+
+A copy is an `OBJE` under the reference (`SOUR`) it proves, as both versions of GEDCOM allow, so other programs find it too. The file is kept like a photo. Aner never fetches the page itself: that would be a request to another site, and most archives would not answer it.
+
+- References with the same source, the same words and the same address on the web are to the same page. They get a copy together and lose it together (`findSameReferences`). Without an address nothing is shared, because "Birth certificate" can be said about anyone.
+- Copies are left out when a tree is published, unless the owner chooses otherwise.
+
 ## Latest additions
 
 The file remembers when something was added, so nothing has to be stored beside it. `TreeDocument.edit` compares the records before and after every change, and `change-dates/` puts the day on what is new:
 
-- `_ANERADDED` or `_ANERCORRECTED` under the fact, the source, the note or the photo itself, or under a new person. The day follows the fact: it goes when the fact goes, and when publishing leaves the fact out.
+- `_ANERADDED` or `_ANERCORRECTED` under the fact, the source, the copy of it, the note or the photo itself, or under a new person. The day follows the fact: it goes when the fact goes, and when publishing leaves the fact out.
 - `CHAN`, which every program knows, on the person, the family or the source.
 
 Never write down what something said before, or what was removed. The file can be published, and it may have been removed for a reason. What a program keeps for itself, such as which photo is shown first, belongs in `bookkeepingTags`, so it does not count as news. Compare facts with `tellTheSame`, which does not look at the days.

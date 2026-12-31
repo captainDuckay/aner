@@ -1,0 +1,53 @@
+:host {
+  margin-bottom: 10px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--hover);
+  font-size: 15px;
+}
+
+summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 14px 0;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+msr-chevron-right-icon {
+  color: var(--muted);
+  font-size: 20px;
+  transition: rotate 150ms ease-out;
+}
+
+:host([open]) msr-chevron-right-icon {
+  rotate: 90deg;
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  margin: 4px 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  msr-chevron-right-icon {
+    transition-duration: 1ms;
+  }
+}

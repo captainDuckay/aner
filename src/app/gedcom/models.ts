@@ -4,3 +4,8 @@ export interface GedcomRecord {
   readonly value: string;
   readonly children: readonly GedcomRecord[];
 }
+
+export interface RecordPlace {
+  readonly ownerId: string;
+  readonly path: readonly number[];
+}

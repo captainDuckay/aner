@@ -77,6 +77,19 @@
             <input type="checkbox" [formField]="choices.includesPhotos" />
             {{ 'common.photos' | translate }}
           </label>
+          @if (hasCopies()) {
+            <label class="choice">
+              <input
+                type="checkbox"
+                aria-describedby="what-copies-mean"
+                [formField]="choices.includesCopies"
+              />
+              {{ 'publishPage.includeCopies' | translate }}
+            </label>
+            <p id="what-copies-mean" class="meaning">
+              {{ 'publishPage.whatCopiesMean' | translate }}
+            </p>
+          }
         }
         @if (photosLeftOut()) {
           <p>{{ photosLeftOut() }}</p>

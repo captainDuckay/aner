@@ -1,0 +1,22 @@
+<summary>
+  <msr-chevron-right-icon aria-hidden="true" />
+  <span>{{ 'counts.unkeptPages' | translate: { count: references().length } }}</span>
+</summary>
+@if (isOpen()) {
+  <p>{{ 'unkeptPages.howToKeep' | translate }}</p>
+  <ul>
+    @for (reference of shown(); track reference.key) {
+      <li
+        app-unkept-page
+        app-copy-drop
+        [reference]="reference"
+        [citation]="reference.citation"
+      ></li>
+    }
+  </ul>
+  @if (hiddenCount() > 0) {
+    <button type="button" class="button" (click)="showMore()">
+      {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+    </button>
+  }
+}

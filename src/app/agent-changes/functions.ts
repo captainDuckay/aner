@@ -12,6 +12,7 @@ import { saveName } from '../name-editing/functions';
 import { NameDraft } from '../name-editing/models';
 import { familiesWithoutPartner, namesOfChildren } from '../relative-form/functions';
 import { describeDay } from '../searches/functions';
+import { takeKnownCopies } from '../source-copies/functions';
 import {
   coupleEventTags,
   customEventTag,
@@ -278,7 +279,8 @@ export const planEvent = (
       person: person.name,
       event: name.toLowerCase(),
     }),
-    change: (records) => saveEvent(records, ownerId, current?.index, draft),
+    change: (records) =>
+      takeKnownCopies(saveEvent(records, ownerId, current?.index, draft), ownerId),
     personId,
   };
 };

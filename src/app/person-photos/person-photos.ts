@@ -87,8 +87,8 @@ export class PersonPhotos {
 
   protected onDragOver(event: DragEvent): void {
     if (!this.editor.canEdit || !event.dataTransfer?.types.includes('Files')) return;
+    this.isOver.set(!event.defaultPrevented);
     event.preventDefault();
-    this.isOver.set(true);
   }
 
   protected onDragLeave({ relatedTarget }: DragEvent): void {
@@ -96,9 +96,9 @@ export class PersonPhotos {
   }
 
   protected onDrop(event: DragEvent): void {
-    if (!this.editor.canEdit) return;
-    event.preventDefault();
     this.isOver.set(false);
+    if (!this.editor.canEdit || event.defaultPrevented) return;
+    event.preventDefault();
     void this.#add([...(event.dataTransfer?.files ?? [])]);
   }
 

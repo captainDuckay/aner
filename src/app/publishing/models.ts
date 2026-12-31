@@ -7,6 +7,7 @@ export interface PublishingChoices {
   readonly startId: string | undefined;
   readonly includesNotes: boolean;
   readonly includesAdditions: boolean;
+  readonly includesCopies: boolean;
   readonly photoFiles: ReadonlySet<string>;
 }
 

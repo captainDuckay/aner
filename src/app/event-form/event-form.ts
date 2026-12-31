@@ -11,6 +11,7 @@ import { Translate } from '../language/translate';
 import { PlaceField } from '../place-field/place-field';
 import { TreeDocument } from '../tree-document/tree-document';
 import { customEventTag, emptyEvent, newCitationIndex } from '../tree-editing/constants';
+import { takeKnownCopies } from '../source-copies/functions';
 import { readEventDraft, removeChildAt, saveEvent } from '../tree-editing/functions';
 import { CitationDraft, EventDraft } from '../tree-editing/models';
 import {
@@ -108,7 +109,7 @@ export class EventForm {
     const draft = applyChoice({ ...facts, tag, citations: citations.map(nameSource) }, tag);
     const label = draft.customLabel.trim() || translate(eventLabels[draft.tag]);
     this.#document.edit(translate('eventForm.saved', { label: label.toLowerCase() }), (records) =>
-      saveEvent(records, ownerId, this.index(), draft),
+      takeKnownCopies(saveEvent(records, ownerId, this.index(), draft), ownerId),
     );
     this.#editor.close();
   }

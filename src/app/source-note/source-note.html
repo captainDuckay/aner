@@ -19,9 +19,32 @@
       <msr-open-in-new-icon [ariaLabel]="'archiveLinks.opensInNewTab' | translate" />
     </a>
   }
+  @if (citation().copies.length > 0) {
+    <ul class="no-print">
+      @for (copy of citation().copies; track copy.key) {
+        <li
+          app-source-copy
+          [copy]="copy"
+          [citation]="citation()"
+          (openPicture)="openKey.set(copy.key)"
+        ></li>
+      }
+    </ul>
+  }
+  @if (editor.canEdit) {
+    <div class="keep no-print">
+      @if (isOnlyOnline()) {
+        <p>{{ 'sourceNote.pageMayDisappear' | translate }}</p>
+      }
+      <button app-keep-copy class="button" [citation]="citation()"></button>
+    </div>
+  }
   @if (citation().sourceId; as id) {
     <a class="no-print" [routerLink]="sourcesLink()" [queryParams]="{ source: id }">{{
       'sourceNote.everythingFromSource' | translate
     }}</a>
   }
 </div>
+@if (pictures().length > 0) {
+  <dialog app-photo-viewer [(openKey)]="openKey" [pictures]="pictures()"></dialog>
+}

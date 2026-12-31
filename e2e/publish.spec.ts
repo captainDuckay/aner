@@ -181,6 +181,28 @@ test('a tree becomes a website without the living, and people can be found by na
   await context.close();
 });
 
+test('copies of sources are only published when they are chosen', async ({ page }) => {
+  await openExample(page);
+  await card(page, 'Aksel Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  const note = page.locator('details', { hasText: 'Parish register' }).first();
+  await note.locator('summary').click();
+  await choose(page, 'Keep a copy', { name: 'Page.png', mimeType: 'image/png', buffer: pixel });
+  await expect(note.getByRole('button', { name: 'Look at Page' })).toBeVisible();
+
+  await openPublishing(page);
+  const copies = page.getByRole('checkbox', { name: 'Copies of sources' });
+  await expect(copies).not.toBeChecked();
+  expect([...(await downloadFile(page)).keys()]).toEqual(['tree.json']);
+  await copies.check();
+  await expect(
+    page.getByRole('checkbox', { name: 'I have looked at the preview' }),
+  ).not.toBeChecked();
+  const files = await downloadFile(page);
+  expect([...files.keys()]).toContain('photos/1.jpg');
+  expect(JSON.parse(String(files.get('tree.json')))).toMatchObject({ photos: ['photos/1.jpg'] });
+});
+
 test('someone is only shown after a warning, and can be made private again', async ({ page }) => {
   await openExample(page);
   await openPublishing(page);

@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+
+  > * {
+    grid-column: 1;
+  }
+
+  > .button {
+    grid-row: 1 / span 4;
+    grid-column: 2;
+  }
+}
+
+:host(.is-over) {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.people {
+  color: var(--muted);
+}
+
+a {
+  width: fit-content;
+}
+
+msr-open-in-new-icon {
+  font-size: 15px;
+  vertical-align: -2px;
+}
+
+@media (max-width: 560px) {
+  :host > .button {
+    grid-row: auto;
+    grid-column: 1;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}

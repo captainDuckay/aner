@@ -43,7 +43,7 @@ import { TreeDocument } from '../tree-document/tree-document';
   },
 })
 export class PhotoViewer {
-  readonly person = input.required<Person>();
+  readonly person = input<Person>();
   readonly pictures = input.required<readonly Media[]>();
   readonly openKey = model<string>();
 
@@ -57,20 +57,22 @@ export class PhotoViewer {
   );
   protected readonly media = computed<Media | undefined>(() => this.pictures()[this.position()]);
   protected readonly description = computed(
-    () => this.media()?.title || translate('common.photoOf', { person: this.person().name }),
+    () => this.media()?.title || translate('common.photoOf', { person: this.person()?.name ?? '' }),
   );
   protected readonly sizeLabel = computed(() =>
     this.isLarge()
       ? translate('photoViewer.showWholePhoto')
       : translate('photoViewer.showPhotoInFullSize'),
   );
-  protected readonly isMain = computed(
-    () => this.#photos.portraitOf(this.person())?.key === this.openKey(),
-  );
+  readonly #portrait = computed(() => {
+    const person = this.person();
+    return person && this.#photos.portraitOf(person);
+  });
+  protected readonly isMain = computed(() => this.#portrait()?.key === this.openKey());
   protected readonly canEdit = computed(
     () => this.#editor.canEdit && this.media()?.index !== undefined,
   );
-  protected readonly isOwn = computed(() => this.media()?.ownerId === this.person().id);
+  protected readonly isOwn = computed(() => this.media()?.ownerId === this.person()?.id);
   protected readonly isLarge = linkedSignal({ source: this.openKey, computation: () => false });
   protected readonly draft = linkedSignal(() => ({ caption: this.media()?.title ?? '' }));
   protected readonly fields = form(this.draft);
@@ -111,7 +113,7 @@ export class PhotoViewer {
     this.#document.edit(translate('photoViewer.changedMainPhoto'), (records) =>
       preferPhoto(records, ownerId, index),
     );
-    this.openKey.set(this.#photos.portraitOf(this.person())?.key ?? this.#keyOf(file));
+    this.openKey.set(this.#portrait()?.key ?? this.#keyOf(file));
   }
 
   protected remove(): void {

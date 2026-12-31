@@ -1,11 +1,7 @@
 import { Person } from '../family-tree/models';
+import { RecordPlace } from '../gedcom/models';
 import { TreePairs } from '../matching/models';
 import { DifferenceKind } from './types';
-
-export interface RecordPlace {
-  readonly ownerId: string;
-  readonly path: readonly number[];
-}
 
 export interface Difference {
   readonly key: string;

@@ -110,6 +110,7 @@ const describeCitation = ({
   text,
   link,
   isCopiedFromTree,
+  copies,
 }: LifeEvent['citations'][number]) =>
   withoutEmpty({
     title,
@@ -117,6 +118,7 @@ const describeCitation = ({
     text: shorten(text),
     link,
     isOnlyAnotherTree: isCopiedFromTree || undefined,
+    hasSavedCopy: copies.length > 0 || undefined,
   });
 
 export const describePerson = (open: OpenTree, person: Person) => {

@@ -47,13 +47,19 @@ const readChangeDate = (
   return mark && { day: mark.value, isAdded: mark.tag === addedTag };
 };
 
+const withParts = (fact: GedcomRecord): GedcomRecords => [
+  fact,
+  ...fact.children.filter(isPart).flatMap(withParts),
+];
+
 const readFacts = (record: GedcomRecord): readonly DatedFact[] =>
-  record.children.filter(isFact).flatMap((fact) =>
-    [fact, ...fact.children.filter(isPart)].flatMap((part) => {
+  record.children
+    .filter(isFact)
+    .flatMap(withParts)
+    .flatMap((part) => {
       const change = readChangeDate(part);
       return change ? [{ ...change, record: part }] : [];
-    }),
-  );
+    });
 
 const readLastChange = (record: GedcomRecord): string | undefined => {
   const written =

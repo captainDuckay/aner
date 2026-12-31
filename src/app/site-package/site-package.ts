@@ -13,6 +13,7 @@ import { previewCache, previewFile, siteFormat } from '../published-site/constan
 import { Preview } from '../published-site/models';
 import { PublicTree } from '../publishing/models';
 import { moveFiles } from '../tree-package/functions';
+import { listCopies } from '../source-copies/functions';
 import { checksumOf, writeZip } from '../zip/functions';
 import { packageName, photosFolder, viewerFolder, websiteName } from './constants';
 import { listContents, listPhotos, toFile } from './functions';
@@ -39,10 +40,12 @@ export class SitePackage {
     const places = new Map(
       tree.photoFiles.map((file, index) => [file, `${photosFolder}/${index + 1}.jpg`]),
     );
-    const { people, families } = buildFamilyTree(tree.records);
-    const wanted = listPhotos(
-      [...people.values(), ...families.values()].flatMap(({ media }) => media),
-    );
+    const publicTree = buildFamilyTree(tree.records);
+    const { people, families } = publicTree;
+    const wanted = listPhotos([
+      ...[...people.values(), ...families.values()].flatMap(({ media }) => media),
+      ...listCopies(publicTree),
+    ]);
     const photos: SiteFile[] = [];
     const thumbnails: Record<string, string> = {};
     this.#photosLeft.set(wanted.length);

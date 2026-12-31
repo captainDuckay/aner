@@ -1,3 +1,4 @@
+import { addedTag } from '../change-dates/constants';
 import { parseDate } from '../dates/functions';
 import {
   childWithTag,
@@ -9,7 +10,7 @@ import {
   valueOf,
 } from '../gedcom/functions';
 import { fileNumberType, voidPointer } from '../gedcom-versions/constants';
-import { GedcomRecord } from '../gedcom/models';
+import { GedcomRecord, RecordPlace } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { currentLanguage, translate } from '../language/functions';
 import { isSearch, readSearches } from '../searches/functions';
@@ -43,6 +44,7 @@ import {
   Person,
   Position,
   OtherName,
+  SourceCopy,
 } from './models';
 import { Evidence, ParentKind, Sex, NameKind } from './types';
 
@@ -155,7 +157,25 @@ const readRecordLink = (citation: GedcomRecord): string =>
       recordLinkTags.has(tag) && /^https?:\/\//i.test(value) && URL.canParse(value),
   )?.value ?? readAncestryLink(valueOf(citation, '_APID'));
 
-const readCitation = (record: GedcomRecord, position: number, index: RecordIndex): Citation => {
+const readCopies = (
+  citation: GedcomRecord,
+  source: GedcomRecord | undefined,
+  { ownerId, path }: RecordPlace,
+  index: RecordIndex,
+): readonly SourceCopy[] =>
+  [citation, source].flatMap((record) =>
+    record
+      ? readMedia(record, index).map((media) => ({
+          ...media,
+          key: [ownerId, ...path, media.key].join('-'),
+          index: undefined,
+          position: record === citation ? media.index : undefined,
+          addedOn: parseDate(valueOf(record.children[media.index ?? -1], addedTag)),
+        }))
+      : [],
+  );
+
+const readCitation = (record: GedcomRecord, place: RecordPlace, index: RecordIndex): Citation => {
   const source = index.get(referencedId(record.value));
   const data = childWithTag(record, 'DATA');
   const text = valueOf(data, 'TEXT') || valueOf(record, 'TEXT');
@@ -163,7 +183,8 @@ const readCitation = (record: GedcomRecord, position: number, index: RecordIndex
   const link = readRecordLink(record);
   const origin = `${valueOf(record, 'EVEN')} ${valueOf(source, '_TYPE')} ${text}`;
   return {
-    index: position,
+    ...place,
+    index: place.path.at(-1) ?? 0,
     sourceId: source?.id,
     title: titleOfCitation(record, source),
     publisher: [valueOf(source, 'AUTH'), valueOf(source, 'PUBL')]
@@ -174,12 +195,19 @@ const readCitation = (record: GedcomRecord, position: number, index: RecordIndex
     text: toPlainText(text),
     link: `${page} ${text}`.includes(link) ? '' : link,
     isCopiedFromTree: treeCopyPattern.test(origin),
+    copies: readCopies(record, source, place, index),
   };
 };
 
-const readCitations = (record: GedcomRecord, index: RecordIndex): readonly Citation[] =>
+const readCitations = (
+  record: GedcomRecord,
+  { ownerId, path }: RecordPlace,
+  index: RecordIndex,
+): readonly Citation[] =>
   record.children.flatMap((child, position) =>
-    child.tag === 'SOUR' ? [readCitation(child, position, index)] : [],
+    child.tag === 'SOUR'
+      ? [readCitation(child, { ownerId, path: [...path, position] }, index)]
+      : [],
   );
 
 const readAddress = (record: GedcomRecord): string => {
@@ -227,7 +255,7 @@ const readEvent = (
     age: readAge(record),
     cause: toPlainText(valueOf(record, 'CAUS')),
     notes: readNotes(record, index),
-    citations: readCitations(record, index),
+    citations: readCitations(record, { ownerId, path: [position] }, index),
     partnerId: undefined,
   };
 };
@@ -508,7 +536,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
   const lifespan = describeLifespan(birth, death, isDeceased);
 
   const notes = readNotes(record, index);
-  const citations = readCitations(record, index);
+  const citations = readCitations(record, { ownerId: id, path: [] }, index);
   const otherNames = readOtherNames(record);
 
   const parentFamilyIds = orderFamilies(
@@ -606,7 +634,7 @@ const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
   parentKinds: readChildKinds(record),
   events: readEvents(record, index),
   notes: readNotes(record, index),
-  citations: readCitations(record, index),
+  citations: readCitations(record, { ownerId: record.id ?? '', path: [] }, index),
   media: [...readMedia(record, index), ...readEventMedia(record, index)],
 });
 
