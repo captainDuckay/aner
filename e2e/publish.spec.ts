@@ -105,7 +105,10 @@ test('a tree becomes a website without the living, and people can be found by na
   await expect(card(preview, 'Aksel Linden')).toBeVisible();
   await expect(preview.getByText('Clara')).toHaveCount(0);
   const closed = preview.waitForEvent('close');
-  await preview.getByRole('link', { name: 'Back to Aner' }).click();
+  const back = preview.getByRole('link', { name: 'Back to Aner' });
+  await back.click().catch((error: unknown) => {
+    if (!preview.isClosed()) throw error;
+  });
   await closed;
 
   await page.getByRole('checkbox', { name: 'Help people find the family' }).check();
