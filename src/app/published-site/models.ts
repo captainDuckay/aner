@@ -15,10 +15,17 @@ export interface PublishingForm {
   readonly title: string;
   readonly includesNotes: boolean;
   readonly includesPhotos: boolean;
+  readonly includesAdditions: boolean;
   readonly allowsSearch: boolean;
 }
 
 export interface Preview {
   readonly page: string;
   readonly form: PublishingForm;
+}
+
+// The versions someone has seen, as the time they were published.
+export interface Look {
+  readonly seenAt: number;
+  readonly seenBefore?: number;
 }

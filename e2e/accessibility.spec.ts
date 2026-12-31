@@ -29,6 +29,7 @@ const views = [
   'next',
   'book',
   'sources',
+  'additions',
   'numbers',
   'publish',
   'times',

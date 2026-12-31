@@ -17,6 +17,7 @@ import { allowsEditing } from '../editor/constants';
 import { FailedDownloads } from '../failed-downloads/failed-downloads';
 import { closeDialogFirst } from '../open-dialog/functions';
 import { PhotoArchive } from '../photo-archive/photo-archive';
+import { LastLook } from '../published-site/last-look';
 import { PublishedPhotos } from '../published-site/published-photos';
 import { PublishedTrees } from '../published-site/published-trees';
 import { publishedTreeId } from '../published-site/constants';
@@ -40,6 +41,7 @@ const routes: Routes = [
 export const viewerConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    LastLook,
     provideAppInitializer(() => inject(Translator).start()),
     provideRouter(
       routes,

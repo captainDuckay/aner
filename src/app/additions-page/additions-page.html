@@ -1,0 +1,30 @@
+<article>
+  <h1>{{ 'additions.title' | translate }}</h1>
+  @if (days().length > 0) {
+    <p class="lead">{{ 'additions.lead' | translate }} {{ newSince() }}</p>
+    @for (day of days(); track day.key) {
+      <section>
+        <h2>
+          {{ day.name }}
+          @if (day.isNew) {
+            <app-new-mark />
+          }
+        </h2>
+        <ul>
+          @for (addition of day.additions; track addition.key) {
+            <li app-addition-entry [addition]="addition"></li>
+          }
+        </ul>
+      </section>
+    }
+    @if (hiddenCount() > 0) {
+      <button type="button" class="button more" (click)="showMore()">
+        {{ 'common.showMoreLeft' | translate: { hiddenCount: hiddenCount() } }}
+      </button>
+    }
+  } @else {
+    <p class="lead">
+      {{ (editor.canEdit ? 'additions.nothingYet' : 'additions.nothingHere') | translate }}
+    </p>
+  }
+</article>

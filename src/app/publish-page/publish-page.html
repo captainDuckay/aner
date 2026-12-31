@@ -61,6 +61,17 @@
           <input type="checkbox" [formField]="choices.includesNotes" />
           {{ 'publishPage.includeNotes' | translate }}
         </label>
+        <label class="choice">
+          <input
+            type="checkbox"
+            aria-describedby="what-additions-mean"
+            [formField]="choices.includesAdditions"
+          />
+          {{ 'additions.title' | translate }}
+        </label>
+        <p id="what-additions-mean" class="meaning">
+          {{ 'publishPage.whatAdditionsMean' | translate }}
+        </p>
         @if (hasPhotos()) {
           <label class="choice">
             <input type="checkbox" [formField]="choices.includesPhotos" />

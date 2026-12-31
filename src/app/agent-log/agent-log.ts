@@ -30,12 +30,11 @@ export class AgentLog {
   // Says if there was anything to change.
   edit({ description, change, personId }: PlannedChange): boolean {
     const before = this.#document.records();
-    this.#document.edit(translate('agentLog.agentDid', { what: description }), (records) => {
-      const next = change(records);
-      if (next !== records) this.#made.set(next, { personId, description });
-      return next;
-    });
-    return this.#document.records() !== before;
+    this.#document.edit(translate('agentLog.agentDid', { what: description }), change);
+    const after = this.#document.records();
+    if (after === before) return false;
+    this.#made.set(after, { personId, description });
+    return true;
   }
 
   undo(): AgentEntry | undefined {

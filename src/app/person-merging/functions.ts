@@ -1,15 +1,10 @@
+import { changeDateTags } from '../change-dates/constants';
+import { tellTheSame } from '../change-dates/functions';
 import { compareDates, compareWords } from '../comparison/functions';
 import { parseDate } from '../dates/functions';
 import { partnersOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
-import {
-  areSameRecords,
-  childrenWithTag,
-  dateOf,
-  pointerTo,
-  readDateValue,
-  valueOf,
-} from '../gedcom/functions';
+import { childrenWithTag, dateOf, pointerTo, readDateValue, valueOf } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
@@ -74,7 +69,8 @@ const canJoin = (mine: GedcomRecord, theirs: GedcomRecord): boolean => {
 
 const joinParts = (mine: GedcomRecords, theirs: GedcomRecords): GedcomRecords =>
   theirs.reduce<GedcomRecords>((parts, part) => {
-    if (parts.some((known) => areSameRecords([known], [part]))) return parts;
+    const isKnown = parts.some((known) => tellTheSame(known, part));
+    if (isKnown || changeDateTags.includes(part.tag)) return parts;
     const index = parts.findIndex((known) => canJoin(known, part));
     return index < 0 ? [...parts, part] : parts.with(index, join(parts[index], part));
   }, mine);

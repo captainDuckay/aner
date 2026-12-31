@@ -209,6 +209,10 @@
     "peopleInTreeWithNames": {
       "one": "A family tree with {count} person, named {names}.",
       "other": "A family tree with {count} people, among them {names}."
+    },
+    "notes": {
+      "one": "{count} note",
+      "other": "{count} notes"
     }
   },
   "about": {
@@ -1726,7 +1730,8 @@
     "whatAddressMeans": "Search engines need it, and so do links that are shared. If you do not have it yet, add it later and make the file again. With Docker, it is set on the server.",
     "wrongAddress": "This is not an address. It should look like https://family.example.com.",
     "downloadedWebsite": "Downloaded website.zip. Upload it to your host, and the website is online.",
-    "downloadedLarge": "Downloaded website.zip. It has more than 1,000 files, so see in the guide how to upload it to Cloudflare."
+    "downloadedLarge": "Downloaded website.zip. It has more than 1,000 files, so see in the guide how to upload it to Cloudflare.",
+    "whatAdditionsMean": "A list of what is new, so the family can follow along. It also shows on which days you worked on the tree."
   },
   "previewBar": {
     "isPreview": "This is the preview.",
@@ -1780,7 +1785,8 @@
     "manyFiles": "Cloudflare may refuse more than 1,000 files this way, and a large tree with a page for each person has more. Then unpack the file in a folder called <code>website</code>, and run this beside it, with the name of your project instead of <code>family</code>:",
     "otherHosts": "Other hosts for finished websites work too. Unpack the file, and upload everything in it.",
     "updateCloudflare": "On Cloudflare: download the file again, open the project, and upload it there. The file always has the newest version of the website.",
-    "chooseHost": "Choose where the website will be."
+    "chooseHost": "Choose where the website will be.",
+    "showWhatIsNew": "When you publish again, <strong>Latest additions</strong> in the menu of the website shows what is new. Those who have been there before see it marked. That is remembered in their own browser, and nobody is told."
   },
   "personPages": {
     "everyone": "Everyone from A to Z",
@@ -1792,5 +1798,18 @@
   },
   "finishedSite": {
     "notHere": "There is nothing at this address"
+  },
+  "additions": {
+    "title": "Latest additions",
+    "lead": "What is new in the tree, and when it was added.",
+    "newInTree": "New in the tree",
+    "added": "Added: {what}",
+    "corrected": "Corrected: {what}",
+    "updated": "Updated",
+    "isNew": "New",
+    "newSince": "“New” marks what has come since {date}.",
+    "familyTies": "Family ties",
+    "nothingYet": "Nothing yet. From now on, what you add and correct shows up here with its date.",
+    "nothingHere": "Nothing has been added yet."
   }
 }

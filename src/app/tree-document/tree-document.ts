@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { dateChanges } from '../change-dates/functions';
 import { buildFamilyTree } from '../family-tree/functions';
 import { areSameRecords, parseRecords, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
@@ -88,7 +89,7 @@ export class TreeDocument {
     if (!history) return;
     const next = change(history.present);
     if (areSameRecords(next, history.present)) return;
-    this.#move(advance(history, next));
+    this.#move(advance(history, dateChanges(history.present, next, new Date())));
     this.#notices.show(description, translate('common.undo'), () => this.undo());
   }
 

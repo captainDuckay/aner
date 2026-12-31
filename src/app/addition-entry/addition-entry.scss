@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+p {
+  margin: 2px 0 0;
+}

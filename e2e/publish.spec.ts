@@ -38,10 +38,7 @@ const openPreview = async (page: Page): Promise<Page> => {
   return opened;
 };
 
-const downloadFile = async (
-  page: Page,
-  name = 'family.zip',
-): Promise<ReadonlyMap<string, Buffer>> => {
+const downloadFile = async (page: Page, name = 'family.zip'): Promise<Map<string, Buffer>> => {
   await page.getByRole('checkbox', { name: 'I have looked at the preview' }).check();
   const started = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download the file' }).click();
@@ -161,9 +158,24 @@ test('a tree becomes a website without the living, and people can be found by na
   await site.getByRole('link', { name: 'Kilder' }).click();
   await expect(site.getByText('Træet bygger på')).toBeVisible();
   await expect(site.getByText('Ret et navn her')).toHaveCount(0);
+  await name.click();
+  await site.getByRole('link', { name: 'Seneste tilføjelser' }).click();
+  await expect(site.getByRole('listitem').filter({ hasText: 'Aksel Linden' })).toContainText(
+    'Tilføjet: 1 billede',
+  );
+  await expect(site.getByText('Nyt', { exact: true })).toHaveCount(0);
   await site.goto(`${siteAddress}people/aksel-linden-I4/`);
   await site.getByRole('link', { name: 'See in the family tree' }).click();
   await expect(site.getByRole('heading', { name: 'Aksel Linden', level: 1 })).toBeVisible();
+
+  const publishedAgain = { ...JSON.parse(tree), publishedAt: Date.now() };
+  files.set('tree.json', Buffer.from(JSON.stringify(publishedAgain)));
+  await site.goto(siteAddress);
+  await expect(name).toContainText('Nyt');
+  await name.click();
+  await site.getByRole('link', { name: 'Seneste tilføjelser' }).click();
+  await expect(site.getByRole('heading', { level: 2 })).toContainText('Nyt');
+  await expect(name).not.toContainText('Nyt');
   expect(others).toEqual([]);
   expect(errors).toEqual([]);
   await context.close();
@@ -281,7 +293,7 @@ test('nothing on the page moves when a choice is changed', async ({ page }) => {
   await expect(approval).toBeEnabled();
   await page.getByRole('button', { name: 'Download the file' }).scrollIntoViewIfNeeded();
 
-  for (const name of ['Notes', 'Photos', 'Help people find the family']) {
+  for (const name of ['Notes', 'Latest additions', 'Photos', 'Help people find the family']) {
     for (const isOn of [false, true]) {
       await approval.check();
       await expect(page.getByRole('button', { name: 'Download the file' })).toBeEnabled();

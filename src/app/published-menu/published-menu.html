@@ -3,11 +3,22 @@
     <strong>{{ title() }}</strong>
     <small>{{ published() }}</small>
   </span>
+  @if (hasNews()) {
+    <app-new-mark />
+  }
   <msr-unfold-more-icon aria-hidden="true" />
 </button>
 
 <div #menu class="menu" id="tree-menu" popover (click)="menu.hidePopover()">
   <a [routerLink]="links().book"><msr-book-2-icon /> {{ 'familyBook.title' | translate }}</a>
+  @if (hasAdditions()) {
+    <a [routerLink]="links().additions">
+      <msr-history-2-icon /> {{ 'additions.title' | translate }}
+      @if (hasNews()) {
+        <app-new-mark />
+      }
+    </a>
+  }
   <a [routerLink]="links().sources"
     ><msr-library-books-icon /> {{ 'common.sources' | translate }}</a
   >

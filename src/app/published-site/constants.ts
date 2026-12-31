@@ -7,3 +7,4 @@ export const siteFormat = 1;
 
 // Not named after Aner, because the worker in offline.js removes its older caches by that name.
 export const previewCache = 'publishing-preview';
+export const lastLookKey = 'aner-last-look:';

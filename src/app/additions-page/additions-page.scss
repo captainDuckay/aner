@@ -1,0 +1,46 @@
+:host {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+article {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px) 72px;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+section {
+  margin-top: 36px;
+}
+
+ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  margin-top: 20px;
+}

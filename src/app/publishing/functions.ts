@@ -1,3 +1,5 @@
+import { changeDateTags } from '../change-dates/constants';
+import { isDay, withoutChangeDates } from '../change-dates/functions';
 import { isConfidential, peopleWithIds } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import {
@@ -130,7 +132,7 @@ const removeDangling = (record: GedcomRecord, ids: ReadonlySet<string>): GedcomR
 export const prepareForPublic = (
   records: GedcomRecords,
   tree: FamilyTree,
-  { now, startId, includesNotes, photoFiles }: PublishingChoices,
+  { now, startId, includesNotes, includesAdditions, photoFiles }: PublishingChoices,
 ): PublicTree => {
   const reasons = findPrivatePeople(records, tree, now);
   const isPrivate = (id: string): boolean => reasons.has(id);
@@ -151,6 +153,9 @@ export const prepareForPublic = (
     person: Person | undefined,
   ): GedcomRecord | undefined => {
     const { tag, value } = record;
+    if (changeDateTags.includes(tag)) {
+      return includesAdditions && isDay(value) ? withChildren(record, []) : undefined;
+    }
     const isLeftOut =
       neverPublishedTags.includes(tag) ||
       isConfidential(record) ||
@@ -190,6 +195,14 @@ export const prepareForPublic = (
     );
   };
 
+  const leadsToPrivate = ({ tag, value }: GedcomRecord): boolean => {
+    const family = familyLinkTags.includes(tag) && tree.families.get(referencedId(value));
+    return (
+      !!family &&
+      [family.fatherId, family.motherId, ...family.childIds].some((id = '') => isPrivate(id))
+    );
+  };
+
   const cleanPerson = (record: GedcomRecord): GedcomRecord => {
     const person = tree.people.get(record.id ?? '');
     if (!person || isPrivate(person.id)) {
@@ -201,7 +214,10 @@ export const prepareForPublic = (
     const mentions = findersFor([person]);
     return withChildren(
       record,
-      record.children.flatMap((child) => clean(child, mentions, person) ?? []),
+      record.children.flatMap((child) => {
+        const shown = leadsToPrivate(child) ? withoutChangeDates(child) : child;
+        return clean(shown, mentions, person) ?? [];
+      }),
     );
   };
 

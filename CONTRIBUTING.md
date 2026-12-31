@@ -30,6 +30,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | Records to people and families                              | `family-tree/`                                                                        |
 | Changes, as functions from records to new records           | `tree-editing/`                                                                       |
 | History, undo and automatic storage                         | `tree-document/`, `tree-archive/`                                                     |
+| When something was added, and the list of it                | `change-dates/`, `additions/`                                                         |
 | Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
@@ -141,6 +142,15 @@ Most programs write version 5.5.1, and some write 7.0. Aner reads both, and save
 - Read both forms. `dateOf` reads a date, also one that is told in words.
 - "Download a copy as GEDCOM 7" changes the shape of an older file as well, such as photos and shared notes (`gedcom-upgrade/`). What version 7 has no place for becomes an extension: a tag that starts with `_`. There is no way back to 5.5.1, because the older version cannot hold everything.
 - Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.
+
+## Latest additions
+
+The file remembers when something was added, so nothing has to be stored beside it. `TreeDocument.edit` compares the records before and after every change, and `change-dates/` puts the day on what is new:
+
+- `_ANERADDED` or `_ANERCORRECTED` under the fact, the source, the note or the photo itself, or under a new person. The day follows the fact: it goes when the fact goes, and when publishing leaves the fact out.
+- `CHAN`, which every program knows, on the person, the family or the source.
+
+Never write down what something said before, or what was removed. The file can be published, and it may have been removed for a reason. What a program keeps for itself, such as which photo is shown first, belongs in `bookkeepingTags`, so it does not count as news. Compare facts with `tellTheSame`, which does not look at the days.
 
 ## Languages
 

@@ -1,3 +1,4 @@
+import { withoutChangeDates } from '../change-dates/functions';
 import { longestLikelyLifeYears } from '../family-tree/constants';
 import { FamilyTree, Person } from '../family-tree/models';
 import { childWithTag, childrenWithTag, createRecord, referencedId } from '../gedcom/functions';
@@ -57,7 +58,7 @@ const hidePerson = (record: GedcomRecord, person: Person | undefined): GedcomRec
     ...record,
     children: [
       createRecord('NAME', person?.surname ? `${name} /${person.surname}/` : name),
-      ...record.children.filter(({ tag }) => keptTags.includes(tag)),
+      ...record.children.filter(({ tag }) => keptTags.includes(tag)).map(withoutChangeDates),
     ],
   };
 };

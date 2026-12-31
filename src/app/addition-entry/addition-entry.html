@@ -1,0 +1,11 @@
+<div class="people">
+  @for (entry of people(); track entry.person.id) {
+    <span>
+      <a [routerLink]="entry.link">{{ entry.person.name }}</a>
+      <small>{{ entry.person.lifespan }}</small>
+    </span>
+  }
+</div>
+@for (line of news(); track line) {
+  <p>{{ line }}</p>
+}

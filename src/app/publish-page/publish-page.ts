@@ -64,6 +64,7 @@ export class PublishPage {
         title: this.#document.entry()?.title ?? '',
         includesNotes: true,
         includesPhotos: true,
+        includesAdditions: true,
         allowsSearch: false,
         host: 'docker',
         address: '',
@@ -81,13 +82,18 @@ export class PublishPage {
   protected readonly hasPhotos = computed(() => this.#pictures().size > 0);
   // What the page tells does not depend on the choices, so nothing moves when one is changed. A text
   // that names somebody private is left out whether or not the other notes are.
-  protected readonly overview = computed(() => this.#prepare(true, this.#pictures()));
+  protected readonly overview = computed(() => this.#prepare(true, true, this.#pictures()));
   readonly #result = computed(() => {
     const includesNotes = this.choices.includesNotes().value();
     const includesPhotos = this.choices.includesPhotos().value();
-    return includesNotes && includesPhotos
+    const includesAdditions = this.choices.includesAdditions().value();
+    return includesNotes && includesPhotos && includesAdditions
       ? this.overview()
-      : this.#prepare(includesNotes, includesPhotos ? this.#pictures() : new Set());
+      : this.#prepare(
+          includesNotes,
+          includesAdditions,
+          includesPhotos ? this.#pictures() : new Set(),
+        );
   });
 
   protected readonly released = computed(() => {
@@ -168,7 +174,11 @@ export class PublishPage {
     inject(DestroyRef).onDestroy(() => void this.package.forgetPreview());
   }
 
-  #prepare(includesNotes: boolean, photoFiles: ReadonlySet<string>): PublicTree | undefined {
+  #prepare(
+    includesNotes: boolean,
+    includesAdditions: boolean,
+    photoFiles: ReadonlySet<string>,
+  ): PublicTree | undefined {
     const tree = this.#document.tree();
     return (
       tree &&
@@ -176,6 +186,7 @@ export class PublishPage {
         now: new Date(),
         startId: this.#store.startPerson()?.id,
         includesNotes,
+        includesAdditions,
         photoFiles,
       })
     );
@@ -184,7 +195,9 @@ export class PublishPage {
   // The preview may have been opened in this same tab, and then the page starts over afterwards.
   async #recallChoices(): Promise<void> {
     const preview = await this.package.readPreview().catch(() => undefined);
-    if (preview?.page === location.hash) this.choices().value.set(preview.form);
+    if (preview?.page === location.hash) {
+      this.choices().value.update((form) => ({ ...form, ...preview.form }));
+    }
     this.#hasRecalledChoices.set(true);
   }
 

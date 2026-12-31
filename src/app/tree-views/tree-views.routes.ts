@@ -63,6 +63,12 @@ export const treeViews: Routes = [
     title: 'common.sources',
   },
   {
+    path: 'additions/:id',
+    loadComponent: () =>
+      import('../additions-page/additions-page').then(({ AdditionsPage }) => AdditionsPage),
+    title: 'additions.title',
+  },
+  {
     path: 'numbers/:id',
     loadComponent: () =>
       import('../family-numbers-page/family-numbers-page').then(

@@ -209,6 +209,10 @@
     "peopleInTreeWithNames": {
       "one": "Et slægtstræ med {count} person ved navn {names}.",
       "other": "Et slægtstræ med {count} personer, blandt andre {names}."
+    },
+    "notes": {
+      "one": "{count} note",
+      "other": "{count} noter"
     }
   },
   "about": {
@@ -1726,7 +1730,8 @@
     "whatAddressMeans": "Søgemaskiner har brug for den, og det har links, der bliver delt, også. Har du den ikke endnu, så tilføj den senere, og lav filen igen. Med Docker bliver den sat på serveren.",
     "wrongAddress": "Det er ikke en adresse. Den skal ligne https://family.example.com.",
     "downloadedWebsite": "website.zip er hentet. Læg den op, hvor hjemmesiden skal ligge, så er den på nettet.",
-    "downloadedLarge": "website.zip er hentet. Der er mere end 1.000 filer i den, så se i vejledningen, hvordan du lægger den op hos Cloudflare."
+    "downloadedLarge": "website.zip er hentet. Der er mere end 1.000 filer i den, så se i vejledningen, hvordan du lægger den op hos Cloudflare.",
+    "whatAdditionsMean": "En liste over det nye, så familien kan følge med. Den viser også, hvilke dage du har arbejdet på træet."
   },
   "previewBar": {
     "isPreview": "Dette er forhåndsvisningen.",
@@ -1780,7 +1785,8 @@
     "manyFiles": "Cloudflare kan afvise mere end 1.000 filer på den måde, og et stort træ med en side til hver person har flere. Pak så filen ud i en mappe, der hedder <code>website</code>, og kør dette ved siden af den, med dit projekts navn i stedet for <code>family</code>:",
     "otherHosts": "Andre steder til færdige hjemmesider virker også. Pak filen ud, og læg alt i den op.",
     "updateCloudflare": "Hos Cloudflare: Hent filen igen, åbn projektet, og læg den op der. Den nyeste udgave af hjemmesiden er altid i filen.",
-    "chooseHost": "Vælg, hvor hjemmesiden skal ligge."
+    "chooseHost": "Vælg, hvor hjemmesiden skal ligge.",
+    "showWhatIsNew": "Når du udgiver igen, viser <strong>Seneste tilføjelser</strong> i hjemmesidens menu, hvad der er nyt. De, der har været der før, ser det markeret. Det husker deres egen browser, og ingen får det at vide."
   },
   "personPages": {
     "everyone": "Alle fra A til Å",
@@ -1792,5 +1798,18 @@
   },
   "finishedSite": {
     "notHere": "Der er ikke noget på denne adresse"
+  },
+  "additions": {
+    "title": "Seneste tilføjelser",
+    "lead": "Det nye i træet, og hvornår det kom til.",
+    "newInTree": "Ny i træet",
+    "added": "Tilføjet: {what}",
+    "corrected": "Rettet: {what}",
+    "updated": "Opdateret",
+    "isNew": "Nyt",
+    "newSince": "»Nyt« står ved det, der er kommet til siden {date}.",
+    "familyTies": "Familiebånd",
+    "nothingYet": "Her er ikke noget endnu. Fra nu af står det, du tilføjer og retter, her med sin dato.",
+    "nothingHere": "Der er ikke tilføjet noget endnu."
   }
 }

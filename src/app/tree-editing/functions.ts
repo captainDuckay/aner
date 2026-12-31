@@ -1,3 +1,4 @@
+import { changeDateTags } from '../change-dates/constants';
 import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags } from '../family-tree/constants';
@@ -41,6 +42,9 @@ import {
 import { Relation } from './types';
 
 const programName = 'ANER';
+const isEmpty = ({ children }: GedcomRecord): boolean =>
+  children.every(({ tag }) => changeDateTags.includes(tag));
+
 const noteTags = ['NOTE', 'SNOTE'];
 const sexCodes: Readonly<Record<Sex, string>> = { male: 'M', female: 'F', unknown: 'U' };
 export const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
@@ -188,7 +192,7 @@ const writeVitalEvent = (
   const index = record.children.findIndex((child) => child.tag === tag);
   const current = record.children[index];
   const event = setPlace(setDate(current ?? createRecord(tag), date), place.trim());
-  const isBlank = event.children.length === 0;
+  const isBlank = isEmpty(event);
   const written = { ...event, value: isBlank && hasHappened ? 'Y' : '' };
   if (!current) return isBlank && !hasHappened ? record : addChild(record, written);
   return replaceChildAt(record, index, isBlank && !hasHappened ? undefined : written);
@@ -610,8 +614,8 @@ const writeEvent = (
   const detail = draft.detail.trim();
   const isDetailKept = toPlainText(base.value === 'Y' ? '' : base.value) === detail;
   const value = isDetailKept ? base.value : detail;
-  const isBlank = !value && typed.children.length === 0;
-  const isLeftBlank = isBlank && current?.children.length === 0;
+  const isBlank = !value && isEmpty(typed);
+  const isLeftBlank = isBlank && current !== undefined && isEmpty(current);
   return { ...typed, tag: draft.tag, value: isBlank && !isLeftBlank ? 'Y' : value };
 };
 
@@ -667,13 +671,13 @@ export const keepStartPerson = (records: GedcomRecords, previous: GedcomRecords)
   return id && isStillThere ? setStartPerson(records, id) : records;
 };
 
-const formatHeaderDate = (date: Date): string =>
+export const formatDay = (date: Date): string =>
   `${date.getDate()} ${monthCodes[date.getMonth()]} ${date.getFullYear()}`;
 
 export const stampHeader = (records: GedcomRecords, now: Date): GedcomRecords =>
   changeHead(records, (head) => {
     const isModern = usesVersion7([head]);
-    const date = createRecord('DATE', formatHeaderDate(now));
+    const date = createRecord('DATE', formatDay(now));
     const index = head.children.findIndex(({ tag }) => tag === 'DATE');
     const stamped = index < 0 ? addChild(head, date) : replaceChildAt(head, index, date);
     return isModern ? stamped : setChildValue(stamped, 'CHAR', 'UTF-8');
@@ -684,7 +688,7 @@ const submitterId = 'SUBM1';
 export const createHead = (now: Date, version?: GedcomRecord): GedcomRecord =>
   createRecord('HEAD', '', [
     createRecord('SOUR', programName, [createRecord('NAME', 'Aner')]),
-    createRecord('DATE', formatHeaderDate(now)),
+    createRecord('DATE', formatDay(now)),
     createRecord('SUBM', pointerTo(submitterId)),
     version ??
       createRecord('GEDC', '', [

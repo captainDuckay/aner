@@ -218,7 +218,7 @@ const readEvent = (
     ownerId,
     index: position,
     tag: record.tag,
-    label: describeKind(record.tag, type),
+    label: describeEventKind(record.tag, type),
     detail: record.value === 'Y' ? '' : toPlainText(record.value),
     date: parseDate(dateOf(record)),
     place: readPlace(record),
@@ -235,7 +235,7 @@ const readEvent = (
 export const isNameChange = (type: string): boolean =>
   nameChangeWords.includes(type.trim().toLowerCase());
 
-const describeKind = (tag: string, type: string): string => {
+export const describeEventKind = (tag: string, type: string): string => {
   if (tag === 'EVEN' && isNameChange(type)) return translate('familyTree.nameChange');
   return type && !(type in eventLabels) ? type : translate(eventLabels[type || tag]);
 };

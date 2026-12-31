@@ -12,6 +12,7 @@ const publish = (lines: readonly string[], choices: Partial<PublishingChoices> =
     now,
     startId: undefined,
     includesNotes: true,
+    includesAdditions: true,
     photoFiles: new Set(),
     ...choices,
   });
@@ -263,5 +264,36 @@ describe('names that many people share', () => {
   it('still hides the name where close family is likely to be meant', () => {
     expect(note('Ole /Holm/', 'Father of Hans Holm in Ribe.')).not.toContain('Ribe');
     expect(note('Ole /Holm/', 'Lived with Hans in Ribe.')).not.toContain('Ribe');
+  });
+});
+
+describe('when something was added', () => {
+  const dated = [
+    ...person('I1', 'Karen /Holm/', ...born('1845'), '2 _ANERADDED 3 JAN 2026'),
+    '1 NOTE Clara told me',
+    '2 _ANERADDED 4 FEB 2026',
+    '1 FAMS @F1@',
+    '2 _ANERADDED 5 MAR 2026',
+    '1 _ANERADDED by Clara',
+    '1 CHAN',
+    '2 DATE 6 APR 2026',
+    ...person('I2', 'Clara /Holm/', ...born('1990'), '2 _ANERADDED 7 MAY 2026'),
+    '1 FAMC @F1@',
+    '1 _ANERADDED 7 MAY 2026',
+    ...person('I3', 'Jan /Holm/', ...born('1991'), '1 FAMC @F1@'),
+    '0 @F1@ FAM',
+    '1 WIFE @I1@',
+    '1 CHIL @I2@',
+    '1 CHIL @I3@',
+  ];
+
+  it('is told only for what everyone can see', () => {
+    const { written, withheldTexts } = publish(dated);
+    expect(written.match(/_ANERADDED.*/g)).toEqual(['_ANERADDED 3 JAN 2026']);
+    expect(withheldTexts.map(({ text }) => text)).toEqual(['Clara told me']);
+  });
+
+  it('is left out when the owner wants that', () => {
+    expect(publish(dated, { includesAdditions: false }).written).not.toContain('_ANER');
   });
 });

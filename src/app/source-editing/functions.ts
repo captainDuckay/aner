@@ -1,11 +1,5 @@
-import {
-  areSameRecords,
-  childWithTag,
-  pointerTo,
-  referencedId,
-  toPlainText,
-  valueOf,
-} from '../gedcom/functions';
+import { tellTheSame } from '../change-dates/functions';
+import { childWithTag, pointerTo, referencedId, toPlainText, valueOf } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { findUnusedSources } from '../sources/functions';
@@ -43,8 +37,7 @@ const pointElsewhere = (
   if (!target && children.every((child, index) => child === record.children[index])) return record;
   const unique = children.filter(
     (child, index) =>
-      child.tag !== 'SOUR' ||
-      children.findIndex((other) => areSameRecords([other], [child])) === index,
+      child.tag !== 'SOUR' || children.findIndex((other) => tellTheSame(other, child)) === index,
   );
   return { ...record, value: target ? pointerTo(target) : record.value, children: unique };
 };
@@ -54,7 +47,7 @@ const takeOver = (kept: GedcomRecord, other: GedcomRecord): GedcomRecord =>
     ...kept.children,
     ...other.children.filter((child) =>
       repeatedTags.includes(child.tag)
-        ? !kept.children.some((known) => areSameRecords([known], [child]))
+        ? !kept.children.some((known) => tellTheSame(known, child))
         : !childWithTag(kept, child.tag),
     ),
   ]);
