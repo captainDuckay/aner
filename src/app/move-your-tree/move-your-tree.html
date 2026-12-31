@@ -1,4 +1,5 @@
 <app-reading
+  accent="ff"
   [heading]="'moveYourTree.takeYourFamilyTreeWith' | translate"
   [introduction]="'moveYourTree.mostServicesLetYouSave' | translate"
 >
@@ -14,25 +15,29 @@
   </ul>
 
   @for (guide of guides; track guide.anchor) {
-    <h2 [id]="guide.anchor">{{ guide.service | translate }}</h2>
-    <ol>
-      @for (step of guide.steps; track step) {
-        <li>{{ step | translate }}</li>
+    <section class="guide-card" [id]="guide.anchor">
+      <h2>{{ guide.service | translate }}</h2>
+      <ol>
+        @for (step of guide.steps; track step) {
+          <li>{{ step | translate }}</li>
+        }
+      </ol>
+      @if (guide.remark; as remark) {
+        <p class="remark">{{ remark | translate }}</p>
       }
-    </ol>
-    @if (guide.remark; as remark) {
-      <p class="remark">{{ remark | translate }}</p>
-    }
+    </section>
   }
 
-  <h2 id="familysearch">{{ 'moveYourTree.familysearch' | translate }}</h2>
-  <p>{{ 'moveYourTree.familyTreeOnFamilysearchIs' | translate }}</p>
-  <ol>
-    <li>{{ 'moveYourTree.getProgramThatWorksWith' | translate }}</li>
-    <li>{{ 'moveYourTree.inProgramSignInTo' | translate }}</li>
-    <li>{{ 'common.lookInFileMenuFor' | translate }}</li>
-  </ol>
-  <p class="remark">{{ 'moveYourTree.sourcesMayBeLeftBehind' | translate }}</p>
+  <section class="guide-card" id="familysearch">
+    <h2>{{ 'moveYourTree.familysearch' | translate }}</h2>
+    <p>{{ 'moveYourTree.familyTreeOnFamilysearchIs' | translate }}</p>
+    <ol>
+      <li>{{ 'moveYourTree.getProgramThatWorksWith' | translate }}</li>
+      <li>{{ 'moveYourTree.inProgramSignInTo' | translate }}</li>
+      <li>{{ 'common.lookInFileMenuFor' | translate }}</li>
+    </ol>
+    <p class="remark">{{ 'moveYourTree.sourcesMayBeLeftBehind' | translate }}</p>
+  </section>
 
   <h2 id="photos">{{ 'moveYourTree.bringPhotos' | translate }}</h2>
   <ol>

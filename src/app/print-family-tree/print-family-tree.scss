@@ -1,1 +1,26 @@
 @use '../reading/table';
+
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line-fm);
+    border-radius: 16px;
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+
+@media print {
+  .formats li {
+    border-radius: 0;
+  }
+}

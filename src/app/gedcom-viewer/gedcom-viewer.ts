@@ -8,5 +8,6 @@ import { Screenshot } from '../screenshot/screenshot';
   selector: 'app-gedcom-viewer',
   imports: [Phrase, Reading, Screenshot, Translate],
   templateUrl: './gedcom-viewer.html',
+  styleUrl: './gedcom-viewer.scss',
 })
 export class GedcomViewer {}

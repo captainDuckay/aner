@@ -2,9 +2,25 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  gap: clamp(28px, 4vw, 48px);
+  gap: clamp(32px, 5vw, 56px);
   min-height: 100%;
-  padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 40px) 40px;
+  padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 40px) 48px;
+  background:
+    radial-gradient(
+      circle 520px at 84% 4%,
+      color-mix(in oklab, var(--family) 12%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 440px at 8% 52%,
+      color-mix(in oklab, var(--family) 6%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size:
+    auto,
+    auto,
+    24px 24px;
 }
 
 header {
@@ -12,7 +28,7 @@ header {
   align-items: baseline;
   justify-content: space-between;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   font-size: 22px;
   font-weight: 700;
@@ -27,39 +43,65 @@ header {
 
 main {
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
+:host([data-width='wide']) main {
+  max-width: 960px;
+}
+
+.page-hero {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.accent-bar {
+  width: 56px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--family);
+}
+
 h1 {
-  font-size: clamp(34px, 5vw, 52px);
-  font-weight: 680;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  max-width: 18ch;
+  font-size: clamp(36px, 5.4vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
 .introduction {
-  margin: 20px 0 0;
+  max-width: 60ch;
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--family);
   color: var(--muted);
-  font-size: 19px;
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.48;
+  text-wrap: pretty;
 }
 
 :host ::ng-deep main {
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.62;
 
   .button {
     min-height: 44px;
     margin-top: 24px;
-    padding: 0 18px;
+    padding: 0 20px;
+    border-radius: 10px;
     font-size: 16px;
   }
 
   h2 {
-    margin: 48px 0 0;
-    font-size: 25px;
-    letter-spacing: -0.02em;
+    margin: 52px 0 0;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
     scroll-margin-top: 24px;
   }
 
@@ -72,18 +114,28 @@ h1 {
   ul,
   ol,
   app-archive-links {
-    margin: 12px 0 0;
+    margin: 14px 0 0;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ul,
   ol {
     display: grid;
-    gap: 6px;
+    gap: 8px;
     padding-left: 24px;
   }
 
-  li::marker {
+  ul li::marker {
+    color: var(--family);
+    font-weight: 600;
+  }
+
+  ol li::marker {
     color: var(--muted);
+    font-weight: 600;
   }
 
   img {
@@ -92,29 +144,41 @@ h1 {
     height: auto;
     margin-top: 28px;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 18px;
+    box-shadow: 0 18px 42px light-dark(rgb(21 32 29 / 8%), rgb(0 0 0 / 32%));
   }
 
   .remark {
     color: var(--muted);
+    font-size: 15px;
   }
 }
 
 footer {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 @media print {
   :host {
     gap: 20px;
     padding: 0;
+    background: none;
   }
 
   header a::after {
     content: '.app';
   }
 
-  main {
+  main,
+  :host([data-width='wide']) main {
     max-width: none;
+  }
+
+  .accent-bar {
+    display: none;
+  }
+
+  :host ::ng-deep main img {
+    box-shadow: none;
   }
 }

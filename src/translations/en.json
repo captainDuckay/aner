@@ -1525,6 +1525,10 @@
   },
   "siteFooter": {
     "moreToRead": "More to read",
+    "yourTree": "Your tree",
+    "printAndShare": "Print and share",
+    "research": "Research",
+    "aboutAner": "About Aner",
     "anerIsOpenSourceUnder": "Aner is <link>open source</link> under the MIT licence.",
     "moveYourTree": "Move your tree",
     "freeArchives": "Free archives",
@@ -1842,7 +1846,7 @@
   },
   "whyIMadeAner": {
     "heading": "Why I made Aner",
-    "subscriptionWasRunningOut": "My MyHeritage subscription was running out, and I took a good look at the tree I had there. Most of it was smart matches: links to what other people believed about my family. It is a clever feature, but I didn’t feel in control of my own tree.",
+    "subscriptionWasRunningOut": "My MyHeritage subscription was running out, and I took a good look at the tree I had there. Most of it was Smart Matches: links to what other people believed about my family. It is a clever feature, but I didn’t feel in control of my own tree.",
     "letAnAiLoose": "So I let an AI loose on the internet to research my family. It came back with far more than I had before, and with sources to back it up. Suddenly I needed a place to keep it.",
     "startedBuilding": "I’m a software developer, and I love a big project. Family trees already have a shared file format, GEDCOM, and what a family tree program should do is well known. Putting two and two together, I started building my own place, and added what I had been missing: everything free, and everything private.",
     "openSourceAndCraft": "Open source and craft",

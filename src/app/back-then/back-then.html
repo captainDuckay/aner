@@ -1,4 +1,6 @@
 <app-reading
+  accent="mf"
+  width="wide"
   [heading]="'backThen.heading' | translate"
   [introduction]="'backThen.introduction' | translate"
 >
@@ -55,12 +57,14 @@
   <p>{{ 'backThen.filesAreSameForEveryone' | translate }}</p>
   <p app-phrase="backThen.linksTellPlace" [links]="{ link: 'privacy/' }"></p>
 
-  <h2>{{ 'backThen.whatItCannotTell' | translate }}</h2>
-  <ul>
-    <li app-phrase="backThen.notAboutAncestor"></li>
-    <li app-phrase="backThen.onlyDenmark"></li>
-    <li app-phrase="backThen.onlyAsRightAsTree"></li>
-  </ul>
+  <section class="limits">
+    <h2>{{ 'backThen.whatItCannotTell' | translate }}</h2>
+    <ul>
+      <li app-phrase="backThen.notAboutAncestor"></li>
+      <li app-phrase="backThen.onlyDenmark"></li>
+      <li app-phrase="backThen.onlyAsRightAsTree"></li>
+    </ul>
+  </section>
 
   <h2>{{ 'backThen.goodSource' | translate }}</h2>
   <p app-phrase="backThen.tellUs" [links]="{ link: reportUrl }"></p>

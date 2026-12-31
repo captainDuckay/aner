@@ -1,4 +1,5 @@
 <app-reading
+  accent="fm"
   [heading]="'printFamilyTree.printYourFamilyTree' | translate"
   [introduction]="'printFamilyTree.fanOrTree' | translate"
 >
@@ -28,7 +29,7 @@
   <p>{{ 'printFamilyTree.howItWasMeasured' | translate }}</p>
 
   <h2>{{ 'printFamilyTree.whichChartToChoose' | translate }}</h2>
-  <ul>
+  <ul class="formats">
     <li app-phrase="printFamilyTree.chooseFan"></li>
     <li app-phrase="printFamilyTree.chooseTree"></li>
     <li app-phrase="printFamilyTree.chooseDescendants"></li>

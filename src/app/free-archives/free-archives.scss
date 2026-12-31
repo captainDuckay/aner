@@ -1,0 +1,39 @@
+.steps {
+  margin-top: 18px;
+  padding: 20px 24px 20px 42px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line-mf);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 22%));
+}
+
+app-archive-links {
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+
+  ::ng-deep a {
+    align-content: start;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    transition: border-color 0.16s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--line-mf);
+      }
+    }
+  }
+}
+
+@media print {
+  .steps,
+  app-archive-links ::ng-deep a {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

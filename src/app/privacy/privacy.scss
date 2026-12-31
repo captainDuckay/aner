@@ -1,0 +1,39 @@
+@use '../reading/table';
+
+.summary {
+  --family: var(--line-fm);
+
+  margin-top: 28px;
+  padding: clamp(22px, 3.5vw, 30px);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line-fm);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px light-dark(rgb(21 32 29 / 6%), rgb(0 0 0 / 26%));
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.behind {
+  margin-top: 48px;
+  padding: clamp(22px, 3.5vw, 30px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-mm);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 24%));
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  .summary,
+  .behind {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

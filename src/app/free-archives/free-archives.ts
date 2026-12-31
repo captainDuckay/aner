@@ -10,6 +10,7 @@ import { Screenshot } from '../screenshot/screenshot';
   selector: 'app-free-archives',
   imports: [ArchiveLinks, Phrase, Reading, Screenshot, Translate],
   templateUrl: './free-archives.html',
+  styleUrl: './free-archives.scss',
 })
 export class FreeArchives {
   protected readonly countries = countries;

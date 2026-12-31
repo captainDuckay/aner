@@ -1,4 +1,5 @@
 <app-reading
+  accent="fm"
   [heading]="'publishYourTree.heading' | translate"
   [introduction]="'publishYourTree.introduction' | translate"
 >
@@ -45,16 +46,18 @@
   <p>{{ 'publishYourTree.chooseSearch' | translate }}</p>
   <p app-phrase="publishYourTree.tellGoogle" [links]="{ link: searchConsoleUrl }"></p>
 
-  <h2>{{ 'publishYourTree.whatIsLeftOut' | translate }}</h2>
-  <ul>
-    <li>{{ 'publishYourTree.peopleLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.familiesLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.textsLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.photosLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.copiesLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.filesLeftOut' | translate }}</li>
-    <li>{{ 'publishYourTree.ownWorkLeftOut' | translate }}</li>
-  </ul>
+  <section class="safeguards">
+    <h2>{{ 'publishYourTree.whatIsLeftOut' | translate }}</h2>
+    <ul>
+      <li>{{ 'publishYourTree.peopleLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.familiesLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.textsLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.photosLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.copiesLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.filesLeftOut' | translate }}</li>
+      <li>{{ 'publishYourTree.ownWorkLeftOut' | translate }}</li>
+    </ul>
+  </section>
 
   <h2>{{ 'publishYourTree.whatYouMustCheck' | translate }}</h2>
   <p>{{ 'publishYourTree.readNotes' | translate }}</p>

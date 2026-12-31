@@ -1,7 +1,31 @@
-<nav [attr.aria-label]="'siteFooter.moreToRead' | translate">
-  @for (page of pages; track page.address) {
-    <a [href]="page.address">{{ page.title | translate }}</a>
-  }
-</nav>
-<p app-phrase="siteFooter.anerIsOpenSourceUnder" [links]="{ link: sourceUrl }"></p>
-<p app-phrase="siteFooter.somethingWrongOrMissing" [links]="{ link: reportUrl }"></p>
+<div class="sheet">
+  <div class="top">
+    <span class="brand" app-logo></span>
+    <div class="dots" aria-hidden="true">
+      <span data-line="ff"></span>
+      <span data-line="fm"></span>
+      <span data-line="mf"></span>
+      <span data-line="mm"></span>
+    </div>
+  </div>
+
+  <nav [attr.aria-label]="'siteFooter.moreToRead' | translate">
+    @for (group of groups; track group.line) {
+      <div class="group" [attr.data-line]="group.line">
+        <p class="heading" [id]="'footer-' + group.line">{{ group.heading | translate }}</p>
+        <ul [attr.aria-labelledby]="'footer-' + group.line">
+          @for (page of group.pages; track page.address) {
+            <li>
+              <a [href]="page.address">{{ page.title | translate }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <div class="meta">
+    <p app-phrase="siteFooter.anerIsOpenSourceUnder" [links]="{ link: sourceUrl }"></p>
+    <p app-phrase="siteFooter.somethingWrongOrMissing" [links]="{ link: reportUrl }"></p>
+  </div>
+</div>

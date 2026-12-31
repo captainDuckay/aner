@@ -1,13 +1,16 @@
 <app-reading
+  accent="mm"
   [heading]="'privacy.title' | translate"
   [introduction]="'privacy.introduction' | translate"
 >
-  <h2>{{ 'privacy.inShort' | translate }}</h2>
-  <ul>
-    <li>{{ 'privacy.noAccount' | translate }}</li>
-    <li>{{ 'privacy.treeIsKeptByYou' | translate }}</li>
-    <li>{{ 'privacy.hostSeesVisit' | translate }}</li>
-  </ul>
+  <section class="summary">
+    <h2>{{ 'privacy.inShort' | translate }}</h2>
+    <ul>
+      <li>{{ 'privacy.noAccount' | translate }}</li>
+      <li>{{ 'privacy.treeIsKeptByYou' | translate }}</li>
+      <li>{{ 'privacy.hostSeesVisit' | translate }}</li>
+    </ul>
+  </section>
 
   <h2>{{ 'privacy.keptInBrowser' | translate }}</h2>
   <table>
@@ -51,8 +54,10 @@
   <p>{{ 'privacy.youCanAsk' | translate }}</p>
   <p app-phrase="privacy.youCanComplain" [links]="{ link: authorityUrl }"></p>
 
-  <h2>{{ 'privacy.whoIsBehind' | translate }}</h2>
-  <p app-phrase="privacy.privatePerson" [links]="{ link: reportUrl }"></p>
-  <p app-phrase="privacy.whyIMadeAner" [links]="{ link: 'why-i-made-aner/' }"></p>
-  <p class="remark">{{ 'privacy.lastChanged' | translate }}</p>
+  <section class="behind">
+    <h2>{{ 'privacy.whoIsBehind' | translate }}</h2>
+    <p app-phrase="privacy.privatePerson" [links]="{ link: reportUrl }"></p>
+    <p app-phrase="privacy.whyIMadeAner" [links]="{ link: 'why-i-made-aner/' }"></p>
+    <p class="remark">{{ 'privacy.lastChanged' | translate }}</p>
+  </section>
 </app-reading>
