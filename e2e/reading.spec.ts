@@ -82,3 +82,14 @@ test('the cousin chart answers without any code', async ({ page }) => {
   await expect(answer.locator('dl:visible')).toContainText('2nd cousin');
   await expect(answer.locator('dl:visible')).toContainText('3.13%');
 });
+
+test('the signature lines finish drawing at the bottom of Why I made Aner', async ({ page }) => {
+  await page.goto('/why-i-made-aner/');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const offsets = await page
+    .locator('.flourish path')
+    .evaluateAll((paths) =>
+      paths.map((path) => Number.parseFloat(getComputedStyle(path).strokeDashoffset)),
+    );
+  expect(offsets).toEqual([0, 0, 0, 0]);
+});

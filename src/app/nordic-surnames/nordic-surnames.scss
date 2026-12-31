@@ -1,1 +1,21 @@
 @use '../reading/table';
+
+table {
+  border-top: 3px solid var(--line-mf);
+}
+
+.steps {
+  margin-top: 18px;
+  padding: 20px 24px 20px 42px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 22%));
+}
+
+@media print {
+  .steps {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

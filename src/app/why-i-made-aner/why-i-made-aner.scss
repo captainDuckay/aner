@@ -3,7 +3,6 @@
   --pace: clamp(56px, 8vw, 112px);
 
   display: block;
-  overflow-x: clip;
   padding-block: clamp(24px, 4vw, 44px) 48px;
   background:
     radial-gradient(
@@ -181,7 +180,7 @@ h1 {
 
 footer {
   margin-top: clamp(64px, 8vw, 112px);
-  padding-inline: 20px;
+  padding-inline: var(--margin);
 }
 
 @media (max-width: 860px) {

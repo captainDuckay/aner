@@ -1,20 +1,49 @@
+.questions {
+  margin-top: 18px;
+  padding: 20px 24px 20px 42px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line-ff);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 22%));
+}
+
 dl {
-  margin: 20px 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+  margin: 22px 0;
 }
 
 dl div {
   display: grid;
-  grid-template-columns: minmax(110px, 30%) minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  align-content: start;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-ff);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 10px 26px light-dark(rgb(21 32 29 / 4%), rgb(0 0 0 / 20%));
 }
 
 dt {
-  font-weight: 600;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 680;
 }
 
 dd {
   margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media print {
+  .questions,
+  dl div {
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

@@ -150,7 +150,11 @@ svg {
       stroke-dasharray: 1;
       animation: draw-in linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 42%;
+      animation-range: entry 10% cover 36%;
+    }
+
+    :host([data-scene='flourish']) :is(.draw-1, .draw-2, .draw-3, .draw-4) {
+      animation-range: entry 0% entry 100%;
     }
   }
 }

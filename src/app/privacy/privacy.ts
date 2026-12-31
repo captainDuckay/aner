@@ -9,7 +9,7 @@ import { authorityUrl, keptInBrowser, processorLinks } from './constants';
   selector: 'app-privacy',
   imports: [Phrase, Reading, Translate],
   templateUrl: './privacy.html',
-  styleUrl: '../reading/table.scss',
+  styleUrl: './privacy.scss',
 })
 export class Privacy {
   protected readonly keptInBrowser = keptInBrowser;

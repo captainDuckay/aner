@@ -19,10 +19,12 @@ button {
   position: relative;
   display: block;
   padding: 0;
-  border: 0;
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
   background: none;
+  box-shadow: 0 20px 48px light-dark(rgb(21 32 29 / 10%), rgb(0 0 0 / 38%));
   text-align: left;
+  overflow: hidden;
 }
 
 video,
@@ -31,7 +33,7 @@ video,
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: 21px;
 }
 
 // The first picture of the film, in the same places, so nothing moves when it begins.

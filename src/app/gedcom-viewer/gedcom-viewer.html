@@ -1,4 +1,6 @@
 <app-reading
+  accent="ff"
+  width="wide"
   [heading]="'gedcomViewer.openGedcomFileInYour' | translate"
   [introduction]="'gedcomViewer.anerShowsGedFileAs' | translate"
 >
@@ -11,7 +13,7 @@
   <p>{{ 'gedcomViewer.picturesAreNotInsideFile' | translate }}</p>
 
   <h2>{{ 'gedcomViewer.whatYouCanSeeAnd' | translate }}</h2>
-  <ul>
+  <ul class="features">
     <li>{{ 'gedcomViewer.ancestorsDescendantsOrBothIn' | translate }}</li>
     <li>{{ 'gedcomViewer.timelineThatShowsWhoWas' | translate }}</li>
     <li>{{ 'gedcomViewer.mapOfWhereEveryoneLived' | translate }}</li>
@@ -26,11 +28,13 @@
 
   <img appScreenshot="places" [alt]="'gedcomViewer.mapWithDotForEachPlace' | translate" />
 
-  <h2>{{ 'gedcomViewer.howToCheckThatNothing' | translate }}</h2>
-  <p
-    app-phrase="gedcomViewer.openFrontPageTurnOff"
-    [links]="{ link: './', link2: 'https://github.com/captainDuckay/aner' }"
-  ></p>
+  <div class="verify">
+    <h2>{{ 'gedcomViewer.howToCheckThatNothing' | translate }}</h2>
+    <p
+      app-phrase="gedcomViewer.openFrontPageTurnOff"
+      [links]="{ link: './', link2: 'https://github.com/captainDuckay/aner' }"
+    ></p>
+  </div>
 
   <h2>{{ 'gedcomViewer.whichFilesWork' | translate }}</h2>
   <p>{{ 'gedcomViewer.versions5555' | translate }}</p>

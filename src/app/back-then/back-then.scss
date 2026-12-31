@@ -1,3 +1,5 @@
+@use '../reading/table';
+
 .sites {
   display: grid;
   gap: 8px;
@@ -8,4 +10,25 @@
 
 .holds {
   color: var(--muted);
+}
+
+.limits {
+  margin-top: 44px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line-mf);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 22%));
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  .limits {
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

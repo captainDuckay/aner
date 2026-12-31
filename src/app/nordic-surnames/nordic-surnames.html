@@ -1,4 +1,5 @@
 <app-reading
+  accent="mf"
   [heading]="'nordicSurnames.whatSurnameTells' | translate"
   [introduction]="'nordicSurnames.fathersFirstName' | translate"
 >
@@ -17,7 +18,7 @@
   <p>{{ 'nordicSurnames.marriedWomen' | translate }}</p>
 
   <h2>{{ 'nordicSurnames.fromNameToFather' | translate }}</h2>
-  <ol>
+  <ol class="steps">
     <li app-phrase="nordicSurnames.takeEndingAway"></li>
     <li app-phrase="nordicSurnames.allowOtherSpellings"></li>
     <li app-phrase="nordicSurnames.findBaptism"></li>

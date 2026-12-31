@@ -2,12 +2,25 @@
   display: block;
 }
 
+.palette {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 18px;
+
+  span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--family);
+  }
+}
+
 h1 {
   max-width: 12ch;
   font-size: clamp(40px, 6vw, 68px);
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
 }
 
 p {
@@ -15,4 +28,5 @@ p {
   margin: 20px 0 28px;
   color: var(--muted);
   font-size: 18px;
+  line-height: 1.55;
 }

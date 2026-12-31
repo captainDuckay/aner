@@ -1390,7 +1390,7 @@
     "lastChanged": "Sidst ændret den 30. december 2026.",
     "websiteToPublish": "Den hjemmeside, du er ved at lave af et træ, uden det private",
     "lookBeforeYouPublish": "Så du kan se den, før du udgiver den",
-    "whyIMadeAner": "<link>Derfor lavede jeg Aner</link> fortæller historien bag."
+    "whyIMadeAner": "<link>Derfor lavede jeg Aner</link> fortæller historien bag Aner."
   },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM-fil: åbn en .ged-fil uden at uploade den",
@@ -1525,6 +1525,10 @@
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",
+    "yourTree": "Dit træ",
+    "printAndShare": "Udskriv og del",
+    "research": "Slægtsforskning",
+    "aboutAner": "Om Aner",
     "anerIsOpenSourceUnder": "Aner har <link>åben kildekode</link> under MIT-licensen.",
     "moveYourTree": "Flyt dit træ",
     "freeArchives": "Gratis arkiver",

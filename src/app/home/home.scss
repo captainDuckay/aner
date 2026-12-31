@@ -1,13 +1,35 @@
 :host {
   display: block;
   min-height: 100%;
+  background:
+    radial-gradient(
+      circle 540px at 80% 8%,
+      color-mix(in oklab, var(--line-ff) 11%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 460px at 12% 38%,
+      color-mix(in oklab, var(--line-mf) 8%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 500px at 85% 74%,
+      color-mix(in oklab, var(--line-fm) 8%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size:
+    auto,
+    auto,
+    auto,
+    24px 24px;
 }
 
 header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 40px) clamp(28px, 4vw, 48px);
   font-size: 22px;
@@ -17,7 +39,7 @@ header {
 }
 
 main {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 clamp(20px, 4vw, 40px);
 }
@@ -42,5 +64,11 @@ main {
 }
 
 footer {
-  padding: 0 20px 40px;
+  padding: 0 clamp(20px, 4vw, 40px) 48px;
+}
+
+@media print {
+  :host {
+    background: none;
+  }
 }

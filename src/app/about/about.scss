@@ -1,37 +1,79 @@
 :host {
   display: grid;
-  gap: clamp(56px, 8vw, 96px);
+  gap: clamp(44px, 7vw, 80px);
   padding: clamp(56px, 8vw, 96px) 0;
 }
 
 h2 {
-  font-size: 22px;
-  letter-spacing: -0.015em;
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: -0.025em;
 }
 
 .principles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 32px 40px;
+  gap: 20px;
+
+  > div {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 24%));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--card-accent, var(--line-ff));
+    }
+
+    &:nth-child(4n + 1) {
+      --card-accent: var(--line-ff);
+    }
+
+    &:nth-child(4n + 2) {
+      --card-accent: var(--line-fm);
+    }
+
+    &:nth-child(4n + 3) {
+      --card-accent: var(--line-mf);
+    }
+
+    &:nth-child(4n + 4) {
+      --card-accent: var(--line-mm);
+    }
+  }
 
   h2 {
-    font-size: 17px;
+    font-size: 18px;
+    letter-spacing: -0.015em;
   }
 
   p {
     margin: 8px 0 0;
     color: var(--muted);
+    line-height: 1.5;
   }
 }
 
 .guides {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 24px 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 24px clamp(28px, 5vw, 64px);
+  padding: clamp(26px, 4.5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: 0 16px 40px light-dark(rgb(21 32 29 / 6%), rgb(0 0 0 / 26%));
 
   p {
-    margin: 10px 0 20px;
+    margin: 12px 0 18px;
     color: var(--muted);
+    line-height: 1.55;
   }
 }
 

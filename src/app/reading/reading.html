@@ -4,8 +4,11 @@
 </header>
 
 <main>
-  <h1>{{ heading() }}</h1>
-  <p class="introduction">{{ introduction() }}</p>
+  <div class="page-hero">
+    <div class="accent-bar" aria-hidden="true"></div>
+    <h1>{{ heading() }}</h1>
+    <p class="introduction">{{ introduction() }}</p>
+  </div>
   <ng-content />
 </main>
 

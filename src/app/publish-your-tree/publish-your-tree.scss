@@ -1,9 +1,37 @@
 pre {
-  margin: 14px 0 0;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  margin: 16px 0 0;
+  padding: 18px 22px;
+  border: 1px solid light-dark(rgb(21 32 29 / 14%), rgb(255 255 255 / 12%));
+  border-inline-start: 4px solid var(--line-fm);
+  border-radius: 16px;
+  background: light-dark(#15201d, #19211f);
+  color: #e9efed;
+  box-shadow: 0 14px 36px light-dark(rgb(21 32 29 / 14%), rgb(0 0 0 / 34%));
   font-size: 14px;
+  line-height: 1.55;
   overflow-x: auto;
+}
+
+.safeguards {
+  margin-top: 44px;
+  padding: clamp(22px, 3.5vw, 32px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line-fm);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px light-dark(rgb(21 32 29 / 5%), rgb(0 0 0 / 24%));
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  pre,
+  .safeguards {
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    box-shadow: none;
+  }
 }

@@ -1,4 +1,6 @@
 <app-reading
+  accent="mm"
+  width="wide"
   [heading]="'common.freeAlternativeToMyheritageFor' | translate"
   [introduction]="'myheritageAlternative.myheritageIsTreeSearchEngine' | translate"
 >
@@ -28,22 +30,28 @@
     class="remark"
   ></p>
 
-  <h2>{{ 'myheritageAlternative.whenAnerIsBetterChoice' | translate }}</h2>
-  <ul>
-    <li>{{ 'myheritageAlternative.yourTreeIsLargerThan' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youWantToFindThings' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youDoNotWantYour' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youWantYourTreeAnd' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youAlreadyHaveGedcomFile' | translate }}</li>
-  </ul>
+  <div class="choices">
+    <section class="card is-aner">
+      <h2>{{ 'myheritageAlternative.whenAnerIsBetterChoice' | translate }}</h2>
+      <ul>
+        <li>{{ 'myheritageAlternative.yourTreeIsLargerThan' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youWantToFindThings' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youDoNotWantYour' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youWantYourTreeAnd' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youAlreadyHaveGedcomFile' | translate }}</li>
+      </ul>
+    </section>
 
-  <h2>{{ 'myheritageAlternative.whenMyheritageIsBetterChoice' | translate }}</h2>
-  <ul>
-    <li>{{ 'myheritageAlternative.youWantToSearchBillions' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youHaveTakenDnaTest' | translate }}</li>
-    <li>{{ 'myheritageAlternative.severalPeopleMustWorkOn' | translate }}</li>
-    <li>{{ 'myheritageAlternative.youWantFacesRecognisedOr' | translate }}</li>
-  </ul>
+    <section class="card">
+      <h2>{{ 'myheritageAlternative.whenMyheritageIsBetterChoice' | translate }}</h2>
+      <ul>
+        <li>{{ 'myheritageAlternative.youWantToSearchBillions' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youHaveTakenDnaTest' | translate }}</li>
+        <li>{{ 'myheritageAlternative.severalPeopleMustWorkOn' | translate }}</li>
+        <li>{{ 'myheritageAlternative.youWantFacesRecognisedOr' | translate }}</li>
+      </ul>
+    </section>
+  </div>
   <p>{{ 'myheritageAlternative.youCanAlsoUseBoth' | translate }}</p>
 
   <h2>{{ 'myheritageAlternative.howToMove' | translate }}</h2>
