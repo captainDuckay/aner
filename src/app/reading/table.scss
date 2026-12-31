@@ -49,17 +49,21 @@ tbody th {
 @media (max-width: 520px) {
   table {
     border-radius: 14px;
-    font-size: 15px;
+    font-size: 14px;
   }
 
   th,
   td {
-    padding: 11px 12px;
+    padding: 10px 8px;
     hyphens: auto;
   }
 
+  .number {
+    padding-right: 10px;
+  }
+
   tbody th {
-    width: 36%;
+    width: auto;
   }
 }
 
