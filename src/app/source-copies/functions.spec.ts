@@ -83,6 +83,7 @@ describe.each([
     const certificate = addCopies(start, citationOf(start, 'I1', 'BIRT'), [page]);
     expect(filesOf(citationOf(certificate, 'I1', 'BIRT'))).toEqual([page.file]);
     expect(filesOf(citationOf(certificate, 'I2', 'BIRT'))).toEqual([]);
+    expect(takeKnownCopies(certificate, 'I2')).toEqual(certificate);
   });
 
   it('is gone for all of them when it is removed, and leaves nothing behind', () => {
@@ -117,6 +118,27 @@ describe.each([
     const dated = dateChanges(start, kept, new Date(2026, 11, 31));
     expect(citationOf(dated, 'I1', 'CENS').copies[0].addedOn?.text).toBe('31 Dec 2026');
     expect(writeGedcom(dated)).not.toContain('_ANERCORRECTED');
+  });
+});
+
+describe('a copy in a file from elsewhere', () => {
+  it('is gone for all of them when each has a record of its own for the file', () => {
+    const upgraded = upgradeToVersion7(addCopies(older, citationOf(older, 'I1', 'CENS'), [page]));
+    const [{ position = -1 }] = citationOf(upgraded, 'I1', 'CENS').copies;
+    const removed = removeCopy(upgraded, citationOf(upgraded, 'I1', 'CENS'), position);
+    expect(writeGedcom(removed)).toBe(writeGedcom(newer));
+  });
+
+  it('comes along when the source has a file of its own', () => {
+    const start = parseRecords(
+      writeGedcom(older).replace('1 TITL Archive', '1 TITL Archive\n1 OBJE\n2 FILE archive.pdf'),
+    );
+    const [first] = addCopies(start, { ownerId: 'I1', path: [1, 0] }, [page]).filter(
+      ({ id }) => id === 'I1',
+    );
+    const kept = start.map((record) => (record.id === 'I1' ? first : record));
+    const taken = treeOf(takeKnownCopies(kept, 'I2')).people.get('I2')?.citations.map(filesOf);
+    expect(taken).toEqual([[page.file, 'archive.pdf']]);
   });
 });
 

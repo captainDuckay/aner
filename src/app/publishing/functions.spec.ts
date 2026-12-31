@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
-import { prepareForPublic } from './functions';
+import { hasCopies, prepareForPublic } from './functions';
 import { PublishingChoices } from './models';
 
 const now = new Date(2026, 5, 1);
@@ -330,8 +330,8 @@ describe('copies of sources', () => {
     '4 _ANERADDED 31 DEC 2026',
     '1 OBJE',
     '2 FILE otto.jpg',
-    ...person('I2', 'Nora /Berg/', ...born('1988'), '1 SOUR @S2@'),
-    ...person('I3', 'Asta /Berg/', ...died('1970'), '1 SOUR @S2@'),
+    ...person('I2', 'Nora /Berg/', ...born('1988'), '1 SOUR @S2@', '1 NOTE @N1@'),
+    ...person('I3', 'Asta /Berg/', ...died('1970'), '1 SOUR @S2@', '1 SOUR @S3@'),
     '0 @S1@ SOUR',
     '1 TITL Church book',
     '1 OBJE',
@@ -342,19 +342,34 @@ describe('copies of sources', () => {
     '0 @O1@ OBJE',
     '1 FILE letter.jpg',
     '1 SOUR @S2@',
+    '0 @N1@ NOTE From her diary',
+    '1 SOUR @S3@',
+    '0 @S3@ SOUR',
+    '1 TITL Diary',
+    '1 OBJE',
+    '2 FILE diary.jpg',
   ];
-  const photoFiles = new Set(['burial.jpg', 'otto.jpg', 'cover.jpg', 'letter.jpg']);
+  const photoFiles = new Set(['burial.jpg', 'otto.jpg', 'cover.jpg', 'letter.jpg', 'diary.jpg']);
 
   it('are left out unless they are wanted, and the reference stays', () => {
     const { photoFiles: files, written } = publish(lines, { photoFiles, includesCopies: false });
     expect(files).toEqual(['otto.jpg']);
     expect(written).toContain('3 PAGE Page 4');
-    expect(written).not.toMatch(/burial|cover|letter|_ANERADDED/);
+    expect(written).not.toMatch(/burial|cover|letter|diary|_ANERADDED/);
   });
 
   it('never show what a source about someone private has', () => {
     const { photoFiles: files, written } = publish(lines, { photoFiles });
     expect(files).toEqual(['burial.jpg', 'otto.jpg', 'cover.jpg']);
-    expect(written).not.toContain('letter.jpg');
+    expect(written).not.toMatch(/letter|diary/);
+  });
+
+  it('are found wherever a source is, so the owner is always asked', () => {
+    const name = [
+      ...person('I1', 'Otto', '2 SOUR Letter', '3 OBJE', '4 FILE otto.jpg'),
+      ...died('1960'),
+    ];
+    expect(hasCopies(publish(name, { photoFiles }).records)).toBe(true);
+    expect(hasCopies(publish(name, { photoFiles, includesCopies: false }).records)).toBe(false);
   });
 });

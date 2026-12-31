@@ -23,12 +23,11 @@ import { isPicture } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { PrivatePeople } from '../private-people/private-people';
 import { PublishingForm } from '../published-site/models';
-import { isReleased, prepareForPublic, setReleased } from '../publishing/functions';
+import { hasCopies, isReleased, prepareForPublic, setReleased } from '../publishing/functions';
 import { PublicTree, PublishingChoices } from '../publishing/models';
 import { ReleaseDialog } from '../release-dialog/release-dialog';
 import { viewerFolder } from '../site-package/constants';
 import { SitePackage } from '../site-package/site-package';
-import { listCopies } from '../source-copies/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -83,10 +82,6 @@ export class PublishPage {
     () => new Set([...this.#photos.stored()].filter((file) => isPicture({ file, format: '' }))),
   );
   protected readonly hasPhotos = computed(() => this.#pictures().size > 0);
-  protected readonly hasCopies = computed(() => {
-    const tree = this.#document.tree();
-    return !!tree && listCopies(tree).some(({ file }) => this.#pictures().has(file));
-  });
   // What the page tells does not depend on the choices, so nothing moves when one is changed. A text
   // that names somebody private is left out whether or not the other notes are.
   protected readonly overview = computed(() =>
@@ -97,6 +92,7 @@ export class PublishPage {
       photoFiles: this.#pictures(),
     }),
   );
+  protected readonly hasCopies = computed(() => hasCopies(this.overview()?.records ?? []));
   readonly #result = computed(() => {
     const includesNotes = this.choices.includesNotes().value();
     const includesPhotos = this.choices.includesPhotos().value();

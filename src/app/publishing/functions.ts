@@ -94,8 +94,6 @@ const findUnneededPeople = (
   return unneeded;
 };
 
-const fileHolderTags = ['OBJE', 'SOUR'];
-
 const collectPrivateFiles = (
   records: GedcomRecords,
   isPrivateRecord: (record: GedcomRecord) => boolean,
@@ -107,8 +105,8 @@ const collectPrivateFiles = (
     if (seen.has(record)) return;
     seen.add(record);
     if (record.tag === 'FILE') files.add(record.value.trim());
-    const target = fileHolderTags.includes(record.tag) && recordOf.get(referencedId(record.value));
-    if (target) visit(target);
+    const target = isPointer(record.value) && recordOf.get(referencedId(record.value));
+    if (target && !['INDI', 'FAM'].includes(target.tag)) visit(target);
     record.children.forEach(visit);
   };
   records.filter(isPrivateRecord).forEach(visit);
@@ -146,6 +144,12 @@ const hideEmptyNews = (record: GedcomRecord): GedcomRecord =>
     record.children.map((child) =>
       saysNothing(child) ? withoutChangeDates(child) : hideEmptyNews(child),
     ),
+  );
+
+export const hasCopies = (records: GedcomRecords): boolean =>
+  records.some(
+    ({ tag, children }) =>
+      (tag === 'SOUR' && children.some((child) => child.tag === 'OBJE')) || hasCopies(children),
   );
 
 export const prepareForPublic = (

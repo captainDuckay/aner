@@ -25,7 +25,7 @@ export const findPageUrl = ({ link, page, text }: Citation): string =>
 const keyOf = (citation: Citation): string | undefined => {
   const { sourceId, title, page, text } = citation;
   const url = findPageUrl(citation);
-  return url && JSON.stringify([sourceId ?? title, page, text, url]);
+  return url ? JSON.stringify([sourceId ?? title, page, text, url]) : undefined;
 };
 
 interface Cited {
@@ -91,7 +91,8 @@ export const addCopies = (
   }, records);
 };
 
-const fileIn = (link: GedcomRecord): string => referencedId(link.value) || valueOf(link, 'FILE');
+const fileIn = (records: GedcomRecords, link: GedcomRecord): string =>
+  valueOf(findRecord(records, referencedId(link.value)) ?? link, 'FILE');
 
 export const removeCopy = (
   records: GedcomRecords,
@@ -100,31 +101,32 @@ export const removeCopy = (
 ): GedcomRecords => {
   const link = findAt(findRecord(records, place.ownerId), [...place.path, position]);
   if (link?.tag !== 'OBJE') return records;
+  const file = fileIn(records, link);
+  const removed: GedcomRecord[] = [];
   const places = findSameReferences(buildFamilyTree(records), place);
-  const remaining = changeCitations(records, places, (citation) =>
-    replaceChildAt(
-      citation,
-      citation.children.findIndex(
-        (child) => child.tag === 'OBJE' && fileIn(child) === fileIn(link),
-      ),
-      undefined,
-    ),
-  );
-  return removeUnusedFile(remaining, link);
+  const remaining = changeCitations(records, places, (citation) => {
+    const index = citation.children.findIndex(
+      (child) => child.tag === 'OBJE' && fileIn(records, child) === file,
+    );
+    removed.push(...citation.children.slice(index, index + 1));
+    return replaceChildAt(citation, index, undefined);
+  });
+  return removed.reduce(removeUnusedFile, remaining);
 };
+
+const hasOwnCopy = ({ copies }: Citation): boolean =>
+  copies.some(({ position }) => position !== undefined);
 
 // A page that was kept for one person is there for the next one it tells about.
 export const takeKnownCopies = (records: GedcomRecords, ownerId: string): GedcomRecords => {
   const citations = citationsIn(buildFamilyTree(records));
   const known = new Map(
-    citations
-      .filter(({ copies }) => copies.some(({ position }) => position !== undefined))
-      .map((citation) => [keyOf(citation), citation]),
+    citations.filter(hasOwnCopy).map((citation) => [keyOf(citation), citation]),
   );
   known.delete(undefined);
   if (known.size === 0) return records;
   return citations
-    .filter((citation) => citation.ownerId === ownerId && citation.copies.length === 0)
+    .filter((citation) => citation.ownerId === ownerId && !hasOwnCopy(citation))
     .reduce((current, citation) => {
       const twin = known.get(keyOf(citation));
       const source = twin && findAt(findRecord(current, twin.ownerId), twin.path);
