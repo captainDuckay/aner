@@ -8,6 +8,7 @@ export interface PublishingChoices {
   readonly includesNotes: boolean;
   readonly includesAdditions: boolean;
   readonly includesCopies: boolean;
+  readonly keepsEveryone?: boolean;
   readonly photoFiles: ReadonlySet<string>;
 }
 

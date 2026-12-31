@@ -92,10 +92,10 @@ for (const { version, type } of [
   });
 }
 
-test('a copy without living people keeps the shape and drops the details', async ({ page }) => {
+test('a copy without private people keeps the shape and drops the details', async ({ page }) => {
   await openFile(page, smallFile);
   await page.getByRole('button', { name: /Nora Berg/ }).click();
-  const text = await download(page, 'Download without living people');
+  const text = await download(page, 'Download without private people');
   expect(text).not.toContain('Nora');
   expect(text).not.toContain('1988');
   expect(text).toContain('Emil /Berg/');

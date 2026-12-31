@@ -9,8 +9,8 @@ import { FanDrawing } from '../fan-drawing/fan-drawing';
 import { ancestorsOf } from '../kinship/functions';
 import { currentLocale, joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
-import { findLivingIds, hideLiving } from '../living/functions';
 import { NumberStepper } from '../number-stepper/number-stepper';
+import { leaveOutPrivate } from '../publishing/functions';
 import { RelativePicker } from '../relative-picker/relative-picker';
 import { RichText } from '../rich-text/rich-text';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -49,19 +49,19 @@ export class FamilyBook {
   protected readonly generationsOnCover = generationsOnCover;
   protected readonly hasSources = signal(true);
   protected readonly hasPhotos = signal(true);
-  protected readonly hidesLiving = signal(false);
+  protected readonly hidesPrivate = signal(false);
 
   readonly #isOfAncestors = computed(() => this.kind() === 'ancestors');
-  readonly #hiddenIds = computed(() => {
-    const tree = this.#store.tree();
-    return tree && this.hidesLiving()
-      ? findLivingIds(tree, new Date().getFullYear())
-      : new Set<string>();
-  });
-  protected readonly tree = computed(() => {
+  readonly #withoutPrivate = computed(() => {
     const [tree, records] = [this.#store.tree(), this.#document.records()];
-    if (!tree || !this.hidesLiving()) return tree;
-    return buildFamilyTree(hideLiving(records, tree, new Date()));
+    return tree && this.hidesPrivate() ? leaveOutPrivate(records, tree, new Date()) : undefined;
+  });
+  readonly #hiddenIds = computed(
+    () => new Set(this.#withoutPrivate()?.privatePeople.map(({ person }) => person.id)),
+  );
+  protected readonly tree = computed(() => {
+    const hidden = this.#withoutPrivate();
+    return hidden ? buildFamilyTree(hidden.records) : this.#store.tree();
   });
   readonly #start = computed(() => this.tree()?.people.get(this.#store.focus()?.id ?? ''));
   protected readonly deepest = computed(() => {
@@ -84,6 +84,7 @@ export class FamilyBook {
   protected readonly title = computed(() => {
     const [tree, start] = [this.tree(), this.#start()];
     if (!tree || !start) return '';
+    if (this.#hiddenIds().has(start.id)) return translate('familyBook.title');
     if (this.#isOfAncestors()) return translate('familyBook.ancestorsOf', { person: start.name });
     const partners = partnersOf(tree, start);
     const founders = partners.length === 1 ? [start, ...partners] : [start];

@@ -597,7 +597,7 @@
     "ancestorsOf": "The ancestors of {person}",
     "extent": "{people} in {generations}, {date}",
     "howNumbersWork": "Everyone has a number. A father has twice the number of his child, and a mother has one more than that.",
-    "leaveOutLiving": "Leave out living people",
+    "leaveOutPrivate": "Leave out private people",
     "children": "Children",
     "notFoundYet": "Not found yet",
     "fatherOf": "the father of {person}",
@@ -800,7 +800,7 @@
     "whichParentsAreMissingWhich": "Which parents are missing, which dates cannot be right, and where to look next.",
     "changesAddPeopleCorrectDates": "Changes: add people, correct dates, and save the file again.",
     "photosOfEachPersonSaved": "Photos, voice recordings and documents for each person, saved together with the tree in one file.",
-    "copyWithoutDetailsAboutLiving": "A copy without details about living people, for sharing with the family.",
+    "copyWithoutDetailsAboutLiving": "A copy without details about people who may be alive, for sharing with the family.",
     "fanChartWhereEachRing": "A fan chart where each ring is one generation further back",
     "howToCheckThatNothing": "How to check that nothing is sent",
     "openFrontPageTurnOff": "Open <link>the front page</link>, turn off your connection, and then open your file. It still works, because everything happens on your device. The site also tells the browser to refuse requests to any other address, and <link2>the code is open</link2> for anyone to read.",
@@ -938,7 +938,7 @@
     "saveRecordsYouFoundOn": "Save records you found on the site. The file may name the record, but the page can be closed to you when the subscription ends.",
     "keepFileInTwoPlaces": "Keep the file in two places, such as your computer and a USB stick.",
     "afterwards": "Afterwards",
-    "fileIsYoursYouCan": "The file is yours. You can keep working on it in Aner, in a program on your computer, or upload it somewhere else later. If living relatives are in it, share the copy without details about living people, which you find in the menu beside the name of the tree."
+    "fileIsYoursYouCan": "The file is yours. You can keep working on it in Aner, in a program on your computer, or upload it somewhere else later. If living relatives are in it, choose “Download without private people” and share that copy. You find it in the menu beside the name of the tree."
   },
   "myheritageAlternative": {
     "myheritageIsTreeSearchEngine": "MyHeritage is a tree, a search engine and a DNA test in one subscription. Aner is only the tree, and it is free.",
@@ -1343,7 +1343,7 @@
     "atCopyShop": "At the copy shop",
     "askForPlanPrint": "Bring the PDF, and ask for the paper in the table. For a long tree, ask for a plan print on a roll, the kind used for building drawings. It is usually much cheaper than a poster on photo paper.",
     "beforeYouHangItUp": "Before you hang it up",
-    "livingPeopleAreOnIt": "Living people are on the chart too. Choose “Download without living people” in the menu of the tree to get a copy without their details. Then open that copy, and print it.",
+    "livingPeopleAreOnIt": "Living people are on the chart too. Choose “Download without private people” in the menu of the tree to get a copy without their details. Then open that copy, and print it.",
     "letSomeoneReadIt": "Let somebody else in the family read it first. A wrong name is easier to correct on the screen.",
     "byHand": "Would you rather write by hand?",
     "blankChartsInstead": "There are <link>blank charts to print</link> for four and five generations. Is your tree on another website? See <link2>how to get it out as a file</link2>."
@@ -1376,7 +1376,7 @@
     "peopleInTree": "The people in your tree",
     "householdExemption": "A family tree tells about other people too, and some of them are alive. The GDPR does not apply to what you do purely for yourself and your family (Article 2(2)(c)). It can apply if you publish the tree or use it in your work, and then you are the one responsible for it.",
     "deadInDenmark": "The GDPR is about the living. Some countries also protect the dead: in Denmark the rules apply for ten years after a death.",
-    "shareWithoutLiving": "Ask the living before you share what you know about them. In the menu of a tree you can download a copy without living people, or make <link>a website to publish</link>. Aner does not host it and does not get to see it.",
+    "shareWithoutLiving": "Ask the living before you share what you know about them. In the menu of a tree you can download a copy without private people, or make <link>a website to publish</link>. Aner does not host it and does not get to see it.",
     "agents": "AI agents",
     "agentsPassOn": "Some browsers have an AI agent that can use Aner for you. It can read and edit the trees in your browser, and what it reads goes to the company behind it. What happens to it there is between you and that company.",
     "agentsAreYourChoice": "Aner tells you when an agent begins, shows you what it has changed, and lets you undo it. You can turn agents off under Settings.",
@@ -1631,8 +1631,8 @@
   },
   "treeExport": {
     "downloadedKeepFileSomewhereSafe": "Downloaded. Keep the file somewhere safe.",
-    "withoutLivingPeople": " without living people",
-    "downloadedCopyWithoutDetailsAbout": "Downloaded a copy without details about living people.",
+    "withoutPrivatePeople": " without private people",
+    "downloadedCopyWithoutDetailsAbout": "Downloaded a copy without details about people who may be alive, who died within the last 10 years, or who are marked as private. Read the notes before you share it.",
     "versionHereIsUnchanged": "{change}. The version here is unchanged.",
     "wasChangedByAnotherProgram": "{file} was changed by another program. This is the new version.",
     "savedTo": "Saved to {file}",
@@ -1659,7 +1659,7 @@
     "shareWholeTree": "Share the whole tree",
     "downloadWholeTree": "Download the whole tree",
     "downloadWithoutPhotos": "Download without photos",
-    "downloadWithoutLivingPeople": "Download without living people",
+    "downloadWithoutPrivatePeople": "Download without private people",
     "downloadAsVersion7": "Download a copy as GEDCOM 7"
   },
   "welcome": {

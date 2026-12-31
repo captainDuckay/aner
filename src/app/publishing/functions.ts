@@ -11,10 +11,16 @@ import {
 } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
-import { createPublicHead, removeUnused } from '../living/functions';
 import { listFiles } from '../photos/functions';
 import { isSearch } from '../searches/functions';
-import { changeRecord, setStartPerson, withChildren } from '../tree-editing/functions';
+import {
+  changeRecord,
+  createHead,
+  createSubmitter,
+  readStartPersonId,
+  setStartPerson,
+  withChildren,
+} from '../tree-editing/functions';
 import {
   confidentialNotice,
   familyLinkTags,
@@ -152,14 +158,52 @@ export const hasCopies = (records: GedcomRecords): boolean =>
       (tag === 'SOUR' && children.some((child) => child.tag === 'OBJE')) || hasCopies(children),
   );
 
+const alwaysKeptTags = ['INDI', 'FAM', 'TRLR'];
+
+const collectReferences = (record: GedcomRecord): readonly string[] => [
+  referencedId(record.value),
+  ...record.children.flatMap(collectReferences),
+];
+
+// Shared notes and sources can describe the people who were just hidden.
+const removeUnused = (records: GedcomRecords): GedcomRecords => {
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const used = new Set(records.filter(({ tag }) => alwaysKeptTags.includes(tag)));
+  for (const record of used) {
+    for (const id of collectReferences(record)) {
+      const target = id ? byId.get(id) : undefined;
+      if (target) used.add(target);
+    }
+  }
+  return records.filter((record) => used.has(record));
+};
+
+const createPublicHead = (records: GedcomRecords, now: Date): GedcomRecords => {
+  const version = childWithTag(
+    records.find(({ tag }) => tag === 'HEAD'),
+    'GEDC',
+  );
+  return [createHead(now, version), createSubmitter()];
+};
+
 export const prepareForPublic = (
   records: GedcomRecords,
   tree: FamilyTree,
-  { now, startId, includesNotes, includesAdditions, includesCopies, photoFiles }: PublishingChoices,
+  {
+    now,
+    startId,
+    includesNotes,
+    includesAdditions,
+    includesCopies,
+    keepsEveryone = false,
+    photoFiles,
+  }: PublishingChoices,
 ): PublicTree => {
   const reasons = findPrivatePeople(records, tree, now);
   const isPrivate = (id: string): boolean => reasons.has(id);
-  const unneeded = findUnneededPeople(tree, isPrivate, startId);
+  const unneeded: ReadonlySet<string> = keepsEveryone
+    ? new Set()
+    : findUnneededPeople(tree, isPrivate, startId);
   const isPrivateFamily = (record: GedcomRecord): boolean =>
     record.tag === 'FAM' && (isConfidential(record) || partnersIn(record).some(isPrivate));
   const privateFiles = collectPrivateFiles(
@@ -271,3 +315,15 @@ export const prepareForPublic = (
     photoFiles: [...new Set(listFiles(publicRecords))],
   };
 };
+
+// For a copy or a book that stays in the family, so everyone keeps their place in it.
+export const leaveOutPrivate = (records: GedcomRecords, tree: FamilyTree, now: Date): PublicTree =>
+  prepareForPublic(records, tree, {
+    now,
+    startId: readStartPersonId(records),
+    includesNotes: true,
+    includesAdditions: true,
+    includesCopies: true,
+    keepsEveryone: true,
+    photoFiles: new Set(listFiles(records)),
+  });

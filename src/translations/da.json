@@ -597,7 +597,7 @@
     "ancestorsOf": "Aner til {person}",
     "extent": "{people} i {generations}, {date}",
     "howNumbersWork": "Alle har et nummer. En far har det dobbelte af sit barns nummer, og en mor har ét mere end det.",
-    "leaveOutLiving": "Udelad nulevende",
+    "leaveOutPrivate": "Udelad private personer",
     "children": "Børn",
     "notFoundYet": "Ikke fundet endnu",
     "fatherOf": "far til {person}",
@@ -800,7 +800,7 @@
     "whichParentsAreMissingWhich": "Hvilke forældre der mangler, hvilke datoer der ikke kan passe, og hvor du kan lede videre.",
     "changesAddPeopleCorrectDates": "Ændringer: tilføj personer, ret datoer, og gem filen igen.",
     "photosOfEachPersonSaved": "Billeder, lydoptagelser og dokumenter til hver person, gemt sammen med træet i én fil.",
-    "copyWithoutDetailsAboutLiving": "En kopi uden oplysninger om nulevende, som du kan dele med familien.",
+    "copyWithoutDetailsAboutLiving": "En kopi uden oplysninger om dem, der kan være i live, som du kan dele med familien.",
     "fanChartWhereEachRing": "En viftetavle, hvor hver ring er en generation længere tilbage",
     "howToCheckThatNothing": "Sådan kan du se, at intet bliver sendt",
     "openFrontPageTurnOff": "Åbn <link>forsiden</link>, slå din forbindelse fra, og åbn så din fil. Det virker stadig, fordi alt sker på din enhed. Siden beder også browseren om at afvise forespørgsler til alle andre adresser, og <link2>koden er åben</link2>, så enhver kan læse den.",
@@ -938,7 +938,7 @@
     "saveRecordsYouFoundOn": "Gem de kilder, du har fundet på hjemmesiden. Filen nævner måske kilden, men siden kan være lukket for dig, når abonnementet slutter.",
     "keepFileInTwoPlaces": "Gem filen to steder, for eksempel på din computer og på et USB-stik.",
     "afterwards": "Bagefter",
-    "fileIsYoursYouCan": "Filen er din. Du kan arbejde videre med den i Aner eller i et program på din computer, eller lægge den op et andet sted senere. Er der nulevende slægtninge i den, så del kopien uden oplysninger om nulevende. Den finder du i menuen ved træets navn."
+    "fileIsYoursYouCan": "Filen er din. Du kan arbejde videre med den i Aner eller i et program på din computer, eller lægge den op et andet sted senere. Er der nulevende slægtninge i den, så vælg »Hent uden private personer«, og del den kopi. Det finder du i menuen ved træets navn."
   },
   "myheritageAlternative": {
     "myheritageIsTreeSearchEngine": "MyHeritage er et træ, en søgemaskine og en DNA-test i ét abonnement. Aner er kun træet, og det er gratis.",
@@ -1343,7 +1343,7 @@
     "atCopyShop": "Hos trykkeriet",
     "askForPlanPrint": "Tag PDF-filen med, og bed om det papir, der står i skemaet. Til et langt træ kan du bede om et plotterprint på rulle, som man bruger til byggetegninger. Det er som regel meget billigere end en plakat på fotopapir.",
     "beforeYouHangItUp": "Før du hænger det op",
-    "livingPeopleAreOnIt": "Nulevende er også med på tavlen. Vælg »Hent uden nulevende personer« i træets menu for at få en kopi uden deres oplysninger. Åbn så kopien, og udskriv den.",
+    "livingPeopleAreOnIt": "Nulevende er også med på tavlen. Vælg »Hent uden private personer« i træets menu for at få en kopi uden deres oplysninger. Åbn så kopien, og udskriv den.",
     "letSomeoneReadIt": "Lad en anden i familien læse den først. Et forkert navn er lettere at rette på skærmen.",
     "byHand": "Vil du hellere skrive i hånden?",
     "blankChartsInstead": "Der er <link>tomme anetavler til print</link> med fire og fem generationer. Ligger dit træ på en anden hjemmeside? Se, <link2>hvordan du får det ud som en fil</link2>."
@@ -1376,7 +1376,7 @@
     "peopleInTree": "Personerne i dit træ",
     "householdExemption": "Et slægtstræ fortæller også om andre mennesker, og nogle af dem lever. GDPR gælder ikke for det, du kun gør for dig selv og din familie (artikel 2, stk. 2, litra c). Reglerne kan gælde, hvis du offentliggør træet eller bruger det i dit arbejde, og så er det dig, der har ansvaret for det.",
     "deadInDenmark": "GDPR handler om de levende. Nogle lande beskytter også de døde: I Danmark gælder reglerne i ti år efter et dødsfald.",
-    "shareWithoutLiving": "Spørg de nulevende, før du deler det, du ved om dem. I træets menu kan du hente en kopi uden nulevende personer eller lave <link>en hjemmeside, du kan udgive</link>. Aner har den ikke liggende og får den ikke at se.",
+    "shareWithoutLiving": "Spørg de nulevende, før du deler det, du ved om dem. I træets menu kan du hente en kopi uden private personer eller lave <link>en hjemmeside, du kan udgive</link>. Aner har den ikke liggende og får den ikke at se.",
     "agents": "AI-agenter",
     "agentsPassOn": "Nogle browsere har en AI-agent, der kan bruge Aner for dig. Den kan læse og rette i træerne i din browser, og det, den læser, bliver sendt til firmaet bag den. Hvad der sker med det dér, er en sag mellem dig og firmaet.",
     "agentsAreYourChoice": "Aner siger til, når en agent går i gang, viser, hvad den har ændret, og lader dig fortryde det. Du kan slå agenter fra under Indstillinger.",
@@ -1631,8 +1631,8 @@
   },
   "treeExport": {
     "downloadedKeepFileSomewhereSafe": "Hentet. Gem filen et sikkert sted.",
-    "withoutLivingPeople": " uden nulevende",
-    "downloadedCopyWithoutDetailsAbout": "En kopi uden oplysninger om nulevende er hentet.",
+    "withoutPrivatePeople": " uden private personer",
+    "downloadedCopyWithoutDetailsAbout": "Du har hentet en kopi uden oplysninger om dem, der kan være i live, er døde inden for de sidste 10 år eller er markeret som private. Læs noterne, før du deler den.",
     "versionHereIsUnchanged": "{change}. Udgaven her er uændret.",
     "wasChangedByAnotherProgram": "{file} er ændret af et andet program. Det her er den nye udgave.",
     "savedTo": "Gemt i {file}",
@@ -1659,7 +1659,7 @@
     "shareWholeTree": "Del hele træet",
     "downloadWholeTree": "Hent hele træet",
     "downloadWithoutPhotos": "Hent uden billeder",
-    "downloadWithoutLivingPeople": "Hent uden nulevende personer",
+    "downloadWithoutPrivatePeople": "Hent uden private personer",
     "downloadAsVersion7": "Hent en kopi som GEDCOM 7"
   },
   "welcome": {

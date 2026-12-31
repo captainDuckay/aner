@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openExample } from './journeys';
 
-test('a tree becomes a book, with or without the living', async ({ page }) => {
+test('a tree becomes a book, with or without those who are private', async ({ page }) => {
   await openExample(page);
   await page.getByRole('button', { name: /49 people$/ }).click();
   await page.getByRole('link', { name: 'Family book' }).click();
@@ -15,9 +15,10 @@ test('a tree becomes a book, with or without the living', async ({ page }) => {
   await page.getByRole('button', { name: 'Fewer generations' }).click({ clickCount: 4 });
   await expect(page.getByRole('heading', { name: 'Great-grandparents', exact: true })).toBeHidden();
 
-  await page.getByRole('checkbox', { name: 'Leave out living people' }).check();
+  await page.getByRole('checkbox', { name: 'Leave out private people' }).check();
   await expect(page.locator('article')).not.toContainText('Clara Linden');
-  await expect(page.locator('[app-book-person]').first()).toHaveText(/^\s*1\s*Living Linden\s*$/);
+  await expect(page.locator('article > header h2')).toHaveText('Family book');
+  await expect(page.locator('[app-book-person]').first()).toHaveText(/^\s*1\s*Private person\s*$/);
   await expect(grandfather).toBeVisible();
 
   await page.emulateMedia({ media: 'print' });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { buildFamilyTree } from '../family-tree/functions';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
-import { hasCopies, prepareForPublic } from './functions';
+import { hasCopies, leaveOutPrivate, prepareForPublic } from './functions';
 import { PublishingChoices } from './models';
 
 const now = new Date(2026, 5, 1);
@@ -371,5 +371,61 @@ describe('copies of sources', () => {
     ];
     expect(hasCopies(publish(name, { photoFiles }).records)).toBe(true);
     expect(hasCopies(publish(name, { photoFiles, includesCopies: false }).records)).toBe(false);
+  });
+});
+
+describe('a copy for the family', () => {
+  const records = parseRecords(
+    [
+      '0 HEAD',
+      '1 FILE Exported from the Secret web site',
+      '1 _ROOT @I1@',
+      '0 @U1@ SUBM',
+      '1 NAME Secret submitter',
+      ...person('I1', 'Secret Nora /Holm/', ...born('1990'), '1 NOTE @N1@', '1 FAMC @F1@'),
+      ...person('I2', 'Hans /Holm/', ...died('2001'), '1 FAMS @F1@'),
+      '1 NOTE Nora Holm has his watch.',
+      '1 NOTE He was a smith.',
+      '1 OBJE',
+      '2 FILE hans.jpg',
+      ...person('I3', 'Secret mother', ...born('AFT 1900'), '1 FAMS @F1@'),
+      ...person('I4', 'Secret uncle', ...born('1940'), ...died('2020')),
+      ...person('I5', 'Secret aunt', '1 RESN privacy', ...died('1850')),
+      ...person('I6', 'Secret friend', ...born('1990'), '1 RESI', '2 DATE 1890'),
+      '0 @F1@ FAM',
+      '1 HUSB @I2@',
+      '1 WIFE @I3@',
+      '1 CHIL @I1@',
+      '1 MARR',
+      '2 PLAC Secret place',
+      '0 @N1@ NOTE Secret address',
+      '0 TRLR',
+    ].join('\n'),
+  );
+  const copy = leaveOutPrivate(records, buildFamilyTree(records), now);
+  const written = writeGedcom(copy.records);
+
+  it('hides the same people as a website, and texts that name them', () => {
+    expect(written).not.toMatch(/Secret|Nora|AFT 1900/);
+    expect(copy.privatePeople.map(({ person: { id } }) => id)).toEqual([
+      'I1',
+      'I3',
+      'I4',
+      'I5',
+      'I6',
+    ]);
+  });
+
+  it('keeps everyone in their place, and all it can about the others', () => {
+    const tree = buildFamilyTree(copy.records);
+    expect(tree.people.size).toBe(6);
+    expect(tree.families.get('F1')).toMatchObject({
+      fatherId: 'I2',
+      motherId: 'I3',
+      childIds: ['I1'],
+    });
+    expect(written).toContain('He was a smith.');
+    expect(written).toContain('hans.jpg');
+    expect(written).toContain('1 _ROOT @I1@');
   });
 });

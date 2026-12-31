@@ -15,7 +15,6 @@ import {
 import { usesVersion7, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
-import { hideLiving } from '../living/functions';
 import { Notices } from '../notices/notices';
 import { PhotoFile } from '../photo-archive/models';
 import { Photos } from '../photos/photos';
@@ -115,12 +114,13 @@ export class TreeExport {
     this.#notices.show(translate('treeExport.downloadedCopyAsVersion7'));
   }
 
-  downloadWithoutLiving(): void {
+  async downloadWithoutPrivate(): Promise<void> {
     const tree = this.#document.tree();
     if (!tree) return;
-    const records = hideLiving(this.#document.records(), tree, new Date());
+    const { leaveOutPrivate } = await import('../publishing/functions');
+    const { records } = leaveOutPrivate(this.#document.records(), tree, new Date());
     offerDownload(
-      this.#fileName('.ged', translate('treeExport.withoutLivingPeople')),
+      this.#fileName('.ged', translate('treeExport.withoutPrivatePeople')),
       this.#toFile(records),
     );
     this.#notices.show(translate('treeExport.downloadedCopyWithoutDetailsAbout'));
