@@ -129,6 +129,19 @@ const removeDangling = (record: GedcomRecord, ids: ReadonlySet<string>): GedcomR
   return isChanged ? withChildren(record, children) : record;
 };
 
+const saysNothing = ({ value, children }: GedcomRecord): boolean =>
+  ['', 'Y'].includes(value) &&
+  children.every((child) => changeDateTags.includes(child.tag) || saysNothing(child));
+
+// The day on an empty fact would tell that something about it is withheld.
+const hideEmptyNews = (record: GedcomRecord): GedcomRecord =>
+  withChildren(
+    record,
+    record.children.map((child) =>
+      saysNothing(child) ? withoutChangeDates(child) : hideEmptyNews(child),
+    ),
+  );
+
 export const prepareForPublic = (
   records: GedcomRecords,
   tree: FamilyTree,
@@ -170,10 +183,7 @@ export const prepareForPublic = (
       return undefined;
     }
     const children = record.children.flatMap((child) => clean(child, mentions, person) ?? []);
-    const isDated = (child: GedcomRecord): boolean => changeDateTags.includes(child.tag);
-    const hasLostAll =
-      ['', 'Y'].includes(value) && children.every(isDated) && !record.children.every(isDated);
-    const kept = withChildren(record, hasLostAll ? [] : children);
+    const kept = withChildren(record, children);
     const title = losesMeaningWithout[tag];
     const hasLostTitle = childWithTag(record, title) && !childWithTag(kept, title);
     const hasLostFiles =
@@ -234,7 +244,7 @@ export const prepareForPublic = (
   });
 
   const ids = new Set(cleaned.flatMap(({ id }) => id ?? []));
-  const linked = cleaned.map((record) => removeDangling(record, ids));
+  const linked = cleaned.map((record) => hideEmptyNews(removeDangling(record, ids)));
   const publicRecords = [...createPublicHead(records, now), ...removeUnused(linked)];
 
   return {

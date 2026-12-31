@@ -5,7 +5,11 @@ import { Preview, PublishedSite } from './models';
 const findInPreview = async (path: string): Promise<Response | undefined> => {
   if (!('caches' in globalThis)) return undefined;
   // It is refused where the visitor has blocked storage, and there is no preview then.
-  return caches.match(path, { cacheName: previewCache }).catch(() => undefined);
+  try {
+    return await caches.match(path, { cacheName: previewCache });
+  } catch {
+    return undefined;
+  }
 };
 
 // The files of the owner, beside the viewer on their site. On aner.app they are the ones being

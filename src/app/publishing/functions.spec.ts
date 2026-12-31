@@ -293,16 +293,22 @@ describe('when something was added', () => {
     expect(withheldTexts.map(({ text }) => text)).toEqual(['Clara told me']);
   });
 
-  it('is not told for a fact when the rest of it is withheld', () => {
+  it.each([
+    ['a place', ['2 PLAC With Clara Holm']],
+    ['a line of an address', ['2 ADDR', '3 ADR1 With Clara Holm']],
+    ['a source of its own', ['2 SOUR @S1@']],
+  ])('is not told for a fact when %s was all it said, and is withheld', (_, lines) => {
     const { written } = publish([
       ...dated.slice(0, 5),
       '1 RESI',
-      '2 PLAC With Clara Holm',
+      ...lines,
       '2 _ANERADDED 8 JUN 2026',
       '1 OCCU Weaver',
       '2 NOTE With Clara Holm',
       '2 _ANERADDED 9 JUN 2026',
       ...dated.slice(5),
+      '0 @S1@ SOUR',
+      '1 TITL Letters from Clara Holm',
     ]);
     expect(written).not.toContain('8 JUN 2026');
     expect(written).toContain('1 OCCU Weaver\n2 _ANERADDED 9 JUN 2026');
