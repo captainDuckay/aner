@@ -14,13 +14,19 @@ const keepForOffline = async () => {
   if (!isDevMode()) await navigator.serviceWorker?.register('offline.js');
 };
 
-Promise.resolve(pageIsReady)
-  .then(() => bootstrapApplication(App, appConfig))
-  .then(async (app) => {
-    await app.whenStable();
-    app.injector.get(LaunchedFile).start();
-    app.injector.get(Agents).start();
-  })
-  .finally(showApp)
-  .then(keepForOffline)
-  .catch((error) => console.error(error));
+// In a build, finish-site.ts removes this bundle from the reading pages.
+// In the dev server it still runs, and would otherwise replace the page with the front page.
+if (isDevMode() && location.pathname !== '/') {
+  showApp();
+} else {
+  Promise.resolve(pageIsReady)
+    .then(() => bootstrapApplication(App, appConfig))
+    .then(async (app) => {
+      await app.whenStable();
+      app.injector.get(LaunchedFile).start();
+      app.injector.get(Agents).start();
+    })
+    .finally(showApp)
+    .then(keepForOffline)
+    .catch((error) => console.error(error));
+}
