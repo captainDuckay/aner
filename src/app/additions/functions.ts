@@ -58,7 +58,7 @@ const readFacts = (record: GedcomRecord): readonly DatedFact[] =>
 const readLastChange = (record: GedcomRecord): string | undefined => {
   const written =
     dateOf(childWithTag(record, lastChangeTag)) || valueOf(record, otherLastChangeTag);
-  const day = written.toUpperCase().split(/\s+/).slice(0, 3).join(' ');
+  const day = written.toUpperCase().split(/\s+/).slice(0, 3).join(' ').replace(/^0/, '');
   return isDay(day) ? day : undefined;
 };
 

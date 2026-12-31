@@ -80,7 +80,8 @@ const join = (mine: GedcomRecord, theirs: GedcomRecord): GedcomRecord => {
   const children = joinParts(mine.children, theirs.children);
   const hasValue = singleTags.includes(mine.tag) || mine.tag === 'NAME';
   if (hasValue) return { ...(isMoreExact(mine, theirs) ? theirs : mine), children };
-  return { ...mine, value: children.length > 0 ? readDetail(mine) : mine.value, children };
+  const saysMore = children.some(({ tag }) => !changeDateTags.includes(tag));
+  return { ...mine, value: saysMore ? readDetail(mine) : mine.value, children };
 };
 
 const redirect = (record: GedcomRecord, from: string, to: string): GedcomRecord => {

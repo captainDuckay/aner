@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { parseRecords, writeGedcom } from '../gedcom/functions';
 import { mergePeople } from '../person-merging/functions';
-import { preferPhoto } from '../photo-editing/functions';
+import { captionPhoto, preferPhoto } from '../photo-editing/functions';
 import { joinRepeatedSources } from '../source-editing/functions';
 import { emptyEvent, emptyPerson } from '../tree-editing/constants';
 import {
@@ -135,6 +135,12 @@ describe('dateChanges', () => {
     expect(later).not.toContain('_ANERADDED');
   });
 
+  it('calls a caption or a page a correction of the photo or the source', () => {
+    expect(
+      writeGedcom(change((records) => captionPhoto(records, 'I1', 3, 'Karen at the loom'))),
+    ).toContain('2 TITL Karen at the loom\n2 _ANERCORRECTED 31 DEC 2026');
+  });
+
   it('keeps what other programs wrote about the last change', () => {
     const written = writeGedcom(change((records) => saveNote(records, 'I1', -1, 'She wove')));
     expect(written).toContain('1 CHAN\n2 DATE 31 DEC 2026\n2 NOTE Kept');
@@ -156,6 +162,7 @@ describe('dateChanges', () => {
     ['who the tree starts from', (records) => setStartPerson(records, 'I2')],
     ['a hidden step', (records) => dismissStep(records, 'I1', 'step')],
     ['the photo that is shown first', (records) => preferPhoto(records, 'I1', 3)],
+    ['another order of the photos', (records) => preferPhoto(records, 'I1', 4)],
   ])('has no news about %s', (_, edit) => {
     expect(news(edit).join()).not.toMatch(/_ANERADDED|_ANERCORRECTED|31 DEC 2026/);
   });
@@ -172,7 +179,14 @@ describe('dateChanges', () => {
   });
 
   it('does not call a fact new because two people became one', () => {
-    const merged = writeGedcom(change((records) => mergePeople(records, 'I1', 'I2')));
+    const before = parseRecords(
+      lines
+        .join('\n')
+        .replace('1 RESI', '1 CHR\n2 PLAC Varde\n1 RESI')
+        .replace('2 DATE 1845\n0 @S1@', '2 DATE 3 MAR 1845\n2 PLAC Varde\n0 @S1@'),
+    );
+    const merged = writeGedcom(change((records) => mergePeople(records, 'I1', 'I2'), now, before));
+    expect(merged).toContain('2 DATE 3 MAR 1845');
     expect(merged).toContain('1 RESI');
     expect(merged).not.toContain('_ANER');
   });

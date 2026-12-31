@@ -143,6 +143,22 @@ describe('takePeople', () => {
 });
 
 describe('takeDifferences', () => {
+  it('leaves behind the days something was added to the other tree', () => {
+    const dated = parseRecords(
+      writeGedcom(theirs).replaceAll(/^2 PLAC .*$/gm, '$&\n3 _ANERADDED 1 MAY 2020'),
+    );
+    const { pairs, details } = compareTrees(
+      buildFamilyTree(mine),
+      buildFamilyTree(dated),
+      new Set(),
+      new Set(),
+    );
+    const differences = details.flatMap((entry) => entry.differences);
+    const written = writeGedcom(takeDifferences(mine, dated, pairs, differences));
+    expect(written).toContain('2 PLAC Ribe');
+    expect(written).not.toContain('_ANERADDED');
+  });
+
   it('fills in and sharpens what is here, with the sources behind it', () => {
     const { pairs, details } = compare();
     const all = details.flatMap(({ differences }) => differences);

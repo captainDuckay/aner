@@ -3,7 +3,7 @@ import { createRecord, referencedId } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { isSearch } from '../searches/functions';
-import { formatDay } from '../tree-editing/functions';
+import { formatDay, withChildren } from '../tree-editing/functions';
 import {
   addedTag,
   bookkeepingTags,
@@ -27,11 +27,6 @@ export const isFact = (record: GedcomRecord): boolean =>
 export const isPart = ({ tag }: GedcomRecord): boolean => partTags.includes(tag);
 
 const isLink = ({ tag }: GedcomRecord): boolean => linkTags.includes(tag);
-
-const withChildren = (record: GedcomRecord, children: GedcomRecords): GedcomRecord => ({
-  ...record,
-  children,
-});
 
 export const withoutChangeDates = (record: GedcomRecord): GedcomRecord => {
   const children = record.children.flatMap((child) =>
@@ -90,6 +85,19 @@ const compareIgnoring =
 
 export const tellTheSame: Comparer = compareIgnoring(() => false);
 
+const tellTheSameInAnyOrder: Comparer = (first, second) => {
+  const [left, others] = [first, second].map(({ children }) =>
+    children.filter(({ tag }) => !bookkeepingTags.has(tag)),
+  );
+  return (
+    left.length === others.length &&
+    others.every((child) => {
+      const index = left.findIndex((other) => tellTheSame(other, child));
+      return index >= 0 && left.splice(index, 1).length > 0;
+    })
+  );
+};
+
 const saidIn = ({ value }: GedcomRecord): string => (value === 'Y' ? '' : value);
 
 const isShellOf = ({ tag }: GedcomRecord): boolean =>
@@ -106,7 +114,7 @@ const compareShells = (
     old.every((part) => current.some((other) => isSame(part, other)));
   if (!isEverythingKept) return 'corrected';
   if (saidIn(before) === saidIn(after) && old.length === current.length) return undefined;
-  return isLink(after) ? 'corrected' : 'added';
+  return isLink(after) || isPart(after) ? 'corrected' : 'added';
 };
 
 interface Dating {
@@ -178,8 +186,8 @@ export const dateChanges = (
   const previous = new Map(replaced.map((record) => [record.id, record]));
   const gone = replaced.filter(({ id }) => id !== undefined && !stillThere.has(id));
   const goneIds = new Set(gone.map(({ id }) => id));
-  // Two records that became one say what they said before.
-  const moved = new Set(gone.flatMap(({ children }) => children));
+  // Someone is only gone when they were removed, or became one with somebody who is still here.
+  const hasFewerPeople = gone.some(({ tag }) => ['INDI', 'FAM'].includes(tag));
   const isSame = compareIgnoring((id) => goneIds.has(id));
   const hasNewPeople = [...changed].some(({ tag, id }) => tag === 'INDI' && !previous.has(id));
 
@@ -189,12 +197,12 @@ export const dateChanges = (
     if (!old && record.tag === 'INDI') {
       return putLastChange(putDate(withoutChangeDates(record), 'added', day), day);
     }
-    if (old && tellTheSame(old, record)) return record;
-    if (record.tag === 'SOUR') return putLastChange(record, day);
+    if (old && tellTheSameInAnyOrder(old, record)) return record;
+    if (record.tag === 'SOUR' || hasFewerPeople) return putLastChange(record, day);
     const children = dateChildren(old?.children ?? [], record.children, {
       day,
       isSame,
-      canDate: (child) => isFact(child) && !moved.has(child) && !(hasNewPeople && isLink(child)),
+      canDate: (child) => isFact(child) && !(hasNewPeople && isLink(child)),
       dateChange: (previous, fact) => dateFact(previous, fact, { day, isSame }),
     });
     return putLastChange(withChildren(record, children), day);

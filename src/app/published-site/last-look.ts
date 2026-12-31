@@ -10,7 +10,7 @@ export class LastLook {
   readonly #files = inject(PublishedFiles);
   readonly #publishedAt = signal(0);
   readonly #look = signal<Look | undefined>(undefined);
-  readonly #start = this.#recall();
+  readonly #start = this.#recall().catch(() => undefined);
 
   readonly hasNews = computed(() => {
     const look = this.#look();

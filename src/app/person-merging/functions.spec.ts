@@ -75,6 +75,18 @@ describe('mergePeople', () => {
     );
   });
 
+  it('still says that someone died when all it adds is the day it was written down', () => {
+    const [, person] = merge([
+      '0 HEAD',
+      '0 @I1@ INDI',
+      '1 DEAT Y',
+      '2 _ANERADDED 3 JUN 2026',
+      '0 @I2@ INDI',
+      '1 DEAT',
+    ]);
+    expect(person.children.map(({ tag, value }) => `${tag} ${value}`)).toEqual(['DEAT Y']);
+  });
+
   it('keeps both when they disagree, with the chosen person first', () => {
     const person = treeAfter([
       '0 @I1@ INDI\n1 NAME Karen /Lund/\n1 BIRT\n2 DATE 1840\n1 OCCU Weaver',

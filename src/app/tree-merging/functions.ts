@@ -1,3 +1,4 @@
+import { changeDateTags } from '../change-dates/constants';
 import { Difference } from '../comparison/models';
 import { childWithTag, pointerTo, referencedId, usesVersion7, valueOf } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
@@ -68,6 +69,7 @@ const startImport = (
   };
 
   const bring = (record: GedcomRecord): GedcomRecord | undefined => {
+    if (changeDateTags.includes(record.tag)) return undefined;
     const children = record.children.flatMap((child) => bring(child) ?? []);
     if (!isPointer(record.value)) return { ...record, children };
     const theirId = referencedId(record.value);

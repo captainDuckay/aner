@@ -293,6 +293,21 @@ describe('when something was added', () => {
     expect(withheldTexts.map(({ text }) => text)).toEqual(['Clara told me']);
   });
 
+  it('is not told for a fact when the rest of it is withheld', () => {
+    const { written } = publish([
+      ...dated.slice(0, 5),
+      '1 RESI',
+      '2 PLAC With Clara Holm',
+      '2 _ANERADDED 8 JUN 2026',
+      '1 OCCU Weaver',
+      '2 NOTE With Clara Holm',
+      '2 _ANERADDED 9 JUN 2026',
+      ...dated.slice(5),
+    ]);
+    expect(written).not.toContain('8 JUN 2026');
+    expect(written).toContain('1 OCCU Weaver\n2 _ANERADDED 9 JUN 2026');
+  });
+
   it('is left out when the owner wants that', () => {
     expect(publish(dated, { includesAdditions: false }).written).not.toContain('_ANER');
   });

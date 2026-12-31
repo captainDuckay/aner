@@ -170,7 +170,10 @@ export const prepareForPublic = (
       return undefined;
     }
     const children = record.children.flatMap((child) => clean(child, mentions, person) ?? []);
-    const kept = withChildren(record, children);
+    const isDated = (child: GedcomRecord): boolean => changeDateTags.includes(child.tag);
+    const hasLostAll =
+      ['', 'Y'].includes(value) && children.every(isDated) && !record.children.every(isDated);
+    const kept = withChildren(record, hasLostAll ? [] : children);
     const title = losesMeaningWithout[tag];
     const hasLostTitle = childWithTag(record, title) && !childWithTag(kept, title);
     const hasLostFiles =
