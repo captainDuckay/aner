@@ -54,6 +54,11 @@ describe('findNextSteps', () => {
     );
   });
 
+  it('does not ask when somebody died who may be alive', () => {
+    const titles = findNextSteps(tree, start, new Set(), new Set(['I1'])).map(({ title }) => title);
+    expect(titles).not.toContain('When did Anna Holm die?');
+  });
+
   it('knows what a name says about the father, and who stood by at the baptism', () => {
     const karen = buildFamilyTree(
       parseRecords(

@@ -11,7 +11,13 @@ import {
   oldestMotherAge,
   youngestParentAge,
 } from '../next-steps/constants';
-import { earlyDeathAge, mostNames, yearsPerPeriod, yearsUntilLivesAreComplete } from './constants';
+import {
+  earlyDeathAge,
+  longestMarriageYears,
+  mostNames,
+  yearsPerPeriod,
+  yearsUntilLivesAreComplete,
+} from './constants';
 import { FamilyRecord, LifespanPeriod, Lifespans, NameCount } from './models';
 
 interface Measure {
@@ -137,7 +143,8 @@ const measureMarriages = (tree: FamilyTree, now: Date): readonly Marriage[] => {
     const [end, otherEnd] = [findEnd(person), findEnd(partner)];
     if (end === undefined || otherEnd === undefined || events.some(({ tag }) => tag === 'DIV'))
       return [];
-    return [{ person, partner, amount: Math.min(end, otherEnd) - wedding.year }];
+    const amount = Math.min(end, otherEnd) - wedding.year;
+    return amount <= longestMarriageYears ? [{ person, partner, amount }] : [];
   });
 };
 

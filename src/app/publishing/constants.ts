@@ -4,8 +4,6 @@ import { PrivacyReason } from './types';
 
 // Danish law applies the rules about personal data for this long after a death.
 export const protectedYearsAfterDeath = 10;
-export const youngestLikelyParentYears = 13;
-export const oldestLikelyParentYears = 100;
 
 export const releasedTag = '_ANERPUBLIC';
 export const confidentialNotice = 'privacy';

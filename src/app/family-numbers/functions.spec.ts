@@ -62,4 +62,17 @@ describe('findFamilyRecords', () => {
       'Oldest parent: Jens, 50 years',
     ]);
   });
+
+  it('passes over a marriage that would have lasted longer than anyone stays married', () => {
+    const couple = buildFamilyTree(
+      parseRecords(
+        [
+          person('I1', 'Ellen /Holm/', 'F', 'AFT 1900', '', '1 FAMS @F1@\n'),
+          person('I2', 'Otto /Holm/', 'M', 'AFT 1900', '', '1 FAMS @F1@\n'),
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 WIFE @I1@\n1 MARR\n2 DATE 1920\n',
+        ].join(''),
+      ),
+    );
+    expect(findFamilyRecords(couple, now)).toEqual([]);
+  });
 });

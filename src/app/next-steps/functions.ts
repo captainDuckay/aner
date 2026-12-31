@@ -107,7 +107,11 @@ const describeMissingBirth = (hasDeath: boolean, isRecent: boolean): string => {
     : translate('nextSteps.censusGivesAgeAndFrom');
 };
 
-const findMissingDates = (person: Person, isRecent: boolean): readonly Finding[] => {
+const findMissingDates = (
+  person: Person,
+  isRecent: boolean,
+  isLiving: boolean,
+): readonly Finding[] => {
   const hasBirth = yearOf(person.birth) !== undefined;
   const hasDeath = yearOf(person.death) !== undefined;
   return [
@@ -119,6 +123,7 @@ const findMissingDates = (person: Person, isRecent: boolean): readonly Finding[]
     },
     hasBirth &&
       !hasDeath &&
+      !isLiving &&
       person.isDeceased && {
         name: 'death',
         title: translate('nextSteps.whenDidDie', { person: person.name }),
@@ -333,10 +338,11 @@ export const findNextSteps = (
   ].sort((a, b) => a.generation - b.generation);
 
   const alongTheLine = ancestors.flatMap(({ person, generation }) => {
-    const isRecent = living.has(person.id) && generation <= generationsInLivingMemory;
+    const isLiving = living.has(person.id);
+    const isRecent = isLiving && generation <= generationsInLivingMemory;
     return [
       ...findMissingParents(tree, person, isRecent).map(toSteps('parents', person)),
-      ...findMissingDates(person, isRecent).map(toSteps('dates', person)),
+      ...findMissingDates(person, isRecent, isLiving).map(toSteps('dates', person)),
       ...findMissingSource(person).map(toSteps('source', person)),
     ];
   });
