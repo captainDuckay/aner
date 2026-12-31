@@ -1,0 +1,45 @@
+<header>
+  <a app-logo href="./"></a>
+  <button class="no-print" app-settings-button></button>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="title-block">
+      <div class="palette" aria-hidden="true">
+        <span data-line="ff"></span>
+        <span data-line="fm"></span>
+        <span data-line="mf"></span>
+        <span data-line="mm"></span>
+      </div>
+      <h1>{{ 'whyIMadeAner.heading' | translate }}</h1>
+      <div class="spectrum" aria-hidden="true"></div>
+    </div>
+    <app-story-art class="hero-art" scene="origin" />
+  </div>
+
+  <article class="letter">
+    <p class="lead">{{ 'whyIMadeAner.subscriptionWasRunningOut' | translate }}</p>
+    <div class="origin-copy">
+      @for (paragraph of opening; track paragraph) {
+        <p>{{ paragraph | translate }}</p>
+      }
+    </div>
+  </article>
+
+  @for (part of parts; track part.heading) {
+    <section app-essay-part [part]="part"></section>
+  }
+
+  <section app-essay-part [part]="closing">
+    <div class="colophon">
+      <div class="signature">
+        <p>{{ 'whyIMadeAner.signature' | translate }}</p>
+        <app-story-art class="flourish" scene="flourish" />
+      </div>
+      <app-story-art class="seal" scene="seal" />
+    </div>
+  </section>
+</main>
+
+<footer class="no-print" app-site-footer></footer>

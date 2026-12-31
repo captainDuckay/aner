@@ -1,0 +1,53 @@
+@if (part().layout === 'sanctuary') {
+  <div class="vessel">
+    <div class="chrome" aria-hidden="true">
+      <span data-line="mm"></span>
+      <span data-line="mf"></span>
+      <span data-line="fm"></span>
+      <span class="index">{{ part().number }}</span>
+    </div>
+    @if (part().scene; as scene) {
+      <div class="sanctuary-art">
+        <app-story-art [scene]="scene" />
+      </div>
+    }
+    <div class="sanctuary-body">
+      <h2>{{ part().heading | translate }}</h2>
+      <div class="copy">
+        @for (paragraph of part().paragraphs; track paragraph) {
+          <p [app-phrase]="paragraph" [links]="links"></p>
+        }
+      </div>
+    </div>
+  </div>
+} @else if (part().layout === 'manifesto') {
+  <div class="plate-dark">
+    <div class="manifesto-head">
+      <span class="index" aria-hidden="true">{{ part().number }}</span>
+      <h2>{{ part().heading | translate }}</h2>
+    </div>
+    <div class="copy">
+      @for (paragraph of part().paragraphs; track paragraph) {
+        <p [app-phrase]="paragraph" [links]="links"></p>
+      }
+    </div>
+    <ng-content />
+  </div>
+} @else {
+  <div class="stage">
+    @if (part().scene; as scene) {
+      <figure class="art-frame">
+        <app-story-art [scene]="scene" />
+      </figure>
+    }
+    <div class="prose">
+      <span class="index" aria-hidden="true">{{ part().number }}</span>
+      <h2>{{ part().heading | translate }}</h2>
+      <div class="copy">
+        @for (paragraph of part().paragraphs; track paragraph) {
+          <p [app-phrase]="paragraph" [links]="links"></p>
+        }
+      </div>
+    </div>
+  </div>
+}

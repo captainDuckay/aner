@@ -1,0 +1,257 @@
+:host {
+  display: block;
+  padding-inline: var(--margin);
+}
+
+.index {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--family);
+  }
+}
+
+h2 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.copy p {
+  margin: 0;
+  text-wrap: pretty;
+
+  + p {
+    margin-top: 1.15em;
+  }
+
+  ::ng-deep strong {
+    display: block;
+    margin-block: 0.7em;
+    padding-inline-start: 18px;
+    border-inline-start: 4px solid var(--family);
+    color: var(--ink);
+    font-size: clamp(22px, 2.5vw, 30px);
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+}
+
+/* Split & Flipped gallery stages */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+:host([data-layout='flipped']) .stage {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+
+  .art-frame {
+    order: 2;
+  }
+}
+
+.art-frame {
+  margin: 0;
+  padding: clamp(14px, 2.2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      circle at 22% 18%,
+      color-mix(in oklab, var(--family) 12%, transparent),
+      transparent 62%
+    ),
+    var(--surface);
+  box-shadow: 0 18px 42px light-dark(rgb(21 32 29 / 6%), rgb(0 0 0 / 28%));
+}
+
+.prose {
+  display: grid;
+  gap: 18px;
+
+  .copy {
+    max-width: 580px;
+  }
+}
+
+/* Local Browser Sanctuary vessel */
+.vessel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 22px 52px light-dark(rgb(21 32 29 / 8%), rgb(0 0 0 / 34%));
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--canvas) 65%, var(--surface));
+
+  > span:not(.index) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--family);
+  }
+
+  .index {
+    margin-inline-start: auto;
+  }
+}
+
+.sanctuary-art {
+  padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 36px) 0;
+  background: radial-gradient(
+    ellipse 70% 85% at 50% 55%,
+    color-mix(in oklab, var(--line-mf) 9%, transparent),
+    transparent 72%
+  );
+}
+
+.sanctuary-body {
+  display: grid;
+  grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+  gap: 20px clamp(28px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 48px);
+}
+
+/* Inverted Finale Manifesto Plate */
+.plate-dark {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 3.5vw, 38px);
+  overflow: hidden;
+  padding: clamp(32px, 5.5vw, 68px);
+  border: 1px solid light-dark(rgb(21 32 29 / 12%), rgb(255 255 255 / 12%));
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 86% 14%, rgb(51 140 237 / 16%), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgb(242 166 0 / 13%), transparent 48%),
+    light-dark(#15201d, #1a2220);
+  color: #e8efed;
+  box-shadow: 0 26px 64px light-dark(rgb(21 32 29 / 20%), rgb(0 0 0 / 50%));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(
+      to right,
+      var(--line-ff),
+      var(--line-fm),
+      var(--line-mf),
+      var(--line-mm)
+    );
+  }
+
+  .index {
+    color: #a6b7b2;
+  }
+
+  h2 {
+    color: #ffffff;
+  }
+
+  .copy {
+    max-width: 680px;
+
+    p {
+      color: #d6e2de;
+    }
+
+    p ::ng-deep strong {
+      border-inline-start-color: var(--line-mf);
+      color: #ffffff;
+    }
+  }
+}
+
+.manifesto-head {
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .stage,
+  :host([data-layout='flipped']) .stage,
+  .sanctuary-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :host([data-layout='flipped']) .stage .art-frame {
+    order: 0;
+  }
+}
+
+@media print {
+  :host {
+    padding-inline: 0;
+  }
+
+  .stage,
+  :host([data-layout='flipped']) .stage,
+  .sanctuary-body {
+    display: block;
+    padding: 0;
+  }
+
+  .art-frame,
+  .sanctuary-art,
+  .chrome,
+  .index {
+    display: none;
+  }
+
+  .vessel,
+  .plate-dark {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    box-shadow: none;
+
+    &::before {
+      display: none;
+    }
+
+    h2,
+    .copy p,
+    .copy p ::ng-deep strong {
+      color: inherit;
+    }
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    break-after: avoid;
+  }
+
+  .copy p ::ng-deep strong {
+    font-size: 1.25em;
+    break-inside: avoid;
+  }
+}

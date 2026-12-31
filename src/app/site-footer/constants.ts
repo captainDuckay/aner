@@ -16,5 +16,6 @@ export const readingPages: readonly { readonly address: string; readonly title: 
     { address: 'free-archives/', title: 'siteFooter.freeArchives' },
     { address: 'what-was-it-like-back-then/', title: 'siteFooter.whatItWasLike' },
     { address: 'myheritage-alternative/', title: 'siteFooter.anerOrMyheritage' },
+    { address: 'why-i-made-aner/', title: 'siteFooter.whyIMadeAner' },
     { address: 'privacy/', title: 'siteFooter.privacy' },
   ];

@@ -1,0 +1,347 @@
+@switch (scene()) {
+  @case ('origin') {
+    <svg viewBox="0 0 640 500" fill="none">
+      <!-- Architectural compass & drafting guides -->
+      <g class="guide">
+        <circle cx="420" cy="245" r="88" stroke-dasharray="4 7" />
+        <circle cx="420" cy="245" r="148" />
+        <circle cx="420" cy="245" r="208" stroke-dasharray="2 8" />
+        <circle cx="420" cy="245" r="268" />
+        <path d="M420 12V488M136 245H632" stroke-dasharray="3 9" />
+        <path d="M58 58H72M65 51V65M572 436H586M579 429V443M212 42H224M218 36V48" />
+      </g>
+
+      <!-- Subtle developer craft notation -->
+      <g class="code-note">
+        <text x="82" y="63">0 HEAD // GEDCOM</text>
+        <text x="506" y="468">0 TRLR // MIT</text>
+      </g>
+
+      <!-- Rigid old tree boxes on the lower-left -->
+      <g class="wire">
+        <path d="M98 358H126M126 296V420M126 296H150M126 338H150M126 379H150M126 420H150" />
+        <rect x="26" y="340" width="72" height="36" rx="8" />
+        <rect x="150" y="280" width="76" height="32" rx="8" />
+        <rect x="150" y="322" width="76" height="32" rx="8" />
+        <rect x="150" y="363" width="76" height="32" rx="8" />
+        <rect x="150" y="404" width="76" height="32" rx="8" />
+      </g>
+
+      <!-- Translucent luminous ancestor fan washes -->
+      <path class="wash" data-line="ff" d="M420 245L260 112A208 208 0 0 1 420 37Z" />
+      <path class="wash" data-line="fm" d="M420 245L420 37A208 208 0 0 1 595 132Z" />
+      <path class="wash" data-line="mf" d="M420 245L595 132A208 208 0 0 1 602 346Z" />
+      <path class="wash" data-line="mm" d="M420 245L602 346A208 208 0 0 1 420 453Z" />
+
+      <!-- Four lineage strands breaking free from boxes into expressive orbits -->
+      <path
+        class="strand draw-1"
+        data-line="ff"
+        pathLength="1"
+        d="M226 296C276 296 270 198 318 144C364 92 436 74 494 102C554 130 578 204 544 264"
+      />
+      <path
+        class="strand draw-2"
+        data-line="fm"
+        pathLength="1"
+        d="M226 338C288 338 308 242 356 176C404 110 510 56 584 114C626 146 626 218 594 266"
+      />
+      <path
+        class="strand draw-3"
+        data-line="mf"
+        pathLength="1"
+        d="M226 379C300 379 342 362 414 352C488 342 562 292 568 220C574 152 504 114 446 132"
+      />
+      <path
+        class="strand draw-4"
+        data-line="mm"
+        pathLength="1"
+        d="M226 420C318 420 398 448 486 412C572 376 614 294 590 218C570 158 516 148 482 178"
+      />
+
+      <!-- Orbiting sparks & ancestor nodes -->
+      <g class="float-a">
+        <circle class="halo" data-line="ff" cx="318" cy="144" r="18" />
+        <circle class="node" data-line="ff" cx="318" cy="144" r="7" />
+        <circle class="node" data-line="ff" cx="544" cy="264" r="5" />
+      </g>
+      <g class="float-b">
+        <circle class="halo" data-line="fm" cx="584" cy="114" r="16" />
+        <circle class="node" data-line="fm" cx="584" cy="114" r="6" />
+        <circle class="node" data-line="mf" cx="446" cy="132" r="6" />
+      </g>
+      <g class="float-c">
+        <circle class="halo" data-line="mm" cx="486" cy="412" r="18" />
+        <circle class="node" data-line="mm" cx="486" cy="412" r="7" />
+        <circle class="node" data-line="mf" cx="568" cy="220" r="5" />
+      </g>
+
+      <!-- Aner dolmen-table emblem grounded at the hub -->
+      <circle class="hub" cx="420" cy="245" r="46" />
+      <g class="emblem" transform="translate(390 220) scale(5)">
+        <rect width="12" height="3" rx="1" />
+        <rect x="1.5" y="4" width="3" height="6" rx="0.5" />
+        <rect x="7.5" y="4" width="3" height="6" rx="0.5" />
+      </g>
+    </svg>
+  }
+
+  @case ('craft') {
+    <svg viewBox="0 0 420 420" fill="none">
+      <!-- Drafting workbench rings & registration ticks -->
+      <g class="guide">
+        <rect x="44" y="44" width="332" height="332" rx="28" stroke-dasharray="4 8" />
+        <circle cx="210" cy="210" r="126" />
+        <circle cx="210" cy="210" r="68" stroke-dasharray="3 6" />
+        <path d="M210 24V396M24 210H396" stroke-dasharray="2 8" />
+      </g>
+
+      <!-- Interlocking Bauhaus / modder craft washes -->
+      <path class="wash" data-line="ff" d="M84 210A126 126 0 0 1 210 84V210Z" />
+      <circle class="wash" data-line="mf" cx="282" cy="146" r="58" />
+      <rect class="wash" data-line="fm" x="210" y="210" width="112" height="112" rx="26" />
+
+      <!-- Playful modular curves & freehand loops -->
+      <path
+        class="strand draw-1"
+        data-line="ff"
+        pathLength="1"
+        d="M54 252C54 132 132 62 238 66C312 68 358 118 354 186"
+      />
+      <path
+        class="strand draw-2"
+        data-line="fm"
+        pathLength="1"
+        d="M96 340C156 340 162 210 226 210C292 210 296 340 368 312"
+      />
+      <path
+        class="strand draw-3"
+        data-line="mf"
+        pathLength="1"
+        d="M118 118C178 66 276 80 318 148C354 206 322 294 252 332"
+      />
+      <path
+        class="strand draw-4"
+        data-line="mm"
+        pathLength="1"
+        d="M72 172C122 126 184 156 210 210C236 264 298 294 352 246C384 218 386 154 336 126"
+      />
+
+      <!-- Community modular connectors (open sockets snapping together) -->
+      <g class="float-a">
+        <circle class="socket" data-line="ff" cx="210" cy="84" r="11" />
+        <circle class="socket" data-line="fm" cx="226" cy="210" r="13" />
+      </g>
+      <g class="float-b">
+        <circle class="socket" data-line="mf" cx="318" cy="148" r="11" />
+        <circle class="socket" data-line="mm" cx="144" cy="276" r="10" />
+      </g>
+      <g class="float-c">
+        <circle class="node" data-line="mf" cx="282" cy="146" r="7" />
+        <circle class="node" data-line="ff" cx="84" cy="210" r="6" />
+        <circle class="node" data-line="mm" cx="352" cy="246" r="6" />
+      </g>
+    </svg>
+  }
+
+  @case ('motivate') {
+    <svg viewBox="0 0 420 420" fill="none">
+      <!-- Subtle coordinate grid -->
+      <g class="guide">
+        <path d="M40 364H380M56 44V380" stroke-dasharray="2 8" />
+        <circle cx="318" cy="96" r="56" stroke-dasharray="3 7" />
+      </g>
+
+      <!-- Rigid uniform boxes bottom-left, tilting & opening toward top-right -->
+      <g class="wire">
+        <rect x="48" y="294" width="64" height="64" rx="10" />
+        <rect x="124" y="294" width="64" height="64" rx="10" />
+        <rect x="48" y="218" width="64" height="64" rx="10" />
+        <rect x="124" y="218" width="64" height="64" rx="10" />
+        <rect x="202" y="294" width="64" height="64" rx="10" transform="rotate(8 234 326)" />
+        <rect
+          x="204"
+          y="214"
+          width="64"
+          height="64"
+          rx="10"
+          stroke-dasharray="8 6"
+          transform="rotate(-11 236 246)"
+        />
+        <rect
+          x="128"
+          y="136"
+          width="64"
+          height="64"
+          rx="10"
+          stroke-dasharray="6 8"
+          transform="rotate(14 160 168)"
+        />
+      </g>
+
+      <!-- Four independent trails lifting out of the grid toward open waypoints -->
+      <path class="strand draw-1" data-line="ff" pathLength="1" d="M80 250C80 144 128 76 226 62" />
+      <path
+        class="strand draw-2"
+        data-line="fm"
+        pathLength="1"
+        d="M156 250C178 166 236 116 336 98"
+      />
+      <path
+        class="strand draw-3"
+        data-line="mf"
+        pathLength="1"
+        d="M156 326C230 284 282 222 356 178"
+      />
+      <path
+        class="strand draw-4"
+        data-line="mm"
+        pathLength="1"
+        d="M80 326C174 366 276 346 364 284"
+      />
+
+      <!-- Inviting open compass waypoints (suggesting, never enforcing) -->
+      <g class="float-a">
+        <circle class="halo" data-line="ff" cx="226" cy="62" r="18" />
+        <circle class="socket" data-line="ff" cx="226" cy="62" r="9" />
+      </g>
+      <g class="float-b">
+        <circle class="halo" data-line="fm" cx="336" cy="98" r="20" />
+        <circle class="socket" data-line="fm" cx="336" cy="98" r="10" />
+      </g>
+      <g class="float-c">
+        <circle class="halo" data-line="mf" cx="356" cy="178" r="17" />
+        <circle class="socket" data-line="mf" cx="356" cy="178" r="9" />
+        <circle class="halo" data-line="mm" cx="364" cy="284" r="17" />
+        <circle class="socket" data-line="mm" cx="364" cy="284" r="9" />
+      </g>
+    </svg>
+  }
+
+  @case ('sanctuary') {
+    <svg viewBox="0 0 760 280" fill="none">
+      <!-- Wild living internet waves outside on the left (never crossing the sanctuary) -->
+      <g class="internet-waves">
+        <path
+          class="wave draw-1"
+          pathLength="1"
+          d="M0 74C52 38 96 112 148 76C188 48 214 68 238 106"
+        />
+        <path
+          class="wave draw-2"
+          pathLength="1"
+          d="M0 138C48 182 104 94 156 140C192 172 216 154 234 140"
+        />
+        <path
+          class="wave draw-3"
+          pathLength="1"
+          d="M0 208C58 242 108 168 162 204C196 226 220 208 240 176"
+        />
+        <!-- Wild living internet waves outside on the right -->
+        <path
+          class="wave draw-2"
+          pathLength="1"
+          d="M522 106C548 68 574 48 614 76C666 112 710 38 760 74"
+        />
+        <path
+          class="wave draw-1"
+          pathLength="1"
+          d="M526 140C546 154 570 172 606 140C658 94 714 182 760 138"
+        />
+        <path
+          class="wave draw-3"
+          pathLength="1"
+          d="M520 176C540 208 566 226 600 204C654 168 704 242 760 208"
+        />
+      </g>
+
+      <!-- Scattered external internet blips -->
+      <g class="guide">
+        <circle cx="88" cy="64" r="4" />
+        <circle cx="176" cy="212" r="5" />
+        <circle cx="602" cy="70" r="5" />
+        <circle cx="678" cy="204" r="4" />
+      </g>
+
+      <!-- Protective local browser sanctuary rings -->
+      <circle class="sanctuary-aura" cx="380" cy="140" r="118" />
+      <circle class="sanctuary-ring-outer" cx="380" cy="140" r="112" stroke-dasharray="5 8" />
+      <circle class="sanctuary-ring" cx="380" cy="140" r="94" />
+
+      <!-- Calm local family constellation seated around the Aner table -->
+      <path class="strand draw-1" data-line="ff" pathLength="1" d="M322 114C322 86 350 74 380 74" />
+      <path class="strand draw-2" data-line="fm" pathLength="1" d="M438 114C438 86 410 74 380 74" />
+      <path
+        class="strand draw-3"
+        data-line="mf"
+        pathLength="1"
+        d="M322 168C322 196 350 206 380 206"
+      />
+      <path
+        class="strand draw-4"
+        data-line="mm"
+        pathLength="1"
+        d="M438 168C438 196 410 206 380 206"
+      />
+
+      <circle class="node" data-line="ff" cx="322" cy="114" r="10" />
+      <circle class="node" data-line="fm" cx="438" cy="114" r="10" />
+      <circle class="node" data-line="mf" cx="322" cy="168" r="10" />
+      <circle class="node" data-line="mm" cx="438" cy="168" r="10" />
+
+      <!-- Grounded Aner dolmen-table at the quiet center -->
+      <g class="emblem" transform="translate(347 113) scale(5.5)">
+        <rect width="12" height="3" rx="1" />
+        <rect x="1.5" y="4" width="3" height="6" rx="0.5" />
+        <rect x="7.5" y="4" width="3" height="6" rx="0.5" />
+      </g>
+    </svg>
+  }
+
+  @case ('seal') {
+    <svg viewBox="0 0 120 120" fill="none">
+      <circle class="seal-outer" cx="60" cy="60" r="54" />
+      <circle class="seal-inner" cx="60" cy="60" r="44" stroke-dasharray="3 5" />
+      <circle class="node" data-line="ff" cx="60" cy="6" r="4" />
+      <circle class="node" data-line="fm" cx="114" cy="60" r="4" />
+      <circle class="node" data-line="mf" cx="60" cy="114" r="4" />
+      <circle class="node" data-line="mm" cx="6" cy="60" r="4" />
+      <path class="seal-arc" data-line="ff" d="M32 54A28 28 0 0 1 60 28" />
+      <path class="seal-arc" data-line="fm" d="M60 28A28 28 0 0 1 88 54" />
+      <g class="seal-table" transform="translate(42 46) scale(3)">
+        <rect width="12" height="3" rx="1" />
+        <rect x="1.5" y="4" width="3" height="6" rx="0.5" />
+        <rect x="7.5" y="4" width="3" height="6" rx="0.5" />
+      </g>
+    </svg>
+  }
+
+  @case ('flourish') {
+    <svg viewBox="0 0 320 34" fill="none">
+      <path
+        class="flourish draw-1"
+        data-line="ff"
+        pathLength="1"
+        d="M4 22C74 8 158 28 232 16C268 10 294 8 316 11"
+      />
+      <path
+        class="flourish draw-2"
+        data-line="fm"
+        pathLength="1"
+        d="M12 26C86 13 164 30 238 20C272 15 294 14 312 16"
+      />
+      <path
+        class="flourish draw-3"
+        data-line="mf"
+        pathLength="1"
+        d="M22 29C96 19 170 32 246 24C276 20 294 20 308 21"
+      />
+      <path
+        class="flourish draw-4"
+        data-line="mm"
+        pathLength="1"
+        d="M36 31C112 24 182 34 252 28C280 25 294 25 304 26"
+      />
+    </svg>
+  }
+}

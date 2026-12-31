@@ -1389,7 +1389,8 @@
     "privatePerson": "Aner is made and run by a private person, captainDuckay on GitHub, and not by a company. <link>Write there</link> if you have a question about your privacy. What you write is public, so leave out anything personal.",
     "lastChanged": "Last changed on 30 December 2026.",
     "websiteToPublish": "The website you are making from a tree, without what is private",
-    "lookBeforeYouPublish": "So you can look at it before you publish it"
+    "lookBeforeYouPublish": "So you can look at it before you publish it",
+    "whyIMadeAner": "<link>Why I made Aner</link> tells the story behind it."
   },
   "reading": {
     "gedcomViewerOpenGedFile": "GEDCOM viewer: open a .ged file without uploading it",
@@ -1412,7 +1413,9 @@
     "whatAnerKeeps": "What Aner keeps, what the web host sees, and what the GDPR says about your family tree. No account, no cookies, and your tree stays in your browser.",
     "whatPlacesWereLike": "What the parish or town was like when your ancestors lived there, and what happened meanwhile. How Aner tells it, where the figures come from, and how far to trust them.",
     "publishYourFamilyTree": "How to publish your family tree on your own website",
-    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, on Cloudflare or with Docker."
+    "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, on Cloudflare or with Docker.",
+    "whyIMadeAner": "Why I made Aner, a free and open source family tree",
+    "whyAnerIsFree": "The developer behind Aner tells why it is free, open source and private: about losing control of a family tree, the love of the craft, and not forcing anyone."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1534,7 +1537,8 @@
     "whatSurnamesTell": "What surnames tell",
     "privacy": "Privacy",
     "whatItWasLike": "What it was like back then",
-    "publishYourTree": "Publish your tree"
+    "publishYourTree": "Publish your tree",
+    "whyIMadeAner": "Why I made Aner"
   },
   "sourceEntry": {
     "notUsed": "Not used",
@@ -1835,5 +1839,25 @@
   },
   "unkeptPages": {
     "howToKeep": "Open each page, save it as a PDF or take a picture of it, and add it here. The copy follows your tree when you save the file."
+  },
+  "whyIMadeAner": {
+    "heading": "Why I made Aner",
+    "subscriptionWasRunningOut": "My MyHeritage subscription was running out, and I took a good look at the tree I had there. Most of it was smart matches: links to what other people believed about my family. It is a clever feature, but I didn’t feel in control of my own tree.",
+    "letAnAiLoose": "So I let an AI loose on the internet to research my family. It came back with far more than I had before, and with sources to back it up. Suddenly I needed a place to keep it.",
+    "startedBuilding": "I’m a software developer, and I love a big project. Family trees already have a shared file format, GEDCOM, and what a family tree program should do is well known. Putting two and two together, I started building my own place, and added what I had been missing: everything free, and everything private.",
+    "openSourceAndCraft": "Open source and craft",
+    "creativePlayground": "All my life I’ve supported open source: we help each other out, and give a little back to the community. <strong>To me, the internet is a creative playground where people can run free like artists.</strong> I have deep respect for people who spend their spare time modding a game just for the love of the craft.",
+    "joyFromHelping": "Some people want to make money on what they invent, and godspeed to them. I’m not one of them. I get my joy from helping out and getting recognition for a real job well done.",
+    "onePersonWithAnIdea": "AI only speeds up that side of the internet. One person with an idea can now build what used to take a whole company. Aner is my contribution to that world: it is free to use, and <link>the source code is open</link>. Use it, change it, or build something better from it.",
+    "motivateDontEnforce": "Motivate, don’t enforce",
+    "myMotto": "<strong>“Motivate rather than enforce” has always been my motto.</strong> Too often, software tries to squeeze people into boxes designed by someone who doesn’t know them or their situation: accounts you have to create, subscriptions that lock you in, and rigid rules made by people who are sure they know best.",
+    "theOpposite": "I wanted Aner to be the opposite. It gives you tools and suggests where you might look next, without forcing you down one path. There is no account to sign up for and no paywall waiting down the road. Your tree stays in a standard file, so if you ever prefer another program, you can just take it and go.",
+    "simpleAndPrivate": "Simple and private",
+    "simplestRoute": "The internet is a living, breathing thing with its ups and downs, and nobody truly controls it. I’m a developer, not a lawyer, and I believe in keeping things simple. Rather than collecting people’s family trees on a server and wrestling with all the rules around holding personal data, I took the simplest route: <strong>Aner never sees your tree at all.</strong>",
+    "asAEuropean": "Everything stays in your browser and in a file that is yours. Europe asks for more privacy online, and as a European I’m happy to build it that way.",
+    "whatItCosts": "What it costs",
+    "noProfit": "I don’t want to profit from Aner. Hosting and AI tools do cost money, so if someone wants to help cover those costs, I always appreciate it. It won’t buy anyone access to your family, because I don’t have it either.",
+    "notSilent": "And if nobody does, I will gladly pay for it myself. <strong>I would rather do that than stay silent with my art.</strong>",
+    "signature": "Nicki"
   }
 }

@@ -15,6 +15,7 @@ const readingPages = [
   'free-archives/',
   'what-was-it-like-back-then/',
   'myheritage-alternative/',
+  'why-i-made-aner/',
   'privacy/',
 ];
 

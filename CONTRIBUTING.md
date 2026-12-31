@@ -53,6 +53,7 @@ These rules keep it that way:
 
 - **The front page** (`home/`) is built ahead of time and becomes interactive when the code arrives. Parts that never change are marked `hydrate never` and need no code at all.
 - **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no code but the small script of the settings. Write them as components, but with plain links, because nothing else in them will run. Add the address to `readingPages` in `site-footer/constants.ts` as well.
+- **The personal page** (`why-i-made-aner/`) is a page to read with a studio layout of its own, using bespoke artwork in Aner’s four grandparent colours (`story-art/`).
 - **The tree** lives behind `#` in the address. The part after `#` is never sent to the host.
 
 `scripts/finish-site.ts` runs after the build. It puts the styles into the pages, allows exactly the inline scripts that are there in the content security policy, removes the code from the pages to read, saves what each page says in the other languages, and writes `sitemap.xml`.
