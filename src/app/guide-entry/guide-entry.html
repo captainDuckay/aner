@@ -1,0 +1,7 @@
+@if (section(); as section) {
+  <p class="section">{{ section.name | translate }}</p>
+}
+<h2>
+  <a [href]="article().path + '/'">{{ article().name | translate }}</a>
+</h2>
+<p class="description">{{ article().description | translate }}</p>

@@ -1,5 +1,5 @@
 import { type Browser, chromium } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { printedCharts } from '../src/app/cousin-chart/constants.ts';
 import { toWebp } from './webp.ts';
@@ -14,6 +14,7 @@ const views = {
   'time-and-place': 'times/I8',
   'next-steps': 'next/start',
   'family-book': 'book/start',
+  sources: 'sources/start',
 };
 const languages = {
   en: { locale: 'en-GB', promise: 'Free, with no account. Your family never leaves your device.' },
@@ -57,7 +58,8 @@ const takeViews = async (browser: Browser, language: Language): Promise<void> =>
     const picture = await page.screenshot();
     writeFileSync(join(folder, `${name}.webp`), await toWebp(page, picture));
     writeFileSync(join(folder, `${name}-small.webp`), await toWebp(page, picture, 900));
-    if (language === 'en') writeFileSync(join(root, 'docs', `${name}.png`), picture);
+    const inReadme = join(root, 'docs', `${name}.png`);
+    if (language === 'en' && existsSync(inReadme)) writeFileSync(inReadme, picture);
   }
   await context.close();
 };

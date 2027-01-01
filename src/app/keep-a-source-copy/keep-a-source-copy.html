@@ -1,0 +1,36 @@
+<app-reading
+  [heading]="'keepASourceCopy.heading' | translate"
+  [introduction]="'keepASourceCopy.introduction' | translate"
+>
+  <img
+    appScreenshot="highlight-in-source"
+    isFirst
+    [alt]="'keepASourceCopy.sourceAlt' | translate"
+  />
+
+  <h2>{{ 'keepASourceCopy.saveThePage' | translate }}</h2>
+  <p>{{ 'keepASourceCopy.saveItYourself' | translate }}</p>
+  <p>{{ 'keepASourceCopy.whyNotAutomatic' | translate }}</p>
+
+  <h2>{{ 'keepASourceCopy.addIt' | translate }}</h2>
+  <ol>
+    <li>{{ 'keepASourceCopy.openPerson' | translate }}</li>
+    <li app-phrase="keepASourceCopy.pressKeep"></li>
+    <li>{{ 'keepASourceCopy.chooseFile' | translate }}</li>
+  </ol>
+  <p>{{ 'keepASourceCopy.noSourceYet' | translate }}</p>
+
+  <h2>{{ 'keepASourceCopy.oncePerPage' | translate }}</h2>
+  <p>{{ 'keepASourceCopy.sharedByAll' | translate }}</p>
+
+  <h2>{{ 'keepASourceCopy.findMissing' | translate }}</h2>
+  <p app-phrase="keepASourceCopy.listOfMissing"></p>
+  <p>{{ 'keepASourceCopy.otherTrees' | translate }}</p>
+
+  <h2>{{ 'keepASourceCopy.whereItIs' | translate }}</h2>
+  <p>{{ 'keepASourceCopy.followsTree' | translate }}</p>
+  <p app-phrase="keepASourceCopy.whenPublishing" [links]="{ link: 'publish-your-tree/' }"></p>
+
+  <h2>{{ 'keepASourceCopy.andThen' | translate }}</h2>
+  <p app-phrase="keepASourceCopy.highlightIt" [links]="{ link: 'highlight-a-source/' }"></p>
+</app-reading>

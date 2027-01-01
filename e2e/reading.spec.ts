@@ -34,22 +34,73 @@ test('every page in the sitemap can be read, linked to and followed', async ({ p
   expect([...links].filter((link) => !paths.includes(link))).toEqual([]);
 });
 
-test('the blog leads from the front page to every guide', async ({ page, request }) => {
+test('the guide leads from the front page to every article and every tag', async ({
+  page,
+  request,
+}) => {
   await page.goto('/');
-  await page.getByRole('banner').getByRole('link', { name: 'Blog' }).click();
-  await expect(page).toHaveURL('/blog/');
+  await page.getByRole('banner').getByRole('link', { name: 'Guide' }).click();
+  await expect(page).toHaveURL('/guide/');
 
-  const entries = page.getByRole('main').getByRole('link');
-  const listed = await entries.evaluateAll((all) =>
-    (all as HTMLAnchorElement[]).map(({ pathname }) => pathname),
+  const listed = await page
+    .getByRole('main')
+    .getByRole('link')
+    .evaluateAll((all) => (all as HTMLAnchorElement[]).map(({ pathname }) => pathname));
+  const otherPages = ['/', '/guide/', '/privacy/'];
+  const inGuide = (await listPages(request)).filter((path) => !otherPages.includes(path));
+  expect(listed.toSorted()).toEqual(inGuide.toSorted());
+});
+
+test('a tag leads to articles in several sections, and every article to its tags', async ({
+  page,
+}) => {
+  await page.goto('/keep-a-source-copy/');
+  const tags = page.getByRole('navigation', { name: 'Tags' });
+  await tags.getByRole('link', { name: 'Church books' }).click();
+  await expect(page).toHaveURL('/guide/church-books/');
+  await expect(tags.getByRole('link', { name: 'Church books' })).toHaveAttribute(
+    'aria-current',
+    'page',
   );
-  const otherPages = ['/', '/blog/', '/privacy/'];
-  const guides = (await listPages(request)).filter((path) => !otherPages.includes(path));
-  expect(listed.toSorted()).toEqual(guides.toSorted());
 
-  await entries.first().click();
-  await expect(page).toHaveURL(listed[0]);
-  await expect(page.getByRole('main').locator('time')).toBeVisible();
+  const entries = page.getByRole('main').getByRole('listitem');
+  await expect(entries.filter({ hasText: 'Sources and proof' })).toHaveCount(2);
+  await entries.filter({ hasText: 'Research' }).getByRole('link').click();
+  await expect(page).toHaveURL('/free-archives/');
+});
+
+test('the menu of the guide shows where you are, and folds away on a phone', async ({ page }) => {
+  await page.goto('/highlight-a-source/');
+  const menu = page.getByRole('navigation', { name: 'Guide menu' });
+  await expect(menu.locator('[aria-current]')).toHaveText('Highlight the line that proves it');
+  await menu.getByText('Print and share').click();
+  await menu.getByRole('link', { name: 'Print your family tree' }).click();
+  await expect(page).toHaveURL('/print-family-tree/');
+
+  await page.setViewportSize(phone);
+  await expect(menu.getByText('Get started')).toBeHidden();
+  await menu.getByText('Everything in the guide').click();
+  await menu.getByText('Get started').click();
+  await menu.getByRole('link', { name: 'Open a GEDCOM file' }).click();
+  await expect(page).toHaveURL('/gedcom-viewer/');
+});
+
+test('an article leads to its own headings and to the next article', async ({ page }) => {
+  await page.goto('/all-your-sources/');
+  await page
+    .getByRole('navigation', { name: 'On this page' })
+    .getByRole('link', { name: 'Tidy up' })
+    .click();
+  await expect(page).toHaveURL('/all-your-sources/#tidy-up');
+  await expect(page.getByRole('heading', { name: 'Tidy up' })).toBeInViewport();
+
+  await page.getByRole('link', { name: 'Next Free archives' }).click();
+  await expect(page).toHaveURL('/free-archives/');
+});
+
+test('the old address of the blog leads to the guide', async ({ page }) => {
+  await page.goto('/blog/');
+  await expect(page).toHaveURL('/guide/');
 });
 
 test('every chart to print can be downloaded', async ({ page, request }) => {

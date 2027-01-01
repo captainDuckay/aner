@@ -1,3 +1,5 @@
+/blog /guide/ 301
+/blog/ /guide/ 301
 /da / 301
 /da/* /:splat 301
 /viewer/map/* /map/:splat 301

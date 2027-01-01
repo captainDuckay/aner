@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+time {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+a {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 620;
+  line-height: 1.35;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--connector);
+      background: var(--hover);
+    }
+  }
+}
+
+[rel='next'] {
+  grid-column: 2;
+  text-align: end;
+}
+
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}

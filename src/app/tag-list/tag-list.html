@@ -1,0 +1,12 @@
+<ul>
+  @for (entry of entries(); track entry.tag) {
+    <li>
+      <a [href]="entry.address" [attr.aria-current]="entry.tag === current() ? 'page' : null">
+        {{ entry.name }}
+        @if (isCounted()) {
+          <small>{{ entry.count }}</small>
+        }
+      </a>
+    </li>
+  }
+</ul>

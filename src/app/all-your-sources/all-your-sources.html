@@ -1,0 +1,27 @@
+<app-reading
+  [heading]="'allYourSources.heading' | translate"
+  [introduction]="'allYourSources.introduction' | translate"
+>
+  <img appScreenshot="sources" isFirst [alt]="'allYourSources.listAlt' | translate" />
+
+  <h2>{{ 'allYourSources.whereItIs' | translate }}</h2>
+  <p app-phrase="allYourSources.openIt" [links]="{ link: '#/example' }"></p>
+  <p app-phrase="allYourSources.fromPerson"></p>
+
+  <h2>{{ 'allYourSources.seeWhatItTells' | translate }}</h2>
+  <p>{{ 'allYourSources.openASource' | translate }}</p>
+
+  <h2>{{ 'allYourSources.correctOnce' | translate }}</h2>
+  <p>{{ 'allYourSources.editIt' | translate }}</p>
+  <p>{{ 'allYourSources.mergeByName' | translate }}</p>
+
+  <h2>{{ 'allYourSources.tidyUp' | translate }}</h2>
+  <p>{{ 'allYourSources.whenNeeded' | translate }}</p>
+  <ul>
+    <li app-phrase="allYourSources.mergeRepeated"></li>
+    <li app-phrase="allYourSources.removeUnused"></li>
+  </ul>
+
+  <h2>{{ 'allYourSources.notKeptYet' | translate }}</h2>
+  <p app-phrase="allYourSources.keepThem" [links]="{ link: 'keep-a-source-copy/' }"></p>
+</app-reading>

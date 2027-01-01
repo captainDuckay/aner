@@ -38,6 +38,23 @@ a {
   }
 }
 
+.section {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.5;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--family);
+  }
+}
+
 .description {
   color: var(--muted);
   font-size: 16px;

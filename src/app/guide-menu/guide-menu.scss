@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  font-size: 15px;
+}
+
+.menu {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 620;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+msr-expand-more-icon {
+  color: var(--muted);
+  font-size: 22px;
+
+  .menu[open] & {
+    rotate: 180deg;
+  }
+}
+
+[app-menu-section] {
+  margin-inline: 16px;
+}
+
+/* Beside the article the menu is always open. A browser that cannot do that keeps the button. */
+@supports selector(::details-content) {
+  @media (min-width: 900px) {
+    .menu {
+      border: 0;
+      background: none;
+
+      &::details-content {
+        content-visibility: visible;
+      }
+    }
+
+    .menu > summary {
+      display: none;
+    }
+
+    [app-menu-section] {
+      margin-inline: 0;
+    }
+
+    summary + [app-menu-section] {
+      border-top: 0;
+    }
+  }
+}

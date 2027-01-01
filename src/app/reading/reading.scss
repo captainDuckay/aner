@@ -51,14 +51,66 @@ main {
   max-width: 960px;
 }
 
+:host(.is-in-guide) {
+  grid-template-rows: auto auto 1fr auto;
+
+  header {
+    max-width: none;
+  }
+
+  [app-page-contents] {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    grid-template-columns: 224px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(36px, 4vw, 56px);
+    padding-inline: max(clamp(20px, 4vw, 40px), (100% - 1360px) / 2);
+
+    header,
+    footer {
+      grid-column: 1 / -1;
+    }
+
+    main {
+      margin-inline: 0;
+    }
+
+    [app-guide-menu],
+    [app-page-contents] {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+    }
+
+    [app-guide-menu] {
+      margin-inline: -10px;
+      padding-inline: 10px;
+    }
+  }
+}
+
+@media (min-width: 1240px) {
+  :host(.is-in-guide):has([app-page-contents]) {
+    grid-template-columns: 224px minmax(0, 1fr) 184px;
+
+    [app-page-contents] {
+      display: block;
+    }
+  }
+}
+
 .page-hero {
   display: grid;
   gap: 18px;
   margin-bottom: 12px;
 }
 
-.page-hero [app-post-line] {
-  margin: 0;
+.page-hero [app-tag-list] {
+  margin-top: 0;
 }
 
 .accent-bar {
@@ -171,6 +223,11 @@ footer {
 
   header a::after {
     content: '.app';
+  }
+
+  :host(.is-in-guide) {
+    display: block;
+    padding: 0;
   }
 
   main,

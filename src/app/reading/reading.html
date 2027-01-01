@@ -3,16 +3,30 @@
   <div class="no-print" app-site-menu></div>
 </header>
 
+@if (isInGuide) {
+  <nav app-guide-menu class="no-print" [current]="article"></nav>
+}
+
 <main>
   <div class="page-hero">
     <div class="accent-bar" aria-hidden="true"></div>
-    @if (post) {
-      <p app-post-line [post]="post"></p>
+    @if (isPartOfGuide) {
+      <nav app-crumbs class="no-print" [article]="article"></nav>
     }
     <h1>{{ heading() }}</h1>
     <p class="introduction">{{ introduction() }}</p>
+    @if (article) {
+      <nav app-tag-list class="no-print" [tags]="article.tags"></nav>
+    }
   </div>
   <ng-content />
+  @if (article) {
+    <app-article-end class="no-print" [article]="article" />
+  }
 </main>
+
+@if (headings().length > 0) {
+  <nav app-page-contents class="no-print" [headings]="headings()"></nav>
+}
 
 <footer class="no-print" app-site-footer></footer>

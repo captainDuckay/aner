@@ -1,0 +1,12 @@
+:host .by-tag {
+  margin-top: 36px;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}

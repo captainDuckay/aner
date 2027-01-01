@@ -1,27 +1,36 @@
 import { Route, Routes } from '@angular/router';
-import { Blog } from '../blog/blog';
-import { Post } from '../blog/models';
-import { posts } from '../blog/posts';
+import { allTags, guidePath, tagDetails } from '../guide/constants';
+import { articles, pathOfTag } from '../guide/functions';
+import { Guide } from '../guide/guide';
+import { Article } from '../guide/models';
+import { Tag } from '../guide/types';
+import { GuideTag } from '../guide-tag/guide-tag';
 import { NotFound } from '../not-found/not-found';
 import { Privacy } from '../privacy/privacy';
 
-const toRoute = (post: Post): Route => ({
-  path: post.path,
-  component: post.component,
-  title: post.title,
-  data: { description: post.description, post },
+const toArticleRoute = (article: Article): Route => ({
+  path: article.path,
+  loadComponent: article.load,
+  title: article.title,
+  data: { description: article.description, article, isInGuide: true },
+});
+
+const toTagRoute = (tag: Tag): Route => ({
+  path: pathOfTag(tag),
+  component: GuideTag,
+  title: tagDetails[tag].title,
+  data: { description: tagDetails[tag].holds, tag, isInGuide: true },
 });
 
 export const readingRoutes: Routes = [
   {
-    path: 'blog',
-    component: Blog,
-    title: 'blog.title',
-    data: {
-      description: 'blog.description',
-    },
+    path: guidePath,
+    component: Guide,
+    title: 'guide.title',
+    data: { description: 'guide.description', isInGuide: true },
   },
-  ...posts.map(toRoute),
+  ...allTags.map(toTagRoute),
+  ...articles.map(toArticleRoute),
   {
     path: 'privacy',
     component: Privacy,

@@ -1,0 +1,36 @@
+:host {
+  font-size: 14px;
+}
+
+p {
+  margin: 0 0 8px;
+  font-weight: 650;
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scroll-target-group: auto;
+}
+
+a {
+  display: block;
+  padding: 5px 0 5px 14px;
+  border-inline-start: 2px solid var(--line);
+  color: var(--muted);
+  line-height: 1.35;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  &:target-current {
+    border-color: var(--family);
+    color: var(--ink);
+    font-weight: 600;
+  }
+}

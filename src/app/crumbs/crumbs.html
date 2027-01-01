@@ -1,0 +1,5 @@
+<a [href]="guideAddress">{{ 'common.guide' | translate }}</a>
+@if (section(); as section) {
+  <span aria-hidden="true">/</span>
+  <a [href]="guideAddress + '#' + section.anchor">{{ section.name | translate }}</a>
+}

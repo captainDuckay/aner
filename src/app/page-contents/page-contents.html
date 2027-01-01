@@ -1,0 +1,8 @@
+<p>{{ label() }}</p>
+<ol>
+  @for (heading of headings(); track heading.address) {
+    <li>
+      <a [href]="heading.address">{{ heading.text }}</a>
+    </li>
+  }
+</ol>

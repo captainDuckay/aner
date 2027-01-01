@@ -1,0 +1,9 @@
+<h2>{{ section().name | translate }}</h2>
+<p>{{ section().holds | translate }}</p>
+<ul>
+  @for (article of section().articles; track article.path) {
+    <li>
+      <a [href]="article.path + '/'">{{ article.name | translate }}</a>
+    </li>
+  }
+</ul>

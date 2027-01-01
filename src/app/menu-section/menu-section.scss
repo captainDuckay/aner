@@ -1,0 +1,61 @@
+:host {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+msr-chevron-right-icon {
+  color: var(--muted);
+  font-size: 20px;
+  transition: rotate 150ms ease-out;
+}
+
+:host([open]) msr-chevron-right-icon {
+  rotate: 90deg;
+}
+
+ul {
+  margin: 0 -10px 12px;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  line-height: 1.35;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--hover);
+      color: var(--ink);
+    }
+  }
+
+  &[aria-current] {
+    background: color-mix(in oklab, var(--family) 14%, transparent);
+    color: var(--ink);
+    font-weight: 620;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  msr-chevron-right-icon {
+    transition-duration: 1ms;
+  }
+}

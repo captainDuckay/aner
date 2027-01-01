@@ -1,0 +1,12 @@
+<app-reading
+  width="wide"
+  [heading]="details.name | translate"
+  [introduction]="details.holds | translate"
+>
+  <nav app-tag-list [tags]="tags" [current]="tag" [isCounted]="true"></nav>
+  <ul class="entries">
+    @for (article of articles; track article.path) {
+      <li app-guide-entry [article]="article"></li>
+    }
+  </ul>
+</app-reading>

@@ -149,6 +149,7 @@ const saveTranslation = (page: string, language: string): string => {
   const content = title + (page === frontPage ? removeRunningScripts(body) : removeCode(body));
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 8);
   const file = `${translatedPages}/${language}/${nameOf(page)}-${hash}.txt`;
+  mkdirSync(join(site, dirname(file)), { recursive: true });
   writeFileSync(join(site, file), content);
   return file;
 };
@@ -189,9 +190,6 @@ rmSync(join(site, 'index.csr.html'));
 const isTranslated = (page: string): boolean =>
   otherLanguages.some((language) => page.startsWith(`${language}/`));
 const pages = globSync('**/*.html', { cwd: site }).filter((page) => !isTranslated(page));
-for (const language of otherLanguages) {
-  mkdirSync(join(site, translatedPages, language), { recursive: true });
-}
 for (const page of pages) {
   const file = join(site, page);
   writeFileSync(file, finish(page, readFileSync(file, 'utf8')));

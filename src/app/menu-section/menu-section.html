@@ -1,0 +1,13 @@
+<summary>
+  {{ section().name | translate }}
+  <msr-chevron-right-icon aria-hidden="true" />
+</summary>
+<ul>
+  @for (article of section().articles; track article.path) {
+    <li>
+      <a [href]="article.path + '/'" [attr.aria-current]="article === current() ? 'page' : null">{{
+        article.name | translate
+      }}</a>
+    </li>
+  }
+</ul>

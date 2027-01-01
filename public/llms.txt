@@ -32,21 +32,41 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 
 ## Read
 
-- [Blog](https://aner.app/blog/): all the guides below in one list, the newest first
+- [Guide](https://aner.app/guide/): all of the articles below, by section and by tag
+
+### Get started
+
 - [How to start a family tree](https://aner.app/how-to-start-a-family-tree/): six steps for beginners, from asking the oldest in the family to finding and citing records
 - [GEDCOM viewer](https://aner.app/gedcom-viewer/): what a GEDCOM file is, and how to open one without uploading it
 - [Move your tree](https://aner.app/move-your-tree/): how to export a tree and its photos from MyHeritage, Ancestry, Geni, Findmypast and FamilySearch
-- [Put your family tree on a website](https://aner.app/publish-your-tree/): how to make a read-only site without living people, put it on Cloudflare or run it with Docker, and let relatives find it through search engines
-- [Family tree templates](https://aner.app/family-tree-template/): blank ancestor charts, a fan chart and a family group sheet as free PDFs
-- [Print your family tree](https://aner.app/print-family-tree/): which paper a fan or a tree of 4 to 8 generations needs, and how to print it at home or as a poster
-- [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA
-- [Nordic surnames](https://aner.app/nordic-surnames/): how patronymics such as Jensen and Jensdatter worked, how to find the father from them, and when names became fixed in each country
-- [A highlighter for old books](https://aner.app/highlighter-for-old-books/): how to mark old handwriting with a highlighter, an underline and an arrow, and which one fits what
-- [The line that proves it](https://aner.app/highlight-a-source/): how to keep a book with the event it proves, and highlight the line that matters on a page of it
-- [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
+
+### The views
+
 - [What was it like back then?](https://aner.app/what-was-it-like-back-then/): how Aner tells what a parish or town was like when somebody lived there, where the figures and events come from, how far to trust them, and which sites it links to for each country
-- [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
+
+### Sources and proof
+
+- [Keep a copy of a source](https://aner.app/keep-a-source-copy/): how to save a page from an archive beside the event it proves, and find the sources that are still only on the web
+- [The line that proves it](https://aner.app/highlight-a-source/): how to keep a book with the event it proves, and highlight the line that matters on a page of it
+- [A highlighter for old books](https://aner.app/highlighter-for-old-books/): how to mark old handwriting with a highlighter, an underline and an arrow, and which one fits what
+- [All your sources in one list](https://aner.app/all-your-sources/): how to see everything a source tells, correct it in one place, and merge the ones that are there twice
+
+### Research
+
+- [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
+- [Nordic surnames](https://aner.app/nordic-surnames/): how patronymics such as Jensen and Jensdatter worked, how to find the father from them, and when names became fixed in each country
+- [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA
+
+### Print and share
+
+- [Print your family tree](https://aner.app/print-family-tree/): which paper a fan or a tree of 4 to 8 generations needs, and how to print it at home or as a poster
+- [Family tree templates](https://aner.app/family-tree-template/): blank ancestor charts, a fan chart and a family group sheet as free PDFs
+- [Put your family tree on a website](https://aner.app/publish-your-tree/): how to make a read-only site without living people, put it on Cloudflare or run it with Docker, and let relatives find it through search engines
+
+### About Aner
+
 - [Why I made Aner](https://aner.app/why-i-made-aner/): the developer behind Aner on why it is free, open source and private
+- [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
 - [Privacy and GDPR](https://aner.app/privacy/): what is kept in the browser, what the web host sees, and what the GDPR says about a family tree
 
 ## In Danish

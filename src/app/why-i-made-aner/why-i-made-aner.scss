@@ -178,6 +178,11 @@ h1 {
   }
 }
 
+app-article-end {
+  margin-top: 0;
+  padding-inline: var(--margin);
+}
+
 footer {
   margin-top: clamp(64px, 8vw, 112px);
   padding-inline: var(--margin);

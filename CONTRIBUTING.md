@@ -54,7 +54,9 @@ These rules keep it that way:
 `pnpm build` makes finished HTML for every address outside the tree, so the text is there before any code runs.
 
 - **The front page** (`home/`) is built ahead of time and becomes interactive when the code arrives. Parts that never change are marked `hydrate never` and need no code at all.
-- **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no code but the small script of the settings. Write them as components, but with plain links, because nothing else in them will run. To add one, write the component and put it first in `blog/posts.ts` with a title, a description, a topic and the date. The address, the list on `/blog/` and the sitemap follow from that. Add it to `public/llms.txt` as well.
+- **The pages to read** (`gedcom-viewer/`, `move-your-tree/` and the others in `reading/reading.routes.ts`) contain no code but the small script of the settings. Write them as components, but with plain links, because nothing else in them will run.
+- **The guide** (`guide/`) gathers them. An article has one place in a section and one or more tags. To add one, write the component and put it in `guide/sections.ts`, where the next one in the section would look for it. The address, the menu, the list on `/guide/`, the pages of its tags, the contents of the page and the sitemap follow from that. Add it to `public/llms.txt` as well, and change `updated` when you change what it says.
+- **A tag** (`tagDetails` in `guide/constants.ts`) is a word that people look for and that goes across the sections. It has a page of its own, so give it a title and a sentence. A test checks that at least two articles have it.
 - **The personal page** (`why-i-made-aner/`) is a page to read with a studio layout of its own, using bespoke artwork in Aner’s four grandparent colours (`story-art/`).
 - **The tree** lives behind `#` in the address. The part after `#` is never sent to the host.
 

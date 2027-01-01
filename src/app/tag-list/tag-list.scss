@@ -1,0 +1,51 @@
+:host {
+  display: block;
+  margin-top: 14px;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--connector);
+      background: var(--hover);
+    }
+  }
+
+  &[aria-current] {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--on-action);
+  }
+}
+
+small {
+  color: var(--muted);
+  font-size: 13px;
+
+  [aria-current] & {
+    color: inherit;
+  }
+}

@@ -1,0 +1,9 @@
+<details class="menu">
+  <summary>
+    {{ 'guide.allArticles' | translate }}
+    <msr-expand-more-icon aria-hidden="true" />
+  </summary>
+  @for (section of sections; track section.anchor) {
+    <details app-menu-section [section]="section" [current]="current()"></details>
+  }
+</details>

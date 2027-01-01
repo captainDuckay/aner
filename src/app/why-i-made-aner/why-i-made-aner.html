@@ -12,9 +12,10 @@
         <span data-line="mf"></span>
         <span data-line="mm"></span>
       </div>
+      <nav app-crumbs class="no-print" [article]="article"></nav>
       <h1>{{ 'whyIMadeAner.heading' | translate }}</h1>
       <div class="spectrum" aria-hidden="true"></div>
-      <p app-post-line [post]="post"></p>
+      <nav app-tag-list class="no-print" [tags]="article.tags"></nav>
     </div>
     <app-story-art class="hero-art" scene="origin" />
   </div>
@@ -41,6 +42,8 @@
       <app-story-art class="seal" scene="seal" />
     </div>
   </section>
+
+  <app-article-end class="no-print" [article]="article" />
 </main>
 
 <footer class="no-print" app-site-footer></footer>

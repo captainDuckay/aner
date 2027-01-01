@@ -1,7 +1,7 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
-import { Post } from '../blog/models';
+import { Article } from '../guide/models';
 import { languages, siteAddress } from '../language/constants';
 import { currentLocale, picturePath, translate } from '../language/functions';
 import { TranslationKey } from '../language/types';
@@ -22,14 +22,14 @@ export class PageHead extends PageTitle {
       return;
     }
 
-    const post: Post | undefined = page.data['post'];
+    const article: Article | undefined = page.data['article'];
     const path = page.url.map(({ path }) => `${path}/`).join('');
     const address = `${siteAddress}${path}`;
     const title = translate(page.title as TranslationKey);
     const description = translate(page.data['description'] ?? siteDescription);
     this.#meta.updateTag({ name: 'description', content: description });
     this.#meta.addTags([
-      { property: 'og:type', content: post ? 'article' : 'website' },
+      { property: 'og:type', content: article ? 'article' : 'website' },
       { property: 'og:site_name', content: 'Aner' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
@@ -45,8 +45,8 @@ export class PageHead extends PageTitle {
       { name: 'twitter:card', content: 'summary_large_image' },
     ]);
 
-    if (post) {
-      this.#meta.addTag({ property: 'article:published_time', content: post.published });
+    if (article) {
+      this.#meta.addTag({ property: 'article:modified_time', content: article.updated });
     }
 
     const link = this.#document.createElement('link');

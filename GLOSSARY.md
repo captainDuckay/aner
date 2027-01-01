@@ -4,6 +4,24 @@ The words for family trees that people keep themselves, research, and sometimes 
 
 ## Language
 
+### The guide
+
+**Guide**:
+Everything there is to read about Aner and about family history, in **Sections**.
+_Avoid_: Blog, docs, help
+
+**Article**:
+One page of the **Guide** about one subject. It is in one **Section** and has one or more **Tags**.
+_Avoid_: Post, guide
+
+**Section**:
+A part of the **Guide** that can be read from the beginning to the end.
+_Avoid_: Category, topic
+
+**Tag**:
+A subject that goes across the **Sections**, with a page that lists its **Articles**.
+_Avoid_: Topic, label
+
 ### The tree and where it is
 
 **Tree**:
