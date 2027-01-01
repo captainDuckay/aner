@@ -84,6 +84,28 @@ describe('what an agent can change', () => {
     expect(() => planParentJudgement(open, 'I5', { answer: 'no' })).toThrow('no parents');
   });
 
+  it('does not judge a family that only tells who the siblings are', () => {
+    const facts = { givenName: 'Niels', surname: 'Vang' };
+    const withSibling = after(planNewPerson(open, { personId: 'I5', relation: 'sibling' }, facts));
+    expect(() => planParentJudgement(withSibling, 'I5', { answer: 'no' })).toThrow('no parents');
+  });
+
+  it('does not bring a new partner or child into a family with only a disproved child', () => {
+    const lone = openTree(
+      [
+        '0 @I1@ INDI\n1 NAME Peder /Holm/\n1 SEX M\n1 FAMS @F1@',
+        '0 @I2@ INDI\n1 NAME Anna /Holm/\n1 FAMC @F1@\n2 STAT disproven',
+        '0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I2@',
+      ].join('\n'),
+    );
+    for (const relation of ['partner', 'child'] as const) {
+      const plan = planNewPerson(lone, { personId: 'I1', relation }, { givenName: 'Karen' });
+      const { tree } = openTree(writeGedcom(plan.change(lone.records)));
+      expect(tree.families.get('F1')).toMatchObject({ motherId: undefined, childIds: [] });
+      expect(tree.people.get('I1')?.partnerFamilyIds).toHaveLength(2);
+    }
+  });
+
   it('corrects only what it was told, and says when a date is not understood', () => {
     const changed = after(planPersonFacts(open, 'I1', { birthPlace: 'Skagen, Denmark' }));
     const { birth } = findPerson(changed, 'I1');

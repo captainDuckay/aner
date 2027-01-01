@@ -98,7 +98,11 @@ const describeForSearch = (
     ),
     sibling: hasUncertainParents(person)
       ? undefined
-      : referAll(siblingsOf(tree, person).filter((sibling) => !hasUncertainParents(sibling))),
+      : referAll(
+          siblingsOf(tree, person).filter(
+            (sibling) => !hasUncertainParents(sibling, person.parentFamilyIds[0]),
+          ),
+        ),
   };
 };
 

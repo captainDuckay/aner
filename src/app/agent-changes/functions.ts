@@ -4,7 +4,7 @@ import { findEvent, findPerson } from '../agent-answers/functions';
 import { OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
-import { parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
+import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
 import { Doubt, NameKind } from '../family-tree/types';
 import { translate } from '../language/functions';
@@ -210,7 +210,10 @@ export const planParentJudgement = (
   { answer, reason }: ParentJudgement,
 ): PlannedChange => {
   const person = findPerson(open, personId);
-  const familyId = person.parentFamilyIds[0] ?? person.disprovedFamilyIds[0];
+  const familyId = [...person.parentFamilyIds, ...person.disprovedFamilyIds].find((id) => {
+    const family = open.tree.families.get(id);
+    return family && parentsIn(open.tree, family).length > 0;
+  });
   if (!familyId) throw new AgentProblem(`${person.name} has no parents in this tree.`);
   return {
     description: translate('parentDoubt.saved'),

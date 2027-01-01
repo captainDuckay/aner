@@ -364,6 +364,7 @@ describe('doubt about the parents', () => {
       ),
     );
     expect(otherSiblingsOf(tree, annaIn(tree))).toEqual([]);
+    expect(siblingsOf(tree, tree.people.get('I4')!)).toEqual([]);
   });
 
   it('is read again when only the child was changed', () => {

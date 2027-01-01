@@ -120,6 +120,78 @@ describe('disproved parents', () => {
     expect(text).toContain('The baptism names another father');
     expect(text).not.toContain('Nora');
   });
+
+  it.each([false, true])('do not become the parents of someone private', (keepsEveryone) => {
+    const { tree, reasons } = publish(
+      [
+        ...person('I1', 'Nora /Berg/', ...born('1990')),
+        '1 FAMC @F1@',
+        '2 STAT disproven',
+        '1 FAMC @F2@',
+        '1 FAMS @F3@',
+        ...person('I2', 'Otto /Berg/', ...born('1820'), ...died('1880'), '1 FAMS @F1@'),
+        ...person('I3', 'Emil /Holm/', ...born('1940'), ...died('1999'), '1 FAMS @F2@'),
+        ...person('I4', 'Hans /Lund/', ...born('1960'), ...died('2001'), '1 FAMS @F3@'),
+        '0 @F1@ FAM',
+        '1 HUSB @I2@',
+        '1 CHIL @I1@',
+        '0 @F2@ FAM',
+        '1 HUSB @I3@',
+        '1 CHIL @I1@',
+        '0 @F3@ FAM',
+        '1 HUSB @I4@',
+        '1 WIFE @I1@',
+      ],
+      { keepsEveryone },
+    );
+    expect(reasons).toEqual({ I1: 'maybeAlive' });
+    expect(tree.people.get('I1')?.parentFamilyIds).toEqual(['F2']);
+    expect(tree.families.get('F1')?.childIds).toEqual([]);
+  });
+
+  it('are no reason to keep a place for someone private', () => {
+    const { tree } = publish([
+      ...person('I1', 'Anna /Holm/', ...born('1850'), ...died('1900')),
+      '1 FAMC @F1@',
+      '2 STAT disproven',
+      '1 FAMC @F2@',
+      ...person('I2', 'Otto /Berg/', '1 RESN privacy', '1 FAMS @F1@', '1 FAMS @F2@'),
+      ...person('I3', 'Nora /Berg/', ...born('1990'), '1 FAMC @F2@', '1 FAMC @F1@'),
+      '2 STAT disproven',
+      '0 @F1@ FAM',
+      '1 HUSB @I2@',
+      '1 CHIL @I1@',
+      '1 CHIL @I3@',
+      '0 @F2@ FAM',
+      '1 HUSB @I2@',
+      '1 CHIL @I1@',
+      '1 CHIL @I3@',
+    ]);
+    expect([...tree.people.keys()]).toEqual(['I1']);
+  });
+});
+
+describe('notes about other possible parents', () => {
+  it('do not name someone private in that family', () => {
+    const { written } = publish([
+      ...person('I1', 'Anna /Holm/', ...born('1850'), ...died('1900'), '1 FAMC @F1@'),
+      '1 FAMC @F2@',
+      '2 STAT challenged',
+      '2 NOTE Nora says so',
+      ...person('I2', 'Hans /Holm/', ...born('1820'), ...died('1880'), '1 FAMS @F1@'),
+      ...person('I3', 'Otto /Berg/', ...born('1820'), ...died('1880'), '1 FAMS @F2@'),
+      ...person('I4', 'Nora /Berg/', ...born('1990'), '1 FAMC @F2@'),
+      '0 @F1@ FAM',
+      '1 HUSB @I2@',
+      '1 CHIL @I1@',
+      '0 @F2@ FAM',
+      '1 HUSB @I3@',
+      '1 CHIL @I4@',
+      '1 CHIL @I1@',
+    ]);
+    expect(written).toContain('2 STAT challenged');
+    expect(written).not.toContain('Nora');
+  });
 });
 
 describe('prepareForPublic', () => {

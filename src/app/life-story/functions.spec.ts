@@ -116,6 +116,15 @@ describe('someone whose parents are uncertain', () => {
     return tellLife(tree, anna);
   };
 
+  it('is not told as a fact about the parents either', () => {
+    const tree = buildFamilyTree(
+      parseRecords(
+        '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 FAMC @F1@\n2 STAT challenged\n0 @I2@ INDI\n1 NAME Hans /Holm/\n0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+      ),
+    );
+    expect(tellLife(tree, tree.people.get('I2')!)).toBe('');
+  });
+
   it('is not told as a fact', () => {
     expect(tellAnna('1 BIRT\n2 DATE 1845')).toBe(
       'Anna was born in 1845. It is uncertain whether Anna was a child of Hans Holm.',

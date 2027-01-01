@@ -308,6 +308,19 @@ describe('setParentLink', () => {
     }
   });
 
+  it('gives somebody with disproved parents a new family for the real ones', () => {
+    const disproved = setParentLink(family, target, { doubt: 'disproved' });
+    for (const relation of ['mother', 'sibling'] as const) {
+      const tree = buildFamilyTree(addRelative(disproved, link('I1', relation), named('New')));
+      const anna = tree.people.get('I1')!;
+      expect(anna.disprovedFamilyIds).toEqual(['F1']);
+      expect(tree.families.get('F1')).toMatchObject({ motherId: undefined, childIds: [] });
+      const { mother } = parentsOf(tree, anna);
+      const found = relation === 'mother' ? [mother] : siblingsOf(tree, anna);
+      expect(found.map((relative) => relative?.id)).toEqual(['I3']);
+    }
+  });
+
   it('does not offer disproved parents as new ones', () => {
     const tree = buildFamilyTree(setParentLink(family, target, { doubt: 'disproved' }));
     const [anna, father] = ['I1', 'I2'].map((id) => tree.people.get(id)!);

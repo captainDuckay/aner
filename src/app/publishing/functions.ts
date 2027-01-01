@@ -74,10 +74,9 @@ const findUnneededPeople = (
 ): ReadonlySet<string> => {
   const familiesOf = new Map<string, Set<string>>();
   const membersOf = new Map<string, Set<string>>();
-  for (const { id, fatherId, motherId, childIds, disprovedChildIds } of tree.families.values()) {
-    const members = [fatherId, motherId, ...childIds, ...disprovedChildIds].filter(
-      (member) => member !== undefined,
-    );
+  for (const { id, fatherId, motherId, childIds } of tree.families.values()) {
+    const members = [fatherId, motherId, ...childIds].filter((member) => member !== undefined);
+    if (members.length < 2) continue;
     membersOf.set(id, new Set(members));
     for (const member of members) {
       familiesOf.set(member, (familiesOf.get(member) ?? new Set()).add(id));
@@ -251,20 +250,30 @@ export const prepareForPublic = (
     return hasLostTitle || hasLostFiles ? undefined : kept;
   };
 
+  // Only the bare links of someone private are kept, which would make disproved parents certain.
+  const isHiddenDisproved = (family: GedcomRecord, link: GedcomRecord): boolean => {
+    const childId = referencedId(link.value);
+    const { disprovedChildIds = [] } = tree.families.get(family.id ?? '') ?? {};
+    return link.tag === 'CHIL' && isPrivate(childId) && disprovedChildIds.includes(childId);
+  };
+
   const cleanFamily = (record: GedcomRecord): GedcomRecord | undefined => {
     if (isPrivateFamily(record)) {
-      const members = linksOnly(record, memberTags).filter((link) => !pointsInto(unneeded, link));
+      const members = linksOnly(record, memberTags).filter(
+        (link) => !pointsInto(unneeded, link) && !isHiddenDisproved(record, link),
+      );
       return members.length > 1 ? withChildren(record, members) : undefined;
     }
     const parents = peopleWithIds(tree, partnersIn(record));
     const mentions = findersFor(parents);
     return withChildren(
       record,
-      record.children.flatMap((child) =>
-        memberTags.includes(child.tag) && pointsInto(reasons, child)
+      record.children.flatMap((child) => {
+        if (isHiddenDisproved(record, child)) return [];
+        return memberTags.includes(child.tag) && pointsInto(reasons, child)
           ? withChildren(child, [])
-          : (clean(child, mentions, parents[0]) ?? []),
-      ),
+          : (clean(child, mentions, parents[0]) ?? []);
+      }),
     );
   };
 
@@ -283,7 +292,10 @@ export const prepareForPublic = (
     if (!person || isPrivate(person.id)) {
       return withChildren(record, [
         createRecord('RESN', confidentialNotice),
-        ...linksOnly(record, familyLinkTags),
+        ...linksOnly(record, familyLinkTags).filter(
+          ({ tag, value }) =>
+            tag !== 'FAMC' || !person?.disprovedFamilyIds.includes(referencedId(value)),
+        ),
       ]);
     }
     const mentions = findersFor([person]);

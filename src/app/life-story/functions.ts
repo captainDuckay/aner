@@ -362,7 +362,9 @@ const tellPartnership = (
   { name: subject }: Subject,
 ): string => {
   const { family, partner } = partnership;
-  const children = partnership.children.filter((child) => isChildOfBoth(child, family));
+  const children = partnership.children.filter(
+    (child) => isChildOfBoth(child, family) && !hasUncertainParents(child, family.id),
+  );
   const marriage = family.events.find(({ tag }) => tag === 'MARR');
   const age = tellAge(person, marriage);
   const count = children.length > 0 ? describeChildren(children) : '';

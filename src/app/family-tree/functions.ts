@@ -642,7 +642,7 @@ const readParentKinds = (person: GedcomRecord, family: Family): ParentKinds => {
   };
 };
 
-const readDoubt = (link: GedcomRecord): Doubt | undefined => {
+export const readDoubt = (link: GedcomRecord): Doubt | undefined => {
   const status = valueOf(link, 'STAT').trim().toLowerCase();
   return doubts.find((doubt) => doubtWords[doubt] === status);
 };
@@ -854,10 +854,18 @@ const birthOrder = (person: Person): number =>
 export const sortByBirth = (people: readonly Person[]): readonly Person[] =>
   [...people].sort((a, b) => (birthOrder(a) === birthOrder(b) ? 0 : birthOrder(a) - birthOrder(b)));
 
+// What is left when somebody turned out not to be the parent of their only known child.
+export const holdsOnlyDisproved = (family: Family): boolean =>
+  family.disprovedChildIds.length > 0 &&
+  family.childIds.length === 0 &&
+  family.events.length === 0 &&
+  !(family.fatherId && family.motherId);
+
 export const partnershipsOf = (tree: FamilyTree, person: Person): readonly Partnership[] =>
   person.partnerFamilyIds
     .map((id) => tree.families.get(id))
     .filter(isDefined)
+    .filter((family) => !holdsOnlyDisproved(family))
     .map((family) => ({
       family,
       partner: tree.people.get(partnerIdIn(family, person.id) ?? ''),
@@ -903,12 +911,10 @@ export const otherSiblingsOf = (tree: FamilyTree, person: Person): readonly Pers
   );
 };
 
-export const siblingsOf = (tree: FamilyTree, person: Person): readonly Person[] =>
-  sortByBirth(
-    peopleWithIds(
-      tree,
-      (tree.families.get(person.parentFamilyIds[0])?.childIds ?? []).filter(
-        (id) => id !== person.id,
-      ),
-    ),
+export const siblingsOf = (tree: FamilyTree, person: Person): readonly Person[] => {
+  const [familyId] = person.parentFamilyIds;
+  const children = peopleWithIds(tree, tree.families.get(familyId)?.childIds ?? []);
+  return sortByBirth(
+    children.filter((child) => child.id !== person.id && !isOnlyPossibleChild(child, familyId)),
   );
+};

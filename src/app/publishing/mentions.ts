@@ -1,4 +1,4 @@
-import { parentsIn, parentsOf, partnersOf, unknownName } from '../family-tree/functions';
+import { parentsIn, partnersOf, unknownName } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { normaliseForSearch } from '../text/functions';
 import { shortestTellingName, wordsAfterName, wordsBeforeName } from './constants';
@@ -80,12 +80,12 @@ export const createMentionFinders = (
 
   return (about) => {
     const nearest = about.flatMap((person) => {
-      const { father, mother } = parentsOf(tree, person);
-      const disproved = person.disprovedFamilyIds.flatMap((id) => {
+      const familyIds = [...person.parentFamilyIds, ...person.disprovedFamilyIds];
+      const parents = familyIds.flatMap((id) => {
         const family = tree.families.get(id);
         return family ? parentsIn(tree, family) : [];
       });
-      return [person, father, mother, ...disproved].flatMap((relative) => relative?.id ?? []);
+      return [person, ...parents].map(({ id }) => id);
     });
     const ownNames = new Set(about.flatMap((person) => [...readNames(person).names]));
     const isNamedAt = (words: readonly Word[], at: number): boolean => {

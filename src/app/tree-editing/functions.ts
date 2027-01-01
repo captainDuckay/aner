@@ -2,7 +2,7 @@ import { changeDateTags } from '../change-dates/constants';
 import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
 import { deathTags, doubtWords } from '../family-tree/constants';
-import { titleOfReference } from '../family-tree/functions';
+import { readDoubt, titleOfReference } from '../family-tree/functions';
 import { FamilyTree, ParentKinds, ParentLink, Person } from '../family-tree/models';
 import { AssociateRole, Sex } from '../family-tree/types';
 import {
@@ -294,12 +294,18 @@ const addFamily = (
   return { records: addRecord(records, createRecord('FAM', '', [], familyId)), familyId };
 };
 
-const familyOfChild = (records: GedcomRecords, childId: string): string | undefined =>
-  records.find(
+const familyOfChild = (records: GedcomRecords, childId: string): string | undefined => {
+  const child = findRecord(records, childId);
+  const disprovedIds = (child ? childrenWithTag(child, 'FAMC') : [])
+    .filter((link) => readDoubt(link) === 'disproved')
+    .map(({ value }) => referencedId(value));
+  return records.find(
     (record) =>
       record.tag === 'FAM' &&
+      !disprovedIds.includes(record.id ?? '') &&
       childrenWithTag(record, 'CHIL').some(({ value }) => referencedId(value) === childId),
   )?.id;
+};
 
 const ensureParentFamily = (
   records: GedcomRecords,

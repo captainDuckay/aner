@@ -60,7 +60,7 @@ export class RelativeForm {
   });
 
   readonly #link = linkedSignal(() => ({
-    familyId: this.familyId() ?? this.#person()?.partnerFamilyIds[0] ?? newFamily,
+    familyId: this.familyId() ?? this.families()[0]?.id ?? newFamily,
     isParentToo: true,
     role: 'godparent' as AssociateRole,
   }));

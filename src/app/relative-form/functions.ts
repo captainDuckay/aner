@@ -1,3 +1,4 @@
+import { holdsOnlyDisproved } from '../family-tree/functions';
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { joinInWords, translate } from '../language/functions';
@@ -46,7 +47,9 @@ export const suggestDraft = (
 export const familiesWithoutPartner = (tree: FamilyTree, person: Person): readonly Family[] =>
   person.partnerFamilyIds.flatMap((id) => {
     const family = tree.families.get(id);
-    return family && !(family.fatherId && family.motherId) ? [family] : [];
+    return family && !(family.fatherId && family.motherId) && !holdsOnlyDisproved(family)
+      ? [family]
+      : [];
   });
 
 export const namesOfChildren = (tree: FamilyTree, family: Family | undefined): string =>
