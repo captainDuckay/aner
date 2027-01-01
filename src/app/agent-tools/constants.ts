@@ -22,13 +22,27 @@ export const fileTarget = {
 
 const percent = (description: string) => ({ type: 'number', description }) as const;
 
+const whenToUseShapes = [
+  'Choose the one that fits what it marks.',
+  'highlighter: the words that prove something, on one line or a few, with one highlight for each line. The first choice for writing.',
+  'underline: one name, date or word in a line.',
+  'box: a whole entry, several lines together, or a part of a table. Also when you are not sure exactly where the line of writing runs, because nothing moves a line to the writing for you.',
+  'circle: a number, a signature or a mark that stands alone.',
+  'arrow: something small or easy to miss, where a mark on top would hide it.',
+  'A box when it is left out.',
+].join(' ');
+
 export const highlights = {
   type: 'array',
   items: {
     type: 'object',
     properties: {
       page: { type: 'integer', description: 'The page in the PDF, counted from 1.' },
-      shape: { type: 'string', enum: ['box', 'circle', 'underline', 'arrow'] },
+      shape: {
+        type: 'string',
+        enum: ['highlighter', 'underline', 'box', 'circle', 'arrow'],
+        description: whenToUseShapes,
+      },
       left: percent('From the left edge, in percent of the width of the page.'),
       top: percent('From the top edge, in percent of the height of the page.'),
       width: percent('In percent of the width of the page.'),
@@ -36,7 +50,7 @@ export const highlights = {
       points: {
         type: 'array',
         description:
-          'Only for an underline and an arrow, instead of left, top, width and height. An underline goes through 2 to 20 points just below the writing, so it can follow a curved line. An arrow goes from the first point to the second, which is the place it points at.',
+          'Only for a highlighter, an underline and an arrow, instead of left, top, width and height. A highlighter goes through 2 to 20 points in the middle of the writing, and an underline through 2 to 20 points just below it, so they can follow a curved line. Each is for one line of writing. An arrow goes from the first point to the second, which is the place it points at.',
         items: {
           type: 'object',
           properties: {
@@ -46,6 +60,9 @@ export const highlights = {
           required: ['x', 'y'],
         },
       },
+      thickness: percent(
+        'Only for a highlighter: how tall the writing is, in percent of the height of the page.',
+      ),
     },
   },
 } as const;

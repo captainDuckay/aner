@@ -186,6 +186,52 @@ test('an underline finds its place under the writing, is corrected, and an arrow
   await expect(arrow).toHaveCount(0);
 });
 
+test('a highlighter covers the writing, and keeps its thickness when it is moved', async ({
+  page,
+}) => {
+  await openExample(page);
+  await openPerson(page);
+  const note = await openSource(page);
+  await choose(page, 'Keep a copy', book);
+  await note.getByRole('button', { name: 'Look at Register' }).click();
+  const viewer = page.getByRole('dialog', { name: 'Register' });
+  await expect(viewer.locator('canvas')).toBeVisible();
+  await viewer.getByRole('button', { name: 'Highlight details' }).click();
+  const paper = await findPaper(viewer);
+  await viewer.getByRole('button', { name: 'Highlighter' }).click();
+  for (const [index, [x, y]] of [
+    [0.13, 0.166],
+    [0.35, 0.172],
+    [0.6, 0.165],
+  ].entries()) {
+    await page.mouse.move(paper.x + paper.width * x, paper.y + paper.height * y, { steps: 3 });
+    if (index === 0) await page.mouse.down();
+  }
+  await page.mouse.up();
+  const stroke = viewer.getByRole('button', { name: 'Highlight 1', exact: true });
+  await expect(stroke).toBeFocused();
+  const dot = await viewer
+    .getByRole('button', { name: 'Point 1 of highlight 1', exact: true })
+    .boundingBox();
+  const middle = ((dot?.y ?? 0) + (dot?.height ?? 0) / 2 - paper.y) / paper.height;
+  expect(middle).toBeLessThan(writtenAt);
+  expect(middle).toBeGreaterThan(writtenAt - 0.015);
+
+  const thickness = viewer.getByRole('slider', { name: 'Thickness' });
+  const fitted = Number(await thickness.inputValue());
+  await thickness.press('End');
+  await expect(thickness).toHaveValue('60');
+  await viewer.getByRole('slider', { name: 'Height' }).press('ArrowUp');
+  await expect(thickness).toHaveValue('60');
+  expect(await findProblems(page)).toEqual([]);
+  await viewer.getByRole('button', { name: 'Fit to the writing' }).click();
+  await expect.poll(async () => Number(await thickness.inputValue())).toBeCloseTo(fitted, -1);
+
+  await viewer.getByRole('button', { name: 'Close' }).click();
+  await note.getByRole('button', { name: 'Look at Register' }).click();
+  await expect(stroke).toBeVisible();
+});
+
 test('the same book is kept once for two sources, and a broken file can still be saved', async ({
   page,
 }) => {

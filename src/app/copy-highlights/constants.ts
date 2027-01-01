@@ -7,12 +7,15 @@ export const wholePage = 100;
 export const roundingError = 0.1;
 export const smallestHighlight: Size = { width: 0.5, height: 0.3 };
 export const shortestLine = 0.5;
+export const thinnestHighlighter = 0.1;
 export const mostPoints = 20;
+const firstPoints = [30, 50, 70].map((x) => ({ x, y: 50 }));
 const firstArea = { left: 30, top: 45, width: 40, height: 10 };
 export const firstMarks: Readonly<Record<HighlightShape, Mark>> = {
   box: { shape: 'box', ...firstArea },
   circle: { shape: 'circle', ...firstArea },
-  underline: { shape: 'underline', points: [30, 50, 70].map((x) => ({ x, y: 50 })) },
+  highlighter: { shape: 'highlighter', points: firstPoints, thickness: 2 },
+  underline: { shape: 'underline', points: firstPoints },
   arrow: {
     shape: 'arrow',
     points: [

@@ -63,6 +63,7 @@ export interface HighlightFacts extends Partial<Bounds> {
   readonly page?: number;
   readonly shape?: HighlightShape;
   readonly points?: readonly Point[];
+  readonly thickness?: number;
 }
 
 export interface SearchFacts {

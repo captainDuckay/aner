@@ -102,7 +102,7 @@
           [canEdit]="editor.canEdit"
           [isWritingMissing]="isWritingMissing()"
           [(transparency)]="transparency"
-          (raise)="raise($event)"
+          (adjust)="adjust($event)"
           (settle)="settle()"
           (findWriting)="findWriting($event)"
           (remove)="removeAt(selected())"

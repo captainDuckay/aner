@@ -10,10 +10,10 @@ import {
   shortestLine,
   smallestHighlight,
   smallestView,
+  thinnestHighlighter,
   wholePage,
 } from './constants';
-import { MarkedLine } from './models';
-import { Highlight, HighlightedArea, HighlightedLine, Mark } from './types';
+import { Highlight, HighlightedArea, HighlightedLine, Mark, MarkedLine } from './types';
 
 const round = (percent: number): number => Math.round(percent * 10) / 10;
 
@@ -43,10 +43,16 @@ const keepPointOnPage = ({ x, y }: Point): Point => ({
   y: roundFinely(keepWithin(y, 0, wholePage)),
 });
 
-const keepHighlightOnPage = (highlight: Highlight): Highlight =>
-  isLine(highlight)
-    ? { ...highlight, points: highlight.points.map(keepPointOnPage) }
-    : keepOnPage(highlight);
+export const keepThickness = (percent: number): number =>
+  roundFinely(keepWithin(percent, thinnestHighlighter, wholePage));
+
+const keepHighlightOnPage = (highlight: Highlight): Highlight => {
+  if (!isLine(highlight)) return keepOnPage(highlight);
+  const points = highlight.points.map(keepPointOnPage);
+  return highlight.shape === 'highlighter'
+    ? { ...highlight, points, thickness: keepThickness(highlight.thickness) }
+    : { ...highlight, points };
+};
 
 export const boundsOf = (mark: Mark): Bounds => {
   if (!isLine(mark)) return mark;
@@ -60,7 +66,10 @@ const canBeDrawn = (mark: Mark): boolean => {
   if (!isLine(mark)) return Math.min(width, height) > 0;
   const { length } = mark.points;
   const isWholeLine = mark.shape === 'arrow' ? length === 2 : length >= 2 && length <= mostPoints;
-  return isWholeLine && Math.max(width, height) > 0;
+  const isThick =
+    mark.shape !== 'highlighter' ||
+    (mark.thickness >= thinnestHighlighter && mark.thickness <= wholePage);
+  return isWholeLine && isThick && Math.max(width, height) > 0;
 };
 
 export const isOnPage = (highlight: Highlight): boolean => {
@@ -77,13 +86,14 @@ export const isOnPage = (highlight: Highlight): boolean => {
 // in a PDF, so what is written can be read without Aner: page=205&xywh=percent:12.1,30.4,40,8.5
 // Media Fragments has no lines, so they are points in the same manner:
 // page=205&points=percent:12.1,30.4,52.1,29.8&shape=arrow
+// A highlighter also has how thick it is: &shape=highlighter&thickness=2.4
 // A newer version can write more than this, so a line with anything else in it is not understood.
 const number = String.raw`\d+(?:\.\d+)?`;
 const areaPattern = new RegExp(
   `^(?:page=([1-9]\\d*)&)?xywh=percent:(${number}(?:,${number}){3})(?:&shape=(circle))?$`,
 );
 const linePattern = new RegExp(
-  `^(?:page=([1-9]\\d*)&)?points=percent:(${number},${number}(?:,${number},${number})+)&shape=(underline|arrow)$`,
+  `^(?:page=([1-9]\\d*)&)?points=percent:(${number},${number}(?:,${number},${number})+)&shape=(?:(underline|arrow)|highlighter&thickness=(${number}))$`,
 );
 
 const readArea = (written: string): Highlight | undefined => {
@@ -94,11 +104,14 @@ const readArea = (written: string): Highlight | undefined => {
 };
 
 const readLine = (written: string): Highlight | undefined => {
-  const [, page = '1', numbers, shape] = linePattern.exec(written) ?? [];
+  const [, page = '1', numbers, shape, thickness] = linePattern.exec(written) ?? [];
   if (!numbers) return undefined;
   const values = numbers.split(',').map(Number);
   const points = values.flatMap((x, index) => (index % 2 === 0 ? { x, y: values[index + 1] } : []));
-  return { page: Number(page), shape: shape === 'arrow' ? 'arrow' : 'underline', points };
+  const line = { page: Number(page), points };
+  return thickness
+    ? { ...line, shape: 'highlighter', thickness: Number(thickness) }
+    : { ...line, shape: shape === 'arrow' ? 'arrow' : 'underline' };
 };
 
 export const readHighlight = (written: string): Highlight | undefined => {
@@ -115,6 +128,7 @@ export const writeHighlight = (wanted: Highlight): string => {
       ? `points=percent:${highlight.points.flatMap(({ x, y }) => [x, y]).join()}`
       : `xywh=percent:${[highlight.left, highlight.top, highlight.width, highlight.height].join()}`,
     shape !== 'box' && `shape=${shape}`,
+    shape === 'highlighter' && `thickness=${highlight.thickness}`,
   ]
     .filter(Boolean)
     .join('&');
@@ -129,7 +143,10 @@ const partsOf = (highlight: Highlight): readonly unknown[] => [
   highlight.page,
   highlight.shape,
   ...(isLine(highlight)
-    ? highlight.points.flatMap(({ x, y }) => [x, y])
+    ? [
+        highlight.shape === 'highlighter' && highlight.thickness,
+        ...highlight.points.flatMap(({ x, y }) => [x, y]),
+      ]
     : [highlight.left, highlight.top, highlight.width, highlight.height]),
 ];
 

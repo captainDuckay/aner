@@ -17,8 +17,26 @@
     (slide)="raiseBy($event)"
     (settle)="settle.emit()"
   />
+  @if (thickness(); as thickness) {
+    <app-value-slider
+      [label]="'highlightDetails.thickness' | translate"
+      [text]="`${thickness}`"
+      [value]="thickness"
+      [smallest]="thinnest"
+      [largest]="thickest"
+      [step]="thicknessStep"
+      [lowest]="'highlightDetails.thinner' | translate"
+      [highest]="'highlightDetails.thicker' | translate"
+      (slide)="thicken($event)"
+      (settle)="settle.emit()"
+    />
+  }
   <button type="button" (click)="findWriting.emit(raised.from)">
-    <msr-format-underlined-icon aria-hidden="true" />
+    @if (thickness()) {
+      <msr-ink-highlighter-icon aria-hidden="true" />
+    } @else {
+      <msr-format-underlined-icon aria-hidden="true" />
+    }
     {{ 'highlightDetails.findWriting' | translate }}
   </button>
   @if (isWritingMissing()) {

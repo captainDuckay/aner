@@ -429,6 +429,13 @@ describe('what an agent can do with files', () => {
     );
     const [{ sources: [lined] = [] }] = read(underlined, 'I1').events ?? [];
     expect(lined.copies).toMatchObject([{ highlights: [{ shape: 'underline', points }] }]);
+    const stroke = { shape: 'highlighter', points, thickness: 2.5 } as const;
+    const covered = change(kept, planHighlights(kept, 'I1', copyId, [stroke]));
+    const [{ sources: [marked] = [] }] = read(covered, 'I1').events ?? [];
+    expect(marked.copies).toMatchObject([{ highlights: [stroke] }]);
+    expect(() => planHighlights(kept, 'I1', copyId, [{ ...stroke, thickness: undefined }])).toThrow(
+      'thickness',
+    );
     expect(() => planHighlights(kept, 'I1', copyId, [{ shape: 'arrow' }])).toThrow('points');
     expect(() => planHighlights(kept, 'I1', copyId, [{ left: 1, top: 1 }])).toThrow('width');
     const tooWide = { ...line, left: 90 };

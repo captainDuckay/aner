@@ -275,15 +275,21 @@ test('an agent keeps a book with a source, and highlights what matters in it', a
       { x: 70, y: 18.5 },
     ],
   };
+  const stroke = {
+    page: 205,
+    shape: 'highlighter',
+    points: [10, 40].map((x) => ({ x, y: 30 })),
+    thickness: 2.4,
+  };
   expect(
     await use(page, 'highlightCopy', {
       personId,
       fileId: copy.fileId,
-      highlights: [line, arrow],
+      highlights: [line, arrow, stroke],
     }),
   ).toMatchObject({ hasChanged: true });
   expect((await readEvent()).source.copies).toMatchObject([
-    { fileName: 'Register.pdf', highlights: [{ ...line, shape: 'box' }, arrow] },
+    { fileName: 'Register.pdf', highlights: [{ ...line, shape: 'box' }, arrow, stroke] },
   ]);
 });
 

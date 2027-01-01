@@ -1,12 +1,24 @@
+import { wholePage } from '../copy-highlights/constants';
+import { keepThickness } from '../copy-highlights/functions';
+import { MarkedLine } from '../copy-highlights/types';
 import { boundsAround, placesAlong, toPagePixels, toPercent } from '../drawn-line/functions';
 import { Bounds, Point, Size } from '../pan-zoom/models';
 import { reachPx, surroundingsPx } from '../writing-lines/constants';
-import { findRoomBetweenInk, followWriting, steadyStroke } from '../writing-lines/functions';
+import {
+  coverWriting,
+  findPaper,
+  findRoomBetweenInk,
+  followWriting,
+  steadyStroke,
+} from '../writing-lines/functions';
 import { GrayPicture } from '../writing-lines/models';
 import {
+  brightPaper,
   inkPixelsPerPagePixel,
   mostInkPixels,
+  mostLight,
   mostPicturePixels,
+  paperSamplePx,
   pixelsPerScreenPixel,
   strokesPerBend,
 } from './constants';
@@ -72,6 +84,13 @@ export const chooseClearer = (
   page: Size,
 ): PageSource => (before && hasEnoughPixels(before, page) ? before : next);
 
+// How much light a highlighter needs below it, so its colour is clear on paper that is grey.
+export const findLight = (source: PageSource, { width, height }: Size): number => {
+  const whole = { left: 0, top: 0, width, height };
+  const picture = tryToRead(source, { width, height }, whole, paperSamplePx / width);
+  return picture ? Math.min(Math.max(0, 1 - findPaper(picture) / brightPaper), mostLight) : 0;
+};
+
 // A picture of the page that is solid where there is room for a line, and empty at the writing.
 export const drawRoom = async (source: PageSource, page: Size): Promise<Blob | undefined> => {
   const { width, height } = page;
@@ -87,15 +106,15 @@ export const drawRoom = async (source: PageSource, page: Size): Promise<Blob | u
   return canvas.convertToBlob();
 };
 
-// The line under the writing that a stroke was drawn at, when there is clear writing there. All
-// points are percent of the page.
-export const findWriting = (
+// The same line where the writing is that it was drawn at, when there is clear writing there: under
+// it, or all over it.
+export const fitToWriting = <Line extends MarkedLine>(
   source: PageSource | undefined,
   page: Size,
   zoom: number,
-  stroke: readonly Point[],
-): readonly Point[] | undefined => {
-  const drawn = toPagePixels(stroke, page);
+  line: Line,
+): Line | undefined => {
+  const drawn = toPagePixels(line.points, page);
   const scale = zoom * pixelsPerScreenPixel;
   const part = boundsAround(drawn, (reachPx + surroundingsPx) / scale);
   const picture = source && tryToRead(source, page, part, scale);
@@ -103,14 +122,20 @@ export const findWriting = (
     x: (x - part.left) * scale,
     y: (y - part.top) * scale,
   }));
-  const followed = picture && followWriting(picture, inPicture);
-  return (
-    followed &&
+  const toPage = (points: readonly Point[]): readonly Point[] =>
     toPercent(
-      followed.map(({ x, y }) => ({ x: x / scale + part.left, y: y / scale + part.top })),
+      points.map(({ x, y }) => ({ x: x / scale + part.left, y: y / scale + part.top })),
       page,
-    )
-  );
+    );
+  if (line.shape === 'highlighter') {
+    const covered = picture && coverWriting(picture, inPicture);
+    const thickness = ((covered?.thickness ?? 0) / scale / page.height) * wholePage;
+    return (
+      covered && { ...line, points: toPage(covered.points), thickness: keepThickness(thickness) }
+    );
+  }
+  const followed = picture && followWriting(picture, inPicture);
+  return followed && { ...line, points: toPage(followed) };
 };
 
 export const steadyOn = (page: Size, stroke: readonly Point[]): readonly Point[] =>

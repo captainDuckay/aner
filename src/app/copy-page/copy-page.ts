@@ -16,14 +16,15 @@ import {
 } from '@angular/core';
 import { CopyHighlight } from '../copy-highlight/copy-highlight';
 import { wholePage } from '../copy-highlights/constants';
-import { boxBetween, isLine, isLongEnough } from '../copy-highlights/functions';
-import { HighlightShape, Mark } from '../copy-highlights/types';
+import { boxBetween, isLine, isLongEnough, keepThickness } from '../copy-highlights/functions';
+import { HighlightShape, Mark, MarkedLine } from '../copy-highlights/types';
 import { CopyLine } from '../copy-line/copy-line';
 import { NumberedHighlight, ShownPage } from '../copy-viewer/models';
 import { DrawnLine } from '../drawn-line/drawn-line';
 import { Point } from '../pan-zoom/models';
 import { widthToDraw } from '../pdf/functions';
-import { chooseClearer, drawAgain, drawRoom, findWriting, steadyOn } from './functions';
+import { highlighterPx } from './constants';
+import { chooseClearer, drawAgain, drawRoom, findLight, fitToWriting, steadyOn } from './functions';
 import { PageSource } from './types';
 
 @Component({
@@ -49,6 +50,9 @@ export class CopyPage {
   readonly fail = output();
 
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  readonly #usualThickness = computed(() =>
+    keepThickness((highlighterPx / this.scale() / this.page().height) * wholePage),
+  );
   protected readonly paper = viewChild<ElementRef<HTMLElement>>('paper');
   protected readonly picture = viewChild<ElementRef<HTMLImageElement>>('picture');
   protected readonly stroke = signal<readonly Point[]>([]);
@@ -61,7 +65,10 @@ export class CopyPage {
       return box && { shape, ...box };
     }
     const points = shape === 'arrow' ? [start, end] : stroke;
-    return isLongEnough(points) ? { shape, points } : undefined;
+    if (!isLongEnough(points)) return undefined;
+    return shape === 'highlighter'
+      ? { shape, points, thickness: this.#usualThickness() }
+      : { shape, points };
   });
   protected readonly drawnArea = computed(() => {
     const drawn = this.drawn();
@@ -76,6 +83,15 @@ export class CopyPage {
   readonly #source = linkedSignal<ShownPage, PageSource | undefined>({
     source: this.page,
     computation: () => undefined,
+  });
+  readonly #usesHighlighter = computed(
+    () =>
+      this.tool() === 'highlighter' ||
+      this.highlights().some(({ highlight }) => highlight.shape === 'highlighter'),
+  );
+  protected readonly light = computed(() => {
+    const source = this.#source();
+    return source && this.#usesHighlighter() ? findLight(source, untracked(this.page)) : 0;
   });
   readonly #hasUnderline = computed(() =>
     this.highlights().some(({ highlight }) => highlight.shape === 'underline'),
@@ -123,8 +139,8 @@ export class CopyPage {
   }
 
   // Finds the writing again, close to where a line is now.
-  findWritingAt(points: readonly Point[]): readonly Point[] | undefined {
-    return this.#findWriting(drawAgain(this.page(), points));
+  fitAgain<Line extends MarkedLine>(line: Line): Line | undefined {
+    return this.#fit({ ...line, points: drawAgain(this.page(), line.points) });
   }
 
   protected showSource(source: PageSource): void {
@@ -148,18 +164,17 @@ export class CopyPage {
     const drawn = this.drawn();
     this.stroke.set([]);
     if (!drawn) return;
-    if (drawn.shape !== 'underline') {
+    if (!isLine(drawn) || drawn.shape === 'arrow') {
       this.draw.emit(drawn);
       return;
     }
-    const points = this.#findWriting(drawn.points) ?? steadyOn(this.page(), drawn.points);
-    this.draw.emit({ ...drawn, points });
+    this.draw.emit(this.#fit(drawn) ?? { ...drawn, points: steadyOn(this.page(), drawn.points) });
   }
 
-  #findWriting(stroke: readonly Point[]): readonly Point[] | undefined {
+  #fit<Line extends MarkedLine>(drawn: Line): Line | undefined {
     const source =
       this.picture()?.nativeElement ?? this.paper()?.nativeElement.querySelector('canvas');
-    return findWriting(source ?? undefined, this.page(), this.scale(), stroke);
+    return fitToWriting(source ?? undefined, this.page(), this.scale(), drawn);
   }
 
   #pointOf({ clientX, clientY }: PointerEvent): Point {

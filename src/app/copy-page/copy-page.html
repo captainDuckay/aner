@@ -12,6 +12,7 @@
       [page]="page()"
       [scale]="scale()"
       [room]="room()"
+      [light]="light()"
       [isSelected]="selected() === numbered.index"
       [canEdit]="canEdit()"
       (choose)="selected.set(numbered.index)"
@@ -50,6 +51,16 @@
       ></div>
     }
     @if (drawnLine(); as line) {
+      @if (line.shape === 'highlighter' && light() > 0) {
+        <svg
+          app-drawn-line
+          aria-hidden="true"
+          [mark]="line"
+          [page]="page()"
+          [scale]="scale()"
+          [light]="light()"
+        ></svg>
+      }
       <svg app-drawn-line aria-hidden="true" [mark]="line" [page]="page()" [scale]="scale()"></svg>
     }
   </div>

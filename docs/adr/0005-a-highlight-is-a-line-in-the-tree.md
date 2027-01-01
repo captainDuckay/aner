@@ -18,6 +18,14 @@ An underline and an arrow are points instead, because writing in an old book is 
 4 _ANERHIGHLIGHT page=205&points=percent:70,40,52.3,31.5&shape=arrow
 ```
 
+A highlighter goes through the middle of the writing, and also has a thickness. Like the height of a box, it is percent of the height of the page:
+
+```
+4 _ANERHIGHLIGHT page=205&points=percent:12.1,30,30.5,29.2,48.9,29.6&shape=highlighter&thickness=2.4
+```
+
+It has no colour, because there is only one. If there are more one day, the line gets a colour only when it is another one, so the lines from before keep their meaning.
+
 It is under the reference and not with the file, because one book can prove many things on many pages. The book itself is then only kept once.
 
 ## Considered Options

@@ -487,12 +487,19 @@ export const planFile = (
 };
 
 const readHighlightFacts = (facts: HighlightFacts): Highlight => {
-  const { page = 1, shape = 'box', points, left, top, width, height } = facts;
-  if (shape === 'underline' || shape === 'arrow') {
-    if (!points) {
-      throw new AgentProblem('An underline and an arrow have points instead of left and top.');
+  const { page = 1, shape = 'box', points: given, thickness, left, top, width, height } = facts;
+  if (shape === 'highlighter' || shape === 'underline' || shape === 'arrow') {
+    if (!given) {
+      throw new AgentProblem(
+        'A highlighter, an underline and an arrow have points instead of left and top.',
+      );
     }
-    return { page, shape, points: points.map(({ x, y }) => ({ x, y })) };
+    const points = given.map(({ x, y }) => ({ x, y }));
+    if (shape !== 'highlighter') return { page, shape, points };
+    if (thickness === undefined) {
+      throw new AgentProblem('A highlighter needs a thickness: how tall the writing is.');
+    }
+    return { page, shape, points, thickness };
   }
   if (left === undefined || top === undefined || width === undefined || height === undefined) {
     throw new AgentProblem('A box and a circle need left, top, width and height.');
@@ -515,7 +522,7 @@ export const planHighlights = (
   const wanted = highlights.map(readHighlightFacts);
   if (!wanted.every(isOnPage)) {
     throw new AgentProblem(
-      'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. The points of a line are percent too: 2 for an arrow, and 2 to 20 for an underline. Pages count from 1.',
+      'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. The points of a line are percent too: 2 for an arrow, and 2 to 20 for a highlighter and an underline. So is the thickness of a highlighter. Pages count from 1.',
     );
   }
   if (isPicture(media) && wanted.some(({ page }) => page > 1)) {

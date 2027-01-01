@@ -32,6 +32,12 @@ const underline: HighlightedLine = {
   shape: 'underline',
   points: at([10, 30.25], [30, 29], [50, 31]),
 };
+const highlighter: HighlightedLine = {
+  page: 205,
+  shape: 'highlighter',
+  points: at([10, 30.25], [30, 29]),
+  thickness: 2.4,
+};
 const arrow: HighlightedLine = { page: 1, shape: 'arrow', points: at([60, 50], [40, 45.5]) };
 
 describe('a highlight in the file', () => {
@@ -40,6 +46,7 @@ describe('a highlight in the file', () => {
     ['xywh=percent:12.1,30.4,40,8.5', { ...box, page: 1 }],
     ['page=205&xywh=percent:12.1,30.4,40,8.5&shape=circle', { ...box, shape: 'circle' }],
     ['page=205&points=percent:10,30.25,30,29,50,31&shape=underline', underline],
+    ['page=205&points=percent:10,30.25,30,29&shape=highlighter&thickness=2.4', highlighter],
     ['points=percent:60,50,40,45.5&shape=arrow', arrow],
   ])('is written and read as %s', (written, highlight) => {
     expect(writeHighlight(highlight)).toBe(written);
@@ -67,6 +74,11 @@ describe('a highlight in the file', () => {
     ['points=percent:12,30,120,8&shape=underline'],
     ['points=percent:12,30,40,8,50,9&shape=arrow'],
     ['points=percent:12,30,40,8&shape=arrow&head=round'],
+    ['points=percent:12,30,40,8&shape=arrow&thickness=2'],
+    ['points=percent:12,30,40,8&shape=highlighter'],
+    ['points=percent:12,30,40,8&shape=highlighter&thickness=0'],
+    ['points=percent:12,30,40,8&shape=highlighter&thickness=101'],
+    ['points=percent:12,30,40,8&shape=highlighter&thickness=2&colour=green'],
   ])('is not made up from %j', (written) => {
     expect(readHighlight(written)).toBeUndefined();
   });
@@ -79,6 +91,16 @@ describe('a highlight in the file', () => {
   it('keeps every point of a line on the page', () => {
     const outside = { ...arrow, points: at([-4, 50.126], [40, 101]) };
     expect(writeHighlight(outside)).toBe('points=percent:0,50.13,40,100&shape=arrow');
+  });
+
+  it('writes a highlighter again when only its thickness is new', () => {
+    const link = createRecord('OBJE', '', [
+      createRecord(highlightTag, writeHighlight(highlighter)),
+    ]);
+    const thicker = { ...highlighter, thickness: 3.126 };
+    expect(readHighlights(putHighlights(link, [thicker]))).toEqual([
+      { ...highlighter, thickness: 3.13 },
+    ]);
   });
 
   it('replaces the ones before, and leaves what it cannot read', () => {

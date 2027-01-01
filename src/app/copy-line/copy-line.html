@@ -1,3 +1,13 @@
+@if (shown().shape === 'highlighter' && light() > 0) {
+  <svg
+    app-drawn-line
+    aria-hidden="true"
+    [mark]="shown()"
+    [page]="page()"
+    [scale]="scale()"
+    [light]="light()"
+  ></svg>
+}
 <svg
   #line
   app-drawn-line

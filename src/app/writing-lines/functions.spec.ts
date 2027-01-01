@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { Point } from '../pan-zoom/models';
-import { findRoomBetweenInk, followWriting, steadyStroke } from './functions';
+import { coverWriting, findRoomBetweenInk, followWriting, steadyStroke } from './functions';
 import { GrayPicture } from './models';
 
 const width = 900;
@@ -82,6 +82,32 @@ describe('followWriting', () => {
 
   it('finds nothing where nothing is written', () => {
     expect(followWriting(writeRows(straight, 0), drawAlong(straight))).toBeUndefined();
+  });
+});
+
+describe('coverWriting', () => {
+  // Most letters in the picture are 11 pixels tall, and stand on the baseline.
+  const middleOfLetters = -5.5;
+  const through = (bend: Bend): readonly Point[] =>
+    drawAlong(bend).map(({ x, y }) => ({ x, y: y - 7 + middleOfLetters }));
+
+  it.each([
+    ['straight', straight],
+    ['tilted', tilted],
+    ['shaped like an S', sShaped],
+  ])('lies over the letters of a row that is %s', (_, bend) => {
+    const { points, thickness } = coverWriting(writeRows(bend), through(bend)) ?? {
+      points: [],
+      thickness: 0,
+    };
+    expect(points).toHaveLength(7);
+    expect(furthestFrom(points, (x) => bend(x) + middleOfLetters)).toBeLessThan(rowPx * 0.3);
+    expect(thickness).toBeGreaterThan(11);
+    expect(thickness).toBeLessThan(rowPx * 0.8);
+  });
+
+  it('finds nothing where nothing is written', () => {
+    expect(coverWriting(writeRows(straight, 0), through(straight))).toBeUndefined();
   });
 });
 

@@ -32,6 +32,7 @@ export class CopyLine {
   readonly page = input.required<Size>();
   readonly scale = input.required<number>();
   readonly room = input<string>();
+  readonly light = input(0);
   readonly isSelected = input(false);
   readonly canEdit = input(false);
   readonly choose = output();

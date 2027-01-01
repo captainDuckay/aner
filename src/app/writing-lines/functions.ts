@@ -1,16 +1,21 @@
 import { Point } from '../pan-zoom/models';
 import {
+  brightnessOfPaper,
   clearestEdge,
   clearInk,
   costOfTurning,
+  coveredAbove,
+  coveredBelow,
   darkestPaper,
   faintestInk,
+  fewLetters,
   haloPx,
   haloSoftnessPx,
   gapBelowWriting,
   highestRowPx,
   letterRows,
   lowestRowPx,
+  middleAboveWriting,
   mostBends,
   pullTowardsStroke,
   reachPx,
@@ -22,8 +27,9 @@ import {
   strongestInk,
   surroundingsPx,
   usualRowPx,
+  whitest,
 } from './constants';
-import { GrayPicture } from './models';
+import { GrayPicture, Stroke } from './models';
 import { InkAt, Strip } from './types';
 
 const keepWithin = (value: number, smallest: number, largest: number): number =>
@@ -121,7 +127,7 @@ const inkIn = ({ width, height, shades }: GrayPicture): InkAt => {
     }
   }
   const sample = shades.filter((_, index) => index % 97 === 0).toSorted();
-  const paper = sample[Math.floor(sample.length * 0.6)] ?? 0;
+  const paper = sample[Math.floor(sample.length * brightnessOfPaper)] ?? 0;
   return (point) => {
     const [x, y] = [Math.round(point.x), Math.round(point.y)];
     if (x < 0 || y < 0 || x >= width || y >= height) return 0;
@@ -236,13 +242,22 @@ const findPath = (edges: Strip, costOf: (away: number) => number): Path => {
   };
 };
 
-// Moves a stroke that was drawn roughly along a row of writing to right under its letters. It looks
-// only near the stroke, because the next row is just as good a place to end up. Nothing when there
-// is no clear writing there.
-export const followWriting = (
+interface Row {
+  readonly height: number;
+  readonly ink: InkAt;
+  readonly down: Point;
+  // Where the letters stand, from the left.
+  readonly feet: readonly Point[];
+  readonly moveBy: (rows: number) => readonly Point[];
+}
+
+// Finds the row of writing that a stroke was drawn roughly along. It looks only near the stroke,
+// because the next row is just as good a place to end up. Nothing when there is no clear writing.
+const findRow = (
   picture: GrayPicture,
   drawn: readonly Point[],
-): readonly Point[] | undefined => {
+  drawnBelowWriting: number,
+): Row | undefined => {
   const isBackwards = (drawn.at(-1)?.x ?? 0) < drawn[0].x;
   const stroke = isBackwards ? drawn.toReversed() : drawn;
   const count = Math.max(8, Math.round(lengthOf(stroke) / stepPx) + 1);
@@ -259,17 +274,59 @@ export const followWriting = (
   const strip = stripAlong(ink, hand, down, reach + Math.ceil(rowPx * letterRows) + 2);
   const path = findPath(
     findEdges(strip, reach, rowPx),
-    (away) => pullTowardsStroke * (away / rowPx + strokeBelowWriting) ** 2,
+    (away) => pullTowardsStroke * (away / rowPx + drawnBelowWriting) ** 2,
   );
   if (path.clearness < clearestEdge) return undefined;
 
-  const line = fitCurve(path.away, bends).map((away, index) => {
-    const below = away + gapBelowWriting * rowPx;
-    return { x: hand[index].x + down.x * below, y: hand[index].y + down.y * below };
-  });
-  const points = pick(line, bends);
-  return isBackwards ? points.toReversed() : points;
+  const feet = fitCurve(path.away, bends).map((away, index) => ({
+    x: hand[index].x + down.x * away,
+    y: hand[index].y + down.y * away,
+  }));
+  const moveBy = (rows: number): readonly Point[] => {
+    const points = pick(feet, bends).map(({ x, y }) => ({
+      x: x + down.x * rows * rowPx,
+      y: y + down.y * rows * rowPx,
+    }));
+    return isBackwards ? points.toReversed() : points;
+  };
+  return { height: rowPx, ink, down, feet, moveBy };
 };
+
+// Moves a stroke to right under the letters it was drawn below.
+export const followWriting = (
+  picture: GrayPicture,
+  drawn: readonly Point[],
+): readonly Point[] | undefined =>
+  findRow(picture, drawn, strokeBelowWriting)?.moveBy(gapBelowWriting);
+
+// Moves a stroke to the middle of the letters it was drawn through, and makes it as thick as they
+// are tall. The few that reach further up or down can stick out, as on paper.
+export const coverWriting = (picture: GrayPicture, drawn: readonly Point[]): Stroke | undefined => {
+  const row = findRow(picture, drawn, -middleAboveWriting);
+  if (!row) return undefined;
+  const highest = Math.round(row.height * coveredAbove.most);
+  const strip = stripAlong(row.ink, row.feet, row.down, highest);
+  const inked = Array.from(strip[0], (_, place) => sum(strip.map((column) => column[place])));
+  const enough = fewLetters * Math.max(...inked);
+  const middle = inked.indexOf(Math.max(...inked));
+  const above = inked.findLastIndex((ink, place) => place < middle && ink < enough);
+  const below = inked.findIndex((ink, place) => place > middle && ink < enough);
+  const rowsAway = (place: number): number => (place - highest) / row.height;
+  const top = keepWithin(-rowsAway(above), coveredAbove.least, coveredAbove.most);
+  const bottom = keepWithin(
+    below < 0 ? coveredBelow.most : rowsAway(below),
+    coveredBelow.least,
+    coveredBelow.most,
+  );
+  return {
+    points: row.moveBy((bottom - top) / 2),
+    thickness: (top + bottom) * row.height,
+  };
+};
+
+// How bright the paper is, from 0 for black to 1 for white.
+export const findPaper = ({ shades }: GrayPicture): number =>
+  (shades.toSorted()[Math.floor(shades.length * brightnessOfPaper)] ?? whitest) / whitest;
 
 // How much of a line can be seen at each place, from 0 on the ink and close to it to 255 away from
 // it. It fades over a few pixels, so a line gets soft ends around each letter.

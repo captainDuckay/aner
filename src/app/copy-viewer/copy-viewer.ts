@@ -163,8 +163,8 @@ export class CopyViewer {
   protected readonly selectedHighlight = computed<Highlight | undefined>(
     () => this.#highlights()[this.selected() ?? -1],
   );
-  // Where a line is while its height is being changed. It is saved when that is done.
-  readonly #raised = linkedSignal<unknown, NumberedHighlight | undefined>({
+  // What a line is like while its height or thickness is being changed. It is saved when that is done.
+  readonly #adjusted = linkedSignal<unknown, NumberedHighlight | undefined>({
     source: () => [this.#highlights(), this.selected()],
     computation: () => undefined,
   });
@@ -173,9 +173,9 @@ export class CopyViewer {
     computation: () => false,
   });
   protected readonly highlightsHere = computed(() => {
-    const raised = this.#raised();
+    const adjusted = this.#adjusted();
     return highlightsOn(this.#highlights(), this.pageNumber()).map((numbered) =>
-      numbered.index === raised?.index ? raised : numbered,
+      numbered.index === adjusted?.index ? adjusted : numbered,
     );
   });
   // The details take some of the room, and should not cover what they are about.
@@ -281,20 +281,20 @@ export class CopyViewer {
     this.#save('copyViewer.movedHighlight', this.#highlights().with(index, highlight));
   }
 
-  protected raise(highlight: HighlightedLine): void {
+  protected adjust(highlight: HighlightedLine): void {
     const index = this.selected();
-    if (index !== undefined) this.#raised.set({ index, highlight });
+    if (index !== undefined) this.#adjusted.set({ index, highlight });
   }
 
   protected settle(): void {
-    const raised = this.#raised();
-    if (raised) this.move(raised);
+    const adjusted = this.#adjusted();
+    if (adjusted) this.move(adjusted);
   }
 
   protected findWriting(line: HighlightedLine): void {
-    const [index, points] = [this.selected(), this.copyPage()?.findWritingAt(line.points)];
-    this.isWritingMissing.set(!points);
-    if (index !== undefined && points) this.move({ index, highlight: { ...line, points } });
+    const [index, highlight] = [this.selected(), this.copyPage()?.fitAgain(line)];
+    this.isWritingMissing.set(!highlight);
+    if (index !== undefined && highlight) this.move({ index, highlight });
   }
 
   protected removeAt(index: number | undefined): void {
