@@ -49,7 +49,7 @@
                 "output": "pdf/fonts"
               },
               {
-                "glob": "{{openjpeg,jbig2,qcms_bg}.wasm,LICENSE*}",
+                "glob": "{{openjpeg,jbig2}.wasm,LICENSE_{,PDFJS_}{OPENJPEG,JBIG2}}",
                 "input": "node_modules/pdfjs-dist/wasm",
                 "output": "pdf/wasm"
               }

@@ -497,7 +497,11 @@ export const planHighlights = (
       'Only a picture or a PDF under the "copies" of a source can have highlights.',
     );
   }
-  const wanted = highlights.map(({ page = 1, shape = 'box', ...box }) => ({ page, shape, ...box }));
+  const wanted = highlights.map(({ page, shape, ...box }) => ({
+    ...box,
+    page: page ?? 1,
+    shape: shape ?? 'box',
+  }));
   if (!wanted.every(isOnPage)) {
     throw new AgentProblem(
       'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. Pages count from 1.',

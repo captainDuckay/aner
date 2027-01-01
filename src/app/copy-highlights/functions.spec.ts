@@ -6,6 +6,7 @@ import {
   moveWithKey,
   putHighlights,
   readHighlight,
+  readHighlights,
   viewAround,
   writeHighlight,
 } from './functions';
@@ -33,6 +34,9 @@ describe('a highlight in the file', () => {
     ['xywh=percent:1.2.3,30,40,8'],
     ['page=0&xywh=percent:12,30,40,8'],
     ['page=two&xywh=percent:12,30,40,8'],
+    ['page=1&page=2&xywh=percent:12,30,40,8'],
+    ['xywh=percent:12,30,40,8&shape=arrow'],
+    ['xywh=percent:12,30,40,8&shape=circle&turned=45'],
   ])('is not made up from %j', (written) => {
     expect(readHighlight(written)).toBeUndefined();
   });
@@ -43,16 +47,25 @@ describe('a highlight in the file', () => {
   });
 
   it('replaces the ones before, and leaves what it cannot read', () => {
+    const newer = 'page=3&xywh=percent:1,2,3,4&shape=arrow';
     const link = createRecord('OBJE', '', [
       createRecord('FILE', 'book.pdf'),
       createRecord(highlightTag, writeHighlight(box)),
-      createRecord(highlightTag, 'page=3&polygon=1,2,3'),
+      createRecord(highlightTag, newer),
     ]);
     const values = putHighlights(link, [{ ...box, page: 7 }]).children.map(({ value }) => value);
-    expect(values).toEqual([
-      'book.pdf',
-      'page=3&polygon=1,2,3',
-      'page=7&xywh=percent:12.1,30.4,40,8.5',
+    expect(values).toEqual(['book.pdf', newer, 'page=7&xywh=percent:12.1,30.4,40,8.5']);
+  });
+
+  it('keeps the line of one that did not change, with what is under it', () => {
+    const line = createRecord(highlightTag, 'xywh=percent:10,20,0.2,0.2', [
+      createRecord('NOTE', 'From a newer version'),
+    ]);
+    const link = createRecord('OBJE', '', [line]);
+    const [before] = readHighlights(link);
+    expect(putHighlights(link, [before, box]).children).toEqual([
+      line,
+      createRecord(highlightTag, writeHighlight(box)),
     ]);
   });
 });

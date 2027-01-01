@@ -90,18 +90,17 @@ export class CopyViewer {
   readonly #openPicture = computed(() => this.#fileWhen(true));
   readonly #openDocument = computed(() => this.#fileWhen(false));
 
-  protected readonly tool = signal<HighlightShape | undefined>(undefined);
+  protected readonly tool = linkedSignal<string | undefined, HighlightShape | undefined>({
+    source: this.openFile,
+    computation: () => undefined,
+  });
   protected readonly shownHighlight = linkedSignal<string | undefined, number | undefined>({
     source: this.openFile,
     computation: () => (untracked(this.#highlights).length > 0 ? 0 : undefined),
   });
-  protected readonly pageNumber = linkedSignal<string | undefined, number>({
+  readonly #wantedPage = linkedSignal<string | undefined, number>({
     source: this.openFile,
     computation: () => untracked(this.#highlights).at(0)?.page ?? 1,
-  });
-  protected readonly selected = linkedSignal<unknown, number | undefined>({
-    source: () => [this.openFile(), this.pageNumber()].join(),
-    computation: () => undefined,
   });
   // Counts up, so the same highlight can be shown again after someone has moved away from it.
   readonly #timesShown = signal(0);
@@ -125,17 +124,29 @@ export class CopyViewer {
       const address = this.#openPicture() && this.address.hasValue() && this.address.value();
       if (address) return { address, pdf: undefined };
       const pdf = this.#pdf.hasValue() ? this.#pdf.value() : undefined;
-      return pdf && { pdf, number: Math.min(this.pageNumber(), pdf.pageCount) };
+      return pdf && { pdf, number: this.pageNumber() };
     },
     loader: ({ params }) =>
       params.pdf ? openPdfPage(params.pdf, params.number) : openPicture(params.address),
   });
-  protected readonly hasProblem = computed(() =>
-    [this.address, this.#pdf, this.page].some((file) => file.status() === 'error'),
+  protected readonly isUndrawable = linkedSignal<unknown, boolean>({
+    source: () => this.page.hasValue() && this.page.value(),
+    computation: () => false,
+  });
+  protected readonly hasProblem = computed(
+    () =>
+      this.isUndrawable() ||
+      [this.address, this.#pdf, this.page].some((file) => file.status() === 'error'),
   );
   protected readonly pageCount = computed(() =>
     this.#pdf.hasValue() ? this.#pdf.value().pageCount : 1,
   );
+  // A highlight can be on a page that the file does not have, when another file took its place.
+  protected readonly pageNumber = computed(() => Math.min(this.#wantedPage(), this.pageCount()));
+  protected readonly selected = linkedSignal<unknown, number | undefined>({
+    source: () => [this.openFile(), this.pageNumber()].join(),
+    computation: () => undefined,
+  });
 
   protected readonly highlightsHere = computed(() =>
     highlightsOn(this.#highlights(), this.pageNumber()),
@@ -175,26 +186,27 @@ export class CopyViewer {
 
   protected step(by: number): void {
     const next = this.copies()[this.position() + by];
-    if (!next) return;
-    this.tool.set(undefined);
-    this.openFile.set(next.file);
+    if (next) this.openFile.set(next.file);
   }
 
   protected turnTo(page: number): void {
     this.shownHighlight.set(undefined);
-    this.pageNumber.set(page);
+    this.#wantedPage.set(page);
   }
 
   protected turnBy(by: number, event: Event): void {
     event.preventDefault();
     const page = this.pageNumber() + by;
-    if (page >= 1 && page <= this.pageCount()) this.turnTo(page);
+    if (page < 1 || page > this.pageCount()) return;
+    // A highlight goes away with its page, and the keys should still work.
+    if ((event.target as HTMLElement).matches('[app-copy-highlight]')) this.#element.focus();
+    this.turnTo(page);
   }
 
   protected showNextHighlight(): void {
     const highlights = this.#highlights();
     const next = ((this.shownHighlight() ?? -1) + 1) % highlights.length;
-    this.pageNumber.set(highlights[next].page);
+    this.#wantedPage.set(highlights[next].page);
     this.shownHighlight.set(next);
     this.#timesShown.update((times) => times + 1);
   }

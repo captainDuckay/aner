@@ -16,6 +16,7 @@ import { boxBetween } from '../copy-highlights/functions';
 import { HighlightShape } from '../copy-highlights/types';
 import { NumberedHighlight, ShownPage } from '../copy-viewer/models';
 import { Bounds, Point } from '../pan-zoom/models';
+import { widthToDraw } from '../pdf/functions';
 
 @Component({
   selector: 'app-copy-page',
@@ -37,6 +38,7 @@ export class CopyPage {
   readonly draw = output<Bounds>();
   readonly move = output<NumberedHighlight>();
   readonly remove = output<number>();
+  readonly fail = output();
 
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly paper = viewChild<ElementRef<HTMLElement>>('paper');
@@ -51,7 +53,8 @@ export class CopyPage {
   // Draws the page again only when it is twice as large, and not for every step on the way.
   readonly #widthPx = computed(() => {
     const sharpness = this.scale() * devicePixelRatio;
-    return this.page().width * 2 ** Math.max(0, Math.ceil(Math.log2(sharpness)));
+    const { width, height } = this.page();
+    return widthToDraw(width * 2 ** Math.max(0, Math.ceil(Math.log2(sharpness))), height / width);
   });
 
   constructor() {
@@ -66,7 +69,9 @@ export class CopyPage {
           canvas.style.width = '100%';
           paper.nativeElement.replaceChildren(canvas);
         },
-        () => undefined,
+        () => {
+          if (!abort.signal.aborted) this.fail.emit();
+        },
       );
     });
   }

@@ -84,6 +84,9 @@ test('a highlight is placed, moved and removed with the keyboard', async ({ page
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Shift+ArrowDown');
   await expect(highlight).toHaveAttribute('style', /left: 31%.*height: 11%/);
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageUp');
+  await highlight.focus();
   await page.keyboard.press('Delete');
   await expect(highlight).toHaveCount(0);
   await page.keyboard.press('PageDown');

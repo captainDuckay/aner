@@ -38,13 +38,15 @@ export const isOnPage = ({ page, left, top, width, height }: Highlight): boolean
 
 // The words are those of Media Fragments (https://www.w3.org/TR/media-frags/) and of links to a page
 // in a PDF, so what is written can be read without Aner: page=205&xywh=percent:12.1,30.4,40,8.5
+// A newer version can write more than this, so a line with anything else in it is not understood.
+const writtenPattern =
+  /^(?:page=([1-9]\d*)&)?xywh=percent:(\d+(?:\.\d+)?(?:,\d+(?:\.\d+)?){3})(?:&shape=(circle))?$/;
+
 export const readHighlight = (written: string): Highlight | undefined => {
-  const parts = new URLSearchParams(written.trim());
-  const page = Number(parts.get('page') ?? 1);
-  const [, numbers = ''] = /^percent:([\d.]+(?:,[\d.]+){3})$/.exec(parts.get('xywh') ?? '') ?? [];
+  const [, page = '1', numbers = '', circle] = writtenPattern.exec(written.trim()) ?? [];
   const [left, top, width, height] = numbers.split(',').map(Number);
-  const shape = parts.get('shape') === 'circle' ? 'circle' : 'box';
-  const highlight: Highlight = { page, shape, left, top, width, height };
+  const shape = circle ? 'circle' : 'box';
+  const highlight: Highlight = { page: Number(page), shape, left, top, width, height };
   return numbers && isOnPage(highlight) ? highlight : undefined;
 };
 
@@ -64,15 +66,27 @@ export const readHighlights = (link: GedcomRecord | undefined): readonly Highlig
     ? childrenWithTag(link, highlightTag).flatMap(({ value }) => readHighlight(value) ?? [])
     : [];
 
-// What this version cannot read was written by a newer one, and stays.
+const writtenIn = ({ tag, value }: GedcomRecord): string | undefined => {
+  const highlight = tag === highlightTag ? readHighlight(value) : undefined;
+  return highlight && writeHighlight(highlight);
+};
+
+// What this version cannot read was written by a newer one, and stays. So does the line of a
+// highlight that is the same as before, with everything that is under it.
 export const putHighlights = (
   link: GedcomRecord,
   highlights: readonly Highlight[],
 ): GedcomRecord => ({
   ...link,
   children: [
-    ...link.children.filter(({ tag, value }) => tag !== highlightTag || !readHighlight(value)),
-    ...highlights.map((highlight) => createRecord(highlightTag, writeHighlight(highlight))),
+    ...link.children.filter((child) => !writtenIn(child)),
+    ...highlights
+      .map(writeHighlight)
+      .map(
+        (written) =>
+          link.children.find((child) => writtenIn(child) === written) ??
+          createRecord(highlightTag, written),
+      ),
   ],
 });
 

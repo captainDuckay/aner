@@ -149,6 +149,7 @@ export class PhotoImport {
         continue;
       }
       const known = await this.#findSame(file, reusable);
+      if (added.some((copy) => copy.file === known)) continue;
       const name = known ?? nameNewFile(file.name, taken);
       taken.add(name);
       if (!known) sources.push({ file: name, read: () => readPhoto(file) });

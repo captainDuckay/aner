@@ -69,6 +69,7 @@
         (draw)="add($event)"
         (move)="move($event)"
         (remove)="removeAt($event)"
+        (fail)="isUndrawable.set(true)"
       />
     </app-pan-zoom>
   } @else {

@@ -1,3 +1,4 @@
+import type { PDFPageProxy } from 'pdfjs-dist';
 import { version } from 'pdfjs-dist/package.json';
 import { mostPixels, pdfFolder } from './constants';
 import { PdfFile, PdfPage } from './models';
@@ -56,17 +57,21 @@ export const openPdf = async (content: Blob): Promise<PdfFile> => {
 
   try {
     const pdf = await task.promise;
+    let opened: PDFPageProxy | undefined;
     return {
       pageCount: pdf.numPages,
       close,
       openPage: async (number): Promise<PdfPage> => {
         const page = await pdf.getPage(number);
+        // A scanned page takes tens of megabytes of memory, so only one is kept.
+        if (opened !== page) opened?.cleanup();
+        opened = page;
         const { width, height } = page.getViewport({ scale: 1 });
         const ratio = height / width;
         return {
           ratio,
           draw: async (widthPx, abort) => {
-            const viewport = page.getViewport({ scale: widthToDraw(widthPx, ratio) / width });
+            const viewport = page.getViewport({ scale: widthPx / width });
             const canvas = document.createElement('canvas');
             canvas.width = Math.floor(viewport.width);
             canvas.height = Math.floor(viewport.height);
