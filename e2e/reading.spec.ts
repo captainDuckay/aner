@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { listPages } from './journeys';
 
 const phone = { width: 360, height: 740 };
 
-const readSitemap = (text: string): string[] =>
-  [...text.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(([, path = '']) => path);
-
 test('every page in the sitemap can be read, linked to and followed', async ({ page, request }) => {
-  const paths = readSitemap(await (await request.get('/sitemap.xml')).text());
+  const paths = await listPages(request);
   expect(paths).toContain('/gedcom-viewer/');
   await page.setViewportSize(phone);
 
@@ -34,6 +32,24 @@ test('every page in the sitemap can be read, linked to and followed', async ({ p
 
   expect(titles.size).toBe(paths.length);
   expect([...links].filter((link) => !paths.includes(link))).toEqual([]);
+});
+
+test('the blog leads from the front page to every guide', async ({ page, request }) => {
+  await page.goto('/');
+  await page.getByRole('banner').getByRole('link', { name: 'Blog' }).click();
+  await expect(page).toHaveURL('/blog/');
+
+  const entries = page.getByRole('main').getByRole('link');
+  const listed = await entries.evaluateAll((all) =>
+    (all as HTMLAnchorElement[]).map(({ pathname }) => pathname),
+  );
+  const otherPages = ['/', '/blog/', '/privacy/'];
+  const guides = (await listPages(request)).filter((path) => !otherPages.includes(path));
+  expect(listed.toSorted()).toEqual(guides.toSorted());
+
+  await entries.first().click();
+  await expect(page).toHaveURL(listed[0]);
+  await expect(page.getByRole('main').locator('time')).toBeVisible();
 });
 
 test('every chart to print can be downloaded', async ({ page, request }) => {

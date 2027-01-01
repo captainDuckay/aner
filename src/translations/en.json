@@ -71,7 +71,8 @@
     "places": "Places",
     "sources": "Sources",
     "aboutFamily": "About the family",
-    "backTo": "Back to {person}"
+    "backTo": "Back to {person}",
+    "blog": "Blog"
   },
   "counts": {
     "descendants": {
@@ -389,6 +390,15 @@
     "onlyAsRightAsTree": "<strong>It is only as right as your tree.</strong> A wrong date or place gives a wrong chapter.",
     "goodSource": "Do you know a good source?",
     "tellUs": "Aner would like to tell more about other countries. If you know a site or a book that is free and open to everyone, <link>write about it here</link>."
+  },
+  "blog": {
+    "title": "Blog: guides to your family tree and to Aner",
+    "description": "Guides to starting, researching, printing and sharing a family tree, and to getting more out of Aner. Free to read, with no account.",
+    "introduction": "Guides to starting, researching and sharing a family tree, and to getting more out of Aner.",
+    "yourTree": "Your tree",
+    "printAndShare": "Print and share",
+    "research": "Research",
+    "aboutAner": "About Aner"
   },
   "beginnersGuide": {
     "howToStart": "How to start your family tree",
@@ -1553,24 +1563,9 @@
   },
   "siteFooter": {
     "moreToRead": "More to read",
-    "yourTree": "Your tree",
-    "printAndShare": "Print and share",
-    "research": "Research",
-    "aboutAner": "About Aner",
     "anerIsOpenSourceUnder": "Aner is <link>open source</link> under the MIT licence.",
-    "moveYourTree": "Move your tree",
-    "freeArchives": "Free archives",
-    "anerOrMyheritage": "Aner or MyHeritage",
-    "blankChartsToPrint": "Blank charts to print",
-    "howToBegin": "How to begin",
-    "cousinChart": "Cousin chart",
-    "printYourTree": "Print your tree",
     "somethingWrongOrMissing": "Is something wrong or missing? <link>Write about it here</link>.",
-    "whatSurnamesTell": "What surnames tell",
-    "privacy": "Privacy",
-    "whatItWasLike": "What it was like back then",
-    "publishYourTree": "Publish your tree",
-    "whyIMadeAner": "Why I made Aner"
+    "privacy": "Privacy"
   },
   "sourceEntry": {
     "notUsed": "Not used",

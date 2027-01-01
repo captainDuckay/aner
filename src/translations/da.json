@@ -71,7 +71,8 @@
     "places": "Steder",
     "sources": "Kilder",
     "aboutFamily": "Om familien",
-    "backTo": "Tilbage til {person}"
+    "backTo": "Tilbage til {person}",
+    "blog": "Blog"
   },
   "counts": {
     "descendants": {
@@ -389,6 +390,15 @@
     "onlyAsRightAsTree": "<strong>Det er kun så rigtigt som dit træ.</strong> En forkert dato eller et forkert sted giver et forkert kapitel.",
     "goodSource": "Kender du en god kilde?",
     "tellUs": "Aner vil gerne fortælle mere om andre lande. Kender du en hjemmeside eller en bog, der er gratis og åben for alle, så <link>skriv om den her</link>."
+  },
+  "blog": {
+    "title": "Blog: guider til dit slægtstræ og til Aner",
+    "description": "Guider til at begynde på, undersøge, udskrive og dele et slægtstræ, og til at få mere ud af Aner. Gratis at læse og uden konto.",
+    "introduction": "Guider til at begynde på, undersøge og dele et slægtstræ, og til at få mere ud af Aner.",
+    "yourTree": "Dit træ",
+    "printAndShare": "Udskriv og del",
+    "research": "Slægtsforskning",
+    "aboutAner": "Om Aner"
   },
   "beginnersGuide": {
     "howToStart": "Sådan kommer du i gang med slægtsforskning",
@@ -1553,24 +1563,9 @@
   },
   "siteFooter": {
     "moreToRead": "Mere at læse",
-    "yourTree": "Dit træ",
-    "printAndShare": "Udskriv og del",
-    "research": "Slægtsforskning",
-    "aboutAner": "Om Aner",
     "anerIsOpenSourceUnder": "Aner har <link>åben kildekode</link> under MIT-licensen.",
-    "moveYourTree": "Flyt dit træ",
-    "freeArchives": "Gratis arkiver",
-    "anerOrMyheritage": "Aner eller MyHeritage",
-    "blankChartsToPrint": "Tomme anetavler til print",
-    "howToBegin": "Kom i gang",
-    "cousinChart": "Slægtskabsskema",
-    "printYourTree": "Udskriv dit træ",
     "somethingWrongOrMissing": "Er noget galt, eller mangler du noget? <link>Skriv om det her</link>.",
-    "whatSurnamesTell": "Hvad efternavne fortæller",
-    "privacy": "Privatliv",
-    "whatItWasLike": "Hvordan det var dengang",
-    "publishYourTree": "Udgiv dit træ",
-    "whyIMadeAner": "Derfor lavede jeg Aner"
+    "privacy": "Privatliv"
   },
   "sourceEntry": {
     "notUsed": "Bruges ikke",

@@ -5,8 +5,8 @@ import { FanPreview } from '../fan-preview/fan-preview';
 import { Film } from '../film/film';
 import { Introduction } from '../introduction/introduction';
 import { Logo } from '../logo/logo';
-import { SettingsButton } from '../settings-button/settings-button';
 import { SiteFooter } from '../site-footer/site-footer';
+import { SiteMenu } from '../site-menu/site-menu';
 import { StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeImport } from '../tree-import/tree-import';
@@ -15,7 +15,7 @@ import { HomeState } from './models';
 
 @Component({
   selector: 'app-home',
-  imports: [About, FanPreview, Film, Introduction, Logo, SettingsButton, SiteFooter, YourTrees],
+  imports: [About, FanPreview, Film, Introduction, Logo, SiteFooter, SiteMenu, YourTrees],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

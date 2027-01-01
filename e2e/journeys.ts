@@ -1,10 +1,15 @@
 import { readFile } from 'node:fs/promises';
-import { Download, Page, expect } from '@playwright/test';
+import { APIRequestContext, Download, Page, expect } from '@playwright/test';
 
 export interface GedcomFile {
   readonly name: string;
   readonly text: string;
 }
+
+export const listPages = async (request: APIRequestContext): Promise<string[]> => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  return [...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(([, path = '']) => path);
+};
 
 export const smallFile: GedcomFile = {
   name: '2026-01-31-berg-family.ged',

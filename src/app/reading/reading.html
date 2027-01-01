@@ -1,11 +1,14 @@
 <header>
   <a app-logo href="./"></a>
-  <button class="no-print" app-settings-button></button>
+  <div class="no-print" app-site-menu></div>
 </header>
 
 <main>
   <div class="page-hero">
     <div class="accent-bar" aria-hidden="true"></div>
+    @if (post) {
+      <p app-post-line [post]="post"></p>
+    }
     <h1>{{ heading() }}</h1>
     <p class="introduction">{{ introduction() }}</p>
   </div>

@@ -1,6 +1,6 @@
 <header>
   <a app-logo href="./"></a>
-  <button class="no-print" app-settings-button></button>
+  <div class="no-print" app-site-menu></div>
 </header>
 
 <main>
@@ -14,6 +14,7 @@
       </div>
       <h1>{{ 'whyIMadeAner.heading' | translate }}</h1>
       <div class="spectrum" aria-hidden="true"></div>
+      <p app-post-line [post]="post"></p>
     </div>
     <app-story-art class="hero-art" scene="origin" />
   </div>

@@ -73,7 +73,7 @@ test.describe('in a Danish browser', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Dit slægtstræ, i dine hænder',
     );
-    await expect(page.getByRole('link', { name: 'Flyt dit træ' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Privatliv' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Indstillinger' }).click();
     await expect(page.getByRole('radio', { name: 'Dansk' })).toBeChecked();

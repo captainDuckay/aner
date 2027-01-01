@@ -1,23 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { findProblems } from './axe';
-import { choose, openExample, withoutFilePickers } from './journeys';
-
-const readingPages = [
-  '',
-  'how-to-start-a-family-tree/',
-  'gedcom-viewer/',
-  'move-your-tree/',
-  'family-tree-template/',
-  'print-family-tree/',
-  'publish-your-tree/',
-  'cousin-chart/',
-  'nordic-surnames/',
-  'free-archives/',
-  'what-was-it-like-back-then/',
-  'myheritage-alternative/',
-  'why-i-made-aner/',
-  'privacy/',
-];
+import { choose, listPages, openExample, withoutFilePickers } from './journeys';
 
 const views = [
   'ancestors',
@@ -49,9 +32,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`in the ${colorScheme} theme`, () => {
     test.use({ colorScheme });
 
-    test('everyone can use the pages to read', async ({ page }) => {
-      for (const path of readingPages) {
-        await page.goto(`/${path}`);
+    test('everyone can use the pages to read', async ({ page, request }) => {
+      for (const path of await listPages(request)) {
+        await page.goto(path);
         expect.soft(await findProblems(page), path).toEqual([]);
       }
     });

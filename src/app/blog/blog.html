@@ -1,0 +1,7 @@
+<app-reading [heading]="'common.blog' | translate" [introduction]="'blog.introduction' | translate">
+  <ul class="posts">
+    @for (post of posts; track post.path) {
+      <li app-blog-entry [post]="post"></li>
+    }
+  </ul>
+</app-reading>

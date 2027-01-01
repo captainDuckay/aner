@@ -1,0 +1,45 @@
+:host {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--family);
+  border-radius: 18px;
+  background: var(--surface);
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: clamp(20px, 2.4vw, 23px);
+    letter-spacing: -0.02em;
+  }
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.description {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
