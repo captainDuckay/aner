@@ -1,6 +1,7 @@
 import { FamilyTree, Person } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { RelationFinder } from '../kinship/types';
+import { EntryKind } from './types';
 
 export interface OpenTree {
   readonly records: GedcomRecords;
@@ -10,7 +11,11 @@ export interface OpenTree {
   readonly relationOf: RelationFinder;
 }
 
-export interface EventAddress {
+export interface EntryAddress {
   readonly ownerId: string;
   readonly index: number;
+}
+
+export interface Entry extends EntryAddress {
+  readonly kind: EntryKind;
 }

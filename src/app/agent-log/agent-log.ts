@@ -28,9 +28,11 @@ export class AgentLog {
   }
 
   // Says if there was anything to change.
-  edit({ description, change, personId }: PlannedChange): boolean {
+  edit({ description, change, personId, isPreference }: PlannedChange): boolean {
     const before = this.#document.records();
-    this.#document.edit(translate('agentLog.agentDid', { what: description }), change);
+    const told = translate('agentLog.agentDid', { what: description });
+    if (isPreference) this.#document.prefer(told, change);
+    else this.#document.edit(told, change);
     const after = this.#document.records();
     if (after === before) return false;
     this.#made.set(after, { personId, description });

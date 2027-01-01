@@ -44,6 +44,7 @@ These rules keep it that way:
 
 - A change returns new records and leaves everything it does not understand alone. Saving a form without changing it must not change the file.
 - Logic lives in pure functions in `functions.ts`, with tests next to it. Components only show things.
+- What a person can do by clicking, an agent can do through a tool. See [AI agents](#ai-agents).
 - Browser tests cover whole journeys. Everything smaller is a unit test.
 - Icons come from `@captains-chest/material-symbols-rounded-icons`.
 
@@ -86,11 +87,23 @@ To add a setting, add a `fieldset` with inputs named `aner-…` to `settings.htm
 
 In browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent can use Aner through the tools in `agent-tools/`. `agents/` loads them only when the browser has WebMCP and the person has not turned agents off.
 
+The goal is that someone can let their agent do all the work on the site, and export the GEDCOM file when it is done. So **every feature is built twice: once to click on, and once as a tool.** A change that lets a person do something new is not finished before an agent can do the same.
+
+- Both call the same function in `tree-editing/` or its neighbours, so they cannot drift apart.
+- Extend a tool that is there before you add one. An id makes the difference between adding and correcting, as in `saveEvent`.
+- What the page shows about a person, `getPerson` tells, with an id for everything that can be corrected or removed.
+- Add the tool to the journeys in `e2e/agents.spec.ts` and to `public/llms.txt`. A new form does not pass `vp check` before it has a tool in `toolPerForm`.
+
+Some things stay with the person: opening a file and choosing where to save one, because the browser asks for their own click, and publishing a tree or deleting one. Photos and documents, and comparing with another tree, have no tools yet.
+
+How the tools are made:
+
 - What the tools answer is made in `agent-answers/`, and what they change is planned in `agent-changes/`. Both are plain functions on the same records as the rest of the app.
 - Keep descriptions under 500 characters and answers small. The agent reads all of it, every time.
 - When something is wrong, throw an `AgentProblem` that says what to do instead. The agent only ever sees that text.
+- When an answer cuts a text short, a change may not replace that text before the agent has read all of it. `checkWasReadInFull` guards this.
 - Every change goes through `AgentLog`, so the person can see it and undo it.
-- Do not add a tool that sends anything anywhere. The agent already passes on what it reads.
+- Do not add a tool that sends anything anywhere. The agent already passes on what it reads. `exportTree` only downloads to the person's own computer.
 
 `e2e/agents.spec.ts` uses the tools the way an agent does. To try them yourself, start Chrome with `--enable-features=WebMCP`.
 

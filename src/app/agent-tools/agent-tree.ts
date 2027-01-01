@@ -5,7 +5,9 @@ import { OpenTree } from '../agent-answers/models';
 import { PlannedChange } from '../agent-changes/models';
 import { AgentLog } from '../agent-log/agent-log';
 import { Editor } from '../editor/editor';
+import { translate } from '../language/functions';
 import { findLivingIds } from '../living/functions';
+import { Notices } from '../notices/notices';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -17,6 +19,7 @@ export class AgentTree {
   readonly #editor = inject(Editor);
   readonly #injector = inject(Injector);
   readonly #log = inject(AgentLog);
+  readonly #notices = inject(Notices);
   readonly #router = inject(Router);
   readonly #store = inject(TreeStore);
 
@@ -49,6 +52,18 @@ export class AgentTree {
       done: hasChanged ? plan.description : 'The tree already said this, so nothing changed.',
       personId: plan.personId,
     };
+  }
+
+  // The name is not in the records, so it has an undo of its own instead of a place in the log.
+  rename(title: string): void {
+    this.#checkNobodyIsTyping();
+    const before = this.#document.entry()?.title ?? '';
+    this.#document.rename(title);
+    this.#notices.show(
+      translate('agentLog.agentDid', { what: translate('agentLog.renamedTree', { title }) }),
+      translate('common.undo'),
+      () => this.#document.rename(before),
+    );
   }
 
   async goTo(address: string): Promise<void> {

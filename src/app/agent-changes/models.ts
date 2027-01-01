@@ -1,11 +1,13 @@
-import { Sex } from '../family-tree/types';
+import { AssociateRole, Sex } from '../family-tree/types';
 import { RecordChange } from '../tree-editing/types';
 import { eventTypes } from '../agent-answers/constants';
 
 export interface PlannedChange {
   readonly description: string;
   readonly change: RecordChange;
-  readonly personId: string;
+  readonly personId?: string;
+  // Says how the tree is looked at, so the person has nothing new to save.
+  readonly isPreference?: boolean;
 }
 
 export interface PersonFacts {
@@ -19,14 +21,7 @@ export interface PersonFacts {
   readonly deathPlace?: string;
 }
 
-export type LinkName =
-  | 'father'
-  | 'mother'
-  | 'partner'
-  | 'child'
-  | 'sibling'
-  | 'godparent'
-  | 'witness';
+export type LinkName = 'father' | 'mother' | 'partner' | 'child' | 'sibling' | AssociateRole;
 
 export interface Connection {
   readonly personId: string;
@@ -40,6 +35,12 @@ export interface ParentJudgement {
   readonly reason?: string;
 }
 
+export interface CitedSource {
+  readonly citation?: number;
+  readonly title?: string;
+  readonly page?: string;
+}
+
 export interface EventFacts {
   readonly type?: keyof typeof eventTypes;
   readonly partnerId?: string;
@@ -48,11 +49,11 @@ export interface EventFacts {
   readonly place?: string;
   readonly detail?: string;
   readonly note?: string;
-  readonly sources?: readonly { readonly title: string; readonly page?: string }[];
+  readonly sources?: readonly CitedSource[];
 }
 
 export interface SearchFacts {
-  readonly place: string;
+  readonly place?: string;
   readonly result?: string;
   readonly date?: string;
 }

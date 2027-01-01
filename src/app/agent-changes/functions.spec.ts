@@ -1,18 +1,34 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { describePerson, findPerson } from '../agent-answers/functions';
+import {
+  describePerson,
+  describeTree,
+  findPerson,
+  listNextSteps,
+  readInFull,
+  searchSources,
+} from '../agent-answers/functions';
 import { openTree } from '../agent-answers/testing';
 import { writeGedcom } from '../gedcom/functions';
 import {
   planConnection,
+  planDisconnection,
   planEvent,
-  planEventRemoval,
+  planEntryRemoval,
+  planHiddenStep,
+  planMerge,
   planName,
   planNewPerson,
   planNote,
   planParentJudgement,
+  planParentKind,
   planPersonFacts,
   planRemoval,
+  planRepeatedSources,
   planSearch,
+  planShownSteps,
+  planSource,
+  planStartPerson,
+  planUnusedSources,
 } from './functions';
 import { PlannedChange } from './models';
 
@@ -27,7 +43,10 @@ const family = [
 ].join('\n');
 
 const open = openTree(family);
-const after = ({ change }: PlannedChange) => openTree(writeGedcom(change(open.records)));
+const apply = (from: typeof open, { change }: PlannedChange) =>
+  openTree(writeGedcom(change(from.records)));
+const after = (plan: PlannedChange) => apply(open, plan);
+const read = (from: typeof open, id: string) => describePerson(from, findPerson(from, id));
 
 describe('what an agent can change', () => {
   it('adds a child to the parents it names, and asks when there are several', () => {
@@ -36,7 +55,7 @@ describe('what an agent can change', () => {
     expect(() => planNewPerson(open, link, facts)).toThrow('otherParentId');
     const plan = planNewPerson(open, { ...link, otherParentId: 'I3' }, facts);
     const changed = after(plan);
-    expect(describePerson(changed, findPerson(changed, plan.personId))).toMatchObject({
+    expect(describePerson(changed, findPerson(changed, plan.personId ?? ''))).toMatchObject({
       name: 'Niels Dahl',
       father: { id: 'I3' },
       mother: { id: 'I1' },
@@ -116,11 +135,13 @@ describe('what an agent can change', () => {
 
   it('adds another name, of a kind it knows or in its own words', () => {
     const namesAfter = (kind: string) =>
-      findPerson(after(planName(open, 'I1', { givenName: 'Karen', surname: 'Holm', kind })), 'I1')
-        .otherNames;
+      findPerson(
+        after(planName(open, 'I1', undefined, { givenName: 'Karen', surname: 'Holm', kind })),
+        'I1',
+      ).otherNames;
     expect(namesAfter('married')).toMatchObject([{ name: 'Karen Holm', kind: 'Married name' }]);
     expect(namesAfter('Farm name')).toMatchObject([{ name: 'Karen Holm', kind: 'Farm name' }]);
-    expect(() => planName(open, 'I1', {})).toThrow('at least');
+    expect(() => planName(open, 'I1', undefined, {})).toThrow('at least');
   });
 
   it('writes an event with a source, corrects it and removes it', () => {
@@ -146,7 +167,7 @@ describe('what an agent can change', () => {
       sources: [{ title: 'Church book' }],
     });
 
-    const removed = planEventRemoval(changed, 'I1', eventId).change(changed.records);
+    const removed = planEntryRemoval(changed, 'I1', eventId).change(changed.records);
     expect(writeGedcom(removed)).not.toContain('CHR');
   });
 
@@ -159,11 +180,168 @@ describe('what an agent can change', () => {
   });
 
   it('writes notes and searches, and removes a person', () => {
-    const noted = after(planNote(open, 'I1', 'Was a midwife.'));
+    const noted = after(planNote(open, 'I1', undefined, 'Was a midwife.'));
     expect(findPerson(noted, 'I1').notes.map(({ text }) => text)).toEqual(['Was a midwife.']);
-    const searched = after(planSearch(open, 'I1', { place: 'Census 1880' }));
+    const searched = after(planSearch(open, 'I1', undefined, { place: 'Census 1880' }));
     expect(findPerson(searched, 'I1').searches[0]).toMatchObject({ place: 'Census 1880' });
     expect(after(planRemoval(open, 'I5')).tree.people.size).toBe(4);
-    expect(() => planNote(open, 'I1', ' ')).toThrow('empty');
+    expect(() => planNote(open, 'I1', undefined, ' ')).toThrow('empty');
+  });
+
+  it('corrects and removes names, notes and searches by their id', () => {
+    const full = [
+      planName(open, 'I1', undefined, { givenName: 'Karen', surname: 'Holm', kind: 'married' }),
+      planNote(open, 'I1', undefined, 'Was a midwife.'),
+      planSearch(open, 'I1', undefined, { place: 'Census 1880', date: '3 May 2026' }),
+    ].reduce(apply, open);
+    const { otherNames, notes, searches } = read(full, 'I1');
+    const [nameId, noteId, searchId] = [
+      otherNames?.[0].nameId ?? '',
+      notes?.[0].noteId ?? '',
+      searches?.[0].searchId ?? '',
+    ];
+    const renamed = apply(full, planName(full, 'I1', nameId, { surname: 'Dahl' }));
+    expect(read(renamed, 'I1').otherNames).toMatchObject([
+      { name: 'Karen Dahl', kind: 'Married name' },
+    ]);
+    const noted = apply(full, planNote(full, 'I1', noteId, 'Was a teacher.'));
+    expect(read(noted, 'I1').notes).toMatchObject([{ text: 'Was a teacher.' }]);
+    expect(() => planNote(noted, 'I1', noteId, 'Again')).toThrow('Use getPerson');
+    const searched = apply(full, planSearch(full, 'I1', searchId, { result: 'A widow' }));
+    expect(read(searched, 'I1').searches).toMatchObject([
+      { place: 'Census 1880', result: 'A widow', date: '3 May 2026' },
+    ]);
+    expect(() => planSearch(open, 'I1', undefined, {})).toThrow('place');
+    for (const [id, part] of [
+      [nameId, 'otherNames'],
+      [noteId, 'notes'],
+      [searchId, 'searches'],
+    ] as const) {
+      expect(read(apply(full, planEntryRemoval(full, 'I1', id)), 'I1')[part]).toBeUndefined();
+    }
+  });
+
+  it('does not replace a long text that was only read in part', () => {
+    const story = 'She moved again. '.repeat(50).trim();
+    const long = [
+      planNote(open, 'I1', undefined, story),
+      planEvent(open, 'I1', undefined, { type: 'census', note: story }),
+    ].reduce(apply, open);
+    const person = read(long, 'I1');
+    const noteId = person.notes?.[0].noteId ?? '';
+    const eventId = person.events?.find(({ type }) => type === 'census')?.eventId ?? '';
+    expect(person.notes?.[0].text).toMatch(/…$/);
+    expect(() => planNote(long, 'I1', noteId, 'Short')).toThrow('readInFull');
+    expect(() => planEvent(long, 'I1', eventId, { note: 'Short' })).toThrow('readInFull');
+    expect(() => planEvent(long, 'I1', eventId, { place: 'Skagen' })).not.toThrow();
+
+    const karen = findPerson(long, 'I1');
+    const whole = readInFull(long, karen, noteId) as { noteId: string; text: string };
+    expect(whole.text).toBe(story);
+    const replaced = apply(long, planNote(long, 'I1', whole.noteId, `${story} Then she died.`));
+    expect(findPerson(replaced, 'I1').notes[0].text).toBe(`${story} Then she died.`);
+    const event = readInFull(long, karen, eventId) as { eventId: string; notes: string[] };
+    expect(event.notes).toEqual([story]);
+    expect(() => planEvent(long, 'I1', event.eventId, { note: 'Short' })).not.toThrow();
+  });
+
+  it('corrects and removes one source of an event, and keeps the others', () => {
+    const sources = [{ title: 'Church book', page: '12' }, { title: 'Census 1845' }];
+    const cited = after(planEvent(open, 'I1', undefined, { type: 'baptism', sources }));
+    const find = (from: typeof open) =>
+      read(from, 'I1').events?.find(({ type }) => type === 'baptism');
+    const eventId = find(cited)?.eventId ?? '';
+    const [first, second] = find(cited)?.sources ?? [];
+    const changed = apply(
+      cited,
+      planEvent(cited, 'I1', eventId, {
+        sources: [
+          { citation: first.citation, page: '14' },
+          { citation: second.citation, title: '' },
+        ],
+      }),
+    );
+    expect(find(changed)?.sources).toMatchObject([{ title: 'Church book', page: '14' }]);
+    expect(find(changed)?.sources).toHaveLength(1);
+    const wrong = (source: object) => () => planEvent(cited, 'I1', eventId, { sources: [source] });
+    expect(wrong({ citation: 99, page: '1' })).toThrow('citation 99');
+    expect(wrong({ page: '1' })).toThrow('title');
+  });
+
+  it('shows the people around somebody, and removes the tie from either side', () => {
+    const tied = after(planConnection(open, { personId: 'I4', relation: 'godparent' }, 'I5'));
+    const [godparent] = read(tied, 'I4').others ?? [];
+    const [godchild] = read(tied, 'I5').others ?? [];
+    expect([godparent, godchild]).toMatchObject([{ id: 'I5' }, { id: 'I4' }]);
+    expect(() => planDisconnection(tied, 'I4', 'I5')).toThrow('removeEntry');
+    const removed = apply(tied, planEntryRemoval(tied, 'I5', godchild.tieId ?? ''));
+    expect(read(removed, 'I4').others).toBeUndefined();
+  });
+
+  it('disconnects one child, or a parent from all the children', () => {
+    const grown = after(
+      planNewPerson(open, { personId: 'I2', relation: 'child' }, { givenName: 'Niels' }),
+    );
+    const nielsId = [...grown.tree.people.values()].find(({ name }) => name === 'Niels')!.id;
+    const withoutAnna = apply(grown, planDisconnection(grown, 'I2', 'I4'));
+    expect(read(withoutAnna, 'I4').father).toBeUndefined();
+    expect(read(withoutAnna, nielsId).father).toMatchObject({ id: 'I2' });
+    const withoutFather = apply(grown, planDisconnection(grown, 'I4', 'I2'));
+    expect(read(withoutFather, nielsId).father).toBeUndefined();
+    expect(read(withoutFather, 'I4').mother).toMatchObject({ id: 'I1' });
+    expect(() => planDisconnection(open, 'I1', 'I5')).toThrow('is not a parent');
+  });
+
+  it('says what kind of parent one of them is', () => {
+    const adopted = after(planParentKind(open, 'I4', 'I2', 'adopted'));
+    expect(read(adopted, 'I4').father).toMatchObject({ id: 'I2', kind: 'adopted' });
+    expect(read(adopted, 'I4').mother).not.toHaveProperty('kind');
+    expect(() => planParentKind(open, 'I2', 'I4', 'step')).toThrow('not a parent');
+  });
+
+  it('merges two who are the same, but not relatives who cannot be', () => {
+    const merged = after(planMerge(open, 'I2', 'I5'));
+    expect(merged.tree.people.has('I5')).toBe(false);
+    expect(read(merged, 'I2')).toMatchObject({ name: 'Peder Holm' });
+    expect(() => planMerge(open, 'I1', 'I4')).toThrow('cannot be the same');
+    expect(() => planMerge(open, 'I1', 'I1')).toThrow('cannot be the same');
+  });
+
+  it('corrects, merges and removes sources', () => {
+    const cite = (title: string) =>
+      planEvent(open, 'I1', undefined, { type: 'residence', sources: [{ title }] });
+    const cited = [cite('Church book'), cite('Churchbook')].reduce(apply, open);
+    const idOf = (title: string) =>
+      searchSources(cited, title, 0).sources.find((source) => source.title === title)?.sourceId ??
+      '';
+    const joined = apply(cited, planSource(cited, idOf('Churchbook'), { title: 'Church book' }));
+    expect(searchSources(joined, '', 0).sources).toMatchObject([
+      { title: 'Church book', factCount: 2 },
+    ]);
+    expect(() => planSource(cited, 'I1', { title: 'No' })).toThrow('findSources');
+    expect(() => planUnusedSources(cited, idOf('Churchbook'))).toThrow('in use');
+
+    const spare = openTree(
+      `${family}\n0 @S8@ SOUR\n1 TITL Letters\n0 @S9@ SOUR\n1 TITL Letters\n0 @S10@ SOUR\n1 TITL Diary`,
+    );
+    expect(searchSources(spare, '', 0).repeatedSources).toBe(1);
+    const tidied = apply(spare, planRepeatedSources());
+    expect(searchSources(tidied, '', 0).sources).toHaveLength(2);
+    const single = apply(tidied, planUnusedSources(tidied, 'S10'));
+    expect(searchSources(single, '', 0).sources).toMatchObject([{ title: 'Letters' }]);
+    expect(
+      searchSources(apply(single, planUnusedSources(single, undefined)), '', 0).sources,
+    ).toEqual([]);
+  });
+
+  it('chooses who the tree starts from, and hides a next step', () => {
+    const started = after(planStartPerson(open, 'I4'));
+    expect(describeTree(started).startPerson).toMatchObject({ id: 'I4' });
+    const [{ stepId }] = listNextSteps(started, 0).steps;
+    const hidden = apply(started, planHiddenStep(started, stepId));
+    expect(listNextSteps(hidden, 0).hiddenSteps).toBe(1);
+    expect(listNextSteps(hidden, 0).steps.map((step) => step.stepId)).not.toContain(stepId);
+    expect(() => planHiddenStep(hidden, stepId)).toThrow('getNextSteps');
+    expect(listNextSteps(apply(hidden, planShownSteps()), 0).hiddenSteps).toBe(0);
   });
 });

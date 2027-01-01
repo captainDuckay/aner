@@ -1,4 +1,4 @@
 export interface AgentEntry {
-  readonly personId: string;
+  readonly personId: string | undefined;
   readonly description: string;
 }

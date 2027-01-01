@@ -247,7 +247,9 @@
     "agentIsReading": "An AI agent is using Aner. What it reads goes to the company behind it.",
     "turnOff": "Turn off",
     "savedEvent": "Saved the {event} of {person}",
-    "removedEvent": "Removed the {event} of {person}"
+    "removedEvent": "Removed the {event} of {person}",
+    "renamedTree": "Renamed the tree to {title}",
+    "hidStep": "Hid a next step: {step}"
   },
   "agentStatus": {
     "agent": "AI agent",

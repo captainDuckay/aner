@@ -247,7 +247,9 @@
     "agentIsReading": "En AI-agent bruger Aner. Det, den læser, bliver sendt til firmaet bag den.",
     "turnOff": "Slå fra",
     "savedEvent": "Gemt for {person}: {event}",
-    "removedEvent": "Fjernet for {person}: {event}"
+    "removedEvent": "Fjernet for {person}: {event}",
+    "renamedTree": "Træet hedder nu {title}",
+    "hidStep": "Skjulte et næste skridt: {step}"
   },
   "agentStatus": {
     "agent": "AI-agent",

@@ -24,7 +24,7 @@ export class AgentStatus {
     this.log
       .entries()
       .map(({ description, personId }) => {
-        const person = this.#store.tree()?.people.get(personId);
+        const person = this.#store.tree()?.people.get(personId ?? '');
         return { description, link: person && this.#store.linkTo('person', person) };
       })
       .reverse(),

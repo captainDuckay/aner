@@ -1,14 +1,16 @@
 import { countryOfPerson } from '../archives/functions';
 import {
+  associatedWith,
+  describeAssociate,
+  describeAssociateBack,
   partnershipsOf,
   parentKindsOf,
   parentLinkOf,
   parentsIn,
   parentsOf,
   siblingsOf,
-  describeOtherName,
 } from '../family-tree/functions';
-import { LifeEvent, Person } from '../family-tree/models';
+import { LifeEvent, Note, Person, Reference, Search } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { countWork, tellPlace } from '../place-facts/functions';
 import { listPlaceLinks, soughtPlaceOf } from '../place-links/functions';
@@ -21,7 +23,9 @@ import {
 import { currentLanguage } from '../language/functions';
 import { describeSpan } from '../life-chapters/functions';
 import { Chapter } from '../life-chapters/models';
+import { NextStep } from '../next-steps/models';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
+import { countRepeatedSources } from '../source-editing/functions';
 import { filterSources, listSources } from '../sources/functions';
 import { normaliseForSearch } from '../text/functions';
 import { findRecord } from '../tree-editing/functions';
@@ -37,10 +41,21 @@ import {
   sourcesPerAnswer,
   stepsPerAnswer,
 } from './constants';
-import { EventAddress, OpenTree } from './models';
+import { Entry, EntryAddress, OpenTree } from './models';
+import { EntryKind } from './types';
 
 const shorten = (text: string): string =>
   text.length > longestText ? `${text.slice(0, longestText)}…` : text;
+
+const inFullMark = '/read';
+
+interface Reading {
+  readonly cut: (text: string) => string;
+  readonly mark: string;
+}
+
+const briefly: Reading = { cut: shorten, mark: '' };
+const inFull: Reading = { cut: (text) => text, mark: inFullMark };
 
 const isEmpty = (value: unknown): boolean =>
   value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
@@ -81,52 +96,152 @@ const markOf = (value: unknown): string =>
     .reduce((hash, code) => (Math.imul(hash, 31) + code) | 0, 7)
     .toString(36);
 
-const eventIdOf = (records: GedcomRecords, { ownerId, index }: EventAddress): string =>
-  `${ownerId}/${index}/${markOf(findRecord(records, ownerId)?.children[index])}`;
+// The mark follows what the entry says, so an agent cannot change an entry it has not read.
+const entryIdOf = (
+  records: GedcomRecords,
+  { ownerId, index }: EntryAddress,
+  { mark }: Reading = briefly,
+): string => `${ownerId}/${index}/${markOf(findRecord(records, ownerId)?.children[index])}${mark}`;
 
-// The mark follows what the event says, so an agent cannot change an event it has not read.
-export const findEvent = ({ records }: OpenTree, person: Person, eventId: string): LifeEvent => {
-  const event = person.events.find((candidate) => eventIdOf(records, candidate) === eventId);
-  if (event) return event;
+const listEntries = ({ tree }: OpenTree, person: Person): readonly Entry[] => {
+  const listOwn = (
+    kind: EntryKind,
+    parts: readonly { readonly index: number | undefined }[],
+    ownerId = person.id,
+  ): readonly Entry[] =>
+    parts.flatMap(({ index }) => (index === undefined ? [] : [{ kind, ownerId, index }]));
+  return [
+    ...person.events.map(({ ownerId, index }): Entry => ({ kind: 'event', ownerId, index })),
+    ...listOwn('name', person.otherNames),
+    ...listOwn('note', person.notes),
+    ...listOwn('search', person.searches),
+    ...listOwn('tie', person.associates),
+    ...associatedWith(tree, person).flatMap(({ person: owner, associate }) =>
+      listOwn('tie', [associate], owner.id),
+    ),
+  ];
+};
+
+export const findEntry = (
+  open: OpenTree,
+  person: Person,
+  entryId: string,
+  kind?: EntryKind,
+): Entry => {
+  const wanted = entryId.endsWith(inFullMark) ? entryId.slice(0, -inFullMark.length) : entryId;
+  const entry = listEntries(open, person).find(
+    (candidate) =>
+      (!kind || candidate.kind === kind) && entryIdOf(open.records, candidate) === wanted,
+  );
+  if (entry) return entry;
   throw new AgentProblem(
-    `${person.name} has no event with the id "${eventId}". It may have changed since you read it. Use getPerson to read the events again.`,
+    `${person.name} has no ${kind ?? 'entry'} with the id "${entryId}". It may have changed since you read it. Use getPerson to read the person again.`,
+  );
+};
+
+export const findEvent = (open: OpenTree, person: Person, eventId: string): LifeEvent => {
+  const { ownerId, index } = findEntry(open, person, eventId, 'event');
+  return person.events.find((event) => event.ownerId === ownerId && event.index === index)!;
+};
+
+export const checkWasReadInFull = (entryId: string, replaced: readonly string[]): void => {
+  const isWhole = replaced.every((text) => shorten(text) === text);
+  if (isWhole || entryId.endsWith(inFullMark)) return;
+  throw new AgentProblem(
+    'The text you are replacing is longer than getPerson shows. Read all of it with readInFull, and use the id you get there.',
   );
 };
 
 const typeOf = (tag: string): string | undefined =>
   Object.entries(eventTypes).find(([, candidate]) => candidate === tag)?.[0];
 
-const describeEvent = (open: OpenTree, event: LifeEvent) => {
+const describeEvent = (open: OpenTree, event: LifeEvent, reading = briefly) => {
   const partner = open.tree.people.get(event.partnerId ?? '');
   return withoutEmpty({
-    eventId: eventIdOf(open.records, event),
+    eventId: entryIdOf(open.records, event, reading),
     type: typeOf(event.tag),
     label: event.label,
     date: event.date?.text,
     place: event.place,
-    detail: shorten(event.detail),
+    detail: reading.cut(event.detail),
     partner: partner && nameBriefly(partner),
-    notes: event.notes.map(({ text }) => shorten(text)),
-    sources: event.references.map(describeReference),
+    notes: event.notes.map(({ text }) => reading.cut(text)),
+    sources: event.references.map((reference) => ({
+      citation: reference.index,
+      ...describeReference(reference, reading),
+    })),
   });
 };
 
-const describeReference = ({
-  title,
-  page,
-  text,
-  link,
-  isOtherPeoplesTree,
-  copies,
-}: LifeEvent['references'][number]) =>
+const describeReference = (
+  { title, page, text, link, isOtherPeoplesTree, copies }: Reference,
+  { cut }: Reading,
+) =>
   withoutEmpty({
     title,
-    page: shorten(page),
-    text: shorten(text),
+    page: cut(page),
+    text: cut(text),
     link,
     isOnlyAnotherTree: isOtherPeoplesTree || undefined,
     hasSavedCopy: copies.length > 0 || undefined,
   });
+
+const describeNote = (
+  { records }: OpenTree,
+  ownerId: string,
+  { index, text }: Note,
+  reading = briefly,
+) => ({ noteId: entryIdOf(records, { ownerId, index }, reading), text: reading.cut(text) });
+
+const describeSearch = (
+  { records }: OpenTree,
+  ownerId: string,
+  { index, place, result, date }: Search,
+  reading = briefly,
+) =>
+  withoutEmpty({
+    searchId: entryIdOf(records, { ownerId, index }, reading),
+    place,
+    result: reading.cut(result),
+    date: date?.text,
+  });
+
+const describeTies = ({ records, tree }: OpenTree, person: Person) =>
+  [
+    ...person.associates.flatMap((associate) => {
+      const other = tree.people.get(associate.personId);
+      return other
+        ? [{ owner: person, associate, other, role: describeAssociate(other, associate) }]
+        : [];
+    }),
+    ...associatedWith(tree, person).map(({ person: owner, associate }) => ({
+      owner,
+      associate,
+      other: owner,
+      role: describeAssociateBack(associate),
+    })),
+  ].map(({ owner, associate: { index }, other, role }) =>
+    withoutEmpty({
+      tieId: index === undefined ? undefined : entryIdOf(records, { ownerId: owner.id, index }),
+      ...nameBriefly(other),
+      role,
+    }),
+  );
+
+export const readInFull = (open: OpenTree, person: Person, entryId: string) => {
+  const entry = findEntry(open, person, entryId);
+  const isEntry = ({ index }: { readonly index: number }) => index === entry.index;
+  if (entry.kind === 'event') {
+    return describeEvent(open, findEvent(open, person, entryId), inFull);
+  }
+  const note = entry.kind === 'note' && person.notes.find(isEntry);
+  if (note) return describeNote(open, person.id, note, inFull);
+  const search = entry.kind === 'search' && person.searches.find(isEntry);
+  if (search) return describeSearch(open, person.id, search, inFull);
+  throw new AgentProblem(
+    'getPerson already shows all of that. Only events, notes and searches can be longer.',
+  );
+};
 
 export const describePerson = (open: OpenTree, person: Person) => {
   const { tree } = open;
@@ -139,17 +254,28 @@ export const describePerson = (open: OpenTree, person: Person) => {
     ...describeBriefly(open, person),
     givenName: person.givenName,
     surname: person.surname,
-    otherNames: person.otherNames.map(describeOtherName),
+    otherNames: person.otherNames
+      .filter(({ name }) => name)
+      .map(({ name, kind, index }) =>
+        withoutEmpty({
+          nameId:
+            index === undefined
+              ? undefined
+              : entryIdOf(open.records, { ownerId: person.id, index }),
+          name,
+          kind,
+        }),
+      ),
     sex: person.sex,
     father: describeParent(father, kinds.father),
     mother: describeParent(mother, kinds.mother),
     areParentsUncertain: doubt === 'uncertain' || undefined,
-    noteAboutParents: shorten(note),
+    noteAboutParents: note,
     disprovedParents: person.disprovedFamilyIds.map((id) => {
       const family = tree.families.get(id);
       return withoutEmpty({
         parents: family && parentsIn(tree, family).map(nameBriefly),
-        note: shorten(parentLinkOf(person, id).note),
+        note: parentLinkOf(person, id).note,
       });
     }),
     siblings: siblingsOf(tree, person).map(nameBriefly),
@@ -159,12 +285,11 @@ export const describePerson = (open: OpenTree, person: Person) => {
         children: children.map(nameBriefly),
       }),
     ),
+    others: describeTies(open, person),
     events: person.events.map((event) => describeEvent(open, event)),
-    notes: person.notes.map(({ text }) => shorten(text)),
-    sources: person.references.map(describeReference),
-    searches: person.searches.map(({ place, result, date }) =>
-      withoutEmpty({ place, result: shorten(result), date: date?.text }),
-    ),
+    notes: person.notes.map((note) => describeNote(open, person.id, note)),
+    sources: person.references.map((reference) => describeReference(reference, briefly)),
+    searches: person.searches.map((search) => describeSearch(open, person.id, search)),
   });
 };
 
@@ -251,14 +376,19 @@ export const explainRelation = ({ tree }: OpenTree, person: Person, other: Perso
   });
 };
 
-export const listNextSteps = ({ records, tree, start, living }: OpenTree, offset: number) => {
-  const steps = start ? findNextSteps(tree, start, readDismissedSteps(records), living) : [];
-  const { items, counts } = takePage(steps, offset, stepsPerAnswer);
+export const findSteps = ({ records, tree, start, living }: OpenTree): readonly NextStep[] =>
+  start ? findNextSteps(tree, start, readDismissedSteps(records), living) : [];
+
+export const listNextSteps = (open: OpenTree, offset: number) => {
+  const { items, counts } = takePage(findSteps(open), offset, stepsPerAnswer);
   return {
     ...counts,
-    steps: items.map(({ kind, person, title, reason }) => ({
+    hiddenSteps: readDismissedSteps(open.records).size,
+    steps: items.map(({ key, kind, person, otherId, title, reason }) => ({
+      stepId: key,
       kind,
       person: nameBriefly(person),
+      ...(otherId && { otherPersonId: otherId }),
       question: title,
       reason,
       freeArchives: (countryOfPerson(person)?.archives ?? [])
@@ -312,8 +442,10 @@ export const searchSources = ({ records, tree }: OpenTree, query: string, offset
   );
   return {
     ...counts,
-    sources: items.map(({ title, author, publisher, factCount, uses }) =>
+    repeatedSources: countRepeatedSources(records),
+    sources: items.map(({ id, title, author, publisher, factCount, uses }) =>
       withoutEmpty({
+        sourceId: id,
         title,
         author,
         publisher,

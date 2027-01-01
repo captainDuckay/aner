@@ -1,4 +1,6 @@
+import { readFile } from 'node:fs/promises';
 import { Page, expect, test } from '@playwright/test';
+import type { EditorRequest } from '../src/app/editor/types';
 import { findProblems } from './axe';
 import { openExample } from './journeys';
 
@@ -14,6 +16,19 @@ interface AgentContext {
 }
 
 type Answer = Readonly<Record<string, unknown>>;
+
+// A new form does not pass the type check until it has a tool that does the same.
+const toolPerForm: Readonly<Record<EditorRequest['kind'], string>> = {
+  title: 'updateTree',
+  person: 'updatePerson',
+  relative: 'addPerson',
+  event: 'saveEvent',
+  merge: 'mergePeople',
+  search: 'saveSearch',
+  source: 'updateSource',
+  name: 'saveName',
+  note: 'saveNote',
+};
 
 const longest = { name: 30, description: 500, parameter: 150 };
 
@@ -49,6 +64,7 @@ test('an agent finds its tools on the front page, described briefly', async ({ p
       name.length > longest.name || description.length > longest.description,
   );
   expect(tooLong).toEqual([]);
+  expect(tools.map(({ name }) => name)).toEqual(expect.arrayContaining(Object.values(toolPerForm)));
   expect(await use(page, 'getTree')).toMatchObject({
     error: expect.stringContaining('No tree is open'),
   });
@@ -86,7 +102,7 @@ test('what an agent changes can be seen and undone, but not what the person did'
   await waitForTools(page);
   const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
   const { id: personId } = startPerson;
-  await use(page, 'addNote', { personId, text: 'Collects stamps.' });
+  await use(page, 'saveNote', { personId, text: 'Collects stamps.' });
   await use(page, 'addPerson', { personId, relation: 'sibling', givenName: 'Viggo' });
   await expect(page.getByRole('button', { name: /50 people$/ })).toBeVisible();
 
@@ -101,11 +117,11 @@ test('what an agent changes can be seen and undone, but not what the person did'
   await expect(page.getByRole('button', { name: /49 people$/ })).toBeVisible();
   await page.keyboard.press('Escape');
 
-  await use(page, 'addNote', { personId, text: 'Collects stamps.' });
+  await use(page, 'saveNote', { personId, text: 'Collects stamps.' });
   await use(page, 'showPerson', { personId });
   await page.getByRole('button', { name: 'Write a note' }).click();
   await page.getByLabel('What do you want to remember?').fill('Has moved.');
-  expect(await use(page, 'addNote', { personId, text: 'At the same time.' })).toMatchObject({
+  expect(await use(page, 'saveNote', { personId, text: 'At the same time.' })).toMatchObject({
     error: expect.stringContaining('filling in a form'),
   });
   await page.getByRole('button', { name: 'Save', exact: true }).click();
@@ -113,6 +129,41 @@ test('what an agent changes can be seen and undone, but not what the person did'
   expect(await use(page, 'undoChange')).toMatchObject({
     error: expect.stringContaining('not made by you'),
   });
+});
+
+test('an agent merges two people, names the tree and downloads it', async ({ page }) => {
+  await openExample(page);
+  await waitForTools(page);
+  const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
+  const addViggo = async (birthDate: string) => {
+    const facts = { givenName: 'Viggo', birthDate };
+    const added = await use(page, 'addPerson', {
+      personId: startPerson.id,
+      relation: 'sibling',
+      ...facts,
+    });
+    return added['personId'] as string;
+  };
+  const [keptPersonId, otherPersonId] = [await addViggo('1990'), await addViggo('4 May 1990')];
+  await use(page, 'showPerson', { personId: otherPersonId });
+  expect(await use(page, 'mergePeople', { keptPersonId, otherPersonId })).toMatchObject({
+    hasChanged: true,
+  });
+  await expect(page.getByRole('heading', { level: 1, name: 'Viggo' })).toBeVisible();
+
+  expect(await use(page, 'updateTree', { title: 'Our family' })).toMatchObject({
+    title: 'Our family',
+    people: 50,
+  });
+  await expect(page.getByRole('button', { name: 'Our family 50 people' })).toBeVisible();
+
+  const downloading = page.waitForEvent('download');
+  expect(await use(page, 'exportTree', { format: 'withoutPhotos' })).toEqual({
+    downloaded: 'Our family.ged',
+  });
+  const gedcom = await readFile(await (await downloading).path(), 'utf8');
+  expect(gedcom.match(/^1 NAME Viggo/gm)).toHaveLength(1);
+  expect(gedcom).toContain('2 DATE 4 MAY 1990');
 });
 
 test('an agent starts a tree for someone', async ({ page }) => {
@@ -150,7 +201,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await openExample(page);
       await waitForTools(page);
       const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
-      await use(page, 'addNote', { personId: startPerson.id, text: 'Collects stamps.' });
+      await use(page, 'saveNote', { personId: startPerson.id, text: 'Collects stamps.' });
       await page.getByRole('button', { name: /AI agent/ }).press('Enter');
       await expect(page.getByRole('region', { name: 'AI agent' })).toBeVisible();
       expect(await findProblems(page)).toEqual([]);

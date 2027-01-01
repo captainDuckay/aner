@@ -57,8 +57,14 @@ export class TreeExport {
   async save(): Promise<void> {
     const file = this.#document.entry()?.file;
     const cannotHoldPhotos = this.onlyLacksPhotos() && !isPackage(file?.handle.name ?? '');
-    if (!file || cannotHoldPhotos) return this.canChooseFile ? this.saveAs() : this.download();
-    if (!(await askPermission(file.handle, 'readwrite'))) return this.download();
+    if (!file || cannotHoldPhotos) {
+      await (this.canChooseFile ? this.saveAs() : this.download());
+      return;
+    }
+    if (!(await askPermission(file.handle, 'readwrite'))) {
+      await this.download();
+      return;
+    }
     const current = await file.handle.getFile();
     if (current.lastModified > file.modifiedAt) {
       this.#newerFile.set(current);
@@ -79,11 +85,12 @@ export class TreeExport {
     }
   }
 
-  async download(includesPhotos = this.hasPhotos()): Promise<void> {
+  async download(includesPhotos = this.hasPhotos()): Promise<string> {
     const name = this.#fileName(includesPhotos ? this.#extension() : '.ged');
     offerDownload(name, await this.#createFile(includesPhotos));
     this.#document.markSaved({ includesPhotos });
     this.#notices.show(translate('treeExport.downloadedKeepFileSomewhereSafe'));
+    return name;
   }
 
   async share(): Promise<void> {
@@ -93,7 +100,7 @@ export class TreeExport {
     await shareFile(new File([content], name, { type: content.type }));
   }
 
-  async downloadAsVersion7(): Promise<void> {
+  async downloadAsVersion7(): Promise<string> {
     const now = new Date();
     const suffix = ' (GEDCOM 7)';
     const [{ upgradeToVersion7 }, { upgradePath }] = await Promise.all([
@@ -101,29 +108,29 @@ export class TreeExport {
       import('../gedcom-upgrade/values'),
     ]);
     const records = stampHeader(upgradeToVersion7(this.#document.records()), now);
+    const name = this.#fileName(this.hasPhotos() ? packageExtension(records) : '.ged', suffix);
     if (this.hasPhotos()) {
       const photos = (await this.#photos.readAll()).map((photo) => ({
         ...photo,
         file: upgradePath(photo.file),
       }));
-      const name = this.#fileName(packageExtension(records), suffix);
       offerDownload(name, await this.#pack(records, photos, now));
     } else {
-      offerDownload(this.#fileName('.ged', suffix), this.#toFile(records));
+      offerDownload(name, this.#toFile(records));
     }
     this.#notices.show(translate('treeExport.downloadedCopyAsVersion7'));
+    return name;
   }
 
-  async downloadWithoutPrivate(): Promise<void> {
+  async downloadWithoutPrivate(): Promise<string | undefined> {
     const tree = this.#document.tree();
-    if (!tree) return;
+    if (!tree) return undefined;
     const { leaveOutPrivate } = await import('../publishing/functions');
     const { records } = leaveOutPrivate(this.#document.records(), tree, new Date());
-    offerDownload(
-      this.#fileName('.ged', translate('treeExport.withoutPrivatePeople')),
-      this.#toFile(records),
-    );
+    const name = this.#fileName('.ged', translate('treeExport.withoutPrivatePeople'));
+    offerDownload(name, this.#toFile(records));
     this.#notices.show(translate('treeExport.downloadedCopyWithoutDetailsAbout'));
+    return name;
   }
 
   async useNewerFile(): Promise<void> {

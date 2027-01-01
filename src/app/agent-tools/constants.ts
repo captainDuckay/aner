@@ -23,9 +23,21 @@ export const personFacts = {
   deathPlace: text(placeHelp),
 } as const;
 
+export const exportFormats = ['whole', 'withoutPhotos', 'gedcom7', 'withoutPrivatePeople'] as const;
+
 export const relation = {
   type: 'string',
-  enum: ['father', 'mother', 'partner', 'child', 'sibling', 'godparent', 'witness'],
+  enum: [
+    'father',
+    'mother',
+    'partner',
+    'child',
+    'sibling',
+    'godparent',
+    'witness',
+    'friend',
+    'neighbour',
+  ],
   description: 'What the other person is to the person with personId.',
 } as const;
 
@@ -49,14 +61,20 @@ export const eventFacts = {
   note: text('Anything else the record says. Replaces the note that is there.'),
   sources: {
     type: 'array',
-    description: 'Where this is known from. They are added to the sources already there.',
+    description:
+      'Where this is known from. They are added to the sources already there, or correct one of them.',
     items: {
       type: 'object',
       properties: {
-        title: text('The name of the source, such as "Church book, Skagen, 1814-1847, births".'),
+        citation: {
+          type: 'integer',
+          description: 'Only to correct a source: its citation from getPerson.',
+        },
+        title: text(
+          'The name of the source, such as "Church book, Skagen, 1814-1847, births". Empty to remove the citation.',
+        ),
         page: text('Where in it: page, number or link.'),
       },
-      required: ['title'],
     },
   },
 } as const;

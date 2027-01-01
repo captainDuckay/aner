@@ -1,18 +1,37 @@
 import { AgentProblem } from '../agent-answers/agent-problem';
 import { eventTypes } from '../agent-answers/constants';
-import { findEvent, findPerson } from '../agent-answers/functions';
-import { OpenTree } from '../agent-answers/models';
+import {
+  checkWasReadInFull,
+  findEntry,
+  findEvent,
+  findPerson,
+  findSteps,
+} from '../agent-answers/functions';
+import { Entry, OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
-import { Doubt, NameKind } from '../family-tree/types';
+import { AssociateRole, Doubt, NameKind, ParentKind } from '../family-tree/types';
 import { translate } from '../language/functions';
-import { saveName } from '../name-editing/functions';
+import { readNameDraft, saveName } from '../name-editing/functions';
 import { NameDraft } from '../name-editing/models';
+import { nameOfStep } from '../next-steps/functions';
+import { listMergeCandidates, mergePeople } from '../person-merging/functions';
 import { familiesWithoutPartner, namesOfChildren } from '../relative-form/functions';
+import { listRelatives } from '../relatives/functions';
+import { Relative } from '../relatives/models';
 import { describeDay } from '../searches/functions';
 import { takeKnownCopies } from '../source-copies/functions';
+import {
+  findTwins,
+  joinRepeatedSources,
+  readSourceDraft,
+  removeUnusedSources,
+  saveSource,
+} from '../source-editing/functions';
+import { SourceDraft } from '../source-editing/models';
+import { findUnusedSources } from '../sources/functions';
 import {
   coupleEventTags,
   customEventTag,
@@ -25,6 +44,7 @@ import {
 import {
   addRelative,
   canBeRelative,
+  dismissStep,
   findRecord,
   linkRelative,
   newPersonId,
@@ -32,15 +52,25 @@ import {
   readPersonDraft,
   removeChildAt,
   removePerson,
+  restoreSteps,
   saveEvent,
   saveNote,
   saveSearch,
+  setParentKinds,
   setParentLink,
+  setStartPerson,
   updatePerson,
 } from '../tree-editing/functions';
-import { PersonDraft, RelativeLink } from '../tree-editing/models';
+import {
+  EventDraft,
+  PersonDraft,
+  ReferenceDraft,
+  RelativeLink,
+  SearchDraft,
+} from '../tree-editing/models';
 import { Relation } from '../tree-editing/types';
 import {
+  CitedSource,
   Connection,
   EventFacts,
   LinkName,
@@ -68,8 +98,11 @@ const joinFacts = (draft: PersonDraft, facts: PersonFacts): PersonDraft => {
   return { ...draft, ...facts, isDeceased };
 };
 
+const isAssociate = (relation: LinkName): relation is AssociateRole =>
+  ['godparent', 'witness', 'friend', 'neighbour'].includes(relation);
+
 const relationOf = (relation: LinkName): Relation =>
-  relation === 'godparent' || relation === 'witness' ? 'associate' : relation;
+  isAssociate(relation) ? 'associate' : relation;
 
 const checkParentIsFree = (
   { tree }: OpenTree,
@@ -79,7 +112,7 @@ const checkParentIsFree = (
   const parent = parentsOf(tree, person)[relation];
   if (!parent) return;
   throw new AgentProblem(
-    `${person.name} already has a ${relation}: ${parent.name} (${parent.id}). Use updatePerson to correct that person.`,
+    `${person.name} already has a ${relation}: ${parent.name} (${parent.id}). Use updatePerson to correct that person, or disconnectPeople first if it is somebody else.`,
   );
 };
 
@@ -122,7 +155,7 @@ const familyOfPartner = (
 const describeLink = (open: OpenTree, connection: Connection): RelativeLink => {
   const { personId, relation, otherParentId, isParentOfChildren } = connection;
   const person = findPerson(open, personId);
-  if (relation === 'godparent' || relation === 'witness') {
+  if (isAssociate(relation)) {
     return { personId, relation: 'associate', familyId: undefined, role: relation };
   }
   if (relation === 'father' || relation === 'mother') checkParentIsFree(open, person, relation);
@@ -278,6 +311,48 @@ const checkHappenedOnce = (person: Person, { type }: EventFacts): void => {
   );
 };
 
+const joinSources = (
+  before: readonly ReferenceDraft[],
+  given: readonly CitedSource[],
+): readonly ReferenceDraft[] => {
+  const corrections = new Map(
+    given.flatMap((source) =>
+      source.citation === undefined ? [] : [[source.citation, source] as const],
+    ),
+  );
+  for (const citation of corrections.keys()) {
+    if (before.some(({ index }) => index === citation)) continue;
+    throw new AgentProblem(
+      `The event has no source with the citation ${citation}. Use getPerson to read its sources.`,
+    );
+  }
+  const corrected = before.map((reference) => {
+    const { title = reference.title, page = reference.page } =
+      corrections.get(reference.index) ?? {};
+    return { ...reference, title, page };
+  });
+  const added = given
+    .filter(({ citation }) => citation === undefined)
+    .map(({ title = '', page = '' }) => {
+      if (title.trim()) return { index: newReferenceIndex, title, page };
+      throw new AgentProblem('Give the title of each new source.');
+    });
+  return [...corrected, ...added];
+};
+
+const textsReplaced = (
+  { note, detail, sources = [] }: EventFacts,
+  before: EventDraft,
+): readonly string[] => [
+  ...(note === undefined ? [] : [before.note]),
+  ...(detail === undefined ? [] : [before.detail]),
+  ...before.references
+    .filter(({ index }) =>
+      sources.some(({ citation, page }) => citation === index && page !== undefined),
+    )
+    .map(({ page }) => page),
+];
+
 export const planEvent = (
   open: OpenTree,
   personId: string,
@@ -293,16 +368,14 @@ export const planEvent = (
   const { type, partnerId: _, label, sources = [], ...rest } = facts;
   const before = current && readEventDraft(open.records, ownerId, current.index);
   const base = before ?? emptyEvent;
+  if (eventId) checkWasReadInFull(eventId, textsReplaced(facts, base));
   const tag = type ? eventTypes[type] : base.tag;
   const draft = {
     ...base,
     ...rest,
     tag,
     customLabel: label ?? base.customLabel,
-    references: [
-      ...base.references,
-      ...sources.map(({ title, page = '' }) => ({ index: newReferenceIndex, title, page })),
-    ],
+    references: joinSources(base.references, sources),
   };
   const name = draft.customLabel || translate(eventLabels[tag] ?? 'common.event');
   return {
@@ -316,51 +389,85 @@ export const planEvent = (
   };
 };
 
-export const planEventRemoval = (
-  open: OpenTree,
-  personId: string,
-  eventId: string,
-): PlannedChange => {
-  const person = findPerson(open, personId);
-  const { ownerId, index, label } = findEvent(open, person, eventId);
-  return {
-    description: translate('agentLog.removedEvent', {
+const describeRemoval = (open: OpenTree, person: Person, entry: Entry, entryId: string): string => {
+  const { kind, ownerId, index } = entry;
+  if (kind === 'event') {
+    const { label } = findEvent(open, person, entryId);
+    return translate('agentLog.removedEvent', {
       person: person.name,
       event: label.toLowerCase(),
-    }),
-    change: (records) => removeChildAt(records, ownerId, index),
+    });
+  }
+  if (kind === 'name') {
+    const name = person.otherNames.find((other) => other.index === index)?.name;
+    return translate('nameForm.removed', { name });
+  }
+  if (kind === 'tie') {
+    const otherId =
+      ownerId === person.id
+        ? person.associates.find((associate) => associate.index === index)?.personId
+        : ownerId;
+    const other = open.tree.people.get(otherId ?? '')?.name;
+    return translate('relatives.isNoLongerConnectedHere', { person: other });
+  }
+  return translate(kind === 'note' ? 'noteForm.removedNote' : 'searchForm.removedSearch');
+};
+
+export const planEntryRemoval = (
+  open: OpenTree,
+  personId: string,
+  entryId: string,
+): PlannedChange => {
+  const person = findPerson(open, personId);
+  const entry = findEntry(open, person, entryId);
+  return {
+    description: describeRemoval(open, person, entry, entryId),
+    change: (records) => removeChildAt(records, entry.ownerId, entry.index),
     personId,
   };
+};
+
+const readKind = (kind: string): Pick<NameDraft, 'kind' | 'customKind'> => {
+  if (kind in nameKindLabels) return { kind: kind as NameKind, customKind: '' };
+  return { kind: kind.trim() ? 'other' : '', customKind: kind };
 };
 
 export const planName = (
   open: OpenTree,
   personId: string,
-  { givenName = '', surname = '', kind = '' }: NameFacts,
+  nameId: string | undefined,
+  { kind, ...facts }: NameFacts,
 ): PlannedChange => {
-  findPerson(open, personId);
-  const name = `${givenName.trim()} ${surname.trim()}`.trim();
-  if (!name) throw new AgentProblem('Give at least a givenName or a surname.');
-  const isKnownKind = kind in nameKindLabels;
+  const person = findPerson(open, personId);
+  const index = nameId ? findEntry(open, person, nameId, 'name').index : undefined;
   const draft: NameDraft = {
-    givenName,
-    surname,
-    kind: isKnownKind ? (kind as NameKind) : kind.trim() ? 'other' : '',
-    customKind: isKnownKind ? '' : kind,
+    ...readNameDraft(open.records, personId, index),
+    ...facts,
+    ...(kind !== undefined && readKind(kind)),
   };
+  const name = `${draft.givenName.trim()} ${draft.surname.trim()}`.trim();
+  if (!name) throw new AgentProblem('Give at least a givenName or a surname.');
   return {
     description: translate('nameForm.saved', { name }),
-    change: (records) => saveName(records, personId, undefined, draft),
+    change: (records) => saveName(records, personId, index, draft),
     personId,
   };
 };
 
-export const planNote = (open: OpenTree, personId: string, text: string): PlannedChange => {
-  const { name } = findPerson(open, personId);
-  if (!text.trim()) throw new AgentProblem('The note is empty.');
+export const planNote = (
+  open: OpenTree,
+  personId: string,
+  noteId: string | undefined,
+  text: string,
+): PlannedChange => {
+  const person = findPerson(open, personId);
+  if (!text.trim()) throw new AgentProblem('The note is empty. Use removeEntry to remove a note.');
+  const index = noteId ? findEntry(open, person, noteId, 'note').index : newNoteIndex;
+  const before = person.notes.find((note) => note.index === index);
+  if (noteId && before) checkWasReadInFull(noteId, [before.text]);
   return {
-    description: translate('agentLog.noteAbout', { person: name }),
-    change: (records) => saveNote(records, personId, newNoteIndex, text),
+    description: translate('agentLog.noteAbout', { person: person.name }),
+    change: (records) => saveNote(records, personId, index, text),
     personId,
   };
 };
@@ -368,13 +475,155 @@ export const planNote = (open: OpenTree, personId: string, text: string): Planne
 export const planSearch = (
   open: OpenTree,
   personId: string,
-  { place, result = '', date = describeDay(new Date()) }: SearchFacts,
+  searchId: string | undefined,
+  facts: SearchFacts,
 ): PlannedChange => {
-  const { name } = findPerson(open, personId);
-  checkDate(date);
+  const person = findPerson(open, personId);
+  checkDate(facts.date);
+  const index = searchId ? findEntry(open, person, searchId, 'search').index : newSearchIndex;
+  const before = person.searches.find((search) => search.index === index);
+  if (searchId && before && facts.result !== undefined) {
+    checkWasReadInFull(searchId, [before.result]);
+  }
+  const draft: SearchDraft = {
+    place: before?.place ?? '',
+    result: before?.result ?? '',
+    date: before ? (before.date?.text ?? '') : describeDay(new Date()),
+    ...facts,
+  };
+  if (!draft.place.trim()) throw new AgentProblem('Say with place which record was searched.');
   return {
-    description: translate('agentLog.searchFor', { person: name }),
-    change: (records) => saveSearch(records, personId, newSearchIndex, { place, result, date }),
+    description: translate('agentLog.searchFor', { person: person.name }),
+    change: (records) => saveSearch(records, personId, index, draft),
     personId,
   };
 };
+
+const listFamilyTies = ({ tree }: OpenTree, person: Person, other: Person): readonly Relative[] =>
+  listRelatives(tree, person)
+    .filter(({ key }) => key !== 'associates')
+    .flatMap(({ people }) => people)
+    .filter((relative) => relative.person.id === other.id);
+
+export const planDisconnection = (
+  open: OpenTree,
+  personId: string,
+  otherPersonId: string,
+): PlannedChange => {
+  const person = findPerson(open, personId);
+  const other = findPerson(open, otherPersonId);
+  const detachments = listFamilyTies(open, person, other).flatMap(({ detach }) => detach ?? []);
+  if (detachments.length === 0) {
+    throw new AgentProblem(
+      `${other.name} is not a parent, partner, child or full sibling of ${person.name}. Somebody under "others" in getPerson is removed with removeEntry.`,
+    );
+  }
+  return {
+    description: translate('relatives.isNoLongerConnectedHere', { person: other.name }),
+    change: (records) => detachments.reduce((current, detach) => detach(current), records),
+    personId,
+  };
+};
+
+export const planParentKind = (
+  open: OpenTree,
+  personId: string,
+  parentId: string,
+  kind: ParentKind,
+): PlannedChange => {
+  const person = findPerson(open, personId);
+  const parent = findPerson(open, parentId);
+  const bond = listFamilyTies(open, person, parent).find(
+    (relative) => relative.bond?.childId === personId,
+  )?.bond;
+  if (!bond) throw new AgentProblem(`${parent.name} is not a parent of ${person.name}.`);
+  return {
+    description: translate('relatives.connectionChanged'),
+    change: (records) => setParentKinds(records, bond, { ...bond.kinds, [bond.slot]: kind }),
+    personId,
+  };
+};
+
+export const planMerge = (
+  open: OpenTree,
+  keptPersonId: string,
+  otherPersonId: string,
+): PlannedChange => {
+  const kept = findPerson(open, keptPersonId);
+  const other = findPerson(open, otherPersonId);
+  if (kept === other || !listMergeCandidates(open.tree, kept).includes(other)) {
+    throw new AgentProblem(
+      `${kept.name} and ${other.name} cannot be the same person: they are partners, one is an ancestor of the other, or they are not of the same sex.`,
+    );
+  }
+  return {
+    description: translate('mergeForm.isNowOnePerson', { person: kept.name }),
+    change: (records) => mergePeople(records, kept.id, other.id),
+    personId: kept.id,
+  };
+};
+
+const checkIsSource = ({ records }: OpenTree, sourceId: string): void => {
+  if (findRecord(records, sourceId)?.tag === 'SOUR') return;
+  throw new AgentProblem(`There is no source with the id "${sourceId}". Use findSources.`);
+};
+
+export const planSource = (
+  open: OpenTree,
+  sourceId: string,
+  facts: Partial<SourceDraft>,
+): PlannedChange => {
+  checkIsSource(open, sourceId);
+  const draft = { ...readSourceDraft(open.records, sourceId), ...facts };
+  if (!draft.title.trim()) throw new AgentProblem('A source needs a title.');
+  const joinsAnother = findTwins(open.records, sourceId, draft).length > 0;
+  return {
+    description: translate(joinsAnother ? 'sourceForm.merged' : 'sourceForm.saved'),
+    change: (records) => saveSource(records, sourceId, draft),
+  };
+};
+
+export const planRepeatedSources = (): PlannedChange => ({
+  description: translate('sourcesPage.mergedRepeated'),
+  change: joinRepeatedSources,
+});
+
+export const planUnusedSources = (open: OpenTree, sourceId: string | undefined): PlannedChange => {
+  if (sourceId) {
+    checkIsSource(open, sourceId);
+    if (!findUnusedSources(open.records).some(({ id }) => id === sourceId)) {
+      throw new AgentProblem('That source is in use. Remove it from the facts it tells first.');
+    }
+  }
+  return {
+    description: translate(sourceId ? 'sourceForm.removed' : 'sourcesPage.removedUnused'),
+    change: (records) => removeUnusedSources(records, sourceId),
+  };
+};
+
+export const planStartPerson = (open: OpenTree, personId: string): PlannedChange => {
+  const { name } = findPerson(open, personId);
+  return {
+    description: translate('welcome.treeNowStartsFrom', { person: name }),
+    change: (records) => setStartPerson(records, personId),
+    personId,
+    isPreference: true,
+  };
+};
+
+export const planHiddenStep = (open: OpenTree, stepId: string): PlannedChange => {
+  const step = findSteps(open).find(({ key }) => key === stepId);
+  if (!step) {
+    throw new AgentProblem(`There is no step with the id "${stepId}". Use getNextSteps.`);
+  }
+  return {
+    description: translate('agentLog.hidStep', { step: step.title }),
+    change: (records) => dismissStep(records, step.person.id, nameOfStep(step)),
+    personId: step.person.id,
+  };
+};
+
+export const planShownSteps = (): PlannedChange => ({
+  description: translate('nextStepsPage.allHiddenStepsAreBack'),
+  change: restoreSteps,
+});
