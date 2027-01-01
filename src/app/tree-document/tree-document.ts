@@ -125,10 +125,12 @@ export class TreeDocument {
 
   markSaved({ file, includesPhotos, records }: SavedFile): void {
     const isCurrent = this.records() === records;
+    const now = Date.now();
     this.#savedVersions = new WeakSet([records]);
     this.#updateEntry({
-      ...(isCurrent && { keptAt: Date.now() }),
-      ...(isCurrent && includesPhotos && { photosKeptAt: Date.now() }),
+      keptAt: now,
+      ...(!isCurrent && { changedAt: now + 1 }),
+      ...(isCurrent && includesPhotos && { photosKeptAt: now }),
       ...(file && { file, fileName: file.handle.name }),
     });
   }

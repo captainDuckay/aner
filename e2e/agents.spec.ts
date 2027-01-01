@@ -207,6 +207,31 @@ interface FileAnswer {
 const listFiles = async (page: Page, personId: string) =>
   ((await use(page, 'getPerson', { personId }))['files'] ?? []) as readonly FileAnswer[];
 
+test('what is changed while a download is being made is not in it, and still has to be saved', async ({
+  page,
+}) => {
+  await openExample(page);
+  await waitForTools(page);
+  const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
+  const personId = startPerson.id;
+  await use(page, 'addFile', { personId, fileName: 'Clara.png', content: pixel });
+
+  const isChanged = Promise.withResolvers<void>();
+  await page.route('**/*.js', async (route) => {
+    await isChanged.promise;
+    await route.continue();
+  });
+  const downloading = page.waitForEvent('download');
+  const exporting = use(page, 'exportTree', { format: 'whole' });
+  await use(page, 'saveNote', { personId, text: 'Was a midwife.' });
+  isChanged.resolve();
+  await exporting;
+  await downloading;
+  expect(await use(page, 'getTree')).toMatchObject({ hasChangesOnlyInThisBrowser: true });
+  await use(page, 'undoChange');
+  expect(await use(page, 'getTree')).toMatchObject({ hasChangesOnlyInThisBrowser: false });
+});
+
 test('an agent adds photos, describes one, shows it and removes it', async ({ page }) => {
   await openExample(page);
   await waitForTools(page);

@@ -64,11 +64,15 @@ export class TreeExport {
       await (this.canChooseFile ? this.saveAs() : this.download());
       return;
     }
-    if (!(await askPermission(file.handle, 'readwrite'))) {
+    const isStillLinked = () => this.#document.entry()?.file === file;
+    const isAllowed = await askPermission(file.handle, 'readwrite');
+    if (!isStillLinked()) return;
+    if (!isAllowed) {
       await this.download();
       return;
     }
     const current = await file.handle.getFile();
+    if (!isStillLinked()) return;
     if (current.lastModified > file.modifiedAt) {
       this.#newerFile.set(current);
       return;
@@ -153,6 +157,7 @@ export class TreeExport {
       return;
     }
     if (isPackage(file.name)) await this.#photos.replaceWith(read.photos);
+    if (this.#document.entry()?.file !== linked) return;
     const records = keepStartPerson(read.content.records, this.#document.records());
     this.#document.replaceWith(records, { ...linked, modifiedAt: file.lastModified });
     this.#notices.show(translate('treeExport.wasChangedByAnotherProgram', { file: file.name }));

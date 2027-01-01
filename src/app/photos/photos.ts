@@ -74,8 +74,7 @@ export class Photos {
     return stored.size > 0 ? findPortrait(person, (file) => stored.has(file)) : undefined;
   }
 
-  async keep(sources: readonly PhotoSource[]): Promise<void> {
-    const treeId = this.#route.treeId();
+  async keep(sources: readonly PhotoSource[], treeId = this.#route.treeId()): Promise<void> {
     if (!treeId) return;
     await this.#archive.save(treeId, sources);
     this.#files.reload();
@@ -85,8 +84,8 @@ export class Photos {
     const treeId = this.#route.treeId();
     if (!treeId) return;
     await this.#archive.remove(treeId);
-    this.#forgetAddresses();
-    await this.keep(sources);
+    if (this.#route.treeId() === treeId) this.#forgetAddresses();
+    await this.keep(sources, treeId);
   }
 
   async readAll(treeId = this.#route.treeId()): Promise<readonly PhotoFile[]> {
