@@ -608,6 +608,7 @@ export class AgentTools {
         inputSchema: { type: 'object', properties: {} },
         execute: () => {
           this.#current.read();
+          this.#current.checkNobodyIsTyping();
           const entry = this.#log.undo();
           if (entry) return { undone: entry.description };
           throw new AgentProblem(
@@ -623,6 +624,7 @@ export class AgentTools {
         inputSchema: { type: 'object', properties: {} },
         execute: () => {
           this.#current.read();
+          this.#current.checkNobodyIsTyping();
           const entry = this.#log.redo();
           if (entry) return { done: entry.description };
           throw new AgentProblem(

@@ -116,10 +116,10 @@ export class AgentComparison {
   async #compare(treeId: string | undefined) {
     this.#current.read();
     if (treeId) {
+      const other = (await this.#archive.list()).find(({ id }) => id === treeId);
       if (treeId === this.#route.treeId()) {
         throw new AgentProblem('That is the tree that is open. Choose another one from listTrees.');
       }
-      const other = (await this.#archive.list()).find(({ id }) => id === treeId);
       if (!other) {
         throw new AgentProblem(`There is no tree with the id "${treeId}". Use listTrees.`);
       }
@@ -147,18 +147,23 @@ export class AgentComparison {
           : 'There is nothing to take. Give ids from listDifferences.',
       );
     }
-    const edit: EditTree = (description, change) => void this.#log.edit({ description, change });
+    const edit: EditTree = (description, change) => {
+      this.#current.checkNobodyIsTyping();
+      this.#log.edit({ description, change });
+    };
     const counted =
       people.length > 0
         ? translate('counts.people', { count: people.length })
         : translate('counts.details', { count: differences.length });
     const done = translate('agentLog.took', { what: counted, tree: open.title });
-    const hasRoom =
+    const isTaken =
       people.length > 0
         ? await this.#service.takePeople(done, people, edit)
         : await this.#service.take(done, differences, edit);
-    if (!hasRoom) {
-      throw new AgentProblem('This browser has no room for the photos, so nothing was taken.');
+    if (!isTaken) {
+      throw new AgentProblem(
+        'Nothing was taken. This browser has no room for the photos, or the tree was changed at the same time. Use listDifferences again.',
+      );
     }
     return { done, left: describeComparison(this.#read()) };
   }

@@ -259,8 +259,7 @@
     "asksForFiles": "Your AI agent asks for photos or documents about {name}.",
     "asksForCopy": "Your AI agent asks for a copy of this source: {name}",
     "chooseFiles": "Choose files",
-    "chooseFolder": "Choose a folder",
-    "hasChangedSince": "The tree has changed since your AI agent asked. Nothing was added."
+    "chooseFolder": "Choose a folder"
   },
   "agentStatus": {
     "agent": "AI agent",
@@ -1251,6 +1250,7 @@
     "selectedPerson": "Selected person"
   },
   "photoImport": {
+    "treeHasChanged": "The tree has changed in the meantime. Nothing was added.",
     "thisBrowserCannotShowSave": "This browser cannot show {files}. Save it as a JPEG or a PDF and try again.",
     "noneOfPhotosWereThere": "None of them were there. Try the folder your other program saved them in.",
     "foundOf": "Found {count} of {photos}",

@@ -21,6 +21,7 @@ export class AgentLog {
   readonly #notices = inject(Notices);
   readonly #renames = signal<readonly Rename[]>([]);
   readonly #route = inject(TreeRoute);
+  #undoneRenames: readonly Rename[] = [];
   readonly #usedTreeIds = signal<readonly (string | undefined)[]>([]);
 
   readonly hasUsedTree = computed(() => this.#usedTreeIds().includes(this.#route.treeId()));
@@ -59,6 +60,7 @@ export class AgentLog {
     else this.#document.edit(told, change);
     const after = this.#document.records();
     if (after === before) return false;
+    this.#undoneRenames = [];
     this.#made.set(after, { personId, description });
     return true;
   }
@@ -66,14 +68,8 @@ export class AgentLog {
   rename(title: string): void {
     const before = this.#document.entry()?.title ?? '';
     if (title === before) return;
-    const rename: Rename = { at: this.#document.records(), before, title };
-    this.#document.rename(title);
-    this.#renames.update((renames) => [...renames, rename]);
-    this.#notices.show(
-      tellAgentDid(describeRename(rename).description),
-      translate('common.undo'),
-      () => this.#undoRename(rename),
-    );
+    this.#undoneRenames = [];
+    this.#rename({ at: this.#document.records(), before, title });
   }
 
   undo(): AgentEntry | undefined {
@@ -93,14 +89,36 @@ export class AgentLog {
   }
 
   redo(): AgentEntry | undefined {
+    const rename = this.#undoneRenames.at(-1);
+    const isNext =
+      rename?.at === this.#document.records() && rename.before === this.#document.entry()?.title;
+    if (rename && isNext) {
+      this.#undoneRenames = this.#undoneRenames.slice(0, -1);
+      this.#rename(rename);
+      return describeRename(rename);
+    }
     const next = this.#document.undoneVersion();
     const entry = next && this.#made.get(next);
     if (entry) this.#document.redo();
     return entry;
   }
 
+  #rename(rename: Rename): void {
+    this.#document.rename(rename.title);
+    this.#renames.update((renames) => [...renames, rename]);
+    this.#notices.show(
+      tellAgentDid(describeRename(rename).description),
+      translate('common.undo'),
+      () => {
+        if (this.#lastRename() === rename) this.#undoRename(rename);
+      },
+    );
+  }
+
   #undoRename(rename: Rename): void {
     this.#document.rename(rename.before);
     this.#renames.update((renames) => renames.filter((other) => other !== rename));
+    this.#undoneRenames = [...this.#undoneRenames, rename];
+    this.#notices.close();
   }
 }

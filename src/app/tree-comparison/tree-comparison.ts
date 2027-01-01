@@ -43,6 +43,7 @@ export class TreeComparison {
     computation: () => new Set(),
   });
   readonly #isReading = signal(false);
+  #lastReading = 0;
   readonly #problem = linkedSignal<string | undefined, ImportProblem | undefined>({
     source: this.#route.treeId,
     computation: () => undefined,
@@ -97,7 +98,7 @@ export class TreeComparison {
     this.#other.set(undefined);
   }
 
-  // Says if there was room for the photos that come along.
+  // Says if it was taken. There may be no room for the photos, or the tree changes meanwhile.
   async take(
     description: string,
     differences: readonly Difference[],
@@ -131,19 +132,24 @@ export class TreeComparison {
   }
 
   async #read(name: string, read: () => Promise<OtherTree | ImportProblem>): Promise<void> {
+    const treeId = this.#route.treeId();
+    const reading = ++this.#lastReading;
+    const isWanted = () => reading === this.#lastReading && treeId === this.#route.treeId();
     this.#problem.set(undefined);
     this.#isReading.set(true);
     try {
       const result = await read();
+      if (!isWanted()) return;
       if ('advice' in result) this.#problem.set(result);
       else this.#other.set(result);
     } catch {
+      if (!isWanted()) return;
       this.#problem.set({
         title: translate('treeComparison.couldNotBeOpened', { name }),
         advice: translate('treeComparison.checkThatItIsStill'),
       });
     } finally {
-      this.#isReading.set(false);
+      if (reading === this.#lastReading) this.#isReading.set(false);
     }
   }
 
@@ -183,15 +189,20 @@ export class TreeComparison {
   }
 
   async #change(description: string, change: RecordChange, edit: EditTree): Promise<boolean> {
-    const wanted = new Set(listFiles(change(this.#document.records())));
+    const [records, other] = [this.#document.records(), this.#other()];
+    const wanted = new Set(listFiles(change(records)));
     const stored = this.#photos.stored();
-    const photos = (this.#other()?.photos ?? []).filter(
+    const photos = (other?.photos ?? []).filter(
       ({ file }) => wanted.has(file) && !stored.has(file),
     );
     try {
       if (photos.length > 0) await this.#photos.keep(photos);
     } catch {
       this.#notices.show(translate('treeComparison.thisBrowserHasNoRoom'));
+      return false;
+    }
+    if (this.#document.records() !== records || this.#other() !== other) {
+      this.#notices.show(translate('photoImport.treeHasChanged'));
       return false;
     }
     edit(description, change);

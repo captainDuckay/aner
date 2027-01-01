@@ -232,6 +232,28 @@ test('an agent adds photos, describes one, shows it and removes it', async ({ pa
   expect(await listFiles(page, personId)).toHaveLength(1);
 });
 
+test('a file the person chooses never ends up in a tree that was opened meanwhile', async ({
+  page,
+}) => {
+  await openExample(page);
+  await waitForTools(page);
+  const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
+  await use(page, 'askForFiles', { purpose: 'addFiles', personId: startPerson.id });
+  const choosing = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Choose files' }).click();
+  const chooser = await choosing;
+  await use(page, 'startTree', { givenName: 'Asta' });
+  await chooser.setFiles({
+    name: 'Clara.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(pixel, 'base64'),
+  });
+  await expect(page.getByText('The tree has changed in the meantime')).toBeVisible();
+  const { startPerson: asta } = (await use(page, 'getTree')) as { startPerson: { id: string } };
+  expect(asta.id).toBe(startPerson.id);
+  expect(await listFiles(page, asta.id)).toEqual([]);
+});
+
 test('an agent asks for a file to compare with, and takes what is new', async ({ page }) => {
   await withoutFilePickers(page);
   await page.goto('/');
@@ -307,6 +329,8 @@ test('an agent compares two trees in the browser, and keeps what is here', async
   await use(page, 'updateTree', { title: 'Our family' });
   expect(await use(page, 'undoChange')).toEqual({ undone: 'Renamed the tree to Our family' });
   await expect(page.getByRole('button', { name: 'Berg 1979 2 people' })).toBeVisible();
+  expect(await use(page, 'redoChange')).toEqual({ done: 'Renamed the tree to Our family' });
+  await expect(page.getByRole('button', { name: 'Our family 2 people' })).toBeVisible();
 });
 
 test('an agent starts a tree for someone', async ({ page }) => {

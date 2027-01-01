@@ -259,8 +259,7 @@
     "asksForFiles": "Din AI-agent beder om billeder eller dokumenter om {name}.",
     "asksForCopy": "Din AI-agent beder om en kopi af denne kilde: {name}",
     "chooseFiles": "Vælg filer",
-    "chooseFolder": "Vælg en mappe",
-    "hasChangedSince": "Træet er ændret, siden din AI-agent spurgte. Intet blev tilføjet."
+    "chooseFolder": "Vælg en mappe"
   },
   "agentStatus": {
     "agent": "AI-agent",
@@ -1251,6 +1250,7 @@
     "selectedPerson": "Valgt person"
   },
   "photoImport": {
+    "treeHasChanged": "Træet er ændret i mellemtiden. Intet blev tilføjet.",
     "thisBrowserCannotShowSave": "Browseren kan ikke vise {files}. Gem det som JPEG eller PDF, og prøv igen.",
     "noneOfPhotosWereThere": "Ingen af dem var der. Prøv den mappe, dit andet program gemte dem i.",
     "foundOf": "Fandt {count} af {photos}",

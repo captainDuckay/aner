@@ -34,6 +34,16 @@ type FileOwner =
   | { readonly personId: string; readonly name: string }
   | { readonly reference: Reference };
 
+const describeOwner = (owner: FileOwner): string => {
+  if ('personId' in owner) return owner.personId;
+  const { title, page, text, link } = owner.reference;
+  return JSON.stringify([title, page, text, link]);
+};
+
+// A citation is a place in a list, so another source can have moved there.
+const isSameOwner = (owner: FileOwner, other: FileOwner): boolean =>
+  describeOwner(owner) === describeOwner(other);
+
 const anyFile = [...addableTypes, ...attachableTypes];
 
 @Injectable({ providedIn: 'root' })
@@ -141,13 +151,14 @@ export class AgentFiles {
     purpose: 'openTree' | 'compareTrees' | 'findMissingFiles' | 'addFiles',
     target: FileTarget,
   ) {
+    const treeId = this.#route.treeId();
     const ask = {
       openTree: () =>
         this.#ask('agentFiles.asksForTree', 'compareChoices.chooseFile', () => this.#openTree()),
       compareTrees: () => {
         this.#current.read();
         this.#ask('agentFiles.asksForOtherTree', 'compareChoices.chooseFile', () =>
-          this.#compareTrees(),
+          this.#compareTrees(treeId),
         );
       },
       findMissingFiles: () => {
@@ -156,7 +167,7 @@ export class AgentFiles {
           throw new AgentProblem('No photos or documents are missing from the open tree.');
         }
         this.#ask('agentFiles.asksForMissing', 'agentFiles.chooseFolder', async () => {
-          const files = await chooseFiles('folder');
+          const files = await this.#chooseFor(treeId, 'folder');
           if (files.length > 0) await this.#import.findMissing(files);
         });
       },
@@ -170,8 +181,11 @@ export class AgentFiles {
           text,
           'agentFiles.chooseFiles',
           async () => {
-            const files = await chooseFiles(anyFile);
-            if (files.length > 0) await this.#add(this.#findOwner(target), files);
+            const files = await this.#chooseFor(treeId, anyFile);
+            if (files.length === 0) return;
+            const current = this.#findOwner(target);
+            if (!isSameOwner(owner, current)) throw new AgentProblem('The source has changed.');
+            await this.#add(current, files);
           },
           name,
         );
@@ -185,7 +199,7 @@ export class AgentFiles {
     this.#notices.ask(translate(text, { name }), translate(label), () => {
       act().catch((error: unknown) => {
         if (!(error instanceof AgentProblem)) throw error;
-        this.#notices.show(translate('agentFiles.hasChangedSince'));
+        this.#notices.show(translate('photoImport.treeHasChanged'));
       });
     });
   }
@@ -199,8 +213,18 @@ export class AgentFiles {
     this.#tell(this.#trees.problem());
   }
 
-  async #compareTrees(): Promise<void> {
-    const [file] = await chooseFiles(treeExtensions, false);
+  // Another tree can be opened while the person is looking for the file.
+  async #chooseFor(
+    treeId: string | undefined,
+    ...choice: Parameters<typeof chooseFiles>
+  ): Promise<readonly File[]> {
+    const files = await chooseFiles(...choice);
+    if (this.#route.treeId() === treeId) return files;
+    throw new AgentProblem('Another tree was opened.');
+  }
+
+  async #compareTrees(treeId: string | undefined): Promise<void> {
+    const [file] = await this.#chooseFor(treeId, treeExtensions, false);
     if (!file) return;
     await this.#current.goTo(this.#store.linkTo('compare').join('/'));
     await this.#comparison.openFile(file);
@@ -237,17 +261,20 @@ export class AgentFiles {
     const owner = this.#findOwner(target);
     this.#current.checkNobodyIsTyping();
     if (!file) throw new AgentProblem('The content is not base64, or it is empty.');
-    const added = { description: '' };
-    const isAdded = await this.#add(owner, [file], {
+    const added = { description: '', hasChanged: false };
+    await this.#add(owner, [file], {
       title: caption?.trim(),
       edit: (description, change) => {
+        this.#current.checkNobodyIsTyping();
         added.description = description;
-        this.#log.edit({ description, change, personId: target.personId });
+        added.hasChanged = this.#log.edit({ description, change, personId: target.personId });
       },
     });
-    if (isAdded) return { hasChanged: true, done: added.description, personId: target.personId };
+    if (added.hasChanged) {
+      return { hasChanged: true, done: added.description, personId: target.personId };
+    }
     throw new AgentProblem(
-      `"${file.name}" could not be added. This browser cannot show it, or has no room for it. Try a JPEG, a PNG or a PDF.`,
+      `"${file.name}" could not be added. This browser cannot show it or has no room for it, or the tree was changed at the same time. Read the person again, and try a JPEG, a PNG or a PDF.`,
     );
   }
 

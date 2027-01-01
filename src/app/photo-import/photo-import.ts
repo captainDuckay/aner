@@ -21,7 +21,9 @@ import { Photos } from '../photos/photos';
 import { addCopies, findSameReferences } from '../source-copies/functions';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
+import { findAt, findRecord } from '../tree-editing/functions';
 import { EditTree } from '../tree-editing/types';
+import { TreeRoute } from '../tree-route/tree-route';
 import { checksumOf, readZip } from '../zip/functions';
 import { AddOptions } from './models';
 
@@ -63,6 +65,7 @@ export class PhotoImport {
   readonly #document = inject(TreeDocument);
   readonly #notices = inject(Notices);
   readonly #photos = inject(Photos);
+  readonly #route = inject(TreeRoute);
 
   readonly #edit: EditTree = (description, change) => this.#document.edit(description, change);
 
@@ -72,8 +75,12 @@ export class PhotoImport {
     files: readonly File[],
     { title, edit }: AddOptions = {},
   ): Promise<boolean> {
+    const treeId = this.#route.treeId();
     return this.#add(
       files,
+      () =>
+        this.#route.treeId() === treeId &&
+        findRecord(this.#document.records(), ownerId) !== undefined,
       (what) => translate('common.added', { what }),
       (records, added) =>
         addPhotos(
@@ -104,8 +111,12 @@ export class PhotoImport {
             facts: translate('counts.facts', { count }),
           })
         : translate('photoImport.keptCopy', { source });
+    const findTarget = () =>
+      findAt(findRecord(this.#document.records(), reference.ownerId), reference.path);
+    const target = findTarget();
     return this.#add(
       files,
+      () => findTarget() === target,
       () => description,
       (records, added) =>
         addCopies(
@@ -119,6 +130,7 @@ export class PhotoImport {
 
   async #add(
     files: readonly File[],
+    isStillThere: () => boolean,
     describe: (what: string) => string,
     change: (records: GedcomRecords, added: readonly NewPhoto[]) => GedcomRecords,
     edit = this.#edit,
@@ -141,8 +153,10 @@ export class PhotoImport {
         source: { file: name, read: () => readPhoto(file) },
       });
     }
+    if (!isStillThere()) return this.#tellItChanged();
     const isKept = await this.#keep(added.map(({ source }) => source));
     if (!isKept) return false;
+    if (!isStillThere()) return this.#tellItChanged();
     if (added.length > 0) {
       edit(
         describe(countFiles(added.map(({ file, type }) => ({ file, format: type })))),
@@ -159,6 +173,7 @@ export class PhotoImport {
   }
 
   async findMissing(files: readonly File[]): Promise<void> {
+    const treeId = this.#route.treeId();
     const missing = this.#photos.missing();
     const found = (await Promise.all(files.map(listContents))).flat();
     const byPath = new Map(found.map((source) => [source.file, source]));
@@ -166,6 +181,10 @@ export class PhotoImport {
       const source = byPath.get(path);
       return source ? [{ ...source, file }] : [];
     });
+    if (this.#route.treeId() !== treeId) {
+      this.#tellItChanged();
+      return;
+    }
     if (!(await this.#keep(sources))) return;
     this.#notices.show(
       sources.length === 0
@@ -175,6 +194,11 @@ export class PhotoImport {
             photos: countFiles(missing),
           }),
     );
+  }
+
+  #tellItChanged(): false {
+    this.#notices.show(translate('photoImport.treeHasChanged'));
+    return false;
   }
 
   async #keep(sources: readonly PhotoSource[]): Promise<boolean> {
