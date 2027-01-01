@@ -1,0 +1,100 @@
+@if (copy(); as copy) {
+  <header>
+    <h2>{{ name() }}</h2>
+    @if (copies().length > 1) {
+      <div class="copies">
+        <button
+          type="button"
+          class="round"
+          [attr.aria-label]="'copyViewer.previousCopy' | translate"
+          [title]="'copyViewer.previousCopy' | translate"
+          [disabled]="position() === 0"
+          (click)="step(-1)"
+        >
+          <msr-chevron-left-icon />
+        </button>
+        <span>{{
+          'photoViewer.of' | translate: { position: position() + 1, count: copies().length }
+        }}</span>
+        <button
+          type="button"
+          class="round"
+          [attr.aria-label]="'copyViewer.nextCopy' | translate"
+          [title]="'copyViewer.nextCopy' | translate"
+          [disabled]="position() === copies().length - 1"
+          (click)="step(1)"
+        >
+          <msr-chevron-right-icon />
+        </button>
+      </div>
+    }
+    <a
+      class="round"
+      [attr.href]="address.value()"
+      [attr.download]="fileName()"
+      [attr.aria-label]="'attachment.saveCopy' | translate: { name: name() }"
+      [title]="'attachment.saveCopy' | translate: { name: name() }"
+    >
+      <msr-download-icon />
+    </a>
+    <button
+      type="button"
+      class="round"
+      [attr.aria-label]="'common.close' | translate"
+      [title]="'common.closeEsc' | translate"
+      (click)="openFile.set(undefined)"
+    >
+      <msr-close-icon />
+    </button>
+  </header>
+  @if (hasProblem()) {
+    <p class="message" role="alert">{{ 'copyViewer.cannotBeShown' | translate }}</p>
+  } @else if (page.hasValue() && page.value(); as page) {
+    <app-pan-zoom
+      [bounds]="bounds()"
+      [startBounds]="startBounds()"
+      [viewKey]="viewKey()"
+      [limits]="limits"
+      [smallestStartScale]="limits.smallest"
+      [isChart]="false"
+      [label]="'copyViewer.dragToMove' | translate"
+    >
+      <app-copy-page
+        [page]="page"
+        [scale]="scale()"
+        [highlights]="highlightsHere()"
+        [tool]="tool()"
+        [canEdit]="editor.canEdit"
+        [(selected)]="selected"
+        (draw)="add($event)"
+        (move)="move($event)"
+        (remove)="removeAt($event)"
+      />
+    </app-pan-zoom>
+  } @else {
+    <p class="message" role="status">{{ 'common.readingFile' | translate }}</p>
+  }
+  <footer>
+    @if (pageCount() > 1) {
+      <app-page-turner
+        [pageCount]="pageCount()"
+        [page]="pageNumber()"
+        (pageChange)="turnTo($event)"
+      />
+    }
+    @if (copy.highlights.length > 0) {
+      <button type="button" class="show" (click)="showNextHighlight()">
+        <msr-center-focus-strong-icon aria-hidden="true" />
+        {{ 'copyViewer.showHighlight' | translate: { count: copy.highlights.length } }}
+      </button>
+    }
+    @if (editor.canEdit && !hasProblem()) {
+      <app-highlight-tools
+        [(tool)]="tool"
+        [hasSelected]="selected() !== undefined"
+        (place)="place($event)"
+        (remove)="removeAt(selected())"
+      />
+    }
+  </footer>
+}

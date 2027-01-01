@@ -18,6 +18,7 @@ import {
   planDisconnection,
   planEvent,
   planFile,
+  planHighlights,
   planEntryRemoval,
   planHiddenStep,
   planMerge,
@@ -415,6 +416,15 @@ describe('what an agent can do with files', () => {
     expect(listPagesWithoutCopy(kept, 0).pages).toEqual([]);
     const copyId = keptSource.copies?.[0].fileId ?? '';
     expect(() => planFile(kept, 'I1', copyId, { caption: 'A' })).toThrow('copy of a source');
+    const line = { page: 205, left: 10, top: 20, width: 30, height: 5 };
+    const drawn = change(kept, planHighlights(kept, 'I1', copyId, [line]));
+    const [{ sources: [drawnSource] = [] }] = read(drawn, 'I1').events ?? [];
+    expect(drawnSource.copies).toMatchObject([{ highlights: [{ ...line, shape: 'box' }] }]);
+    const cleared = change(drawn, planHighlights(drawn, 'I1', copyId, []));
+    expect(writeGedcom(cleared.records)).toBe(writeGedcom(kept.records));
+    const tooWide = { ...line, left: 90 };
+    expect(() => planHighlights(kept, 'I1', copyId, [tooWide])).toThrow('percent');
+    expect(() => planHighlights(kept, 'I1', idOf(tree, 'letter.pdf'), [line])).toThrow('copies');
     const removed = change(kept, planEntryRemoval(kept, 'I1', copyId));
     expect(writeGedcom(removed.records)).toBe(writeGedcom(tree.records));
   });

@@ -1,0 +1,41 @@
+import { viewAround } from '../copy-highlights/functions';
+import { Highlight } from '../copy-highlights/models';
+import { wholePage } from '../copy-highlights/constants';
+import { Bounds, Size } from '../pan-zoom/models';
+import { PdfFile } from '../pdf/models';
+import { pageWidth } from './constants';
+import { NumberedHighlight, ShownPage } from './models';
+
+const shapeOfUnknown = 1;
+
+export const openPicture = async (address: string): Promise<ShownPage> => {
+  const picture = new Image();
+  picture.src = address;
+  await picture.decode();
+  // A drawing in SVG can be without a size of its own.
+  const ratio = picture.naturalHeight / picture.naturalWidth || shapeOfUnknown;
+  return { width: pageWidth, height: pageWidth * ratio, address };
+};
+
+export const openPdfPage = async (pdf: PdfFile, page: number): Promise<ShownPage> => {
+  const { ratio, draw } = await pdf.openPage(page);
+  return { width: pageWidth, height: pageWidth * ratio, draw };
+};
+
+export const highlightsOn = (
+  highlights: readonly Highlight[],
+  page: number,
+): readonly NumberedHighlight[] =>
+  highlights
+    .map((highlight, index) => ({ highlight, index }))
+    .filter(({ highlight }) => highlight.page === page);
+
+export const findStartBounds = (highlight: Highlight, { width, height }: Size): Bounds => {
+  const view = viewAround(highlight);
+  return {
+    left: (view.left / wholePage) * width,
+    top: (view.top / wholePage) * height,
+    width: (view.width / wholePage) * width,
+    height: (view.height / wholePage) * height,
+  };
+};

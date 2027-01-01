@@ -1,13 +1,17 @@
 @if (!isHere()) {
   <msr-draft-icon aria-hidden="true" />
-} @else if (isPicture()) {
+} @else if (canBeViewed()) {
   <button
     type="button"
     class="picture"
     [attr.aria-label]="'sourceCopy.look' | translate: { name: name() }"
-    (click)="openPicture.emit()"
+    (click)="open.emit()"
   >
-    <img app-photo alt="" [media]="copy()" [isSmall]="true" />
+    @if (isPicture()) {
+      <img app-photo alt="" [media]="copy()" [isSmall]="true" />
+    } @else {
+      <msr-description-icon aria-hidden="true" />
+    }
   </button>
 } @else {
   <msr-description-icon aria-hidden="true" />
@@ -20,8 +24,13 @@
   }
   @if (!isHere()) {
     <small>{{ 'sourceCopy.notHere' | translate }}</small>
-  } @else if (day()) {
-    <small>{{ 'sourceCopy.addedOn' | translate: { day: day() } }}</small>
+  } @else {
+    @if (highlighted()) {
+      <small>{{ highlighted() }}</small>
+    }
+    @if (day()) {
+      <small>{{ 'sourceCopy.addedOn' | translate: { day: day() } }}</small>
+    }
   }
 </div>
 @if (isHere()) {

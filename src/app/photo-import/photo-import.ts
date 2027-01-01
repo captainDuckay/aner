@@ -11,6 +11,7 @@ import {
   baseNameOf,
   countFiles,
   isPicture,
+  haveSameContent,
   isRecording,
   matchFiles,
   nameNewFile,
@@ -18,7 +19,7 @@ import {
   withoutExtension,
 } from '../photos/functions';
 import { Photos } from '../photos/photos';
-import { addCopies, findSameReferences } from '../source-copies/functions';
+import { addCopies, findSameReferences, listCopies } from '../source-copies/functions';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { findAt, findRecord } from '../tree-editing/functions';
@@ -125,6 +126,7 @@ export class PhotoImport {
           added.map((copy) => ({ ...copy, title: title || copy.title })),
         ),
       edit,
+      tree ? listCopies(tree).map((copy) => copy.file) : [],
     );
   }
 
@@ -134,8 +136,10 @@ export class PhotoImport {
     describe: (what: string) => string,
     change: (records: GedcomRecords, added: readonly NewPhoto[]) => GedcomRecords,
     edit = this.#edit,
+    reusable: readonly string[] = [],
   ): Promise<boolean> {
-    const added: (Required<NewPhoto> & { readonly source: PhotoSource })[] = [];
+    const added: Required<NewPhoto>[] = [];
+    const sources: PhotoSource[] = [];
     const unreadable: string[] = [];
     const missing = this.#photos.missing().map(({ file }) => file);
     const taken = new Set([...this.#photos.stored(), ...missing]);
@@ -144,17 +148,18 @@ export class PhotoImport {
         unreadable.push(file.name);
         continue;
       }
-      const name = nameNewFile(file.name, taken);
+      const known = await this.#findSame(file, reusable);
+      const name = known ?? nameNewFile(file.name, taken);
       taken.add(name);
+      if (!known) sources.push({ file: name, read: () => readPhoto(file) });
       added.push({
         file: name,
         type: typeOf(name) || file.type,
         title: withoutExtension(baseNameOf(file.name)),
-        source: { file: name, read: () => readPhoto(file) },
       });
     }
     if (!isStillThere()) return this.#tellItChanged();
-    const isKept = await this.#keep(added.map(({ source }) => source));
+    const isKept = await this.#keep(sources);
     if (!isKept) return false;
     if (!isStillThere()) return this.#tellItChanged();
     if (added.length > 0) {
@@ -162,7 +167,7 @@ export class PhotoImport {
         describe(countFiles(added.map(({ file, type }) => ({ file, format: type })))),
         (records) => change(records, added),
       );
-      this.#document.markPhotosChanged();
+      if (sources.length > 0) this.#document.markPhotosChanged();
     }
     if (unreadable.length > 0) {
       this.#notices.show(
@@ -170,6 +175,17 @@ export class PhotoImport {
       );
     }
     return added.length > 0;
+  }
+
+  // One book can prove a hundred things, and is only kept once.
+  async #findSame(file: File, among: readonly string[]): Promise<string | undefined> {
+    const type = typeOf(file.name);
+    const candidates = new Set(among.filter((name) => type && typeOf(name) === type));
+    for (const name of candidates) {
+      const content = await this.#photos.read(name);
+      if (content && (await haveSameContent(content, file))) return name;
+    }
+    return undefined;
   }
 
   async findMissing(files: readonly File[]): Promise<void> {

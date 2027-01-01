@@ -1,0 +1,20 @@
+:host {
+  position: absolute;
+  padding: 0;
+  border: calc(2.5px / var(--zoom)) solid #d9480f;
+  border-radius: calc(4px / var(--zoom));
+  background: rgb(255 212 59 / 30%);
+  cursor: pointer;
+  mix-blend-mode: multiply;
+  forced-color-adjust: none;
+
+  &[aria-pressed='true'],
+  &:focus-visible {
+    outline: calc(2.5px / var(--zoom)) solid #1864ab;
+    outline-offset: calc(2px / var(--zoom));
+  }
+}
+
+:host(.is-circle) {
+  border-radius: 50%;
+}

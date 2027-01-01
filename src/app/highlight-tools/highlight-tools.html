@@ -1,0 +1,24 @@
+@for (shape of shapes; track shape) {
+  <button
+    type="button"
+    [attr.aria-pressed]="tool() === shape"
+    (click)="choose(shape, $event.detail === 0)"
+  >
+    @if (shape === 'circle') {
+      <msr-circle-icon aria-hidden="true" />
+    } @else {
+      <msr-rectangle-icon aria-hidden="true" />
+    }
+    {{ labels[shape] | translate }}
+  </button>
+}
+@if (hasSelected()) {
+  <button type="button" (click)="remove.emit()">
+    <msr-delete-icon aria-hidden="true" /> {{ 'highlightTools.remove' | translate }}
+  </button>
+}
+<p role="status">
+  @if (tool()) {
+    {{ 'highlightTools.howToDraw' | translate }}
+  }
+</p>

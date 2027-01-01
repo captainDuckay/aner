@@ -1,0 +1,249 @@
+import {
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  model,
+  resource,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { MsrCenterFocusStrongIconComponent } from '@captains-chest/material-symbols-rounded-icons/center-focus-strong';
+import { MsrChevronLeftIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-left';
+import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
+import { MsrCloseIconComponent } from '@captains-chest/material-symbols-rounded-icons/close';
+import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
+import { firstHighlight } from '../copy-highlights/constants';
+import { Highlight } from '../copy-highlights/models';
+import { HighlightShape } from '../copy-highlights/types';
+import { CopyPage } from '../copy-page/copy-page';
+import { Editor } from '../editor/editor';
+import { Reference, SourceCopy } from '../family-tree/models';
+import { HighlightTools } from '../highlight-tools/highlight-tools';
+import { translate } from '../language/functions';
+import { Translate } from '../language/translate';
+import { TranslationKey } from '../language/types';
+import { PageTurner } from '../page-turner/page-turner';
+import { Bounds } from '../pan-zoom/models';
+import { PanZoom } from '../pan-zoom/pan-zoom';
+import { openPdf } from '../pdf/functions';
+import { baseNameOf, canBeViewed, isPicture } from '../photos/functions';
+import { Photos } from '../photos/photos';
+import { highlightCopy } from '../source-copies/functions';
+import { TreeDocument } from '../tree-document/tree-document';
+import { pageLimits, pageWidth } from './constants';
+import { findStartBounds, highlightsOn, openPdfPage, openPicture } from './functions';
+import { NumberedHighlight } from './models';
+
+@Component({
+  selector: 'dialog[app-copy-viewer]',
+  imports: [
+    CopyPage,
+    HighlightTools,
+    MsrCenterFocusStrongIconComponent,
+    MsrChevronLeftIconComponent,
+    MsrChevronRightIconComponent,
+    MsrCloseIconComponent,
+    MsrDownloadIconComponent,
+    PageTurner,
+    PanZoom,
+    Translate,
+  ],
+  templateUrl: './copy-viewer.html',
+  styleUrl: './copy-viewer.scss',
+  host: {
+    tabindex: '-1',
+    '[attr.aria-label]': 'name()',
+    '(close)': 'openFile.set(undefined)',
+    '(cancel)': 'stopDrawingFirst($event)',
+    '(keydown.pageUp)': 'turnBy(-1, $event)',
+    '(keydown.pageDown)': 'turnBy(1, $event)',
+  },
+})
+export class CopyViewer {
+  readonly reference = input.required<Reference>();
+  readonly openFile = model<string>();
+
+  protected readonly editor = inject(Editor);
+  readonly #document = inject(TreeDocument);
+  readonly #photos = inject(Photos);
+
+  protected readonly limits = pageLimits;
+  protected readonly copies = computed(() =>
+    this.reference().copies.filter(
+      (copy) => canBeViewed(copy) && this.#photos.stored().has(copy.file),
+    ),
+  );
+  protected readonly position = computed(() =>
+    this.copies().findIndex(({ file }) => file === this.openFile()),
+  );
+  protected readonly copy = computed<SourceCopy | undefined>(() => this.copies()[this.position()]);
+  protected readonly fileName = computed(() => baseNameOf(this.copy()?.file ?? ''));
+  protected readonly name = computed(() => this.copy()?.title || this.reference().title);
+  readonly #highlights = computed(() => this.copy()?.highlights ?? []);
+  // Only the names, so the file is not opened again every time a highlight changes the tree.
+  readonly #openPicture = computed(() => this.#fileWhen(true));
+  readonly #openDocument = computed(() => this.#fileWhen(false));
+
+  protected readonly tool = signal<HighlightShape | undefined>(undefined);
+  protected readonly shownHighlight = linkedSignal<string | undefined, number | undefined>({
+    source: this.openFile,
+    computation: () => (untracked(this.#highlights).length > 0 ? 0 : undefined),
+  });
+  protected readonly pageNumber = linkedSignal<string | undefined, number>({
+    source: this.openFile,
+    computation: () => untracked(this.#highlights).at(0)?.page ?? 1,
+  });
+  protected readonly selected = linkedSignal<unknown, number | undefined>({
+    source: () => [this.openFile(), this.pageNumber()].join(),
+    computation: () => undefined,
+  });
+  // Counts up, so the same highlight can be shown again after someone has moved away from it.
+  readonly #timesShown = signal(0);
+
+  protected readonly address = resource({
+    params: () => this.#openPicture() ?? this.#openDocument(),
+    loader: ({ params: file }) => this.#photos.addressOf({ file }),
+  });
+  readonly #pdf = resource({
+    params: () => this.#openDocument(),
+    loader: async ({ params: file, abortSignal }) => {
+      const content = await this.#photos.read(file);
+      if (!content) throw new Error(`${file} is not here`);
+      const pdf = await openPdf(content);
+      if (abortSignal.aborted) pdf.close();
+      return pdf;
+    },
+  });
+  protected readonly page = resource({
+    params: () => {
+      const address = this.#openPicture() && this.address.hasValue() && this.address.value();
+      if (address) return { address, pdf: undefined };
+      const pdf = this.#pdf.hasValue() ? this.#pdf.value() : undefined;
+      return pdf && { pdf, number: Math.min(this.pageNumber(), pdf.pageCount) };
+    },
+    loader: ({ params }) =>
+      params.pdf ? openPdfPage(params.pdf, params.number) : openPicture(params.address),
+  });
+  protected readonly hasProblem = computed(() =>
+    [this.address, this.#pdf, this.page].some((file) => file.status() === 'error'),
+  );
+  protected readonly pageCount = computed(() =>
+    this.#pdf.hasValue() ? this.#pdf.value().pageCount : 1,
+  );
+
+  protected readonly highlightsHere = computed(() =>
+    highlightsOn(this.#highlights(), this.pageNumber()),
+  );
+  protected readonly bounds = computed<Bounds>(() => {
+    const { width, height } = (this.page.hasValue() && this.page.value()) || {
+      width: pageWidth,
+      height: pageWidth,
+    };
+    return { left: 0, top: 0, width, height };
+  });
+  protected readonly startBounds = computed(() => {
+    const highlight = this.#highlights()[this.shownHighlight() ?? -1];
+    return highlight?.page === this.pageNumber()
+      ? findStartBounds(highlight, this.bounds())
+      : undefined;
+  });
+  protected readonly viewKey = computed(() =>
+    [this.openFile(), this.pageNumber(), this.#timesShown()].join('/'),
+  );
+  protected readonly panZoom = viewChild(PanZoom);
+  protected readonly scale = computed(() => this.panZoom()?.scale() ?? 1);
+
+  readonly #element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
+
+  constructor() {
+    const dialog = this.#element;
+    afterRenderEffect(() => {
+      if (this.position() < 0) dialog.close();
+      else if (!dialog.open) dialog.showModal();
+    });
+    effect((onCleanup) => {
+      const pdf = this.#pdf.hasValue() ? this.#pdf.value() : undefined;
+      onCleanup(() => pdf?.close());
+    });
+  }
+
+  protected step(by: number): void {
+    const next = this.copies()[this.position() + by];
+    if (!next) return;
+    this.tool.set(undefined);
+    this.openFile.set(next.file);
+  }
+
+  protected turnTo(page: number): void {
+    this.shownHighlight.set(undefined);
+    this.pageNumber.set(page);
+  }
+
+  protected turnBy(by: number, event: Event): void {
+    event.preventDefault();
+    const page = this.pageNumber() + by;
+    if (page >= 1 && page <= this.pageCount()) this.turnTo(page);
+  }
+
+  protected showNextHighlight(): void {
+    const highlights = this.#highlights();
+    const next = ((this.shownHighlight() ?? -1) + 1) % highlights.length;
+    this.pageNumber.set(highlights[next].page);
+    this.shownHighlight.set(next);
+    this.#timesShown.update((times) => times + 1);
+  }
+
+  protected stopDrawingFirst(event: Event): void {
+    if (!this.tool()) return;
+    event.preventDefault();
+    this.tool.set(undefined);
+  }
+
+  protected add(box: Bounds, shape = this.tool()): void {
+    if (!shape) return;
+    const highlights = this.#highlights();
+    this.tool.set(undefined);
+    this.#save('copyViewer.highlighted', [
+      ...highlights,
+      { ...box, shape, page: this.pageNumber() },
+    ]);
+    this.selected.set(highlights.length);
+  }
+
+  protected place(shape: HighlightShape): void {
+    this.add(firstHighlight, shape);
+  }
+
+  protected move({ index, highlight }: NumberedHighlight): void {
+    this.#save('copyViewer.movedHighlight', this.#highlights().with(index, highlight));
+  }
+
+  protected removeAt(index: number | undefined): void {
+    this.selected.set(undefined);
+    // What had the focus goes away, and the keys should still work.
+    this.#element.focus();
+    this.#save(
+      'copyViewer.removedHighlight',
+      this.#highlights().filter((_, position) => position !== index),
+    );
+  }
+
+  #save(description: TranslationKey, highlights: readonly Highlight[]): void {
+    const [reference, file] = [this.reference(), this.copy()?.file];
+    if (!file) return;
+    this.#document.edit(translate(description, { name: this.name() }), (records) =>
+      highlightCopy(records, reference, file, highlights),
+    );
+  }
+
+  #fileWhen(isWanted: boolean): string | undefined {
+    const copy = this.copy();
+    return copy && isPicture(copy) === isWanted ? copy.file : undefined;
+  }
+}

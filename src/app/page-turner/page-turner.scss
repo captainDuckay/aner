@@ -1,0 +1,52 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 22px;
+
+  @media (hover: hover) {
+    &:hover:enabled {
+      background: var(--glass);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input {
+  width: 4.5em;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--glass);
+  font-size: 16px;
+  text-align: center;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button {
+    display: none;
+  }
+}

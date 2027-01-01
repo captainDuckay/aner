@@ -97,8 +97,8 @@ test('a picture dropped on a source is a copy of it, and not a photo of the pers
     }
   });
   await note.getByRole('button', { name: 'Look at Certificate' }).click();
-  const viewer = page.getByRole('dialog', { name: 'Photo' });
-  await expect(viewer.getByRole('img', { name: 'Certificate' })).toBeVisible();
+  const viewer = page.getByRole('dialog', { name: 'Certificate' });
+  await expect(viewer.locator('app-copy-page img')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
   await expect(page.locator('[app-person-photos] li')).toHaveCount(0);

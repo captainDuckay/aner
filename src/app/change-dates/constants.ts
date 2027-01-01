@@ -1,3 +1,4 @@
+import { highlightTag } from '../copy-highlights/constants';
 import { releasedTag } from '../publishing/constants';
 import { dismissedTag } from '../tree-editing/constants';
 
@@ -21,6 +22,7 @@ export const bookkeepingTags: ReadonlySet<string> = new Set([
   lastChangeTag,
   otherLastChangeTag,
   '_PRIM',
+  highlightTag,
   dismissedTag,
   releasedTag,
 ]);

@@ -20,6 +20,24 @@ export const fileTarget = {
   pageId: text('Instead of personId, for the copy of a page from listPagesWithoutCopy.'),
 } as const;
 
+const percent = (description: string) => ({ type: 'number', description }) as const;
+
+export const highlights = {
+  type: 'array',
+  items: {
+    type: 'object',
+    properties: {
+      page: { type: 'integer', description: 'The page in the PDF, counted from 1.' },
+      shape: { type: 'string', enum: ['box', 'circle'] },
+      left: percent('From the left edge, in percent of the width of the page.'),
+      top: percent('From the top edge, in percent of the height of the page.'),
+      width: percent('In percent of the width of the page.'),
+      height: percent('In percent of the height of the page.'),
+    },
+    required: ['left', 'top', 'width', 'height'],
+  },
+} as const;
+
 export const offset = {
   type: 'integer',
   description: 'Where to go on from: the nextOffset of the answer before.',

@@ -42,4 +42,8 @@ describe('findSchemaProblems', () => {
       'sources[2] must be of the type object',
     ]);
   });
+
+  it.each([[10], [12.5]])('takes %d for a number', (left) => {
+    expect(findSchemaProblems({ properties: { left: { type: 'number' } } }, { left })).toEqual([]);
+  });
 });

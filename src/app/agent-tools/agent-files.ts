@@ -7,7 +7,7 @@ import {
   findReference,
   listPagesWithoutCopy,
 } from '../agent-answers/functions';
-import { planFile } from '../agent-changes/functions';
+import { planFile, planHighlights } from '../agent-changes/functions';
 import { AgentLog } from '../agent-log/agent-log';
 import { Reference } from '../family-tree/models';
 import { treeExtensions } from '../file-access/constants';
@@ -25,7 +25,7 @@ import { TreeImport } from '../tree-import/tree-import';
 import { TreeRoute } from '../tree-route/tree-route';
 import { TreeStore } from '../tree-store/tree-store';
 import { AgentTree } from './agent-tree';
-import { fileId, fileTarget, offset, personId, reads, writes } from './constants';
+import { fileId, fileTarget, highlights, offset, personId, reads, writes } from './constants';
 import { describe, readGivenFile } from './functions';
 import { FileTarget } from './models';
 import { Tool } from './types';
@@ -115,6 +115,24 @@ export class AgentFiles {
       },
       execute: ({ personId: id, fileId: file, ...facts }) =>
         this.#current.change(planFile(this.#current.read(), id, file, facts)),
+    }),
+    describe({
+      name: 'highlightCopy',
+      title: 'Highlight the part of a copy that matters',
+      description:
+        'Draws boxes or circles on the copy of a source, around the lines that prove what it is a source for. It opens there, also on page 205 of a long PDF. The list replaces the highlights the copy has, and an empty one removes them. Look at the page itself to see where the lines are, and do not guess.',
+      annotations: writes,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          personId,
+          fileId: { type: 'string', description: 'From "copies" of a source in getPerson.' },
+          highlights,
+        },
+        required: ['personId', 'fileId', 'highlights'],
+      },
+      execute: ({ personId: id, fileId: file, highlights: wanted }) =>
+        this.#current.change(planHighlights(this.#current.read(), id, file, wanted)),
     }),
     describe({
       name: 'downloadFile',
@@ -274,7 +292,7 @@ export class AgentFiles {
       return { hasChanged: true, done: added.description, personId: target.personId };
     }
     throw new AgentProblem(
-      `"${file.name}" could not be added. This browser cannot show it or has no room for it, or the tree was changed at the same time. Read the person again, and try a JPEG, a PNG or a PDF.`,
+      `"${file.name}" could not be added. This browser cannot show it or has no room for it, the source has that copy already, or the tree was changed at the same time. Read the person again, and try a JPEG, a PNG or a PDF.`,
     );
   }
 

@@ -1,4 +1,5 @@
 import { addedTag } from '../change-dates/constants';
+import { readHighlights } from '../copy-highlights/functions';
 import { parseDate } from '../dates/functions';
 import {
   childWithTag,
@@ -169,18 +170,23 @@ const readCopies = (
   source: GedcomRecord | undefined,
   { ownerId, path }: RecordPlace,
   index: RecordIndex,
-): readonly SourceCopy[] =>
-  [reference, source].flatMap((record) =>
-    record
-      ? readMedia(record, index).map((media) => ({
-          ...media,
-          key: [ownerId, ...path, media.key].join('-'),
-          index: undefined,
-          position: record === reference ? media.index : undefined,
-          addedOn: parseDate(valueOf(record.children[media.index ?? -1], addedTag)),
-        }))
-      : [],
-  );
+): readonly SourceCopy[] => {
+  const readFrom = (record: GedcomRecord): readonly SourceCopy[] =>
+    readMedia(record, index).map((media) => {
+      const link = record.children[media.index ?? -1];
+      return {
+        ...media,
+        key: [ownerId, ...path, media.key].join('-'),
+        index: undefined,
+        position: record === reference ? media.index : undefined,
+        highlights: readHighlights(link),
+        addedOn: parseDate(valueOf(link, addedTag)),
+      };
+    });
+  const own = readFrom(reference);
+  const ownFiles = new Set(own.map(({ file }) => file));
+  return [...own, ...(source ? readFrom(source) : []).filter(({ file }) => !ownFiles.has(file))];
+};
 
 const readReference = (record: GedcomRecord, place: RecordPlace, index: RecordIndex): Reference => {
   const source = index.get(referencedId(record.value));

@@ -22,7 +22,7 @@ const takeOver = async () => {
 };
 
 // These are large and not everyone opens them, so they are only kept once they have been used.
-const largeFolders = ['map/', 'history/', 'scenes/'];
+const largeFolders = ['map/', 'history/', 'scenes/', 'pdf/'];
 
 const fetchAndKeep = async (cache, request) => {
   const response = await fetch(request);

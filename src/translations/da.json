@@ -1886,7 +1886,38 @@
   "sourceCopy": {
     "look": "Se {name}",
     "addedOn": "Tilføjet {day}",
-    "notHere": "Filen er ikke her."
+    "notHere": "Filen er ikke her.",
+    "highlighted": "Markeret",
+    "highlightedOnPage": "Markeret på side {page}"
+  },
+  "copyViewer": {
+    "dragToMove": "Side. Træk for at flytte, knib eller tryk plus og minus for at zoome, 0 for at se det hele.",
+    "previousCopy": "Forrige kopi",
+    "nextCopy": "Næste kopi",
+    "showHighlight": {
+      "one": "Vis markeringen",
+      "other": "Vis næste markering"
+    },
+    "highlightNumber": "Markering {number}",
+    "cannotBeShown": "Filen kan ikke vises her. Gem en kopi, og åbn den i et andet program.",
+    "highlighted": "Markerede en del af {name}",
+    "movedHighlight": "Flyttede en markering i {name}",
+    "removedHighlight": "Fjernede en markering fra {name}",
+    "removedHighlights": "Fjernede markeringerne fra {name}"
+  },
+  "highlightTools": {
+    "box": "Firkant",
+    "circle": "Cirkel",
+    "remove": "Fjern markering",
+    "howToDraw": "Træk hen over det, der er vigtigt."
+  },
+  "pageTurner": {
+    "page": "Side",
+    "of": "af {count}",
+    "previous": "Forrige side",
+    "previousHint": "Forrige side (Page Up)",
+    "next": "Næste side",
+    "nextHint": "Næste side (Page Down)"
   },
   "unkeptPages": {
     "howToKeep": "Åbn hver side, gem den som PDF, eller tag et billede af den, og tilføj det her. Kopien følger med træet, når du gemmer filen."

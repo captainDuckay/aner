@@ -31,6 +31,9 @@
 /scenes/*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
+/pdf/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
 /film/*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 

@@ -3,6 +3,7 @@ import { Page, expect, test } from '@playwright/test';
 import type { EditorRequest } from '../src/app/editor/types';
 import { findProblems } from './axe';
 import { choose, openExample, openFile, smallFile, withoutFilePickers } from './journeys';
+import { makeBook } from './pdf';
 
 interface Tool {
   readonly name: string;
@@ -238,6 +239,40 @@ test('an agent adds photos, describes one, shows it and removes it', async ({ pa
   expect(await listFiles(page, personId)).toHaveLength(2);
   await use(page, 'redoChange');
   expect(await listFiles(page, personId)).toHaveLength(1);
+});
+
+test('an agent keeps a book with a source, and highlights what matters in it', async ({ page }) => {
+  await openExample(page);
+  await waitForTools(page);
+  const { startPerson } = (await use(page, 'getTree')) as { startPerson: { id: string } };
+  const { id: personId } = startPerson;
+  const readEvent = async () => {
+    const { events } = (await use(page, 'getPerson', { personId })) as {
+      events: readonly {
+        eventId: string;
+        sources?: readonly { citation: number; copies?: readonly object[] }[];
+      }[];
+    };
+    const event = events.find(({ sources }) => sources);
+    if (!event?.sources) throw new Error('There is no event with a source');
+    return { eventId: event.eventId, source: event.sources[0] };
+  };
+  const { eventId, source } = await readEvent();
+  await use(page, 'addFile', {
+    personId,
+    eventId,
+    citation: source.citation,
+    fileName: 'Register.pdf',
+    content: makeBook(300).toString('base64'),
+  });
+  const [copy] = ((await readEvent()).source.copies ?? []) as readonly FileAnswer[];
+  const line = { page: 205, left: 10, top: 12.5, width: 60, height: 6 };
+  expect(
+    await use(page, 'highlightCopy', { personId, fileId: copy.fileId, highlights: [line] }),
+  ).toMatchObject({ hasChanged: true });
+  expect((await readEvent()).source.copies).toMatchObject([
+    { fileName: 'Register.pdf', highlights: [{ ...line, shape: 'box' }] },
+  ]);
 });
 
 test('a file the person chooses never ends up in a tree that was opened meanwhile', async ({

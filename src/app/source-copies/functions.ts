@@ -1,3 +1,6 @@
+import { withoutChangeDates } from '../change-dates/functions';
+import { putHighlights } from '../copy-highlights/functions';
+import { Highlight } from '../copy-highlights/models';
 import { buildFamilyTree, peopleWithIds } from '../family-tree/functions';
 import { Reference, Family, FamilyTree, Person, SourceCopy } from '../family-tree/models';
 import { referencedId, valueOf } from '../gedcom/functions';
@@ -77,13 +80,22 @@ const changeReferences = (
     records,
   );
 
+const fileIn = (records: GedcomRecords, link: GedcomRecord): string =>
+  valueOf(findRecord(records, referencedId(link.value)) ?? link, 'FILE');
+
+const findLink = (records: GedcomRecords, record: GedcomRecord | undefined, file: string): number =>
+  record?.children.findIndex((child) => child.tag === 'OBJE' && fileIn(records, child) === file) ??
+  -1;
+
 export const addCopies = (
   records: GedcomRecords,
   place: RecordPlace,
   files: readonly NewPhoto[],
 ): GedcomRecords => {
-  const places = findSameReferences(buildFamilyTree(records), place);
+  const same = findSameReferences(buildFamilyTree(records), place);
   return files.reduce<GedcomRecords>((current, file) => {
+    const places = same.filter(({ copies }) => copies.every((copy) => copy.file !== file.file));
+    if (places.length === 0) return current;
     const described = describeFile(current, file);
     return changeReferences(described.records, places, (reference) =>
       addChild(reference, described.link),
@@ -91,8 +103,25 @@ export const addCopies = (
   }, records);
 };
 
-const fileIn = (records: GedcomRecords, link: GedcomRecord): string =>
-  valueOf(findRecord(records, referencedId(link.value)) ?? link, 'FILE');
+// The highlights belong to the reference and not to the file, because one book can prove many things
+// on many pages. A copy that is only with the source itself gets a link of its own to hold them.
+export const highlightCopy = (
+  records: GedcomRecords,
+  place: RecordPlace,
+  file: string,
+  highlights: readonly Highlight[],
+): GedcomRecords =>
+  changeReferences(records, findSameReferences(buildFamilyTree(records), place), (reference) => {
+    const index = findLink(records, reference, file);
+    if (index >= 0) {
+      return replaceChildAt(reference, index, putHighlights(reference.children[index], highlights));
+    }
+    const source = findRecord(records, referencedId(reference.value));
+    const link = source?.children[findLink(records, source, file)];
+    return link && highlights.length > 0
+      ? addChild(reference, putHighlights(withoutChangeDates(link), highlights))
+      : reference;
+  });
 
 export const removeCopy = (
   records: GedcomRecords,
@@ -105,9 +134,7 @@ export const removeCopy = (
   const removed: GedcomRecord[] = [];
   const places = findSameReferences(buildFamilyTree(records), place);
   const remaining = changeReferences(records, places, (reference) => {
-    const index = reference.children.findIndex(
-      (child) => child.tag === 'OBJE' && fileIn(records, child) === file,
-    );
+    const index = findLink(records, reference, file);
     removed.push(...reference.children.slice(index, index + 1));
     return replaceChildAt(reference, index, undefined);
   });

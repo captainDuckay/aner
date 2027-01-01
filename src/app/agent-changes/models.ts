@@ -1,4 +1,6 @@
+import { HighlightShape } from '../copy-highlights/types';
 import { AssociateRole, Sex } from '../family-tree/types';
+import { Bounds } from '../pan-zoom/models';
 import { RecordChange } from '../tree-editing/types';
 import { eventTypes } from '../agent-answers/constants';
 
@@ -55,6 +57,11 @@ export interface EventFacts {
 export interface FileFacts {
   readonly caption?: string;
   readonly isMainPhoto?: boolean;
+}
+
+export interface HighlightFacts extends Bounds {
+  readonly page?: number;
+  readonly shape?: HighlightShape;
 }
 
 export interface SearchFacts {

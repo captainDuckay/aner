@@ -6,11 +6,14 @@ const kindOf = (value: unknown): string => {
   return Number.isInteger(value) ? 'integer' : typeof value;
 };
 
+const isOfType = (value: unknown, type: string): boolean =>
+  type === 'number' ? typeof value === 'number' : kindOf(value) === type;
+
 const checkValue = (name: string, value: unknown, schema: Schema): readonly string[] => {
   if (schema.enum && !schema.enum.includes(value)) {
     return [`${name} must be one of ${schema.enum.join(', ')}`];
   }
-  if (schema.type && kindOf(value) !== schema.type) {
+  if (schema.type && !isOfType(value, schema.type)) {
     return [`${name} must be of the type ${schema.type}`];
   }
   if (schema.pattern && !new RegExp(schema.pattern).test(String(value))) {

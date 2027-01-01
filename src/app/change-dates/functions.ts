@@ -1,3 +1,4 @@
+import { highlightTag } from '../copy-highlights/constants';
 import { eventLabels } from '../family-tree/constants';
 import { createRecord, referencedId } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
@@ -65,13 +66,13 @@ const putLastChange = (record: GedcomRecord, day: string): GedcomRecord => {
 type Comparer = (first: GedcomRecord, second: GedcomRecord) => boolean;
 
 const compareIgnoring =
-  (isGone: (id: string) => boolean): Comparer =>
+  (isGone: (id: string) => boolean, ignoredTags = bookkeepingTags): Comparer =>
   (first, second) => {
     const areSame = (one: GedcomRecord, other: GedcomRecord): boolean => {
       if (one === other) return true;
       const isSameValue = one.value === other.value || isGone(referencedId(one.value));
       const [mine, theirs] = [one, other].map(({ children }) =>
-        children.filter(({ tag }) => !bookkeepingTags.has(tag)),
+        children.filter(({ tag }) => !ignoredTags.has(tag)),
       );
       return (
         one.tag === other.tag &&
@@ -83,7 +84,13 @@ const compareIgnoring =
     return areSame(first, second);
   };
 
-export const tellTheSame: Comparer = compareIgnoring(() => false);
+const hasNoNews: Comparer = compareIgnoring(() => false);
+
+// A highlight is no news, but somebody drew it, so it must not be lost when one of two goes away.
+export const tellTheSame: Comparer = compareIgnoring(
+  () => false,
+  new Set([...bookkeepingTags].filter((tag) => tag !== highlightTag)),
+);
 
 const tellTheSameInAnyOrder: Comparer = (first, second) => {
   const [left, others] = [first, second].map(({ children }) =>
@@ -92,7 +99,7 @@ const tellTheSameInAnyOrder: Comparer = (first, second) => {
   return (
     left.length === others.length &&
     others.every((child) => {
-      const index = left.findIndex((other) => tellTheSame(other, child));
+      const index = left.findIndex((other) => hasNoNews(other, child));
       return index >= 0 && left.splice(index, 1).length > 0;
     })
   );

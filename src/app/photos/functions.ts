@@ -47,8 +47,26 @@ export const isPicture = ({ file, format }: Pick<Media, 'file' | 'format'>): boo
 export const isRecording = ({ file, format }: Pick<Media, 'file' | 'format'>): boolean =>
   typeOf(file, format).startsWith('audio/');
 
-export const canBeKept = (media: Media): boolean =>
-  isPicture(media) || isRecording(media) || typeOf(media.file, media.format) === documentType;
+export const canBeViewed = (media: Pick<Media, 'file' | 'format'>): boolean =>
+  isPicture(media) || typeOf(media.file, media.format) === documentType;
+
+export const canBeKept = (media: Media): boolean => canBeViewed(media) || isRecording(media);
+
+const comparedAtOnce = 4 * 1024 * 1024;
+
+export const haveSameContent = async (one: Blob, other: Blob): Promise<boolean> => {
+  if (one.size !== other.size) return false;
+  for (let start = 0; start < one.size; start += comparedAtOnce) {
+    const [part, otherPart] = await Promise.all(
+      [one, other].map(async (file) => {
+        const content = file.slice(start, start + comparedAtOnce);
+        return new Uint8Array(await content.arrayBuffer());
+      }),
+    );
+    if (part.some((byte, index) => byte !== otherPart[index])) return false;
+  }
+  return true;
+};
 
 export const describeKind = (file: Pick<Media, 'file' | 'format'>): string => {
   if (isRecording(file)) return translate('common.recording');

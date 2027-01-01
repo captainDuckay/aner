@@ -110,6 +110,10 @@ _Avoid_: Citation, source, link
 A picture, a document or a recording of what a **Source** said, held with the **Reference** in case the original disappears.
 _Avoid_: Copy, kept copy, attachment
 
+**Highlight**:
+A box or a circle on one page of a **Source Copy**, around the part that proves the **Fact**. It belongs to the **Reference**, and the copy itself is not changed.
+_Avoid_: Annotation, marker, selection
+
 **Repeated Source**:
 A **Source** that is in the **Tree** more than once with exactly the same details.
 _Avoid_: Copy, duplicate

@@ -1,0 +1,37 @@
+@if (page().address; as address) {
+  <img alt="" draggable="false" [src]="address" />
+} @else {
+  <div #paper class="paper"></div>
+}
+@for (numbered of highlights(); track numbered.index) {
+  <button
+    app-copy-highlight
+    [highlight]="numbered.highlight"
+    [number]="numbered.index + 1"
+    [isSelected]="selected() === numbered.index"
+    [canEdit]="canEdit()"
+    (click)="selected.set(numbered.index)"
+    (move)="move.emit({ index: numbered.index, highlight: $event })"
+    (remove)="remove.emit(numbered.index)"
+  ></button>
+}
+@if (tool(); as shape) {
+  <div
+    class="sheet"
+    (pointerdown)="startDrawing($event)"
+    (pointermove)="continueDrawing($event)"
+    (pointerup)="finishDrawing()"
+    (pointercancel)="stroke.set(undefined)"
+  >
+    @if (drawn(); as box) {
+      <div
+        class="drawn"
+        [class.is-circle]="shape === 'circle'"
+        [style.left.%]="box.left"
+        [style.top.%]="box.top"
+        [style.width.%]="box.width"
+        [style.height.%]="box.height"
+      ></div>
+    }
+  </div>
+}

@@ -1,3 +1,4 @@
+import { Highlight } from '../copy-highlights/models';
 import { GedcomDate } from '../dates/models';
 import { RecordPlace } from '../gedcom/models';
 import { AssociateRole, Doubt, Evidence, ParentKind, Sex } from './types';
@@ -77,6 +78,7 @@ export interface Media {
 // What a source said, kept with the tree. It has no position when it belongs to the source itself.
 export interface SourceCopy extends Media {
   readonly position: number | undefined;
+  readonly highlights: readonly Highlight[];
   readonly addedOn: GedcomDate | undefined;
 }
 

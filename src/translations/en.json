@@ -1886,7 +1886,38 @@
   "sourceCopy": {
     "look": "Look at {name}",
     "addedOn": "Added {day}",
-    "notHere": "The file is not here."
+    "notHere": "The file is not here.",
+    "highlighted": "Highlighted",
+    "highlightedOnPage": "Highlighted on page {page}"
+  },
+  "copyViewer": {
+    "dragToMove": "Page. Drag to move, pinch or press plus and minus to zoom, 0 to see all of it.",
+    "previousCopy": "Previous copy",
+    "nextCopy": "Next copy",
+    "showHighlight": {
+      "one": "Show the highlight",
+      "other": "Show the next highlight"
+    },
+    "highlightNumber": "Highlight {number}",
+    "cannotBeShown": "This file cannot be shown here. Save a copy, and open it in another program.",
+    "highlighted": "Highlighted a part of {name}",
+    "movedHighlight": "Moved a highlight in {name}",
+    "removedHighlight": "Removed a highlight from {name}",
+    "removedHighlights": "Removed the highlights from {name}"
+  },
+  "highlightTools": {
+    "box": "Box",
+    "circle": "Circle",
+    "remove": "Remove highlight",
+    "howToDraw": "Drag across the part that matters."
+  },
+  "pageTurner": {
+    "page": "Page",
+    "of": "of {count}",
+    "previous": "Previous page",
+    "previousHint": "Previous page (Page Up)",
+    "next": "Next page",
+    "nextHint": "Next page (Page Down)"
   },
   "unkeptPages": {
     "howToKeep": "Open each page, save it as a PDF or take a picture of it, and add it here. The copy follows your tree when you save the file."

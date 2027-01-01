@@ -7,7 +7,16 @@ import { GedcomRecords } from '../gedcom/types';
 import { emptyEvent, newReferenceIndex } from '../tree-editing/constants';
 import { readEventDraft, saveEvent } from '../tree-editing/functions';
 import { upgradeToVersion7 } from '../gedcom-upgrade/functions';
-import { addCopies, listCopies, listUnkept, removeCopy, takeKnownCopies } from './functions';
+import { Highlight } from '../copy-highlights/models';
+import { mergePeople } from '../person-merging/functions';
+import {
+  addCopies,
+  highlightCopy,
+  listCopies,
+  listUnkept,
+  removeCopy,
+  takeKnownCopies,
+} from './functions';
 
 const census = 'Household 14, https://archive.example/census/14';
 const older = parseRecords(
@@ -63,6 +72,7 @@ const referenceOf = (records: GedcomRecords, id: string, tag: string): Reference
   return reference;
 };
 const filesOf = ({ copies }: Reference) => copies.map(({ file }) => file);
+const place: Highlight = { page: 205, shape: 'box', left: 10, top: 20, width: 30, height: 5 };
 const page = { file: 'documents/census-14.pdf', type: 'application/pdf', title: 'Census 14' };
 
 describe.each([
@@ -124,7 +134,82 @@ describe.each([
   });
 });
 
+describe.each([
+  ['5.5.1', older],
+  ['7.0', newer],
+])('a highlight in version %s', (_, start) => {
+  const kept = addCopies(start, referenceOf(start, 'I1', 'CENS'), [page]);
+  const highlighted = highlightCopy(kept, referenceOf(kept, 'I1', 'CENS'), page.file, [place]);
+  const highlightsOf = (records: GedcomRecords) =>
+    referenceOf(records, 'I1', 'CENS').copies.map(({ highlights }) => highlights);
+
+  it('is in the file, for everyone with the same reference, and survives a round trip', () => {
+    expect(writeGedcom(highlighted)).toContain('_ANERHIGHLIGHT page=205&xywh=percent:10,20,30,5');
+    const read = parseRecords(writeGedcom(highlighted));
+    expect(highlightsOf(read)).toEqual([[place]]);
+    const [other] = treeOf(read).people.get('I2')?.references ?? [];
+    expect(other.copies[0].highlights).toEqual([place]);
+  });
+
+  it('belongs to one reference when the same book proves something else', () => {
+    const both = addCopies(highlighted, referenceOf(highlighted, 'I1', 'BIRT'), [page]);
+    expect(filesOf(referenceOf(both, 'I1', 'BIRT'))).toEqual([page.file]);
+    expect(referenceOf(both, 'I1', 'BIRT').copies[0].highlights).toEqual([]);
+    expect(highlightsOf(both)).toEqual([[place]]);
+  });
+
+  it('leaves nothing behind when it is removed', () => {
+    const removed = highlightCopy(highlighted, referenceOf(kept, 'I1', 'CENS'), page.file, []);
+    expect(writeGedcom(removed)).toBe(writeGedcom(kept));
+  });
+
+  it('is no news about the family', () => {
+    expect(writeGedcom(dateChanges(kept, highlighted, new Date(2026, 11, 31)))).toBe(
+      writeGedcom(highlighted),
+    );
+  });
+
+  it('is not lost when two people become one', () => {
+    const certificate = ['I1', 'I2'].reduce(
+      (records, id) => addCopies(records, referenceOf(records, id, 'BIRT'), [page]),
+      start,
+    );
+    const drawn = highlightCopy(certificate, referenceOf(certificate, 'I2', 'BIRT'), page.file, [
+      place,
+    ]);
+    const merged = mergePeople(drawn, 'I1', 'I2');
+    expect(writeGedcom(merged)).toContain('_ANERHIGHLIGHT');
+  });
+
+  it('comes along to version 7', () => {
+    expect(highlightsOf(upgradeToVersion7(highlighted))).toEqual([[place]]);
+  });
+
+  it('does not keep the same file twice with one reference', () => {
+    expect(addCopies(kept, referenceOf(kept, 'I1', 'CENS'), [page])).toBe(kept);
+  });
+});
+
 describe('a copy in a file from elsewhere', () => {
+  it.each([
+    ['5.5.1', older],
+    ['7.0', newer],
+  ])('can be highlighted for one reference when it belongs to the source, in %s', (_, start) => {
+    const shared = parseRecords(
+      writeGedcom(start).replace(
+        '1 TITL Civil registration',
+        '1 TITL Civil registration\n1 OBJE\n2 FILE book.pdf',
+      ),
+    );
+    const drawn = highlightCopy(shared, referenceOf(shared, 'I1', 'BIRT'), 'book.pdf', [place]);
+    expect(referenceOf(drawn, 'I1', 'BIRT').copies).toMatchObject([
+      { file: 'book.pdf', highlights: [place] },
+    ]);
+    expect(referenceOf(drawn, 'I2', 'BIRT').copies).toMatchObject([
+      { file: 'book.pdf', highlights: [] },
+    ]);
+  });
+
   it('is gone for all of them when each has a record of its own for the file', () => {
     const upgraded = upgradeToVersion7(addCopies(older, referenceOf(older, 'I1', 'CENS'), [page]));
     const [{ position = -1 }] = referenceOf(upgraded, 'I1', 'CENS').copies;

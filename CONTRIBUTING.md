@@ -36,7 +36,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
 | Everything in one file of our own, and back                 | `backup/`, `schema/`                                                                  |
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
-| Copies of what a source said, kept with the reference       | `source-copies/`                                                                      |
+| Copies of what a source said, kept with the reference       | `source-copies/`, `copy-highlights/`, `copy-viewer/`, `pdf/`                          |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
 | Finding places and drawing the map                          | `gazetteer/`, `family-places/`, `world-map/`                                          |
 | Telling about the time and the places of a life             | `life-chapters/`, `place-history/`, `world-events/`, `place-links/`                   |
@@ -192,6 +192,10 @@ A copy is an `OBJE` under the reference (`SOUR`) it proves, as both versions of 
 
 - References with the same source, the same words and the same address on the web are to the same page. They get a copy together and lose it together (`findSameReferences`). Without an address nothing is shared, because "Birth certificate" can be said about anyone.
 - Copies are left out when a tree is published, unless the owner chooses otherwise.
+- The same file is only kept once, however many references it proves. `PhotoImport` compares a new copy with the ones that are here.
+- A highlight is a line under the link to the copy, `_ANERHIGHLIGHT`, and [this is why](docs/adr/0005-a-highlight-is-a-line-in-the-tree.md). It is in people's files, so never change what a written line means. `readHighlight` leaves alone what it does not know.
+
+PDF documents are shown with [PDF.js](https://mozilla.github.io/pdf.js/). It is as large as the rest of Aner, so the build puts it in `pdf/` as it is, and the browser fetches it the first time somebody opens a document. It reads only the parts of the file that the page needs. Nothing else may import `pdfjs-dist`, except for its types and its version.
 
 ## Latest additions
 

@@ -190,6 +190,7 @@ catalogs:
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite:peer: '*'
+  '@napi-rs/canvas:optional': '-'
 
 importers:
 
@@ -231,6 +232,9 @@ importers:
       '@fontsource-variable/familjen-grotesk':
         specifier: ^6.0.1
         version: 6.0.1
+      pdfjs-dist:
+        specifier: ^6.5.438
+        version: 6.5.438
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -2575,6 +2579,10 @@ packages:
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
+
+  pdfjs-dist@6.5.438:
+    resolution: {integrity: sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==}
+    engines: {node: '>=22.13.0 || >=24'}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -4964,6 +4972,8 @@ snapshots:
       entities: 9.0.0
 
   pathe@2.0.3: {}
+
+  pdfjs-dist@6.5.438: {}
 
   picocolors@1.1.1: {}
 

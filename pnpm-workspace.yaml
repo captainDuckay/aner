@@ -9,3 +9,4 @@ catalog:
 overrides:
   vite@*: 'catalog:'
   vite:peer: '*'
+  '@napi-rs/canvas:optional': '-'

@@ -12,6 +12,7 @@ import {
 import { Entry, OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
+import { isOnPage } from '../copy-highlights/functions';
 import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person, Reference } from '../family-tree/models';
 import { AssociateRole, Doubt, NameKind, ParentKind } from '../family-tree/types';
@@ -25,8 +26,8 @@ import { listRelatives } from '../relatives/functions';
 import { Relative } from '../relatives/models';
 import { describeDay } from '../searches/functions';
 import { captionPhoto, preferPhoto, removePhoto } from '../photo-editing/functions';
-import { baseNameOf, isPicture } from '../photos/functions';
-import { removeCopy, takeKnownCopies } from '../source-copies/functions';
+import { baseNameOf, canBeViewed, isPicture } from '../photos/functions';
+import { highlightCopy, removeCopy, takeKnownCopies } from '../source-copies/functions';
 import {
   findTwins,
   joinRepeatedSources,
@@ -78,6 +79,7 @@ import {
   Connection,
   EventFacts,
   FileFacts,
+  HighlightFacts,
   LinkName,
   NameFacts,
   ParentJudgement,
@@ -479,6 +481,38 @@ export const planFile = (
         caption === undefined ? records : captionPhoto(records, ownerId, index, caption.trim());
       return isMainPhoto ? preferPhoto(captioned, ownerId, index) : captioned;
     },
+    personId,
+  };
+};
+
+export const planHighlights = (
+  open: OpenTree,
+  personId: string,
+  fileId: string,
+  highlights: readonly HighlightFacts[],
+): PlannedChange => {
+  const { media, reference } = findFile(open, findPerson(open, personId), fileId);
+  if (!reference || !canBeViewed(media)) {
+    throw new AgentProblem(
+      'Only a picture or a PDF under the "copies" of a source can have highlights.',
+    );
+  }
+  const wanted = highlights.map(({ page = 1, shape = 'box', ...box }) => ({ page, shape, ...box }));
+  if (!wanted.every(isOnPage)) {
+    throw new AgentProblem(
+      'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. Pages count from 1.',
+    );
+  }
+  if (isPicture(media) && wanted.some(({ page }) => page > 1)) {
+    throw new AgentProblem('A picture has only one page. Leave out the page.');
+  }
+  const name = media.title || baseNameOf(media.file);
+  return {
+    description: translate(
+      wanted.length > 0 ? 'copyViewer.highlighted' : 'copyViewer.removedHighlights',
+      { name },
+    ),
+    change: (records) => highlightCopy(records, reference, media.file, wanted),
     personId,
   };
 };

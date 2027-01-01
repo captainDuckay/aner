@@ -250,7 +250,9 @@ const describeReference = (
     text: cut(text),
     link,
     isOnlyAnotherTree: isOtherPeoplesTree || undefined,
-    copies: copies.map((copy) => describeFile(open, copy)),
+    copies: copies.map((copy) =>
+      withoutEmpty({ ...describeFile(open, copy), highlights: copy.highlights }),
+    ),
   });
 
 const describeNote = (

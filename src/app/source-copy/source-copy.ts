@@ -6,10 +6,10 @@ import { MsrDraftIconComponent } from '@captains-chest/material-symbols-rounded-
 import { describeLongDay } from '../additions/functions';
 import { Editor } from '../editor/editor';
 import { Reference, SourceCopy } from '../family-tree/models';
-import { translate } from '../language/functions';
+import { joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { Photo } from '../photo/photo';
-import { baseNameOf, isOnline, isPicture } from '../photos/functions';
+import { baseNameOf, canBeViewed, isOnline, isPicture } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { removeCopy } from '../source-copies/functions';
 import { TreeDocument } from '../tree-document/tree-document';
@@ -30,7 +30,7 @@ import { TreeDocument } from '../tree-document/tree-document';
 export class SourceCopyEntry {
   readonly copy = input.required<SourceCopy>();
   readonly reference = input.required<Reference>();
-  readonly openPicture = output();
+  readonly open = output();
 
   protected readonly editor = inject(Editor);
   readonly #document = inject(TreeDocument);
@@ -40,6 +40,14 @@ export class SourceCopyEntry {
   protected readonly name = computed(() => this.copy().title || this.fileName());
   protected readonly isHere = computed(() => this.#photos.stored().has(this.copy().file));
   protected readonly isPicture = computed(() => isPicture(this.copy()));
+  protected readonly canBeViewed = computed(() => canBeViewed(this.copy()));
+  protected readonly highlighted = computed(() => {
+    const pages = [...new Set(this.copy().highlights.map(({ page }) => page))];
+    if (pages.length === 0) return '';
+    return this.isPicture()
+      ? translate('sourceCopy.highlighted')
+      : translate('sourceCopy.highlightedOnPage', { page: joinInWords(pages.map(String)) });
+  });
   protected readonly url = computed(() => (isOnline(this.copy().file) ? this.copy().file : ''));
   protected readonly day = computed(() => {
     const { addedOn } = this.copy();

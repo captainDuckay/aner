@@ -1,0 +1,32 @@
+<button
+  type="button"
+  [attr.aria-label]="'pageTurner.previous' | translate"
+  [title]="'pageTurner.previousHint' | translate"
+  [disabled]="page() === 1"
+  (click)="turnTo(page() - 1)"
+>
+  <msr-arrow-back-icon />
+</button>
+<label>
+  {{ 'pageTurner.page' | translate }}
+  <input
+    #field
+    type="number"
+    inputmode="numeric"
+    min="1"
+    [max]="pageCount()"
+    [value]="page()"
+    (change)="turnTo(field.valueAsNumber); field.valueAsNumber = page()"
+    (keydown)="$event.stopPropagation()"
+  />
+</label>
+<span>{{ 'pageTurner.of' | translate: { count: pageCount() } }}</span>
+<button
+  type="button"
+  [attr.aria-label]="'pageTurner.next' | translate"
+  [title]="'pageTurner.nextHint' | translate"
+  [disabled]="page() === pageCount()"
+  (click)="turnTo(page() + 1)"
+>
+  <msr-arrow-forward-icon />
+</button>

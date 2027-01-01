@@ -1,0 +1,42 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--glass);
+  font-weight: 550;
+
+  .msr-icon {
+    font-size: 20px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: rgb(255 255 255 / 20%);
+    }
+  }
+
+  &[aria-pressed='true'] {
+    background: #ffd43b;
+    color: #15201d;
+  }
+}
+
+p {
+  margin: 0;
+
+  &:empty {
+    display: none;
+  }
+}
