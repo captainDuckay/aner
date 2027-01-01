@@ -1,4 +1,12 @@
-import { Injectable, computed, effect, inject, resource, untracked } from '@angular/core';
+import {
+  Injectable,
+  computed,
+  effect,
+  inject,
+  linkedSignal,
+  resource,
+  untracked,
+} from '@angular/core';
 import { Crop, Media, Person } from '../family-tree/models';
 import { PhotoFile, PhotoSource } from '../photo-archive/models';
 import { PhotoArchive } from '../photo-archive/photo-archive';
@@ -35,6 +43,12 @@ export class Photos {
       .concat(listCopies(tree))
       .filter((media) => canBeKept(media) && !stored.has(media.file));
     return [...new Map(wanted.map((media) => [media.file, media])).values()];
+  });
+
+  // The photo that is open in large on the page about a person.
+  readonly openKey = linkedSignal<string, string | undefined>({
+    source: () => [this.#route.treeId(), this.#route.view(), this.#route.personId()].join('/'),
+    computation: () => undefined,
   });
 
   #tidiedTreeId: string | undefined;
@@ -80,6 +94,11 @@ export class Photos {
     return treeId ? this.#archive.readAll(treeId) : [];
   }
 
+  async read(file: string): Promise<Blob | undefined> {
+    const treeId = this.#route.treeId();
+    return treeId ? (await this.#archive.read(treeId, file))?.content : undefined;
+  }
+
   addressOf(picture: Picture): Promise<string | undefined> {
     const key = JSON.stringify([this.#route.treeId(), picture]);
     const known = this.#addresses.get(key);
@@ -92,7 +111,7 @@ export class Photos {
   async #open({ file, crop, isSmall }: Picture): Promise<Blob | undefined> {
     const treeId = this.#route.treeId();
     if (!treeId) return undefined;
-    if (!isSmall) return (await this.#archive.read(treeId, file))?.content;
+    if (!isSmall) return this.read(file);
     const key = [treeId, file, describeCrop(crop)] as const;
     return (await this.#archive.readThumbnail(key)) ?? this.#makeThumbnail(key, crop);
   }

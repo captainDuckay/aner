@@ -21,7 +21,9 @@ import { Photos } from '../photos/photos';
 import { addCopies, findSameReferences } from '../source-copies/functions';
 import { isPackage } from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
+import { EditTree } from '../tree-editing/types';
 import { checksumOf, readZip } from '../zip/functions';
+import { AddOptions } from './models';
 
 const vectorType = 'image/svg+xml';
 
@@ -62,8 +64,15 @@ export class PhotoImport {
   readonly #notices = inject(Notices);
   readonly #photos = inject(Photos);
 
-  async addTo(ownerId: string, files: readonly File[]): Promise<void> {
-    await this.#add(
+  readonly #edit: EditTree = (description, change) => this.#document.edit(description, change);
+
+  // Says if anything was added.
+  async addTo(
+    ownerId: string,
+    files: readonly File[],
+    { title, edit }: AddOptions = {},
+  ): Promise<boolean> {
+    return this.#add(
       files,
       (what) => translate('common.added', { what }),
       (records, added) =>
@@ -71,13 +80,20 @@ export class PhotoImport {
           records,
           ownerId,
           added.map((photo) =>
-            isPicture({ file: photo.file, format: '' }) ? { ...photo, title: '' } : photo,
+            isPicture({ file: photo.file, format: '' })
+              ? { ...photo, title: title ?? '' }
+              : { ...photo, title: title || photo.title },
           ),
         ),
+      edit,
     );
   }
 
-  async keepCopies(reference: Reference, files: readonly File[]): Promise<void> {
+  async keepCopies(
+    reference: Reference,
+    files: readonly File[],
+    { title, edit }: AddOptions = {},
+  ): Promise<boolean> {
     const tree = this.#document.tree();
     const count = tree ? findSameReferences(tree, reference).length : 1;
     const source = reference.title;
@@ -88,10 +104,16 @@ export class PhotoImport {
             facts: translate('counts.facts', { count }),
           })
         : translate('photoImport.keptCopy', { source });
-    await this.#add(
+    return this.#add(
       files,
       () => description,
-      (records, added) => addCopies(records, reference, added),
+      (records, added) =>
+        addCopies(
+          records,
+          reference,
+          added.map((copy) => ({ ...copy, title: title || copy.title })),
+        ),
+      edit,
     );
   }
 
@@ -99,7 +121,8 @@ export class PhotoImport {
     files: readonly File[],
     describe: (what: string) => string,
     change: (records: GedcomRecords, added: readonly NewPhoto[]) => GedcomRecords,
-  ): Promise<void> {
+    edit = this.#edit,
+  ): Promise<boolean> {
     const added: (Required<NewPhoto> & { readonly source: PhotoSource })[] = [];
     const unreadable: string[] = [];
     const missing = this.#photos.missing().map(({ file }) => file);
@@ -119,9 +142,9 @@ export class PhotoImport {
       });
     }
     const isKept = await this.#keep(added.map(({ source }) => source));
-    if (!isKept) return;
+    if (!isKept) return false;
     if (added.length > 0) {
-      this.#document.edit(
+      edit(
         describe(countFiles(added.map(({ file, type }) => ({ file, format: type })))),
         (records) => change(records, added),
       );
@@ -132,6 +155,7 @@ export class PhotoImport {
         translate('photoImport.thisBrowserCannotShowSave', { files: unreadable.join(', ') }),
       );
     }
+    return added.length > 0;
   }
 
   async findMissing(files: readonly File[]): Promise<void> {

@@ -15,7 +15,7 @@ import { titleFromFileName } from '../tree-archive/functions';
 import { StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
-import { RecordChange } from '../tree-editing/types';
+import { EditTree, RecordChange } from '../tree-editing/types';
 import { readFile } from '../tree-import/functions';
 import { ImportProblem } from '../tree-import/models';
 import { takeDifferences, takePeople } from '../tree-merging/functions';
@@ -47,6 +47,8 @@ export class TreeComparison {
     source: this.#route.treeId,
     computation: () => undefined,
   });
+
+  readonly #edit: EditTree = (description, change) => this.#document.edit(description, change);
 
   readonly title = computed(() => this.#other()?.title);
   readonly isReading = this.#isReading.asReadonly();
@@ -95,19 +97,32 @@ export class TreeComparison {
     this.#other.set(undefined);
   }
 
-  async take(description: string, differences: readonly Difference[]): Promise<void> {
+  // Says if there was room for the photos that come along.
+  async take(
+    description: string,
+    differences: readonly Difference[],
+    edit = this.#edit,
+  ): Promise<boolean> {
     const [other, pairs] = [this.#other(), this.comparison()?.pairs];
-    if (!other || !pairs) return;
-    await this.#change(description, (records) =>
-      takeDifferences(records, other.records, pairs, differences),
+    if (!other || !pairs) return false;
+    return this.#change(
+      description,
+      (records) => takeDifferences(records, other.records, pairs, differences),
+      edit,
     );
   }
 
-  async takePeople(description: string, personIds: readonly string[]): Promise<void> {
+  async takePeople(
+    description: string,
+    personIds: readonly string[],
+    edit = this.#edit,
+  ): Promise<boolean> {
     const [other, pairs] = [this.#other(), this.comparison()?.pairs];
-    if (!other || !pairs) return;
-    await this.#change(description, (records) =>
-      takePeople(records, other.records, pairs, personIds),
+    if (!other || !pairs) return false;
+    return this.#change(
+      description,
+      (records) => takePeople(records, other.records, pairs, personIds),
+      edit,
     );
   }
 
@@ -167,7 +182,7 @@ export class TreeComparison {
     return photo;
   }
 
-  async #change(description: string, change: RecordChange): Promise<void> {
+  async #change(description: string, change: RecordChange, edit: EditTree): Promise<boolean> {
     const wanted = new Set(listFiles(change(this.#document.records())));
     const stored = this.#photos.stored();
     const photos = (this.#other()?.photos ?? []).filter(
@@ -177,9 +192,10 @@ export class TreeComparison {
       if (photos.length > 0) await this.#photos.keep(photos);
     } catch {
       this.#notices.show(translate('treeComparison.thisBrowserHasNoRoom'));
-      return;
+      return false;
     }
-    this.#document.edit(description, change);
+    edit(description, change);
     if (photos.length > 0) this.#document.markPhotosChanged();
+    return true;
   }
 }

@@ -94,15 +94,15 @@ The goal is that someone can let their agent do all the work on the site, and ex
 - What the page shows about a person, `getPerson` tells, with an id for everything that can be corrected or removed.
 - Add the tool to the journeys in `e2e/agents.spec.ts` and to `public/llms.txt`. A new form does not pass `vp check` before it has a tool in `toolPerForm`.
 
-Some things stay with the person: opening a file and choosing where to save one, because the browser asks for their own click, and publishing a tree or deleting one. Photos and documents, and comparing with another tree, have no tools yet.
+Some things stay with the person. A browser only lets them choose a file with a click of their own, so `askForFiles` shows them a button for it, and everything after the click works as if they had found the button themselves. Use the same button (`Notices.ask`) for anything else that needs a click. Choosing where to save a file, publishing a tree and deleting one have no tools, on purpose.
 
 How the tools are made:
 
-- What the tools answer is made in `agent-answers/`, and what they change is planned in `agent-changes/`. Both are plain functions on the same records as the rest of the app.
+- What the tools answer is made in `agent-answers/` and `agent-comparison/`, and what they change is planned in `agent-changes/`. All are plain functions on the same records as the rest of the app.
 - Keep descriptions under 500 characters and answers small. The agent reads all of it, every time.
 - When something is wrong, throw an `AgentProblem` that says what to do instead. The agent only ever sees that text.
 - When an answer cuts a text short, a change may not replace that text before the agent has read all of it. `checkWasReadInFull` guards this.
-- Every change goes through `AgentLog`, so the person can see it and undo it.
+- Every change goes through `AgentLog`, so the person can see it and undo it. A service that changes the tree itself, such as `PhotoImport`, takes the function to edit with (`EditTree`).
 - Do not add a tool that sends anything anywhere. The agent already passes on what it reads. `exportTree` only downloads to the person's own computer.
 
 `e2e/agents.spec.ts` uses the tools the way an agent does. To try them yourself, start Chrome with `--enable-features=WebMCP`.

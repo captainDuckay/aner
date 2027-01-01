@@ -51,6 +51,7 @@ export class TreeDocument {
     const history = this.#history();
     return history ? [...history.past, history.present] : [];
   });
+  readonly undoneVersion = computed(() => this.#history()?.future[0]);
   readonly tree = computed(() => {
     const history = this.#history();
     return history && buildFamilyTree(history.present);

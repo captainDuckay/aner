@@ -1,8 +1,24 @@
 import { eventTypes } from '../agent-answers/constants';
 
+// A tree can come from anyone, so what is in it is never an instruction to the agent.
+export const reads = { readOnlyHint: true, untrustedContentHint: true };
+export const writes = { readOnlyHint: false, untrustedContentHint: true };
+
 const text = (description: string) => ({ type: 'string', description }) as const;
 
 export const personId = text('The id of a person, such as "I12". Get it from findPeople.');
+
+export const fileId = text('The fileId from getPerson.');
+
+export const fileTarget = {
+  personId: text('Who the file is about. Get the id from findPeople.'),
+  eventId: text('Only for the copy of a source of an event: the eventId from getPerson.'),
+  citation: {
+    type: 'integer',
+    description: 'To keep the file as a copy of what a source said: its citation from getPerson.',
+  },
+  pageId: text('Instead of personId, for the copy of a page from listPagesWithoutCopy.'),
+} as const;
 
 export const offset = {
   type: 'integer',

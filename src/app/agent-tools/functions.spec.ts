@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { findInputProblems } from './functions';
+import { findInputProblems, readGivenFile } from './functions';
 
 const schema = {
   type: 'object',
@@ -32,5 +32,18 @@ describe('findInputProblems', () => {
       'sources[0].title is missing',
       'sources[1] must be of the type object',
     ]);
+  });
+});
+
+describe('readGivenFile', () => {
+  it.each([['aGVq'], ['data:application/pdf;base64,aGVq']])('reads %s', async (content) => {
+    const file = readGivenFile('letter.pdf', content);
+    expect(file?.type).toBe('application/pdf');
+    expect(await file?.text()).toBe('hej');
+  });
+
+  it('is nothing when the content is empty or not base64', () => {
+    expect(readGivenFile('letter.pdf', '')).toBeUndefined();
+    expect(readGivenFile('letter.pdf', '{"not": "base64"}')).toBeUndefined();
   });
 });

@@ -249,7 +249,18 @@
     "savedEvent": "Gemt for {person}: {event}",
     "removedEvent": "Fjernet for {person}: {event}",
     "renamedTree": "Træet hedder nu {title}",
-    "hidStep": "Skjulte et næste skridt: {step}"
+    "hidStep": "Skjulte et næste skridt: {step}",
+    "took": "Hentede {what} fra {tree}"
+  },
+  "agentFiles": {
+    "asksForTree": "Din AI-agent beder om filen med dit stamtræ.",
+    "asksForOtherTree": "Din AI-agent beder om et stamtræ, som dette kan sammenlignes med.",
+    "asksForMissing": "Din AI-agent beder om mappen med de billeder, der mangler.",
+    "asksForFiles": "Din AI-agent beder om billeder eller dokumenter om {name}.",
+    "asksForCopy": "Din AI-agent beder om en kopi af denne kilde: {name}",
+    "chooseFiles": "Vælg filer",
+    "chooseFolder": "Vælg en mappe",
+    "hasChangedSince": "Træet er ændret, siden din AI-agent spurgte. Intet blev tilføjet."
   },
   "agentStatus": {
     "agent": "AI-agent",
@@ -259,6 +270,9 @@
     "undoItsChanges": "Fortryd dens ændringer",
     "youChangedSomethingSince": "Du har selv ændret noget siden. Brug pilene øverst til at gå tilbage trin for trin.",
     "turnOffAgents": "Slå AI-agenter fra"
+  },
+  "noticeBar": {
+    "notNow": "Ikke nu"
   },
   "anniversaries": {
     "turns": "fylder {age}",

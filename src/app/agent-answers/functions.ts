@@ -10,7 +10,7 @@ import {
   parentsOf,
   siblingsOf,
 } from '../family-tree/functions';
-import { LifeEvent, Note, Person, Reference, Search } from '../family-tree/models';
+import { LifeEvent, Media, Note, Person, Reference, Search } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { countWork, tellPlace } from '../place-facts/functions';
 import { listPlaceLinks, soughtPlaceOf } from '../place-links/functions';
@@ -25,6 +25,9 @@ import { describeSpan } from '../life-chapters/functions';
 import { Chapter } from '../life-chapters/models';
 import { NextStep } from '../next-steps/models';
 import { findNextSteps, measureProgress, readDismissedSteps } from '../next-steps/functions';
+import { baseNameOf, findPortrait, isOnline, isPicture, isRecording } from '../photos/functions';
+import { listUnkept } from '../source-copies/functions';
+import { UnkeptReference } from '../source-copies/models';
 import { countRepeatedSources } from '../source-editing/functions';
 import { filterSources, listSources } from '../sources/functions';
 import { normaliseForSearch } from '../text/functions';
@@ -36,18 +39,20 @@ import {
   archivesPerStep,
   eventTypes,
   longestText,
+  pagesPerAnswer,
   peoplePerAnswer,
   peoplePerSource,
   sourcesPerAnswer,
   stepsPerAnswer,
 } from './constants';
 import { Entry, EntryAddress, OpenTree } from './models';
-import { EntryKind } from './types';
+import { EntryKind, FoundFile } from './types';
 
-const shorten = (text: string): string =>
+export const shorten = (text: string): string =>
   text.length > longestText ? `${text.slice(0, longestText)}…` : text;
 
 const inFullMark = '/read';
+const fileIdStart = 'file/';
 
 interface Reading {
   readonly cut: (text: string) => string;
@@ -60,12 +65,12 @@ const inFull: Reading = { cut: (text) => text, mark: inFullMark };
 const isEmpty = (value: unknown): boolean =>
   value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
 
-const withoutEmpty = <Facts extends object>(facts: Facts): Partial<Facts> =>
+export const withoutEmpty = <Facts extends object>(facts: Facts): Partial<Facts> =>
   Object.fromEntries(
     Object.entries(facts).filter(([, value]) => !isEmpty(value)),
   ) as Partial<Facts>;
 
-const takePage = <Item>(items: readonly Item[], offset: number, size: number) => ({
+export const takePage = <Item>(items: readonly Item[], offset: number, size: number) => ({
   items: items.slice(offset, offset + size),
   counts: withoutEmpty({
     total: items.length,
@@ -81,7 +86,7 @@ export const findPerson = ({ tree }: OpenTree, id: string): Person => {
   );
 };
 
-const nameBriefly = ({ id, name, lifespan }: Person) => withoutEmpty({ id, name, lifespan });
+export const nameBriefly = ({ id, name, lifespan }: Person) => withoutEmpty({ id, name, lifespan });
 
 const describeBriefly = ({ living, relationOf }: OpenTree, person: Person) =>
   withoutEmpty({
@@ -91,7 +96,7 @@ const describeBriefly = ({ living, relationOf }: OpenTree, person: Person) =>
     isLiving: living.has(person.id),
   });
 
-const markOf = (value: unknown): string =>
+export const markOf = (value: unknown): string =>
   Array.from(JSON.stringify(value) ?? '', (letter) => letter.charCodeAt(0))
     .reduce((hash, code) => (Math.imul(hash, 31) + code) | 0, 7)
     .toString(36);
@@ -155,6 +160,69 @@ export const checkWasReadInFull = (entryId: string, replaced: readonly string[])
 const typeOf = (tag: string): string | undefined =>
   Object.entries(eventTypes).find(([, candidate]) => candidate === tag)?.[0];
 
+const fileIdOf = ({ key, file, title }: Media): string =>
+  `${fileIdStart}${key}/${markOf([file, title])}`;
+
+const kindOfFile = (media: Media): string => {
+  if (isPicture(media)) return 'photo';
+  return isRecording(media) ? 'recording' : 'document';
+};
+
+const describeFile = ({ storedFiles }: OpenTree, media: Media, portrait?: Media) => {
+  const isHere = storedFiles.has(media.file);
+  const isOnWeb = isOnline(media.file);
+  return withoutEmpty({
+    fileId: fileIdOf(media),
+    kind: kindOfFile(media),
+    caption: media.title,
+    fileName: baseNameOf(media.file),
+    isMainPhoto: portrait?.key === media.key || undefined,
+    isMissing: (!isHere && !isOnWeb) || undefined,
+    address: !isHere && isOnWeb ? media.file : undefined,
+  });
+};
+
+const listFiles = ({ tree }: OpenTree, person: Person): readonly FoundFile[] => [
+  ...person.media.map((media) => ({ media })),
+  ...[
+    ...person.references,
+    ...person.events.flatMap(({ references }) => references),
+    ...partnershipsOf(tree, person).flatMap(({ family }) => family.references),
+  ].flatMap((reference) => reference.copies.map((media) => ({ media, reference }))),
+];
+
+export const isFileId = (entryId: string): boolean => entryId.startsWith(fileIdStart);
+
+export const findFile = (open: OpenTree, person: Person, fileId: string): FoundFile => {
+  const found = listFiles(open, person).find(({ media }) => fileIdOf(media) === fileId);
+  if (found) return found;
+  throw new AgentProblem(
+    `${person.name} has no file with the id "${fileId}". It may have changed since you read it. Use getPerson to read the person again.`,
+  );
+};
+
+export const findPhoto = (open: OpenTree, person: Person, fileId: string): Media => {
+  const { media, reference } = findFile(open, person, fileId);
+  if (!reference && isPicture(media) && open.storedFiles.has(media.file)) return media;
+  throw new AgentProblem(
+    'Only photos under "files" that are not missing can be shown in large. Use downloadFile for the others.',
+  );
+};
+
+export const findReference = (
+  open: OpenTree,
+  person: Person,
+  citation: number,
+  eventId?: string,
+): Reference => {
+  const references = eventId ? findEvent(open, person, eventId).references : person.references;
+  const reference = references.find(({ index }) => index === citation);
+  if (reference) return reference;
+  throw new AgentProblem(
+    `There is no source with the citation ${citation} there. Use getPerson to see them, and give the eventId when the source belongs to an event.`,
+  );
+};
+
 const describeEvent = (open: OpenTree, event: LifeEvent, reading = briefly) => {
   const partner = open.tree.people.get(event.partnerId ?? '');
   return withoutEmpty({
@@ -166,24 +234,23 @@ const describeEvent = (open: OpenTree, event: LifeEvent, reading = briefly) => {
     detail: reading.cut(event.detail),
     partner: partner && nameBriefly(partner),
     notes: event.notes.map(({ text }) => reading.cut(text)),
-    sources: event.references.map((reference) => ({
-      citation: reference.index,
-      ...describeReference(reference, reading),
-    })),
+    sources: event.references.map((reference) => describeReference(open, reference, reading)),
   });
 };
 
 const describeReference = (
-  { title, page, text, link, isOtherPeoplesTree, copies }: Reference,
-  { cut }: Reading,
+  open: OpenTree,
+  { index, title, page, text, link, isOtherPeoplesTree, copies }: Reference,
+  { cut }: Reading = briefly,
 ) =>
   withoutEmpty({
+    citation: index,
     title,
     page: cut(page),
     text: cut(text),
     link,
     isOnlyAnotherTree: isOtherPeoplesTree || undefined,
-    hasSavedCopy: copies.length > 0 || undefined,
+    copies: copies.map((copy) => describeFile(open, copy)),
   });
 
 const describeNote = (
@@ -248,6 +315,7 @@ export const describePerson = (open: OpenTree, person: Person) => {
   const { father, mother } = parentsOf(tree, person);
   const kinds = parentKindsOf(person);
   const { doubt, note } = parentLinkOf(person);
+  const portrait = findPortrait(person, (file) => open.storedFiles.has(file));
   const describeParent = (parent: Person | undefined, kind: string) =>
     parent && { ...nameBriefly(parent), ...(kind !== 'birth' && { kind }) };
   return withoutEmpty({
@@ -279,16 +347,21 @@ export const describePerson = (open: OpenTree, person: Person) => {
       });
     }),
     siblings: siblingsOf(tree, person).map(nameBriefly),
-    families: partnershipsOf(tree, person).map(({ partner, children }) =>
+    families: partnershipsOf(tree, person).map(({ family, partner, children }) =>
       withoutEmpty({
         partner: partner && nameBriefly(partner),
         children: children.map(nameBriefly),
+        notes: family.notes.map(({ text }) => text),
+        sources: family.references.map((reference) =>
+          withoutEmpty({ ...describeReference(open, reference), citation: undefined }),
+        ),
       }),
     ),
     others: describeTies(open, person),
     events: person.events.map((event) => describeEvent(open, event)),
     notes: person.notes.map((note) => describeNote(open, person.id, note)),
-    sources: person.references.map((reference) => describeReference(reference, briefly)),
+    sources: person.references.map((reference) => describeReference(open, reference)),
+    files: person.media.map((media) => describeFile(open, media, portrait)),
     searches: person.searches.map((search) => describeSearch(open, person.id, search)),
   });
 };
@@ -443,6 +516,7 @@ export const searchSources = ({ records, tree }: OpenTree, query: string, offset
   return {
     ...counts,
     repeatedSources: countRepeatedSources(records),
+    pagesWithoutCopy: listUnkept(tree).length,
     sources: items.map(({ id, title, author, publisher, factCount, uses }) =>
       withoutEmpty({
         sourceId: id,
@@ -454,4 +528,30 @@ export const searchSources = ({ records, tree }: OpenTree, query: string, offset
       }),
     ),
   };
+};
+
+const pageIdOf = ({ key }: UnkeptReference): string => `page/${markOf(key)}`;
+
+export const listPagesWithoutCopy = ({ tree }: OpenTree, offset: number) => {
+  const { items, counts } = takePage(listUnkept(tree), offset, pagesPerAnswer);
+  return {
+    ...counts,
+    pages: items.map((unkept) =>
+      withoutEmpty({
+        pageId: pageIdOf(unkept),
+        address: unkept.url,
+        source: unkept.reference.title,
+        page: shorten(unkept.reference.page),
+        people: unkept.people.slice(0, peoplePerSource).map(nameBriefly),
+      }),
+    ),
+  };
+};
+
+export const findPage = ({ tree }: OpenTree, pageId: string): Reference => {
+  const unkept = listUnkept(tree).find((page) => pageIdOf(page) === pageId);
+  if (unkept) return unkept.reference;
+  throw new AgentProblem(
+    `There is no page without a copy that has the id "${pageId}". Use listPagesWithoutCopy.`,
+  );
 };

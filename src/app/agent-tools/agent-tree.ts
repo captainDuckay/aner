@@ -5,9 +5,8 @@ import { OpenTree } from '../agent-answers/models';
 import { PlannedChange } from '../agent-changes/models';
 import { AgentLog } from '../agent-log/agent-log';
 import { Editor } from '../editor/editor';
-import { translate } from '../language/functions';
 import { findLivingIds } from '../living/functions';
-import { Notices } from '../notices/notices';
+import { Photos } from '../photos/photos';
 import { TreeDocument } from '../tree-document/tree-document';
 import { TreeStore } from '../tree-store/tree-store';
 
@@ -19,7 +18,7 @@ export class AgentTree {
   readonly #editor = inject(Editor);
   readonly #injector = inject(Injector);
   readonly #log = inject(AgentLog);
-  readonly #notices = inject(Notices);
+  readonly #photos = inject(Photos);
   readonly #router = inject(Router);
   readonly #store = inject(TreeStore);
 
@@ -32,6 +31,7 @@ export class AgentTree {
         start: this.#store.startPerson(),
         living: findLivingIds(tree, new Date().getFullYear()),
         relationOf: this.#store.relationOf(),
+        storedFiles: this.#photos.stored(),
       }
     );
   });
@@ -45,7 +45,7 @@ export class AgentTree {
   }
 
   change(plan: PlannedChange) {
-    this.#checkNobodyIsTyping();
+    this.checkNobodyIsTyping();
     const hasChanged = this.#log.edit(plan);
     return {
       hasChanged,
@@ -54,20 +54,13 @@ export class AgentTree {
     };
   }
 
-  // The name is not in the records, so it has an undo of its own instead of a place in the log.
   rename(title: string): void {
-    this.#checkNobodyIsTyping();
-    const before = this.#document.entry()?.title ?? '';
-    this.#document.rename(title);
-    this.#notices.show(
-      translate('agentLog.agentDid', { what: translate('agentLog.renamedTree', { title }) }),
-      translate('common.undo'),
-      () => this.#document.rename(before),
-    );
+    this.checkNobodyIsTyping();
+    this.#log.rename(title);
   }
 
   async goTo(address: string): Promise<void> {
-    this.#checkNobodyIsTyping();
+    this.checkNobodyIsTyping();
     await this.#router.navigateByUrl(address);
   }
 
@@ -105,7 +98,7 @@ export class AgentTree {
     }
   }
 
-  #checkNobodyIsTyping(): void {
+  checkNobodyIsTyping(): void {
     if (!this.#editor.isOpen()) return;
     throw new AgentProblem(
       'The person is filling in a form in Aner. Ask them to save or close it, and try again.',

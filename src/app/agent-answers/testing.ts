@@ -6,7 +6,10 @@ import { suggestStartPeople } from '../start-person/functions';
 import { readStartPersonId } from '../tree-editing/functions';
 import { OpenTree } from './models';
 
-export const openTree = (gedcom: string): OpenTree & { readonly gedcom: string } => {
+export const openTree = (
+  gedcom: string,
+  storedFiles: ReadonlySet<string> = new Set(),
+): OpenTree & { readonly gedcom: string } => {
   const records = parseRecords(gedcom);
   const tree = buildFamilyTree(records);
   const start =
@@ -17,6 +20,7 @@ export const openTree = (gedcom: string): OpenTree & { readonly gedcom: string }
     tree,
     start,
     living: findLivingIds(tree, 2026),
+    storedFiles,
     relationOf: start ? createRelationFinder(tree, start) : () => '',
   };
 };

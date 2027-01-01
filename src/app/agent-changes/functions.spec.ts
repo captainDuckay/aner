@@ -2,17 +2,22 @@ import { describe, expect, it } from 'vite-plus/test';
 import {
   describePerson,
   describeTree,
+  findPage,
   findPerson,
+  findReference,
+  listPagesWithoutCopy,
   listNextSteps,
   readInFull,
   searchSources,
 } from '../agent-answers/functions';
 import { openTree } from '../agent-answers/testing';
 import { writeGedcom } from '../gedcom/functions';
+import { addCopies } from '../source-copies/functions';
 import {
   planConnection,
   planDisconnection,
   planEvent,
+  planFile,
   planEntryRemoval,
   planHiddenStep,
   planMerge,
@@ -343,5 +348,74 @@ describe('what an agent can change', () => {
     expect(listNextSteps(hidden, 0).steps.map((step) => step.stepId)).not.toContain(stepId);
     expect(() => planHiddenStep(hidden, stepId)).toThrow('getNextSteps');
     expect(listNextSteps(apply(hidden, planShownSteps()), 0).hiddenSteps).toBe(0);
+  });
+});
+
+describe('what an agent can do with files', () => {
+  const files = [
+    '0 @I1@ INDI\n1 NAME Anna /Holm/\n1 FAMS @F1@',
+    '1 OBJE\n2 FILE photos/anna.jpg\n1 OBJE\n2 FILE photos/beach.jpg\n2 TITL The beach',
+    '1 OBJE\n2 FILE documents/letter.pdf\n1 OBJE\n2 FILE https://archive.example/anna.jpg',
+    '1 CENS\n2 SOUR @S1@\n3 PAGE Household 14, https://archive.example/census/14',
+    '2 OBJE\n3 FILE photos/house.jpg',
+    '0 @F1@ FAM\n1 WIFE @I1@\n1 NOTE They met at sea.\n1 OBJE\n2 FILE photos/wedding.jpg',
+    '0 @S1@ SOUR\n1 TITL Census 1901',
+  ].join('\n');
+  const stored = new Set(['photos/anna.jpg', 'photos/beach.jpg', 'photos/wedding.jpg']);
+  const tree = openTree(files, stored);
+  const change = (from: typeof tree, plan: PlannedChange) =>
+    openTree(writeGedcom(plan.change(from.records)), stored);
+  const filesOf = (from: typeof tree) => read(from, 'I1').files ?? [];
+  const idOf = (from: typeof tree, fileName: string) =>
+    filesOf(from).find((file) => file.fileName === fileName)?.fileId ?? '';
+
+  it('tells what there is, and what is missing', () => {
+    expect(filesOf(tree)).toMatchObject([
+      { kind: 'photo', fileName: 'anna.jpg', isMainPhoto: true },
+      { kind: 'photo', fileName: 'beach.jpg', caption: 'The beach' },
+      { kind: 'document', fileName: 'letter.pdf', isMissing: true },
+      { kind: 'photo', address: 'https://archive.example/anna.jpg' },
+      { fileName: 'house.jpg', isMissing: true },
+      { fileName: 'wedding.jpg' },
+    ]);
+    expect(read(tree, 'I1').families).toMatchObject([{ notes: ['They met at sea.'] }]);
+  });
+
+  it('describes a photo and makes it the main one in a single change', () => {
+    const facts = { caption: 'Anna, 1912', isMainPhoto: true };
+    const changed = change(tree, planFile(tree, 'I1', idOf(tree, 'beach.jpg'), facts));
+    expect(filesOf(changed)[0]).toMatchObject({
+      fileName: 'beach.jpg',
+      caption: 'Anna, 1912',
+      isMainPhoto: true,
+    });
+  });
+
+  it('removes a file, and refuses what does not belong to the person', () => {
+    const changed = change(tree, planEntryRemoval(tree, 'I1', idOf(tree, 'letter.pdf')));
+    expect(filesOf(changed).map(({ fileName }) => fileName)).not.toContain('letter.pdf');
+    expect(() => planEntryRemoval(tree, 'I1', idOf(tree, 'house.jpg'))).toThrow('event');
+    expect(() => planFile(tree, 'I1', idOf(tree, 'house.jpg'), { caption: 'A' })).toThrow('files');
+    const wedding = idOf(tree, 'wedding.jpg');
+    expect(() => planFile(tree, 'I1', wedding, { isMainPhoto: true })).toThrow('main photo');
+    expect(() => planFile(tree, 'I1', wedding, {})).toThrow('caption');
+    expect(() => planFile(tree, 'I1', 'file/I1-9-0/x', { caption: 'A' })).toThrow('getPerson');
+  });
+
+  it('finds the pages without a copy, and removes the copy again', () => {
+    const [{ pageId, address }] = listPagesWithoutCopy(tree, 0).pages;
+    expect(address).toBe('https://archive.example/census/14');
+    const [{ eventId, sources: [source] = [] }] = read(tree, 'I1').events ?? [];
+    const reference = findReference(tree, findPerson(tree, 'I1'), source.citation ?? 0, eventId);
+    expect(findPage(tree, pageId ?? '')).toBe(reference);
+    const copy = { file: 'documents/census.pdf', type: 'application/pdf', title: 'Household 14' };
+    const kept = openTree(writeGedcom(addCopies(tree.records, reference, [copy])), stored);
+    const [{ sources: [keptSource] = [] }] = read(kept, 'I1').events ?? [];
+    expect(keptSource.copies).toMatchObject([{ kind: 'document', caption: 'Household 14' }]);
+    expect(listPagesWithoutCopy(kept, 0).pages).toEqual([]);
+    const copyId = keptSource.copies?.[0].fileId ?? '';
+    expect(() => planFile(kept, 'I1', copyId, { caption: 'A' })).toThrow('copy of a source');
+    const removed = change(kept, planEntryRemoval(kept, 'I1', copyId));
+    expect(writeGedcom(removed.records)).toBe(writeGedcom(tree.records));
   });
 });

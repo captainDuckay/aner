@@ -2,6 +2,7 @@ export const longestText = 600;
 export const peoplePerAnswer = 25;
 export const stepsPerAnswer = 10;
 export const sourcesPerAnswer = 20;
+export const pagesPerAnswer = 20;
 export const peoplePerSource = 8;
 export const archivesPerStep = 3;
 

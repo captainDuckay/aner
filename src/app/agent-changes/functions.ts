@@ -4,14 +4,16 @@ import {
   checkWasReadInFull,
   findEntry,
   findEvent,
+  findFile,
   findPerson,
   findSteps,
+  isFileId,
 } from '../agent-answers/functions';
 import { Entry, OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
-import { Person } from '../family-tree/models';
+import { Person, Reference } from '../family-tree/models';
 import { AssociateRole, Doubt, NameKind, ParentKind } from '../family-tree/types';
 import { translate } from '../language/functions';
 import { readNameDraft, saveName } from '../name-editing/functions';
@@ -22,7 +24,9 @@ import { familiesWithoutPartner, namesOfChildren } from '../relative-form/functi
 import { listRelatives } from '../relatives/functions';
 import { Relative } from '../relatives/models';
 import { describeDay } from '../searches/functions';
-import { takeKnownCopies } from '../source-copies/functions';
+import { captionPhoto, preferPhoto, removePhoto } from '../photo-editing/functions';
+import { baseNameOf, isPicture } from '../photos/functions';
+import { removeCopy, takeKnownCopies } from '../source-copies/functions';
 import {
   findTwins,
   joinRepeatedSources,
@@ -68,11 +72,12 @@ import {
   RelativeLink,
   SearchDraft,
 } from '../tree-editing/models';
-import { Relation } from '../tree-editing/types';
+import { RecordChange, Relation } from '../tree-editing/types';
 import {
   CitedSource,
   Connection,
   EventFacts,
+  FileFacts,
   LinkName,
   NameFacts,
   ParentJudgement,
@@ -413,11 +418,77 @@ const describeRemoval = (open: OpenTree, person: Person, entry: Entry, entryId: 
   return translate(kind === 'note' ? 'noteForm.removedNote' : 'searchForm.removedSearch');
 };
 
+const removeCopyAt = (
+  reference: Reference,
+  position: number | undefined,
+): RecordChange | undefined =>
+  position === undefined ? undefined : (records) => removeCopy(records, reference, position);
+
+const removeOwnFile = (ownerId: string, index: number | undefined): RecordChange | undefined =>
+  index === undefined ? undefined : (records) => removePhoto(records, ownerId, index);
+
+const planFileRemoval = (open: OpenTree, personId: string, fileId: string): PlannedChange => {
+  const { media, reference } = findFile(open, findPerson(open, personId), fileId);
+  const change = reference
+    ? removeCopyAt(reference, media.position)
+    : removeOwnFile(media.ownerId, media.index);
+  if (!change) {
+    throw new AgentProblem(
+      'This file belongs to an event or to the source itself, and cannot be removed in Aner.',
+    );
+  }
+  return {
+    description:
+      isPicture(media) && !reference
+        ? translate('photoViewer.removedPhoto')
+        : translate('attachment.removed', { name: media.title || baseNameOf(media.file) }),
+    change,
+    personId,
+  };
+};
+
+export const planFile = (
+  open: OpenTree,
+  personId: string,
+  fileId: string,
+  { caption, isMainPhoto }: FileFacts,
+): PlannedChange => {
+  const { media, reference } = findFile(open, findPerson(open, personId), fileId);
+  const { ownerId, index } = media;
+  if (reference || index === undefined) {
+    throw new AgentProblem(
+      'Only files under "files" that belong to the person themselves can be changed. The copy of a source can be removed and added again.',
+    );
+  }
+  if (isMainPhoto && (ownerId !== personId || !isPicture(media))) {
+    throw new AgentProblem('Only a photo that belongs to the person can be their main photo.');
+  }
+  if (caption === undefined && !isMainPhoto) {
+    throw new AgentProblem('Give a caption, or isMainPhoto as true.');
+  }
+  return {
+    description: translate(
+      caption === undefined
+        ? 'photoViewer.changedMainPhoto'
+        : isPicture(media)
+          ? 'photoViewer.savedCaption'
+          : 'attachment.savedName',
+    ),
+    change: (records) => {
+      const captioned =
+        caption === undefined ? records : captionPhoto(records, ownerId, index, caption.trim());
+      return isMainPhoto ? preferPhoto(captioned, ownerId, index) : captioned;
+    },
+    personId,
+  };
+};
+
 export const planEntryRemoval = (
   open: OpenTree,
   personId: string,
   entryId: string,
 ): PlannedChange => {
+  if (isFileId(entryId)) return planFileRemoval(open, personId, entryId);
   const person = findPerson(open, personId);
   const entry = findEntry(open, person, entryId);
   return {

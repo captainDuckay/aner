@@ -249,7 +249,18 @@
     "savedEvent": "Saved the {event} of {person}",
     "removedEvent": "Removed the {event} of {person}",
     "renamedTree": "Renamed the tree to {title}",
-    "hidStep": "Hid a next step: {step}"
+    "hidStep": "Hid a next step: {step}",
+    "took": "Took {what} from {tree}"
+  },
+  "agentFiles": {
+    "asksForTree": "Your AI agent asks for the file with your family tree.",
+    "asksForOtherTree": "Your AI agent asks for a family tree to compare this one with.",
+    "asksForMissing": "Your AI agent asks for the folder with the missing photos.",
+    "asksForFiles": "Your AI agent asks for photos or documents about {name}.",
+    "asksForCopy": "Your AI agent asks for a copy of this source: {name}",
+    "chooseFiles": "Choose files",
+    "chooseFolder": "Choose a folder",
+    "hasChangedSince": "The tree has changed since your AI agent asked. Nothing was added."
   },
   "agentStatus": {
     "agent": "AI agent",
@@ -259,6 +270,9 @@
     "undoItsChanges": "Undo its changes",
     "youChangedSomethingSince": "You have changed something since. Use the arrows at the top to go back step by step.",
     "turnOffAgents": "Turn off AI agents"
+  },
+  "noticeBar": {
+    "notNow": "Not now"
   },
   "anniversaries": {
     "turns": "turns {age}",

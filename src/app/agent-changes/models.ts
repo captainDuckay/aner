@@ -52,6 +52,11 @@ export interface EventFacts {
   readonly sources?: readonly CitedSource[];
 }
 
+export interface FileFacts {
+  readonly caption?: string;
+  readonly isMainPhoto?: boolean;
+}
+
 export interface SearchFacts {
   readonly place?: string;
   readonly result?: string;

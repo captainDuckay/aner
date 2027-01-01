@@ -12,6 +12,7 @@ import {
   describeTree,
   explainRelation,
   findPerson,
+  findPhoto,
   listLine,
   listNextSteps,
   readInFull,
@@ -47,6 +48,7 @@ import { translate } from '../language/functions';
 import { parentKinds } from '../family-tree/constants';
 import { LifeChapters } from '../life-chapters/life-chapters';
 import { Notices } from '../notices/notices';
+import { Photos } from '../photos/photos';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { createTree } from '../tree-editing/functions';
@@ -65,12 +67,15 @@ import {
   offset,
   personFacts,
   personId,
+  reads,
   relation,
+  writes,
 } from './constants';
 import { AgentTree } from './agent-tree';
-import { findInputProblems } from './functions';
-
-type Tool = WebMCP.ModelContextTool;
+import { AgentComparison } from './agent-comparison';
+import { AgentFiles } from './agent-files';
+import { describe, findInputProblems } from './functions';
+import { Tool } from './types';
 
 const readExampleName = (treeId: string): ExampleName | undefined => {
   const [, name = 'linden'] = /^example(?:\/(\w+))?$/.exec(treeId) ?? [];
@@ -78,14 +83,6 @@ const readExampleName = (treeId: string): ExampleName | undefined => {
 };
 
 const introductionDurationMs = 15_000;
-
-// A tree can come from anyone, so what is in it is never an instruction to the agent.
-const reads = { readOnlyHint: true, untrustedContentHint: true };
-const writes = { readOnlyHint: false, untrustedContentHint: true };
-
-const describe = <const Schema extends object>(
-  tool: WebMCP.ModelContextToolFromSchema<Schema>,
-): Tool => tool as unknown as Tool;
 
 @Injectable({ providedIn: 'root' })
 export class AgentTools {
@@ -97,6 +94,7 @@ export class AgentTools {
   readonly #injector = inject(Injector);
   readonly #log = inject(AgentLog);
   readonly #notices = inject(Notices);
+  readonly #photos = inject(Photos);
   readonly #route = inject(TreeRoute);
   readonly #store = inject(TreeStore);
   #isIntroduced = false;
@@ -106,6 +104,8 @@ export class AgentTools {
     ...this.#listReadingTools(),
     ...this.#listChangingTools(),
     ...this.#listTidyingTools(),
+    ...inject(AgentFiles).tools,
+    ...inject(AgentComparison).tools,
   ].map((tool) => this.#makeSafe(tool));
 
   #listTreeTools(): readonly Tool[] {
@@ -130,7 +130,7 @@ export class AgentTools {
         name: 'openTree',
         title: 'Open a tree',
         description:
-          'Opens one of the trees from listTrees on the screen, and describes it. The other tools work on the tree that is open. The person has to open a GEDCOM file themselves.',
+          'Opens one of the trees from listTrees on the screen, and describes it. The other tools work on the tree that is open. To open a GEDCOM file, use askForFiles.',
         annotations: writes,
         inputSchema: {
           type: 'object',
@@ -218,7 +218,7 @@ export class AgentTools {
         name: 'showPerson',
         title: 'Show a person on the screen',
         description:
-          'Shows a person to the human in one of the views: the page about their life, the time and the places they lived in, a chart around them, a timeline or a map.',
+          'Shows a person to the human in one of the views: the page about their life, the time and the places they lived in, a chart around them, a timeline or a map. With a fileId it opens that photo in large, so you can look at it too if you can see the screen.',
         annotations: writes,
         inputSchema: {
           type: 'object',
@@ -238,13 +238,16 @@ export class AgentTools {
                 'book',
               ],
             },
+            fileId: { type: 'string', description: 'A photo under "files" in getPerson.' },
           },
           required: ['personId'],
         },
-        execute: async ({ personId: id, view = 'person' }) => {
+        execute: async ({ personId: id, view = 'person', fileId }) => {
           const person = findPerson(this.#current.read(), id);
-          await this.#current.goTo(this.#store.linkTo(view, person).join('/'));
-          return { shown: person.name, view };
+          const photo = fileId ? findPhoto(this.#current.read(), person, fileId) : undefined;
+          await this.#current.goTo(this.#store.linkTo(photo ? 'person' : view, person).join('/'));
+          this.#photos.openKey.set(photo?.key);
+          return { shown: person.name, view: photo ? 'person' : view };
         },
       }),
     ];
@@ -272,7 +275,7 @@ export class AgentTools {
         name: 'getPerson',
         title: 'Read about a person',
         description:
-          'Reads everything the open tree says about one person: names, parents, siblings, partners, children, godparents and others around them, events with sources, notes, and which records have been searched for them. The ids are for correcting and removing.',
+          'Reads everything the open tree says about one person: names, parents, siblings, partners, children, godparents and others around them, events with sources, notes, photos and documents, and which records have been searched for them. The ids are for correcting and removing.',
         annotations: reads,
         inputSchema: { type: 'object', properties: { personId }, required: ['personId'] },
         execute: ({ personId: id }) => {
@@ -566,7 +569,7 @@ export class AgentTools {
         name: 'removeEntry',
         title: 'Remove something about a person',
         description:
-          'Removes an event with its sources, another name, a note, a search, or the tie to a godparent, witness, friend or neighbour. Only do this when you were asked to.',
+          'Removes an event with its sources, another name, a note, a search, a photo or document, the copy of a source, or the tie to a godparent, witness, friend or neighbour. Only do this when you were asked to.',
         annotations: { ...writes, consequentialHint: true },
         inputSchema: {
           type: 'object',
@@ -574,7 +577,7 @@ export class AgentTools {
             personId,
             entryId: {
               type: 'string',
-              description: 'The eventId, nameId, noteId, searchId or tieId from getPerson.',
+              description: 'The eventId, nameId, noteId, searchId, tieId or fileId from getPerson.',
             },
           },
           required: ['personId', 'entryId'],
@@ -609,6 +612,21 @@ export class AgentTools {
           if (entry) return { undone: entry.description };
           throw new AgentProblem(
             'The last change was not made by you, or there is nothing to undo. The person can undo it with the arrows at the top.',
+          );
+        },
+      }),
+      describe({
+        name: 'redoChange',
+        title: 'Do an undone change again',
+        description: 'Brings back the change you made that was undone last.',
+        annotations: writes,
+        inputSchema: { type: 'object', properties: {} },
+        execute: () => {
+          this.#current.read();
+          const entry = this.#log.redo();
+          if (entry) return { done: entry.description };
+          throw new AgentProblem(
+            'No change of yours was undone last, so there is nothing to redo.',
           );
         },
       }),
@@ -754,6 +772,7 @@ export class AgentTools {
       ...describeTree(open),
       view: this.#route.view(),
       personOnScreen: onScreen && { id: onScreen.id, name: onScreen.name },
+      missingFiles: this.#photos.missing().length,
       hasChangesOnlyInThisBrowser: this.#document.hasUnsavedChanges(),
     };
   }

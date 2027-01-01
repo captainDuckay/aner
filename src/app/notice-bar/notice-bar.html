@@ -1,3 +1,10 @@
+@if (question(); as question) {
+  <p animate.enter="notice-enter" animate.leave="notice-leave">
+    {{ question.text }}
+    <button type="button" (click)="answer()">{{ question.actionLabel }}</button>
+    <button type="button" (click)="dismiss()">{{ 'noticeBar.notNow' | translate }}</button>
+  </p>
+}
 @if (notice(); as notice) {
   <p animate.enter="notice-enter" animate.leave="notice-leave">
     {{ notice.text }}

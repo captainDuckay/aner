@@ -60,11 +60,9 @@ export class PersonProfile {
   protected readonly newNoteIndex = newNoteIndex;
   protected readonly newSearchIndex = newSearchIndex;
   protected readonly person = this.store.centre;
+  readonly #photos = inject(Photos);
+  protected readonly openPhotoKey = this.#photos.openKey;
   readonly #personId = computed(() => this.person()?.id);
-  protected readonly openPhotoKey = linkedSignal<string | undefined, string | undefined>({
-    source: this.#personId,
-    computation: () => undefined,
-  });
   protected readonly portrait = computed(() => {
     const person = this.person();
     return person && this.#photos.portraitOf(person);
@@ -125,8 +123,6 @@ export class PersonProfile {
     () =>
       this.person()?.events.some(({ place, date }) => place && date?.era !== 'galactic') ?? false,
   );
-
-  readonly #photos = inject(Photos);
 
   protected addEvent(personId: string): void {
     this.editor.open({ kind: 'event', personId, ownerId: personId, index: undefined });
