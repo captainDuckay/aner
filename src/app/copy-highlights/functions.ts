@@ -66,29 +66,31 @@ export const readHighlights = (link: GedcomRecord | undefined): readonly Highlig
     ? childrenWithTag(link, highlightTag).flatMap(({ value }) => readHighlight(value) ?? [])
     : [];
 
-const writtenIn = ({ tag, value }: GedcomRecord): string | undefined => {
-  const highlight = tag === highlightTag ? readHighlight(value) : undefined;
-  return highlight && writeHighlight(highlight);
-};
+const isSame = (one: Highlight, other: Highlight): boolean =>
+  (['page', 'shape', 'left', 'top', 'width', 'height'] as const).every(
+    (part) => one[part] === other[part],
+  );
 
 // What this version cannot read was written by a newer one, and stays. So does the line of a
 // highlight that is the same as before, with everything that is under it.
 export const putHighlights = (
   link: GedcomRecord,
   highlights: readonly Highlight[],
-): GedcomRecord => ({
-  ...link,
-  children: [
-    ...link.children.filter((child) => !writtenIn(child)),
-    ...highlights
-      .map(writeHighlight)
-      .map(
-        (written) =>
-          link.children.find((child) => writtenIn(child) === written) ??
-          createRecord(highlightTag, written),
-      ),
-  ],
-});
+): GedcomRecord => {
+  const known = link.children.filter(
+    ({ tag, value }) => tag === highlightTag && readHighlight(value),
+  );
+  const others = link.children.filter((child) => !known.includes(child));
+  const lines = highlights.map((highlight) => {
+    const index = known.findIndex(({ value }) => {
+      const before = readHighlight(value);
+      return before && isSame(before, highlight);
+    });
+    const [line] = index < 0 ? [] : known.splice(index, 1);
+    return line ?? createRecord(highlightTag, writeHighlight(highlight));
+  });
+  return { ...link, children: [...others, ...lines] };
+};
 
 // Nothing when it is so small that it was a click, and not meant as a highlight.
 export const boxBetween = (start: Point, end: Point): Bounds | undefined => {

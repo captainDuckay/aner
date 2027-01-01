@@ -57,14 +57,13 @@ describe('a highlight in the file', () => {
     expect(values).toEqual(['book.pdf', newer, 'page=7&xywh=percent:12.1,30.4,40,8.5']);
   });
 
-  it('keeps the line of one that did not change, with what is under it', () => {
-    const line = createRecord(highlightTag, 'xywh=percent:10,20,0.2,0.2', [
-      createRecord('NOTE', 'From a newer version'),
-    ]);
-    const link = createRecord('OBJE', '', [line]);
-    const [before] = readHighlights(link);
-    expect(putHighlights(link, [before, box]).children).toEqual([
-      line,
+  it('keeps the lines of those that did not change, with what is under each of them', () => {
+    const lines = ['First', 'Second'].map((note) =>
+      createRecord(highlightTag, 'xywh=percent:10,20,0.2,0.2', [createRecord('NOTE', note)]),
+    );
+    const link = createRecord('OBJE', '', lines);
+    expect(putHighlights(link, [...readHighlights(link), box]).children).toEqual([
+      ...lines,
       createRecord(highlightTag, writeHighlight(box)),
     ]);
   });
