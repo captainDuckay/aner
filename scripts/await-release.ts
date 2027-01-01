@@ -10,7 +10,7 @@ const pauseMs = 3_000;
 const files = [
   'offline.js',
   ...globSync(
-    ['{chunk,main,styles}-*', 'pages/*/*', 'viewer/{chunk,main}-*', 'viewer/index.html'],
+    ['{chunk,main,styles}-*', 'pages/**/*.txt', 'viewer/{chunk,main}-*', 'viewer/index.html'],
     { cwd: site },
   ),
 ];
