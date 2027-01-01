@@ -222,6 +222,14 @@
     "withOthers": {
       "one": "{person} og {count} anden",
       "other": "{person} og {count} andre"
+    },
+    "treesRestored": {
+      "one": "{count} træ er tilbage.",
+      "other": "{count} træer er tilbage."
+    },
+    "damagedFiles": {
+      "one": "{count} billede eller dokument er beskadiget i sikkerhedskopien. Led efter det i en ældre.",
+      "other": "{count} billeder eller dokumenter er beskadiget i sikkerhedskopien. Led efter dem i en ældre."
     }
   },
   "about": {
@@ -399,6 +407,17 @@
     "printAndShare": "Udskriv og del",
     "research": "Slægtsforskning",
     "aboutAner": "Om Aner"
+  },
+  "backup": {
+    "downloaded": "Sikkerhedskopien er hentet. Gem den et sikkert sted, og åbn den her for at få det hele tilbage.",
+    "couldNotBeMade": "Sikkerhedskopien kunne ikke laves. Den kan rumme 4 GB, så har du så mange billeder, kan du kopiere et træ ad gangen fra dets menu.",
+    "titleFrom": "{title} (sikkerhedskopi fra {day})",
+    "isFromNewerAner": "{file} er lavet af en nyere Aner end den her",
+    "openAnerAgain": "Luk Aner i alle faner, åbn den igen, mens du er på nettet, og prøv en gang til. Sikkerhedskopien fejler ikke noget.",
+    "isDamaged": "{file} er beskadiget",
+    "copyItAgain": "Kopiér den igen derfra, hvor du har den, eller brug en ældre sikkerhedskopi. Dine træer her er uændrede.",
+    "treesAreDamaged": "{trees} kunne ikke læses, fordi filen er beskadiget. Prøv en anden kopi af den.",
+    "readme": "Det her er en sikkerhedskopi af et eller flere slægtstræer, lavet af Aner (https://aner.app).\n\nÅbn filen i Aner for at få det hele tilbage. Det kan være enhver udgave af Aner, der er lige så ny som den, der lavede filen, eller nyere.\n\nHvis Aner ikke findes mere, gør familien stadig. Giv filen et navn, der ender på .zip, og pak den ud. Hver mappe i \"trees\" rummer et træ:\n\n- tree.ged er familien som GEDCOM, som de fleste slægtsprogrammer kan åbne.\n- De andre filer er billeder, optagelser og dokumenter.\n- aner.json fortæller, hvad hvert træ hedder, og hvilken fil der hører til hvilket navn i tree.ged.\n"
   },
   "beginnersGuide": {
     "howToStart": "Sådan kommer du i gang med slægtsforskning",
@@ -784,7 +803,8 @@
   },
   "fileAccess": {
     "gedcomFamilyTree": "GEDCOM-slægtstræ",
-    "familyTreeWithPhotos": "Slægtstræ med billeder"
+    "familyTreeWithPhotos": "Slægtstræ med billeder",
+    "backup": "Sikkerhedskopi fra Aner med det hele"
   },
   "film": {
     "title": "Aner på et minut",
@@ -1691,7 +1711,8 @@
     "downloadWholeTree": "Hent hele træet",
     "downloadWithoutPhotos": "Hent uden billeder",
     "downloadWithoutPrivatePeople": "Hent uden private personer",
-    "downloadAsVersion7": "Hent en kopi som GEDCOM 7"
+    "downloadAsVersion7": "Hent en kopi som GEDCOM 7",
+    "downloadBackup": "Hent en sikkerhedskopi"
   },
   "welcome": {
     "chooseAmongFamilies": "{summary} Der er flere familier, som ikke hænger sammen. Vælg den person, alt skal begynde med. Du kan ændre det senere i menuen under træets navn.",
@@ -1718,7 +1739,9 @@
   },
   "yourTrees": {
     "yourTree": "Dit træ",
-    "yourTrees": "Dine træer"
+    "yourTrees": "Dine træer",
+    "downloadBackup": "Hent en sikkerhedskopi",
+    "downloadBackupOfAll": "Hent en sikkerhedskopi af alle træer"
   },
   "publishing": {
     "markedConfidential": "Markeret som privat i træet",

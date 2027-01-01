@@ -1,9 +1,12 @@
-import { readGedcom, writeGedcom } from '../gedcom/functions';
+import { BackedUpTree } from '../backup/models';
+import { BackupProblemKind } from '../backup/types';
+import { parseRecords, readGedcom, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
+import { isBackupName } from '../tree-archive/functions';
 import { giveMissingIds, readStartPersonId } from '../tree-editing/functions';
 import { zipSignature } from './constants';
-import { ImportProblem, ReadTree } from './models';
+import { ImportProblem, ReadFile, ReadTree } from './models';
 
 const findImportProblem = (fileName: string, records: GedcomRecords): ImportProblem | undefined => {
   if (records.some(({ tag }) => tag === 'INDI')) return undefined;
@@ -30,21 +33,67 @@ export const readTree = (fileName: string, data: ArrayBuffer): ReadTree | Import
   return findImportProblem(fileName, records) ?? describeTree(records);
 };
 
+const noTreeIn = (fileName: string): ImportProblem => ({
+  title: translate('treeImport.thereIsNoFamilyTree', { file: fileName }),
+  advice: translate('treeImport.lookForFileThatEnds'),
+});
+
 const readPackage = async (file: File): Promise<ReadTree | ImportProblem> => {
   const { unpackTree } = await import('../tree-package/functions');
   const unpacked = await unpackTree(file);
-  if (!unpacked) {
-    return {
-      title: translate('treeImport.thereIsNoFamilyTree', { file: file.name }),
-      advice: translate('treeImport.lookForFileThatEnds'),
-    };
-  }
+  if (!unpacked) return noTreeIn(file.name);
   const read = readTree(file.name, unpacked.data);
   return 'advice' in read ? read : { ...read, photos: unpacked.photosFor(read.content.records) };
+};
+
+const describeBackupProblem = (kind: BackupProblemKind, file: string): ImportProblem =>
+  kind === 'newer'
+    ? {
+        title: translate('backup.isFromNewerAner', { file }),
+        advice: translate('backup.openAnerAgain'),
+      }
+    : { title: translate('backup.isDamaged', { file }), advice: translate('backup.copyItAgain') };
+
+// A backup holds what was stored here once, so nothing in it is judged or put right.
+const describeBackedUp = (original: BackedUpTree): ReadTree => ({
+  ...describeTree(parseRecords(original.gedcom)),
+  photos: original.photos,
+  original,
+});
+
+const readZipped = async (file: File): Promise<ReadFile | ImportProblem> => {
+  const [{ readZip }, { BackupProblem }] = await Promise.all([
+    import('../zip/functions'),
+    import('../backup/backup-problem'),
+  ]);
+  try {
+    const entries = await readZip(file);
+    const { isBackup, readBackup } = await import('../backup/functions');
+    if (isBackup(entries)) {
+      const { trees, damagedTrees } = await readBackup(entries);
+      return { trees: trees.map(describeBackedUp), damagedTrees };
+    }
+  } catch (error) {
+    if (error instanceof BackupProblem) return describeBackupProblem(error.kind, file.name);
+    if (isBackupName(file.name)) return describeBackupProblem('damaged', file.name);
+    throw error;
+  }
+  const read = await readPackage(file);
+  return 'advice' in read ? read : { trees: [read], damagedTrees: [] };
 };
 
 const isPacked = async (file: File): Promise<boolean> =>
   (await file.slice(0, 2).text()) === zipSignature;
 
-export const readFile = async (file: File): Promise<ReadTree | ImportProblem> =>
-  (await isPacked(file)) ? readPackage(file) : readTree(file.name, await file.arrayBuffer());
+export const readTrees = async (file: File): Promise<ReadFile | ImportProblem> => {
+  if (isBackupName(file.name) || (await isPacked(file))) return readZipped(file);
+  const read = readTree(file.name, await file.arrayBuffer());
+  return 'advice' in read ? read : { trees: [read], damagedTrees: [] };
+};
+
+// A backup can hold many trees. The one that is asked for is the one that is open already.
+export const readFile = async (file: File, treeId?: string): Promise<ReadTree | ImportProblem> => {
+  const read = await readTrees(file);
+  if ('advice' in read) return read;
+  return read.trees.find(({ original }) => original?.id === treeId) ?? read.trees[0];
+};

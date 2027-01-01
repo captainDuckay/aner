@@ -19,5 +19,6 @@ export interface PhotoFile extends StoredPhoto {
 
 export interface PhotoSource {
   readonly file: string;
-  read(): Promise<StoredPhoto>;
+  // Nothing when the photo is there but cannot be read.
+  read(): Promise<StoredPhoto | undefined>;
 }

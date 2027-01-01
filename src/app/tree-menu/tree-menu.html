@@ -49,6 +49,9 @@
       <msr-upgrade-icon /> {{ 'treeMenu.downloadAsVersion7' | translate }}
     </button>
   }
+  <button type="button" (click)="export.downloadBackup()">
+    <msr-inventory-2-icon /> {{ 'treeMenu.downloadBackup' | translate }}
+  </button>
   <button type="button" (click)="export.downloadWithoutPrivate()">
     <msr-shield-person-icon /> {{ 'treeMenu.downloadWithoutPrivatePeople' | translate }}
   </button>

@@ -15,7 +15,7 @@ import {
   thumbnailType,
 } from './constants';
 
-const decodePath = (path: string): string => {
+export const decodePath = (path: string): string => {
   try {
     return decodeURIComponent(path);
   } catch {

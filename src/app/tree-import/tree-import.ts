@@ -1,14 +1,16 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { BackedUpTree } from '../backup/models';
 import { findFilePickers, isCancelled, treeFileTypes } from '../file-access/functions';
-import { currentLanguage, translate } from '../language/functions';
+import { currentLanguage, currentLocale, joinInWords, translate } from '../language/functions';
+import { Notices } from '../notices/notices';
 import { PhotoArchive } from '../photo-archive/photo-archive';
 import { titleFromFileName } from '../tree-archive/functions';
 import { StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { defaultView, startPersonAlias } from '../tree-route/constants';
 import { examples } from './constants';
-import { ImportProblem, ReadTree } from './models';
+import { ImportProblem, ReadFile, ReadTree, TreeSource } from './models';
 import { ExampleName } from './types';
 
 const loadReader = () => import('./functions');
@@ -18,6 +20,7 @@ const firstChart = `${defaultView}/${startPersonAlias}`;
 @Injectable({ providedIn: 'root' })
 export class TreeImport {
   readonly #archive = inject(TreeArchive);
+  readonly #notices = inject(Notices);
   readonly #photos = inject(PhotoArchive);
   readonly #router = inject(Router);
 
@@ -47,18 +50,27 @@ export class TreeImport {
         await this.#router.navigateByUrl(`/tree/${opened.id}`);
         return;
       }
-      const { readFile } = await loadReader();
-      const read = await readFile(file);
+      const { readTrees } = await loadReader();
+      const read = await readTrees(file);
       if ('advice' in read) {
         this.#problem.set(read);
         return;
       }
-      const address = await this.#keep(read, {
+      const isAlone = read.trees.length === 1 && read.damagedTrees.length === 0;
+      const source = {
         title: titleFromFileName(file.name),
         fileName: file.name,
-        file: handle && { handle, modifiedAt: file.lastModified },
-      });
-      await this.#router.navigateByUrl(address);
+        file: isAlone && handle ? { handle, modifiedAt: file.lastModified } : undefined,
+      };
+      const addresses: string[] = [];
+      for (const tree of read.trees) {
+        const { original } = tree;
+        addresses.push(
+          await (original ? this.#restore(tree, original, source) : this.#keep(tree, source)),
+        );
+      }
+      await this.#router.navigateByUrl(isAlone ? addresses[0] : '/');
+      this.#tellAbout(read);
     } catch {
       this.#problem.set({
         title: translate('treeImport.couldNotBeOpened', { file: file.name }),
@@ -113,23 +125,69 @@ export class TreeImport {
     return trees.find((_, index) => matches[index]);
   }
 
+  // Nothing that is here is ever replaced. A tree that was changed since gets the older one beside it.
+  async #restore(
+    read: ReadTree,
+    { id, title, savedAt, createdAt, changedAt, photosChangedAt }: BackedUpTree,
+    source: TreeSource,
+  ): Promise<string> {
+    const stored = (await this.#archive.list()).find((tree) => tree.id === id);
+    if (stored?.changedAt === changedAt && stored.photosChangedAt === photosChangedAt) {
+      const files = new Set(await this.#photos.list(id));
+      await this.#photos.save(
+        id,
+        read.photos.filter(({ file }) => !files.has(file)),
+      );
+      return `/tree/${id}`;
+    }
+    const day = new Date(savedAt).toLocaleDateString(currentLocale(), { dateStyle: 'medium' });
+    return this.#keep(read, {
+      ...source,
+      title: stored ? translate('backup.titleFrom', { title, day }) : title,
+      id: stored ? undefined : id,
+      createdAt,
+      changedAt,
+      photosChangedAt,
+    });
+  }
+
+  #tellAbout({ trees, damagedTrees }: ReadFile): void {
+    const damagedCount = trees.reduce(
+      (sum, { original }) => sum + (original?.damagedPhotos.size ?? 0),
+      0,
+    );
+    const texts = [
+      trees.length > 1 && translate('counts.treesRestored', { count: trees.length }),
+      damagedTrees.length > 0 &&
+        translate('backup.treesAreDamaged', { trees: joinInWords(damagedTrees) }),
+      damagedCount > 0 && translate('counts.damagedFiles', { count: damagedCount }),
+    ].filter((text) => text !== false);
+    if (texts.length > 0) this.#notices.show(texts.join(' '));
+  }
+
   async #keep(
     { content, peopleCount, hasStartPerson, photos }: ReadTree,
-    source: Pick<StoredTree, 'title' | 'fileName' | 'file'>,
+    source: TreeSource,
     isSavedElsewhere = true,
   ): Promise<string> {
     const now = Date.now();
-    const id = crypto.randomUUID().slice(0, 8);
+    const id = source.id ?? crypto.randomUUID().slice(0, 8);
     const entry: StoredTree = {
+      createdAt: now,
+      changedAt: now,
       ...source,
       id,
       peopleCount,
-      createdAt: now,
-      changedAt: now,
       keptAt: isSavedElsewhere ? now : 0,
+      ...(source.photosChangedAt && { photosKeptAt: now }),
     };
-    if (photos.length > 0) await this.#photos.save(id, photos);
-    await this.#archive.save(entry, content);
+    try {
+      if (photos.length > 0) await this.#photos.save(id, photos);
+      await this.#archive.save(entry, content);
+    } catch (error) {
+      await this.#photos.remove(id);
+      throw error;
+    }
     void navigator.storage?.persist?.();
     return `/tree/${id}/${hasStartPerson ? firstChart : 'welcome'}`;
   }

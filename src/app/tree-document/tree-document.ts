@@ -132,6 +132,11 @@ export class TreeDocument {
     });
   }
 
+  // Waits until the latest change is in the browser's storage.
+  stored(): Promise<void> {
+    return this.#saving;
+  }
+
   markPhotosChanged(): void {
     this.#updateEntry({ photosChangedAt: Date.now() });
   }

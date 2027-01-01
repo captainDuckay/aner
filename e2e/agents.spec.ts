@@ -164,6 +164,14 @@ test('an agent merges two people, names the tree and downloads it', async ({ pag
   const gedcom = await readFile(await (await downloading).path(), 'utf8');
   expect(gedcom.match(/^1 NAME Viggo/gm)).toHaveLength(1);
   expect(gedcom).toContain('2 DATE 4 MAY 1990');
+
+  expect(await use(page, 'exportTree', { format: 'backup' })).toEqual({
+    downloaded: expect.stringMatching(/ Our family\.aner$/),
+  });
+  await page.goto('/#/');
+  expect(await use(page, 'exportTree', { format: 'backupOfAllTrees' })).toEqual({
+    downloaded: expect.stringMatching(/ Your trees\.aner$/),
+  });
 });
 
 const pixel =

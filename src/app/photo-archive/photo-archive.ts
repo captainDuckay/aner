@@ -51,15 +51,15 @@ export class PhotoArchive {
       const photos = await Promise.all(
         part.map(async (source) => {
           const photo = await source.read();
-          return { ...photo, content: await this.#pack(photo.content) };
+          return photo && { ...photo, content: await this.#pack(photo.content) };
         }),
       );
       const transaction = await this.#begin('readwrite');
-      part.forEach(({ file }, index) =>
-        transaction
-          .objectStore(photoStore)
-          .put({ ...photos[index], savedAt: Date.now() }, [treeId, file]),
-      );
+      part.forEach(({ file }, index) => {
+        const photo = photos[index];
+        if (!photo) return;
+        transaction.objectStore(photoStore).put({ ...photo, savedAt: Date.now() }, [treeId, file]);
+      });
       await complete(transaction);
     }
   }

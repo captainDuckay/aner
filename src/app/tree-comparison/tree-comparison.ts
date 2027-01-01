@@ -76,7 +76,7 @@ export class TreeComparison {
 
   async openFile(file: File): Promise<void> {
     await this.#read(file.name, async () => {
-      const read = await readFile(file);
+      const read = await readFile(file, this.#route.treeId());
       if ('advice' in read) return read;
       return this.#prepare(titleFromFileName(file.name), read.content.records, read.photos);
     });
@@ -168,7 +168,7 @@ export class TreeComparison {
         photo.read(),
         this.#photoArchive.read(treeId, photo.file),
       ]);
-      if (their.checksum === my?.checksum) continue;
+      if (their?.checksum === my?.checksum) continue;
       const name = nameNewFile(photo.file, taken);
       taken.add(name);
       newNames.set(photo.file, name);

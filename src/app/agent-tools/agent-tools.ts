@@ -44,11 +44,13 @@ import {
 import { AgentLog } from '../agent-log/agent-log';
 import { Agents } from '../agents/agents';
 import { notAllowed } from '../agents/constants';
+import { Backups } from '../backup/backups';
 import { translate } from '../language/functions';
 import { parentKinds } from '../family-tree/constants';
 import { LifeChapters } from '../life-chapters/life-chapters';
 import { Notices } from '../notices/notices';
 import { Photos } from '../photos/photos';
+import { findSchemaProblems } from '../schema/functions';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { TreeDocument } from '../tree-document/tree-document';
 import { createTree } from '../tree-editing/functions';
@@ -74,7 +76,7 @@ import {
 import { AgentTree } from './agent-tree';
 import { AgentComparison } from './agent-comparison';
 import { AgentFiles } from './agent-files';
-import { describe, findInputProblems } from './functions';
+import { describe } from './functions';
 import { Tool } from './types';
 
 const readExampleName = (treeId: string): ExampleName | undefined => {
@@ -208,7 +210,7 @@ export class AgentTools {
               type: 'string',
               enum: exportFormats,
               description:
-                '"whole" if left out. "gedcom7" is a copy for newer programs, and "withoutPrivatePeople" one to share.',
+                '"whole" if left out. "gedcom7" is for newer programs, "withoutPrivatePeople" to share, and "backup" keeps everything for Aner.',
             },
           },
         },
@@ -742,7 +744,7 @@ export class AgentTools {
   }
 
   async #exportTree(format: (typeof exportFormats)[number]) {
-    this.#current.read();
+    if (format !== 'backupOfAllTrees') this.#current.read();
     const files = this.#injector.get(TreeExport);
     if (format === 'gedcom7' && files.isVersion7()) {
       throw new AgentProblem('This tree is already GEDCOM 7. Use the format "whole".');
@@ -752,8 +754,15 @@ export class AgentTools {
       withoutPhotos: () => files.download(false),
       gedcom7: () => files.downloadAsVersion7(),
       withoutPrivatePeople: () => files.downloadWithoutPrivate(),
+      backup: () => files.downloadBackup(),
+      backupOfAllTrees: async () => {
+        await this.#document.stored();
+        return this.#injector.get(Backups).downloadAll();
+      },
     };
-    return { downloaded: await download[format]() };
+    const downloaded = await download[format]();
+    if (!downloaded) throw new AgentProblem('The file could not be made. There may be no trees.');
+    return { downloaded };
   }
 
   async #tellTimeAndPlace(id: string) {
@@ -784,7 +793,8 @@ export class AgentTools {
     return {
       ...tool,
       execute: async (input, options) => {
-        const problems = findInputProblems(tool.inputSchema ?? {}, input);
+        // Browsers hand over what the agent wrote without comparing it to the schema.
+        const problems = findSchemaProblems(tool.inputSchema ?? {}, input);
         if (problems.length > 0) return { error: `${problems.join('. ')}.` };
         if (options?.signal?.aborted) return { error: 'The call was cancelled.' };
         this.#introduce();

@@ -1,5 +1,5 @@
 import { translate } from '../language/functions';
-import { gedcomType, packageTypes } from './constants';
+import { backupTypes, gedcomType, packageTypes } from './constants';
 import { FilePickerWindow, FileTypeFilter, PermissionRequest, PermittedHandle } from './models';
 
 export const findFilePickers = (): FilePickerWindow | undefined =>
@@ -72,10 +72,14 @@ export const gedcomFileTypes = (): readonly FileTypeFilter[] => [
 export const treeFileTypes = (): readonly FileTypeFilter[] => [
   {
     description: translate('common.familyTree'),
-    accept: { [gedcomType]: ['.ged', '.gedcom'], ...packageTypes },
+    accept: { [gedcomType]: ['.ged', '.gedcom'], ...packageTypes, ...backupTypes },
   },
 ];
 
 export const packageFileTypes = (): readonly FileTypeFilter[] => [
   { description: translate('fileAccess.familyTreeWithPhotos'), accept: packageTypes },
+];
+
+export const backupFileTypes = (): readonly FileTypeFilter[] => [
+  { description: translate('fileAccess.backup'), accept: backupTypes },
 ];

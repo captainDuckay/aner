@@ -8,4 +8,17 @@
     <li app-stored-tree [tree]="tree"></li>
   }
 </ul>
+<button
+  type="button"
+  class="button"
+  [disabled]="backups.isPacking()"
+  (click)="backups.downloadAll()"
+>
+  <msr-inventory-2-icon aria-hidden="true" />
+  @if (trees().length === 1) {
+    {{ 'yourTrees.downloadBackup' | translate }}
+  } @else {
+    {{ 'yourTrees.downloadBackupOfAll' | translate }}
+  }
+</button>
 <app-open-choices />

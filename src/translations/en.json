@@ -222,6 +222,14 @@
     "withOthers": {
       "one": "{person} and {count} other",
       "other": "{person} and {count} others"
+    },
+    "treesRestored": {
+      "one": "{count} tree is back.",
+      "other": "{count} trees are back."
+    },
+    "damagedFiles": {
+      "one": "{count} photo or document is damaged in the backup. Look for it in an older one.",
+      "other": "{count} photos or documents are damaged in the backup. Look for them in an older one."
     }
   },
   "about": {
@@ -399,6 +407,17 @@
     "printAndShare": "Print and share",
     "research": "Research",
     "aboutAner": "About Aner"
+  },
+  "backup": {
+    "downloaded": "Downloaded a backup. Keep it somewhere safe, and open it here to get everything back.",
+    "couldNotBeMade": "The backup could not be made. A backup can hold 4 GB, so with that many photos, back up one tree at a time from its menu.",
+    "titleFrom": "{title} (backup from {day})",
+    "isFromNewerAner": "{file} was made by a newer Aner than this one",
+    "openAnerAgain": "Close Aner in all tabs, open it again while you are online, and try once more. The backup is fine.",
+    "isDamaged": "{file} is damaged",
+    "copyItAgain": "Copy it again from where you keep it, or use an older backup. Your trees here are unchanged.",
+    "treesAreDamaged": "{trees} could not be read, because the file is damaged. Try another copy of it.",
+    "readme": "This is a backup of one or more family trees, made by Aner (https://aner.app).\n\nOpen the file in Aner to get everything back. It can be any version of Aner that is as new as the one that made it, or newer.\n\nIf Aner is not there any more, the family still is. Give the file a name that ends in .zip and unpack it. Each folder in \"trees\" holds one tree:\n\n- tree.ged is the family as GEDCOM, which most family tree programs can open.\n- The other files are photos, recordings and documents.\n- aner.json tells what each tree is called, and which file belongs to which name in tree.ged.\n"
   },
   "beginnersGuide": {
     "howToStart": "How to start your family tree",
@@ -784,7 +803,8 @@
   },
   "fileAccess": {
     "gedcomFamilyTree": "GEDCOM family tree",
-    "familyTreeWithPhotos": "Family tree with photos"
+    "familyTreeWithPhotos": "Family tree with photos",
+    "backup": "Aner backup, with everything"
   },
   "film": {
     "title": "Aner in one minute",
@@ -1691,7 +1711,8 @@
     "downloadWholeTree": "Download the whole tree",
     "downloadWithoutPhotos": "Download without photos",
     "downloadWithoutPrivatePeople": "Download without private people",
-    "downloadAsVersion7": "Download a copy as GEDCOM 7"
+    "downloadAsVersion7": "Download a copy as GEDCOM 7",
+    "downloadBackup": "Download a backup"
   },
   "welcome": {
     "chooseAmongFamilies": "{summary} There are several families that are not connected. Choose the person everything should start from. You can change it later in the menu under the name of the tree.",
@@ -1718,7 +1739,9 @@
   },
   "yourTrees": {
     "yourTree": "Your tree",
-    "yourTrees": "Your trees"
+    "yourTrees": "Your trees",
+    "downloadBackup": "Download a backup",
+    "downloadBackupOfAll": "Download a backup of all trees"
   },
   "publishing": {
     "markedConfidential": "Marked as private in the tree",

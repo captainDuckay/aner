@@ -12,7 +12,8 @@
       "action": "./#/open",
       "accept": {
         "text/vnd.familysearch.gedcom": [".ged", ".gedcom"],
-        "application/vnd.familysearch.gedcom+zip": [".gdz"]
+        "application/vnd.familysearch.gedcom+zip": [".gdz"],
+        "application/vnd.aner.backup+zip": [".aner"]
       }
     }
   ],

@@ -34,6 +34,7 @@ The GEDCOM records are the only truth. Everything else is worked out from them.
 | History, undo and automatic storage                         | `tree-document/`, `tree-archive/`                                                     |
 | When something was added, and the list of it                | `change-dates/`, `additions/`                                                         |
 | Opening and saving files                                    | `tree-import/`, `tree-export/`, `tree-package/`, `zip/`                               |
+| Everything in one file of our own, and back                 | `backup/`, `schema/`                                                                  |
 | Photos, kept beside the tree under the name the records use | `photos/`, `photo-archive/`, `photo-editing/`, `photo-import/`                        |
 | Copies of what a source said, kept with the reference       | `source-copies/`                                                                      |
 | Working out relations, lives, next steps and drawings       | `kinship/`, `life-story/`, `next-steps/`, `tree-layout/`, `fan-layout/`, `lifelines/` |
@@ -160,6 +161,30 @@ Most programs write version 5.5.1, and some write 7.0. Aner reads both, and save
 - Read both forms. `dateOf` reads a date, also one that is told in words.
 - "Download a copy as GEDCOM 7" changes the shape of an older file as well, such as photos and shared notes (`gedcom-upgrade/`). What version 7 has no place for becomes an extension: a tag that starts with `_`. There is no way back to 5.5.1, because the older version cannot hold everything.
 - Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.
+
+## Backups
+
+A backup is a file of our own, `.aner`, with one or more whole trees in it. [This is why](docs/adr/0004-a-backup-wraps-gedcom.md) it is a zip file around GEDCOM. People keep these files for years, so **a backup that could be opened once can always be opened**.
+
+```
+aner.json                     the version, and what each tree and photo is called
+README.txt                    for someone who finds the file when Aner is gone
+trees/1/tree.ged              the family, as it is stored
+trees/1/photos/wedding.jpg    its photos, recordings and documents
+```
+
+`aner.json` has to follow the schema of its version, such as `backup/version-1.ts`. The type `BackupManifest` is worked out from the newest schema, so the code cannot drift away from it. `bringUpToDate` takes an older file one version forward at a time, and compares it with the schema after every step.
+
+What the family looks like in GEDCOM is not part of this. A tree can also come from a browser or a `.ged` file that is just as old, so read every form Aner ever wrote there, as everywhere else.
+
+To change the format:
+
+1. Never touch a schema that is released, not even to add something. Write `version-2.ts` beside it, and let `BackupManifest` follow that one.
+2. Add it to the end of `backupFormats` with an `upgrade`. It gets the contents of a file in the version before and returns them in the new one. It can change `aner.json` and every file in the backup.
+3. Write the new version in `packBackup`.
+4. Put a file made by the new version and its schema in `backup/released/`, with the trees from `testing.ts`. Keep the old ones. The tests do not pass without them.
+
+`format` and `version` stay at the top of `aner.json` forever. They are how an older Aner knows that a file is too new for it, and says so instead of losing something.
 
 ## Copies of sources
 

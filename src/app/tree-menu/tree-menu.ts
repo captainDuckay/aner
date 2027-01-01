@@ -9,6 +9,7 @@ import { MsrEditIconComponent } from '@captains-chest/material-symbols-rounded-i
 import { MsrFlagIconComponent } from '@captains-chest/material-symbols-rounded-icons/flag';
 import { MsrFolderOpenIconComponent } from '@captains-chest/material-symbols-rounded-icons/folder-open';
 import { MsrHistory2IconComponent } from '@captains-chest/material-symbols-rounded-icons/history-2';
+import { MsrInventory2IconComponent } from '@captains-chest/material-symbols-rounded-icons/inventory-2';
 import { MsrIosShareIconComponent } from '@captains-chest/material-symbols-rounded-icons/ios-share';
 import { MsrLibraryBooksIconComponent } from '@captains-chest/material-symbols-rounded-icons/library-books';
 import { MsrPublicIconComponent } from '@captains-chest/material-symbols-rounded-icons/public';
@@ -40,6 +41,7 @@ import { TreeStore } from '../tree-store/tree-store';
     MsrFlagIconComponent,
     MsrFolderOpenIconComponent,
     MsrHistory2IconComponent,
+    MsrInventory2IconComponent,
     MsrIosShareIconComponent,
     MsrLibraryBooksIconComponent,
     MsrPublicIconComponent,

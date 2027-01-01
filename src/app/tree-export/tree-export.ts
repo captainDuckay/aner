@@ -2,6 +2,7 @@ import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } f
 import { gedcomType } from '../file-access/constants';
 import {
   askPermission,
+  backupFileTypes,
   canShare,
   findFilePickers,
   gedcomFileTypes,
@@ -18,7 +19,13 @@ import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
 import { PhotoFile } from '../photo-archive/models';
 import { Photos } from '../photos/photos';
-import { fileNameFor, isPackage, packageExtension } from '../tree-archive/functions';
+import {
+  backupNameFor,
+  fileNameFor,
+  isBackupName,
+  isPackage,
+  packageExtension,
+} from '../tree-archive/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { keepStartPerson, stampHeader } from '../tree-editing/functions';
 
@@ -77,7 +84,10 @@ export class TreeExport {
     try {
       const handle = await findFilePickers()?.showSaveFilePicker({
         suggestedName: this.#fileName(this.#extension()),
-        types: this.hasPhotos() ? packageFileTypes() : gedcomFileTypes(),
+        types: [
+          ...(this.hasPhotos() ? packageFileTypes() : gedcomFileTypes()),
+          ...backupFileTypes(),
+        ],
       });
       if (handle) await this.#writeTo(handle);
     } catch (error) {
@@ -90,6 +100,22 @@ export class TreeExport {
     offerDownload(name, await this.#createFile(includesPhotos));
     this.#document.markSaved({ includesPhotos });
     this.#notices.show(translate('treeExport.downloadedKeepFileSomewhereSafe'));
+    return name;
+  }
+
+  async downloadBackup(): Promise<string | undefined> {
+    const now = new Date();
+    const records = this.#document.records();
+    const name = backupNameFor(this.#document.entry()?.title ?? '', now);
+    try {
+      offerDownload(name, await this.#packBackup(now));
+    } catch {
+      this.#notices.show(translate('backup.couldNotBeMade'));
+      return undefined;
+    }
+    // Something may have changed while the photos were packed, and that is not in the file.
+    if (this.#document.records() === records) this.#document.markSaved({ includesPhotos: true });
+    this.#notices.show(translate('backup.downloaded'));
     return name;
   }
 
@@ -137,7 +163,7 @@ export class TreeExport {
     const [file, linked] = [this.#newerFile(), this.#document.entry()?.file];
     if (!file || !linked) return;
     const { readFile } = await import('../tree-import/functions');
-    const read = await readFile(file);
+    const read = await readFile(file, this.#document.entry()?.id);
     this.#newerFile.set(undefined);
     if ('advice' in read) {
       this.#notices.show(translate('treeExport.versionHereIsUnchanged', { change: read.title }));
@@ -167,7 +193,10 @@ export class TreeExport {
 
   async #writeTo(handle: FileSystemFileHandle): Promise<void> {
     const includesPhotos = isPackage(handle.name);
-    const file = await writeToFile(handle, await this.#createFile(includesPhotos));
+    const content = isBackupName(handle.name)
+      ? await this.#packBackup(new Date())
+      : await this.#createFile(includesPhotos);
+    const file = await writeToFile(handle, content);
     this.#document.markSaved({
       file: { handle, modifiedAt: file.lastModified },
       includesPhotos,
@@ -185,6 +214,17 @@ export class TreeExport {
   async #pack(records: GedcomRecords, photos: readonly PhotoFile[], now: Date): Promise<Blob> {
     const { packTree } = await import('../tree-package/functions');
     return packTree(records, photos, this.#fileName('.ged'), now);
+  }
+
+  async #packBackup(now: Date): Promise<Blob> {
+    const entry = this.#document.entry();
+    if (!entry) throw new Error('No tree is open');
+    const records = this.#document.records();
+    const [{ packBackup }, photos] = await Promise.all([
+      import('../backup/functions'),
+      this.#photos.readAll(),
+    ]);
+    return packBackup([{ entry, records, photos }], now);
   }
 
   #toFile(records: GedcomRecords): Blob {

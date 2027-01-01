@@ -2,6 +2,8 @@ export interface ZipFile {
   readonly name: string;
   readonly content: Blob;
   readonly checksum: number;
+  // The same content made smaller, when it was worth it.
+  readonly deflated?: Blob;
 }
 
 export interface ZipEntry {

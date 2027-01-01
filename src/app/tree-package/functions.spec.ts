@@ -35,9 +35,9 @@ describe('a tree packed with its photos', () => {
     expect(writeGedcom(read)).toBe(writeGedcom(records));
     const sources = unpacked?.photosFor(read) ?? [];
     expect(sources.map(({ file }) => file)).toEqual(['photos/karen.jpg', 'media/Bront%C3%AB.jpg']);
-    const { content } = await sources[1].read();
-    expect(content.type).toBe('image/jpeg');
-    expect(content.size).toBe(4);
+    const second = await sources[1].read();
+    expect(second?.content.type).toBe('image/jpeg');
+    expect(second?.content.size).toBe(4);
   });
 
   it('moves photos from places that only exist on one computer', async () => {

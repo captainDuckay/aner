@@ -114,29 +114,41 @@ const toZipDate = (date: Date): number =>
 const toZipTime = (date: Date): number =>
   (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
 
-// Photos are packed already, so everything is stored as it is.
+export const deflateFile = async (name: string, content: Blob): Promise<ZipFile> => {
+  const stream = content.stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const [checksum, deflated] = await Promise.all([
+    checksumOf(content),
+    new Response(stream).blob(),
+  ]);
+  return { name, content, checksum, deflated };
+};
+
+// Photos are packed already, so a file is stored as it is unless it comes with a smaller form.
 export const writeZip = (files: readonly ZipFile[], now: Date): Blob => {
   const [date, time] = [toZipDate(now), toZipTime(now)];
   const contents: BlobPart[] = [];
   const directory: BlobPart[] = [];
   let offset = 0;
   let directorySize = 0;
-  for (const { name, content, checksum } of files) {
+  for (const { name, content, checksum, deflated } of files) {
     const encodedName = new TextEncoder().encode(name);
+    const packed = deflated ?? content;
+    const method = deflated ? deflateMethod : storedMethod;
     contents.push(
       toBytes(localHeaderSize, [
         [0, 4, localHeaderSignature],
         [4, 2, versionNeeded],
         [6, 2, utf8Flag],
+        [8, 2, method],
         [10, 2, time],
         [12, 2, date],
         [14, 4, checksum],
-        [18, 4, content.size],
+        [18, 4, packed.size],
         [22, 4, content.size],
         [26, 2, encodedName.length],
       ]),
       encodedName,
-      content,
+      packed,
     );
     directory.push(
       toBytes(entryHeaderSize, [
@@ -144,17 +156,18 @@ export const writeZip = (files: readonly ZipFile[], now: Date): Blob => {
         [4, 2, versionNeeded],
         [6, 2, versionNeeded],
         [8, 2, utf8Flag],
+        [10, 2, method],
         [12, 2, time],
         [14, 2, date],
         [16, 4, checksum],
-        [20, 4, content.size],
+        [20, 4, packed.size],
         [24, 4, content.size],
         [28, 2, encodedName.length],
         [42, 4, offset],
       ]),
       encodedName,
     );
-    offset += localHeaderSize + encodedName.length + content.size;
+    offset += localHeaderSize + encodedName.length + packed.size;
     directorySize += entryHeaderSize + encodedName.length;
   }
   if (offset + directorySize >= largestSize || files.length >= mostEntries) {

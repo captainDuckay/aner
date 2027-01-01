@@ -42,11 +42,12 @@ Family tree services keep your tree on their servers, compare it with everyone e
 - **Copies of sources:** a page on the web can disappear. Keep a PDF or a picture of it with the reference, saved in the same file as the tree, and see which references have nothing but a link.
 - **Latest additions:** what was added or corrected, day by day. The dates are kept in your own file, and a published tree shows the family what is new since they last looked.
 - **Sharing:** download the whole tree, or a copy without details about living people. Files are saved in the version of GEDCOM they came in, and a copy can be made as GEDCOM 7 for newer programs. On an iPhone, iPad or Mac, Safari can also send it on to another device or person.
+- **Backup:** put one tree or all of them in one file, with every photo, name and date. Open it again on any device, also years later: a newer Aner always reads the files of an older one, and never replaces a tree you have. It is an ordinary zip file with GEDCOM in it, so the family is not lost even if Aner is.
 - **Publishing:** make a website of the tree without anyone who may be alive or died recently. You see who is hidden and look at a preview first, choose whether search engines may find it, and put it on Cloudflare or run it yourself with Docker. [This is how](https://aner.app/publish-your-tree/).
 - **AI agents:** in browsers with [WebMCP](https://developer.chrome.com/docs/ai/webmcp), an agent can work in your tree with you: find people, explain how they are related, look for what is missing, write down facts with their sources, add photos and documents, take what is new from another tree, tidy up, and download the finished GEDCOM file. You see everything it changes, and can undo it.
 - **English and Danish:** Aner follows the language of your browser. Change it under Settings, without losing your place. Dates, relations (_morfar_, _farmor_) and the life stories follow along.
 - **Merge:** finds people who are in the tree twice, shows them side by side, and makes them one person without losing anything known about either.
-- **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` files open in it with a double click.
+- **Offline:** after the first visit it works without a connection. Install it from Chrome or Edge on a computer, and `.ged` and `.aner` files open in it with a double click.
 - **For everyone:** works with the keyboard alone, at 400% zoom and in high contrast, and every part has a name a screen reader can read. Every change is checked with [axe](https://github.com/dequelabs/axe-core).
 - **Quick:** the front page is finished HTML, and a file with 30,000 people opens in about a second on a laptop. One with 200,000 takes six.
 - **Files from any program:** tried on 154 public files, from Family Tree Maker and PAF in the 1990s to Gramps and MyHeritage today, with every fact still there after saving. Old letters, dates from the French Revolution and the Hebrew calendar are read too.
@@ -62,7 +63,7 @@ The family in the pictures is invented. You can open it from the front page.
 
 ## Where your tree is kept
 
-Aner stores the tree in the browser while you work. **Browsers can clear what they store**, and Safari does so after seven days without a visit, so save the file when you are done. The header shows when there are changes that are only in the browser.
+Aner stores the tree in the browser while you work. **Browsers can clear what they store**, and Safari does so after seven days without a visit, so save the file when you are done, or download a backup of all your trees from the front page. The header shows when there are changes that are only in the browser.
 
 In Chrome and Edge, Aner saves straight into the file you opened. If another program changes that file, Aner picks up the new version, and asks first if you have changes of your own. In other browsers you download the file instead.
 

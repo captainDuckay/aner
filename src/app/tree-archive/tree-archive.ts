@@ -63,6 +63,18 @@ export class TreeArchive {
     this.#announce({ treeId: entry.id, isRemoved: false });
   }
 
+  // Only the time changes, so a tab where the tree is open keeps what it can undo.
+  async markSaved(ids: readonly string[], savedAt: number): Promise<void> {
+    const transaction = await this.#begin('readwrite');
+    const store = transaction.objectStore(entryStore);
+    for (const id of ids) {
+      const entry = await settle<StoredTree | undefined>(store.get(id));
+      if (entry) store.put({ ...entry, keptAt: savedAt, photosKeptAt: savedAt });
+    }
+    await complete(transaction);
+    this.#trees.reload();
+  }
+
   async remove(id: string): Promise<void> {
     const transaction = await this.#begin('readwrite');
     transaction.objectStore(entryStore).delete(id);

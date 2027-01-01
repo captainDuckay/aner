@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
-import { checksumOf, readZip, writeZip } from './functions';
+import { checksumOf, deflateFile, readZip, writeZip } from './functions';
 
 const now = new Date(2026, 0, 31, 12, 30);
 const fileOf = async (name: string, text: string) => {
@@ -32,6 +32,22 @@ describe('zip files', () => {
       ['photos/Søster Åse.jpg', 1],
     ]);
     expect(await textOf(await entries[0].read())).toBe('0 HEAD');
+  });
+
+  it('makes text smaller in a way other programs accept', async () => {
+    const text = 'Søren Jensen, gårdmand. '.repeat(500);
+    const zip = writeZip(
+      [await deflateFile('tree.ged', new Blob([text])), await fileOf('photos/a.txt', 'kept')],
+      now,
+    );
+    expect(zip.size).toBeLessThan(600);
+    const [entry, photo] = await readZip(zip);
+    expect(await textOf(await entry.read())).toBe(text);
+    expect(await textOf(await photo.read())).toBe('kept');
+
+    const written = join(folder, 'small.zip');
+    writeFileSync(written, new Uint8Array(await zip.arrayBuffer()));
+    expect(execFileSync('unzip', ['-p', written, 'tree.ged']).toString()).toBe(text);
   });
 
   it('writes files other programs accept, and reads files they packed', async () => {

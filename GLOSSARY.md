@@ -22,6 +22,10 @@ _Avoid_: Saved, kept
 Written to a file the **Owner** has. A change can be **Stored** and still not saved.
 _Avoid_: Kept, stored
 
+**Backup**:
+One file with one or more whole **Trees**, photos and all, in Aner's own format. Opening it gives them back as they were, whichever version of Aner made it. It is for the **Owner** alone, so nothing private is taken out.
+_Avoid_: Export, archive, copy
+
 **Agent**:
 An AI program the **Owner** lets read and change the **Tree** in the browser.
 _Avoid_: Assistant, bot

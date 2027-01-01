@@ -39,7 +39,14 @@ export const personFacts = {
   deathPlace: text(placeHelp),
 } as const;
 
-export const exportFormats = ['whole', 'withoutPhotos', 'gedcom7', 'withoutPrivatePeople'] as const;
+export const exportFormats = [
+  'whole',
+  'withoutPhotos',
+  'gedcom7',
+  'withoutPrivatePeople',
+  'backup',
+  'backupOfAllTrees',
+] as const;
 
 export const relation = {
   type: 'string',

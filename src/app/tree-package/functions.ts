@@ -2,12 +2,12 @@ import { usesVersion7, writeGedcom } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { PhotoFile } from '../photo-archive/models';
-import { listFiles, matchFiles, nameNewFile, typeOf } from '../photos/functions';
+import { decodePath, listFiles, matchFiles, nameNewFile, typeOf } from '../photos/functions';
 import { checksumOf, readZip, writeZip } from '../zip/functions';
 import { gedzipTreeName } from './constants';
 import { UnpackedTree } from './models';
 
-const isPlaceInPackage = (file: string): boolean =>
+export const isPlaceInPackage = (file: string): boolean =>
   !/^\/|\\|^\w+:|(?:^|\/)\.\.(?:\/|$)|%(?![\da-f]{2})/i.test(file);
 
 export const moveFiles = (
@@ -55,7 +55,7 @@ export const packTree = async (
         checksum: await checksumOf(tree),
       },
       ...kept.map(({ file, content, checksum }) => ({
-        name: decodeURIComponent(places.get(file) ?? file),
+        name: decodePath(places.get(file) ?? file),
         content,
         checksum,
       })),
