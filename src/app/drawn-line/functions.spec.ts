@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import {
   arrowTo,
   boundsAround,
+  boundsAroundCurve,
   curveThrough,
   placesAlong,
   toPagePixels,
@@ -20,6 +21,14 @@ describe('a line on the page', () => {
   it('has room around it, also when it is flat', () => {
     const flat = [10, 50].map((x) => ({ x, y: 20 }));
     expect(boundsAround(flat, 5)).toEqual({ left: 5, top: 15, width: 50, height: 10 });
+  });
+
+  it('has room for a bend that reaches further than its points', () => {
+    const points = [0, 40, 40, 0].map((y, index) => ({ x: index * 30, y }));
+    const lowest = Math.max(...placesAlong(points, 8).map(({ y }) => y));
+    const { top, height } = boundsAroundCurve(points, 0);
+    expect(lowest).toBeGreaterThan(40);
+    expect(top + height).toBeGreaterThanOrEqual(lowest);
   });
 
   it('goes through every point', () => {

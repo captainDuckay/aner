@@ -41,6 +41,10 @@ export const curveThrough = (points: readonly Point[]): string =>
     .map(([, ...bend]) => `C${write(...bend)}`)
     .join('')}`;
 
+// Between its points the curve can reach further out than they do, but never past what it is bent by.
+export const boundsAroundCurve = (points: readonly Point[], room: number): Bounds =>
+  boundsAround(bendsThrough(points).flat(), room);
+
 const placeOn = (bend: Bend, at: number): Point => {
   const shares = [(1 - at) ** 3, 3 * at * (1 - at) ** 2, 3 * at ** 2 * (1 - at), at ** 3];
   return {

@@ -3,7 +3,7 @@ import { wholePage } from '../copy-highlights/constants';
 import { MarkedLine } from '../copy-highlights/types';
 import { Size } from '../pan-zoom/models';
 import { arrowHeadPx, roomForStrokePx } from './constants';
-import { arrowTo, boundsAround, curveThrough, toPagePixels } from './functions';
+import { arrowTo, boundsAroundCurve, curveThrough, toPagePixels } from './functions';
 
 @Component({
   selector: 'svg[app-drawn-line]',
@@ -46,7 +46,7 @@ export class DrawnLine {
       : undefined;
   });
   protected readonly bounds = computed(() =>
-    boundsAround(this.#points(), (this.thickness() ?? 0) / 2 + roomForStrokePx / this.scale()),
+    boundsAroundCurve(this.#points(), (this.thickness() ?? 0) / 2 + roomForStrokePx / this.scale()),
   );
   protected readonly viewBox = computed(() => {
     const { left, top, width, height } = this.bounds();
