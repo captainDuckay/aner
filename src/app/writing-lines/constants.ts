@@ -18,9 +18,14 @@ export const pullTowardsStroke = 6;
 export const letterRows = 0.28;
 export const smoothedRows = 0.9;
 export const rowsPerBend = 3.5;
-export const gapBelowWriting = 0.03;
+export const gapBelowWriting = 0.07;
 
 export const mostBends = 5;
 export const costOfTurning = 1;
 // Less than this, and there is no writing to follow.
 export const clearestEdge = 2;
+
+// The paper that is left between a letter and a line, and how softly the line ends there.
+export const haloPx = 1;
+export const haloSoftnessPx = 2.5;
+export const clearInk = 10;

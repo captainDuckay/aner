@@ -1,9 +1,12 @@
 import { Point } from '../pan-zoom/models';
 import {
   clearestEdge,
+  clearInk,
   costOfTurning,
   darkestPaper,
   faintestInk,
+  haloPx,
+  haloSoftnessPx,
   gapBelowWriting,
   highestRowPx,
   letterRows,
@@ -109,7 +112,7 @@ export const steadyStroke = (stroke: readonly Point[], bends = mostBends): reado
 // Says how much darker a place is than what is around it, so shadows and stains do not count.
 const inkIn = ({ width, height, shades }: GrayPicture): InkAt => {
   const line = width + 1;
-  const totals = new Float64Array(line * (height + 1));
+  const totals = new Uint32Array(line * (height + 1));
   for (let y = 0; y < height; y += 1) {
     let total = 0;
     for (let x = 0; x < width; x += 1) {
@@ -266,4 +269,41 @@ export const followWriting = (
   });
   const points = pick(line, bends);
   return isBackwards ? points.toReversed() : points;
+};
+
+// How much of a line can be seen at each place, from 0 on the ink and close to it to 255 away from
+// it. It fades over a few pixels, so a line gets soft ends around each letter.
+export const findRoomBetweenInk = (picture: GrayPicture): Uint8ClampedArray => {
+  const { width, height } = picture;
+  const ink = inkIn(picture);
+  const strongest = 1 + haloPx / haloSoftnessPx;
+  const [aside, across] = [1 / haloSoftnessPx, Math.SQRT2 / haloSoftnessPx];
+  // With an empty edge all around, so no place lacks a neighbour.
+  const line = width + 2;
+  const halo = new Float32Array(line * (height + 2));
+  const spread = (at: number, back: number): void => {
+    halo[at] = Math.max(
+      halo[at],
+      halo[at - back] - aside,
+      halo[at - back * line] - aside,
+      halo[at - back * line - 1] - across,
+      halo[at - back * line + 1] - across,
+    );
+  };
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const at = (y + 1) * line + x + 1;
+      halo[at] = Math.min(1, ink({ x, y }) / clearInk) * strongest;
+      spread(at, 1);
+    }
+  }
+  const room = new Uint8ClampedArray(width * height);
+  for (let y = height - 1; y >= 0; y -= 1) {
+    for (let x = width - 1; x >= 0; x -= 1) {
+      const at = (y + 1) * line + x + 1;
+      spread(at, -1);
+      room[y * width + x] = 255 * (1 - halo[at]);
+    }
+  }
+  return room;
 };

@@ -3,11 +3,15 @@ import {
   ElementRef,
   afterRenderEffect,
   computed,
+  effect,
   inject,
   input,
+  linkedSignal,
   model,
   output,
+  resource,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { CopyHighlight } from '../copy-highlight/copy-highlight';
@@ -19,7 +23,8 @@ import { NumberedHighlight, ShownPage } from '../copy-viewer/models';
 import { DrawnLine } from '../drawn-line/drawn-line';
 import { Point } from '../pan-zoom/models';
 import { widthToDraw } from '../pdf/functions';
-import { underlineOn } from './functions';
+import { chooseClearer, drawAgain, drawRoom, findWriting, steadyOn } from './functions';
+import { PageSource } from './types';
 
 @Component({
   selector: 'app-copy-page',
@@ -67,6 +72,22 @@ export class CopyPage {
     return drawn && isLine(drawn) ? drawn : undefined;
   });
   protected readonly isLine = isLine;
+  // What the page looks like, as soon as there is something to see.
+  readonly #source = linkedSignal<ShownPage, PageSource | undefined>({
+    source: this.page,
+    computation: () => undefined,
+  });
+  readonly #hasUnderline = computed(() =>
+    this.highlights().some(({ highlight }) => highlight.shape === 'underline'),
+  );
+  readonly #roomPicture = resource({
+    params: () => {
+      const source = this.#source();
+      return source && this.#hasUnderline() ? { source, page: untracked(this.page) } : undefined;
+    },
+    loader: ({ params: { source, page } }) => drawRoom(source, page),
+  });
+  protected readonly room = signal<string | undefined>(undefined);
 
   // Draws the page again only when it is twice as large, and not for every step on the way.
   readonly #widthPx = computed(() => {
@@ -76,6 +97,12 @@ export class CopyPage {
   });
 
   constructor() {
+    effect((onCleanup) => {
+      const picture = this.#roomPicture.hasValue() ? this.#roomPicture.value() : undefined;
+      const address = picture && URL.createObjectURL(picture);
+      this.room.set(address);
+      onCleanup(() => address && URL.revokeObjectURL(address));
+    });
     afterRenderEffect((onCleanup) => {
       const [{ draw }, paper, widthPx] = [this.page(), this.paper(), this.#widthPx()];
       if (!draw || !paper) return;
@@ -86,12 +113,22 @@ export class CopyPage {
           if (abort.signal.aborted) return;
           canvas.style.width = '100%';
           paper.nativeElement.replaceChildren(canvas);
+          this.showSource(canvas);
         },
         () => {
           if (!abort.signal.aborted) this.fail.emit();
         },
       );
     });
+  }
+
+  // Finds the writing again, close to where a line is now.
+  findWritingAt(points: readonly Point[]): readonly Point[] | undefined {
+    return this.#findWriting(drawAgain(this.page(), points));
+  }
+
+  protected showSource(source: PageSource): void {
+    this.#source.update((before) => chooseClearer(before, source, this.page()));
   }
 
   protected startDrawing(event: PointerEvent): void {
@@ -111,15 +148,18 @@ export class CopyPage {
     const drawn = this.drawn();
     this.stroke.set([]);
     if (!drawn) return;
-    this.draw.emit(
-      drawn.shape === 'underline' ? { ...drawn, points: this.#followWriting(drawn.points) } : drawn,
-    );
+    if (drawn.shape !== 'underline') {
+      this.draw.emit(drawn);
+      return;
+    }
+    const points = this.#findWriting(drawn.points) ?? steadyOn(this.page(), drawn.points);
+    this.draw.emit({ ...drawn, points });
   }
 
-  #followWriting(stroke: readonly Point[]): readonly Point[] {
+  #findWriting(stroke: readonly Point[]): readonly Point[] | undefined {
     const source =
       this.picture()?.nativeElement ?? this.paper()?.nativeElement.querySelector('canvas');
-    return underlineOn(source ?? undefined, this.page(), this.scale(), stroke);
+    return findWriting(source ?? undefined, this.page(), this.scale(), stroke);
   }
 
   #pointOf({ clientX, clientY }: PointerEvent): Point {

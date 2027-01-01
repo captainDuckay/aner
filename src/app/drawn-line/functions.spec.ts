@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { arrowTo, boundsAround, curveThrough, toPagePixels, toPercent } from './functions';
+import {
+  arrowTo,
+  boundsAround,
+  curveThrough,
+  placesAlong,
+  toPagePixels,
+  toPercent,
+} from './functions';
 
 const page = { width: 1000, height: 1400 };
 
@@ -24,6 +31,20 @@ describe('a line on the page', () => {
     expect(curveThrough(points)).toBe(
       'M0.00 0.00C5.00 1.67 20.00 10.00 30.00 10.00C40.00 10.00 55.00 1.67 60.00 0.00',
     );
+  });
+});
+
+describe('placesAlong', () => {
+  it('goes through the same points as the curve', () => {
+    const points = [
+      { x: 0, y: 0 },
+      { x: 30, y: 10 },
+      { x: 60, y: 0 },
+    ];
+    const places = placesAlong(points, 4);
+    expect(places).toHaveLength(9);
+    expect([places[0], places[4], places[8]]).toEqual(points);
+    expect(places[2].y).toBeGreaterThan(5);
   });
 });
 

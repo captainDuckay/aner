@@ -5,6 +5,7 @@ import {
   boxBetween,
   moveLine,
   moveLineWithKey,
+  raiseLine,
   movePoint,
   moveWithKey,
   putHighlights,
@@ -149,6 +150,33 @@ describe('correcting a line', () => {
     expect(moveLineWithKey(arrow, 'ArrowUp', undefined)?.points).toEqual(at([60, 49], [40, 44.5]));
     expect(moveLineWithKey(arrow, 'ArrowLeft', 1)?.points).toEqual(at([60, 50], [39, 45.5]));
     expect(moveLineWithKey(arrow, 'Enter', 1)).toBeUndefined();
+  });
+});
+
+describe('raising a line', () => {
+  const page = { width: 1000, height: 500 };
+  const line = (...points: readonly (readonly [number, number])[]): HighlightedLine => ({
+    page: 1,
+    shape: 'underline',
+    points: at(...points),
+  });
+
+  it('goes straight up, whichever way it was drawn', () => {
+    expect(raiseLine(line([10, 50], [40, 50]), 10, page).points).toEqual(at([10, 48], [40, 48]));
+    expect(raiseLine(line([40, 50], [10, 50]), 10, page).points).toEqual(at([40, 48], [10, 48]));
+  });
+
+  it('goes away from the writing when it is tilted, and keeps its shape', () => {
+    const tilted = line([10, 50], [25, 53], [50, 30]);
+    const { points } = raiseLine(tilted, -10, page);
+    const moved = points.map(({ x, y }, index) => ({
+      x: x - tilted.points[index].x,
+      y: y - tilted.points[index].y,
+    }));
+    for (const { x, y } of moved) {
+      expect(x).toBeCloseTo(0.24, 1);
+      expect(y).toBeCloseTo(1.94, 1);
+    }
   });
 });
 

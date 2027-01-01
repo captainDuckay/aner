@@ -1,5 +1,5 @@
 @if (page().address; as address) {
-  <img #picture alt="" draggable="false" [src]="address" />
+  <img #picture alt="" draggable="false" [src]="address" (load)="showSource(picture)" />
 } @else {
   <div #paper class="paper"></div>
 }
@@ -11,6 +11,7 @@
       [number]="numbered.index + 1"
       [page]="page()"
       [scale]="scale()"
+      [room]="room()"
       [isSelected]="selected() === numbered.index"
       [canEdit]="canEdit()"
       (choose)="selected.set(numbered.index)"

@@ -25,6 +25,7 @@ button {
   padding: 0;
   border: 0;
   background: none;
+  opacity: var(--seen, 1);
   cursor: grab;
   outline: none;
   pointer-events: auto;

@@ -1938,6 +1938,20 @@
     "removedHighlight": "Removed a highlight from {name}",
     "removedHighlights": "Removed the highlights from {name}"
   },
+  "highlightDetails": {
+    "title": "Highlights",
+    "details": "Highlight details",
+    "howToStart": "Choose a tool below, or a highlight on the page.",
+    "height": "Height",
+    "lower": "Lower",
+    "higher": "Higher",
+    "findWriting": "Fit to the writing",
+    "noWriting": "There is no clear writing to fit to here.",
+    "transparency": "Transparency",
+    "clear": "Clear",
+    "invisible": "Invisible",
+    "onlyWhileLooking": "Fades every highlight while you look. It is not saved."
+  },
   "highlightTools": {
     "box": "Box",
     "circle": "Circle",

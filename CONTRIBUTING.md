@@ -197,6 +197,8 @@ A copy is an `OBJE` under the reference (`SOUR`) it proves, as both versions of 
 - The same file is only kept once, however many references it proves. `PhotoImport` compares a new copy with the ones that are here.
 - A highlight is a line under the link to the copy, `_ANERHIGHLIGHT`, and [this is why](docs/adr/0005-a-highlight-is-a-line-in-the-tree.md). It is in people's files, so never change what a written line means. `readHighlight` leaves alone what it does not know.
 - An underline finds its own place (`writing-lines/`). It looks for where the ink of the letters stops, close to where the hand drew, and reads no words. What it finds is saved as points that can be moved, and it never changes a line that is already there. When there is no clear writing, the line stays where it was drawn, only without the shaking.
+- The writing lies on top of an underline. `drawRoom` makes one picture of the page that is empty at the ink and close to it, and every underline on the page has it as its mask. It is made from what the browser already shows, and is never saved.
+- "Transparency" in the details is only for looking under the highlights. It belongs to the open viewer, so it is not in the file and not on the highlight.
 
 PDF documents are shown with [PDF.js](https://mozilla.github.io/pdf.js/). It is as large as the rest of Aner, so the build puts it in `pdf/` as it is, and the browser fetches it the first time somebody opens a document. It reads only the parts of the file that the page needs. Nothing else may import `pdfjs-dist`, except for its types and its version.
 

@@ -32,11 +32,3 @@ button {
     color: #15201d;
   }
 }
-
-p {
-  margin: 0;
-
-  &:empty {
-    display: none;
-  }
-}

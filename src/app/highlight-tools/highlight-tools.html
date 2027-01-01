@@ -18,16 +18,6 @@
         <msr-north-west-icon aria-hidden="true" />
       }
     }
-    {{ labels[shape] | translate }}
+    {{ names[shape] | translate }}
   </button>
 }
-@if (selected()) {
-  <button type="button" (click)="remove.emit()">
-    <msr-delete-icon aria-hidden="true" /> {{ 'highlightTools.remove' | translate }}
-  </button>
-}
-<p role="status">
-  @if (hint(); as key) {
-    {{ key | translate }}
-  }
-</p>

@@ -31,6 +31,7 @@ export class CopyLine {
   readonly number = input.required<number>();
   readonly page = input.required<Size>();
   readonly scale = input.required<number>();
+  readonly room = input<string>();
   readonly isSelected = input(false);
   readonly canEdit = input(false);
   readonly choose = output();
@@ -52,7 +53,13 @@ export class CopyLine {
   );
   protected readonly canMove = computed(() => this.canEdit() && this.isSelected());
   // Dragging and holding a key down move it many times, and count as one change at the end.
-  protected readonly shown = linkedSignal(() => this.highlight());
+  // What was saved before can arrive while it is moved again, and should not undo that.
+  #isHoldingKey = false;
+  protected readonly shown = linkedSignal<HighlightedLine, HighlightedLine>({
+    source: this.highlight,
+    computation: (saved, before) =>
+      before && (this.#isHoldingKey || this.#drag) ? before.value : saved,
+  });
   protected readonly handles = computed<readonly LineHandle[]>(() => {
     const { points } = this.shown();
     return this.canMove()
@@ -86,6 +93,7 @@ export class CopyLine {
     if (!isRemoving && !moved) return;
     event.preventDefault();
     event.stopPropagation();
+    this.#isHoldingKey = moved !== undefined;
     if (moved) this.shown.set(moved);
     else this.remove.emit();
   }
@@ -115,6 +123,7 @@ export class CopyLine {
 
   protected finishMoving(): void {
     this.#drag = undefined;
+    this.#isHoldingKey = false;
     if (this.shown() !== this.highlight()) this.move.emit(this.shown());
   }
 

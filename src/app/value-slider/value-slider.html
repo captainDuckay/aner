@@ -1,0 +1,23 @@
+<div class="names" aria-hidden="true">
+  <span>{{ label() }}</span>
+  <output>{{ text() }}</output>
+</div>
+<input
+  #slider
+  type="range"
+  [attr.aria-label]="label()"
+  [attr.aria-valuetext]="text()"
+  [min]="smallest()"
+  [max]="largest()"
+  [step]="step()"
+  [value]="value()"
+  (input)="slide.emit(slider.valueAsNumber)"
+  (change)="settleAfterDrag()"
+  (keydown)="holdKey()"
+  (keyup)="letGo()"
+  (blur)="letGo()"
+/>
+<div class="ends" aria-hidden="true">
+  <span>{{ lowest() }}</span>
+  <span>{{ highest() }}</span>
+</div>

@@ -15,12 +15,15 @@ import { arrowTo, boundsAround, curveThrough, toPagePixels } from './functions';
     '[style.width.px]': 'bounds().width',
     '[style.height.px]': 'bounds().height',
     '[attr.viewBox]': 'viewBox()',
+    '[style.mask]': 'mask()',
   },
 })
 export class DrawnLine {
   readonly mark = input.required<MarkedLine>();
   readonly page = input.required<Size>();
   readonly scale = input.required<number>();
+  // The address of a picture of the page, which can be seen through where there is writing.
+  readonly room = input<string>();
 
   readonly #points = computed(() => toPagePixels(this.mark().points, this.page()));
   readonly #arrow = computed(() => {
@@ -37,5 +40,11 @@ export class DrawnLine {
     return [left, top, width, height].join(' ');
   });
   protected readonly line = computed(() => this.#arrow()?.shaft ?? curveThrough(this.#points()));
+  protected readonly mask = computed(() => {
+    const [room, { left, top }, { width, height }] = [this.room(), this.bounds(), this.page()];
+    return room && this.mark().shape === 'underline'
+      ? `url("${room}") ${-left}px ${-top}px / ${width}px ${height}px no-repeat`
+      : undefined;
+  });
   protected readonly head = computed(() => this.#arrow()?.head ?? '');
 }

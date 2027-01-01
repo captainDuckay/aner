@@ -1,7 +1,7 @@
 import { boundsOf, viewAround } from '../copy-highlights/functions';
 import { Highlight } from '../copy-highlights/types';
 import { wholePage } from '../copy-highlights/constants';
-import { Bounds, Size } from '../pan-zoom/models';
+import { Bounds, Point, Size } from '../pan-zoom/models';
 import { PdfFile } from '../pdf/models';
 import { pageWidth } from './constants';
 import { NumberedHighlight, ShownPage } from './models';
@@ -29,6 +29,14 @@ export const highlightsOn = (
   highlights
     .map((highlight, index) => ({ highlight, index }))
     .filter(({ highlight }) => highlight.page === page);
+
+export const findMiddle = (highlight: Highlight, { width, height }: Size): Point => {
+  const box = boundsOf(highlight);
+  return {
+    x: ((box.left + box.width / 2) / wholePage) * width,
+    y: ((box.top + box.height / 2) / wholePage) * height,
+  };
+};
 
 export const findStartBounds = (highlight: Highlight, { width, height }: Size): Bounds => {
   const view = viewAround(boundsOf(highlight));

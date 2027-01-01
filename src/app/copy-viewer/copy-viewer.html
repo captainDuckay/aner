@@ -28,6 +28,19 @@
         </button>
       </div>
     }
+    @if (!hasProblem() && (editor.canEdit || copy.highlights.length > 0)) {
+      <button
+        type="button"
+        class="round"
+        aria-controls="highlight-details"
+        [attr.aria-expanded]="isDetailed()"
+        [attr.aria-label]="'highlightDetails.details' | translate"
+        [title]="'highlightDetails.details' | translate"
+        (click)="isDetailed.set(!isDetailed())"
+      >
+        <msr-tune-icon />
+      </button>
+    }
     <a
       class="round"
       [attr.href]="address.value()"
@@ -50,28 +63,52 @@
   @if (hasProblem()) {
     <p class="message" role="alert">{{ 'copyViewer.cannotBeShown' | translate }}</p>
   } @else if (page.hasValue() && page.value(); as page) {
-    <app-pan-zoom
-      [bounds]="bounds()"
-      [startBounds]="startBounds()"
-      [viewKey]="viewKey()"
-      [limits]="limits"
-      [smallestStartScale]="limits.smallest"
-      [isChart]="false"
-      [label]="'copyViewer.dragToMove' | translate"
-    >
-      <app-copy-page
-        [page]="page"
-        [scale]="scale()"
-        [highlights]="highlightsHere()"
-        [tool]="tool()"
-        [canEdit]="editor.canEdit"
-        [(selected)]="selected"
-        (draw)="add($event)"
-        (move)="move($event)"
-        (remove)="removeAt($event)"
-        (fail)="isUndrawable.set(true)"
-      />
-    </app-pan-zoom>
+    <div class="main">
+      <app-pan-zoom
+        [bounds]="bounds()"
+        [startBounds]="startBounds()"
+        [viewKey]="viewKey()"
+        [limits]="limits"
+        [smallestStartScale]="limits.smallest"
+        [isChart]="false"
+        [keepsView]="true"
+        [target]="middleOfSelected()"
+        [targetKey]="selectedKey()"
+        [label]="'copyViewer.dragToMove' | translate"
+      >
+        <app-copy-page
+          [page]="page"
+          [scale]="scale()"
+          [highlights]="highlightsHere()"
+          [tool]="tool()"
+          [canEdit]="editor.canEdit"
+          [selected]="selected()"
+          [style.--seen]="1 - transparency() / 100"
+          (selectedChange)="select($event)"
+          (draw)="add($event)"
+          (move)="move($event)"
+          (remove)="removeAt($event)"
+          (fail)="isUndrawable.set(true)"
+        />
+      </app-pan-zoom>
+      @if (isDetailed()) {
+        <aside
+          app-highlight-details
+          id="highlight-details"
+          [attr.aria-label]="'highlightDetails.details' | translate"
+          [tool]="tool()"
+          [selected]="selectedHighlight()"
+          [page]="page"
+          [canEdit]="editor.canEdit"
+          [isWritingMissing]="isWritingMissing()"
+          [(transparency)]="transparency"
+          (raise)="raise($event)"
+          (settle)="settle()"
+          (findWriting)="findWriting($event)"
+          (remove)="removeAt(selected())"
+        ></aside>
+      }
+    </div>
   } @else {
     <p class="message" role="status">{{ 'common.readingFile' | translate }}</p>
   }
@@ -91,10 +128,9 @@
     }
     @if (editor.canEdit && !hasProblem()) {
       <app-highlight-tools
-        [(tool)]="tool"
-        [selected]="selectedShape()"
+        [tool]="tool()"
+        (toolChange)="chooseTool($event)"
         (place)="place($event)"
-        (remove)="removeAt(selected())"
       />
     }
   </footer>

@@ -42,7 +42,12 @@ export class CopyHighlight {
     translate('copyViewer.highlightNumber', { number: this.number() }),
   );
   // Holding a key down moves it many times, and counts as one change when the key is let go.
-  protected readonly shown = linkedSignal(() => this.highlight());
+  // What was saved before can arrive while the next key is down, and should not undo that one.
+  #isHoldingKey = false;
+  protected readonly shown = linkedSignal<HighlightedArea, HighlightedArea>({
+    source: this.highlight,
+    computation: (saved, before) => (before && this.#isHoldingKey ? before.value : saved),
+  });
 
   constructor() {
     const button = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
@@ -58,11 +63,13 @@ export class CopyHighlight {
     if (!isRemoving && !moved) return;
     event.preventDefault();
     event.stopPropagation();
+    this.#isHoldingKey = moved !== undefined;
     if (moved) this.shown.set(moved);
     else this.remove.emit();
   }
 
   protected finishMoving(): void {
+    this.#isHoldingKey = false;
     if (this.shown() !== this.highlight()) this.move.emit(this.shown());
   }
 }

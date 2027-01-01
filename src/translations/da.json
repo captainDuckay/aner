@@ -1938,6 +1938,20 @@
     "removedHighlight": "Fjernede en markering fra {name}",
     "removedHighlights": "Fjernede markeringerne fra {name}"
   },
+  "highlightDetails": {
+    "title": "Markeringer",
+    "details": "Detaljer om markeringer",
+    "howToStart": "Vælg et værktøj nedenfor eller en markering på siden.",
+    "height": "Højde",
+    "lower": "Lavere",
+    "higher": "Højere",
+    "findWriting": "Tilpas til skriften",
+    "noWriting": "Der er ingen tydelig skrift at tilpasse til her.",
+    "transparency": "Gennemsigtighed",
+    "clear": "Tydelig",
+    "invisible": "Usynlig",
+    "onlyWhileLooking": "Toner alle markeringer ned, mens du kigger. Det bliver ikke gemt."
+  },
   "highlightTools": {
     "box": "Firkant",
     "circle": "Cirkel",

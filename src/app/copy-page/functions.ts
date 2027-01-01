@@ -1,17 +1,24 @@
-import { boundsAround, toPagePixels, toPercent } from '../drawn-line/functions';
+import { boundsAround, placesAlong, toPagePixels, toPercent } from '../drawn-line/functions';
 import { Bounds, Point, Size } from '../pan-zoom/models';
 import { reachPx, surroundingsPx } from '../writing-lines/constants';
-import { followWriting, steadyStroke } from '../writing-lines/functions';
+import { findRoomBetweenInk, followWriting, steadyStroke } from '../writing-lines/functions';
 import { GrayPicture } from '../writing-lines/models';
-import { mostPicturePixels, pixelsPerScreenPixel } from './constants';
+import {
+  inkPixelsPerPagePixel,
+  mostInkPixels,
+  mostPicturePixels,
+  pixelsPerScreenPixel,
+  strokesPerBend,
+} from './constants';
+import { PageSource } from './types';
 
-const sizeOf = (source: HTMLImageElement | HTMLCanvasElement): Size =>
+const sizeOf = (source: PageSource): Size =>
   source instanceof HTMLImageElement
     ? { width: source.naturalWidth, height: source.naturalHeight }
     : source;
 
 const readPart = (
-  source: HTMLImageElement | HTMLCanvasElement,
+  source: PageSource,
   page: Size,
   part: Bounds,
   scale: number,
@@ -55,14 +62,39 @@ const tryToRead: typeof readPart = (...part) => {
   }
 };
 
-// An underline along the writing that the stroke was drawn at, or only a steadier stroke when there
-// is no writing to follow. All points are percent of the page.
-export const underlineOn = (
-  source: HTMLImageElement | HTMLCanvasElement | undefined,
+const hasEnoughPixels = (source: PageSource, page: Size): boolean =>
+  sizeOf(source).width >= page.width * inkPixelsPerPagePixel;
+
+// A PDF is drawn again each time it is zoomed in. After this many pixels the ink is the same.
+export const chooseClearer = (
+  before: PageSource | undefined,
+  next: PageSource,
+  page: Size,
+): PageSource => (before && hasEnoughPixels(before, page) ? before : next);
+
+// A picture of the page that is solid where there is room for a line, and empty at the writing.
+export const drawRoom = async (source: PageSource, page: Size): Promise<Blob | undefined> => {
+  const { width, height } = page;
+  const scale = Math.min(inkPixelsPerPagePixel, Math.sqrt(mostInkPixels / (width * height)));
+  const picture = tryToRead(source, page, { left: 0, top: 0, width, height }, scale);
+  if (!picture) return undefined;
+  const canvas = new OffscreenCanvas(picture.width, picture.height);
+  const context = canvas.getContext('2d');
+  if (!context) return undefined;
+  const drawing = context.createImageData(picture.width, picture.height);
+  findRoomBetweenInk(picture).forEach((room, index) => (drawing.data[index * 4 + 3] = room));
+  context.putImageData(drawing, 0, 0);
+  return canvas.convertToBlob();
+};
+
+// The line under the writing that a stroke was drawn at, when there is clear writing there. All
+// points are percent of the page.
+export const findWriting = (
+  source: PageSource | undefined,
   page: Size,
   zoom: number,
   stroke: readonly Point[],
-): readonly Point[] => {
+): readonly Point[] | undefined => {
   const drawn = toPagePixels(stroke, page);
   const scale = zoom * pixelsPerScreenPixel;
   const part = boundsAround(drawn, (reachPx + surroundingsPx) / scale);
@@ -72,9 +104,18 @@ export const underlineOn = (
     y: (y - part.top) * scale,
   }));
   const followed = picture && followWriting(picture, inPicture);
-  return toPercent(
-    followed?.map(({ x, y }) => ({ x: x / scale + part.left, y: y / scale + part.top })) ??
-      steadyStroke(drawn),
-    page,
+  return (
+    followed &&
+    toPercent(
+      followed.map(({ x, y }) => ({ x: x / scale + part.left, y: y / scale + part.top })),
+      page,
+    )
   );
 };
+
+export const steadyOn = (page: Size, stroke: readonly Point[]): readonly Point[] =>
+  toPercent(steadyStroke(toPagePixels(stroke, page)), page);
+
+// The same curve as more points, so it can be followed again as if it was drawn by hand.
+export const drawAgain = (page: Size, points: readonly Point[]): readonly Point[] =>
+  toPercent(placesAlong(toPagePixels(points, page), strokesPerBend), page);

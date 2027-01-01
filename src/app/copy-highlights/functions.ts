@@ -1,6 +1,6 @@
 import { childrenWithTag, createRecord } from '../gedcom/functions';
 import { GedcomRecord } from '../gedcom/models';
-import { Bounds, Point } from '../pan-zoom/models';
+import { Bounds, Point, Size } from '../pan-zoom/models';
 import {
   highlightTag,
   keyboardStep,
@@ -186,6 +186,24 @@ export const moveLine = <Line extends MarkedLine>(line: Line, by: Point): Line =
     points: line.points.map((point) => keepPointOnPage({ x: point.x + x, y: point.y + y })),
   };
 };
+
+// Straight up from the line, also when it is tilted, so it keeps its shape.
+export const raiseLine = <Line extends MarkedLine>(line: Line, by: number, page: Size): Line => {
+  const [start, end] = [line.points[0], line.points[line.points.length - 1]];
+  const along = {
+    x: (end.x - start.x) * page.width,
+    y: (end.y - start.y) * page.height,
+  };
+  const length = Math.hypot(along.x, along.y) * (along.x < 0 ? -1 : 1);
+  return moveLine(line, {
+    x: ((along.y / length) * by * wholePage) / page.width,
+    y: ((-along.x / length) * by * wholePage) / page.height,
+  });
+};
+
+export const isSameLine = (one: MarkedLine, other: MarkedLine): boolean =>
+  one.points.length === other.points.length &&
+  one.points.every(({ x, y }, index) => x === other.points[index].x && y === other.points[index].y);
 
 // Moving an end inwards makes the line shorter, so the points it passes are left out.
 export const movePoint = <Line extends MarkedLine>(line: Line, index: number, to: Point): Line => {

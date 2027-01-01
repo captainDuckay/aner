@@ -1,12 +1,13 @@
 :host {
   position: absolute;
+  opacity: var(--seen, 1);
   overflow: visible;
   outline: none;
   pointer-events: none;
   forced-color-adjust: none;
 }
 
-// The writing stays on top of an underline, so it never cuts through a g or a j.
+// The writing stays on top of an underline, also before its mask is ready or when there is none.
 :host(:not(.is-arrow)) {
   mix-blend-mode: darken;
 }
@@ -53,7 +54,6 @@ path {
   pointer-events: stroke;
 }
 
-:host([aria-pressed='true']) .edge,
 :host(:focus-visible) .edge {
   stroke: rgb(116 192 252 / 75%);
 }

@@ -1,0 +1,44 @@
+<div role="status">
+  <h3>{{ name() | translate }}</h3>
+  @if (hint(); as key) {
+    <p>{{ key | translate }}</p>
+  }
+</div>
+@if (raised(); as raised) {
+  <app-value-slider
+    [label]="'highlightDetails.height' | translate"
+    [text]="raisedText()"
+    [value]="raised.by"
+    [smallest]="-mostRaised"
+    [largest]="mostRaised"
+    [step]="raiseStep"
+    [lowest]="'highlightDetails.lower' | translate"
+    [highest]="'highlightDetails.higher' | translate"
+    (slide)="raiseBy($event)"
+    (settle)="settle.emit()"
+  />
+  <button type="button" (click)="findWriting.emit(raised.from)">
+    <msr-format-underlined-icon aria-hidden="true" />
+    {{ 'highlightDetails.findWriting' | translate }}
+  </button>
+  @if (isWritingMissing()) {
+    <p role="status">{{ 'highlightDetails.noWriting' | translate }}</p>
+  }
+}
+@if (correctable()) {
+  <button type="button" (click)="remove.emit()">
+    <msr-delete-icon aria-hidden="true" /> {{ 'highlightTools.remove' | translate }}
+  </button>
+}
+<div class="all">
+  <app-value-slider
+    [label]="'highlightDetails.transparency' | translate"
+    [text]="transparency() + '%'"
+    [value]="transparency()"
+    [step]="5"
+    [lowest]="'highlightDetails.clear' | translate"
+    [highest]="'highlightDetails.invisible' | translate"
+    (slide)="transparency.set($event)"
+  />
+  <p>{{ 'highlightDetails.onlyWhileLooking' | translate }}</p>
+</div>

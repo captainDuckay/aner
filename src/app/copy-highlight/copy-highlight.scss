@@ -4,6 +4,7 @@
   border: calc(2.5px / var(--zoom)) solid #d9480f;
   border-radius: calc(4px / var(--zoom));
   background: rgb(255 212 59 / 30%);
+  opacity: var(--seen, 1);
   cursor: pointer;
   mix-blend-mode: multiply;
   forced-color-adjust: none;

@@ -64,10 +64,20 @@ h2 {
     }
   }
 
+  &[aria-expanded='true'] {
+    background: var(--glass);
+    color: #ffd43b;
+  }
+
   &:disabled {
     opacity: 0.35;
     cursor: default;
   }
+}
+
+.main {
+  display: flex;
+  min-height: 0;
 }
 
 app-pan-zoom {
@@ -118,6 +128,10 @@ footer {
 }
 
 @media (max-width: 760px) {
+  .main {
+    flex-direction: column;
+  }
+
   footer {
     padding-inline: 12px;
   }

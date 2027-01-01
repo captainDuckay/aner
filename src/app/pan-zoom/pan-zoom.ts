@@ -81,6 +81,8 @@ export class PanZoom {
   readonly smallestStartScale = input(smallestReadableScale);
   readonly startBounds = input<Bounds>();
   readonly limits = input(chartLimits);
+  // Shows the same again when there is more or less room, until someone moves away from it.
+  readonly keepsView = input(false);
   readonly isChart = input(true);
   readonly pictureName = input<string>();
   readonly label = input(translate('panZoom.chartDragToMovePinch'));
@@ -101,6 +103,7 @@ export class PanZoom {
   readonly #isMeasured = computed(() => this.#viewport() !== undefined);
   readonly #paper = document.createElement('style');
   readonly #pointers = new Map<number, Point>();
+  #findRestingView: ((viewport: Size) => View) | undefined;
   #isDragging = false;
   #dragStart: { readonly pointer: Point; readonly view: View } | undefined;
 
@@ -119,6 +122,10 @@ export class PanZoom {
       if (this.#isMeasured()) untracked(() => this.#showStart());
     });
     effect(() => {
+      const viewport = this.#viewport();
+      if (viewport && this.keepsView()) untracked(() => this.#restAgain(viewport));
+    });
+    effect(() => {
       const [key, viewport] = [this.targetKey(), this.#viewport()];
       const target = untracked(this.target);
       if (key && viewport && target) untracked(() => this.#reveal(target, viewport));
@@ -127,7 +134,10 @@ export class PanZoom {
 
   fit(): void {
     const viewport = this.#viewport();
-    if (viewport) this.#glideTo(fitView(this.bounds(), viewport, this.limits()));
+    if (!viewport) return;
+    const findView = (room: Size): View => fitView(this.bounds(), room, this.limits());
+    this.#glideTo(findView(viewport));
+    this.#findRestingView = findView;
   }
 
   holdStill(before: Point, after: Point): void {
@@ -279,16 +289,19 @@ export class PanZoom {
 
   #showStart(): void {
     const viewport = this.#viewport();
-    if (viewport)
-      this.#moveTo(() =>
-        startView(
-          this.startBounds() ?? this.bounds(),
-          viewport,
-          this.anchor(),
-          this.smallestStartScale(),
-          this.limits(),
-        ),
-      );
+    if (!viewport) return;
+    const shown = this.startBounds() ?? this.bounds();
+    const findView = (room: Size): View =>
+      startView(shown, room, this.anchor(), this.smallestStartScale(), this.limits());
+    this.#moveTo(() => findView(viewport));
+    this.#findRestingView = findView;
+  }
+
+  #restAgain(viewport: Size): void {
+    const findView = this.#findRestingView;
+    if (!findView) return;
+    this.#glideTo(findView(viewport));
+    this.#findRestingView = findView;
   }
 
   #panBy(x: number, y: number): void {
@@ -296,11 +309,15 @@ export class PanZoom {
   }
 
   #moveTo(change: (view: View) => View): void {
+    this.#findRestingView = undefined;
     this.isGliding.set(false);
     this.#view.update(change);
   }
 
   #glideTo(view: View): void {
+    const { x, y, scale } = this.#view();
+    if (view.x === x && view.y === y && view.scale === scale) return;
+    this.#findRestingView = undefined;
     this.isGliding.set(true);
     this.#view.set(view);
   }

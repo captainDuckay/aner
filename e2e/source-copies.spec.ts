@@ -1,4 +1,4 @@
-import { Page, expect, test } from '@playwright/test';
+import { Locator, Page, expect, test } from '@playwright/test';
 import { findProblems } from './axe';
 import { card, choose, openExample, withoutFilePickers } from './journeys';
 import { makeBook, writtenAt } from './pdf';
@@ -20,6 +20,21 @@ const openSource = async (page: Page) => {
   return note;
 };
 
+// The page moves over to make room for the details, so this waits until it is there.
+const findPaper = async (viewer: Locator) => {
+  const paper = viewer.locator('app-copy-page');
+  await expect(viewer.getByRole('complementary')).toBeVisible();
+  await paper.evaluate(async ({ parentElement }) => {
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    await nextFrame();
+    await nextFrame();
+    await Promise.all(parentElement?.getAnimations().map(({ finished }) => finished) ?? []);
+  });
+  const box = await paper.boundingBox();
+  if (!box) throw new Error('The page is not shown');
+  return box;
+};
+
 test('a section on page 205 of a book is highlighted, and the book opens there again', async ({
   page,
 }) => {
@@ -39,8 +54,7 @@ test('a section on page 205 of a book is highlighted, and the book opens there a
   await expect(viewer.locator('canvas')).toBeVisible();
 
   await viewer.getByRole('button', { name: 'Box' }).click();
-  const paper = await viewer.locator('app-copy-page').boundingBox();
-  if (!paper) throw new Error('The page is not shown');
+  const paper = await findPaper(viewer);
   const pointAt = (x: number, y: number) =>
     [paper.x + paper.width * x, paper.y + paper.height * y] as const;
   await page.mouse.move(...pointAt(0.1, 0.1));
@@ -82,15 +96,19 @@ test('a highlight is placed, moved and removed with the keyboard', async ({ page
   const highlight = viewer.getByRole('button', { name: 'Highlight 1' });
   await expect(highlight).toBeFocused();
   await page.keyboard.press('ArrowRight');
+  await expect(highlight).toHaveAttribute('style', /left: 31%/);
   await page.keyboard.press('Shift+ArrowDown');
   await expect(highlight).toHaveAttribute('style', /left: 31%.*height: 11%/);
+  const pageField = viewer.getByRole('spinbutton', { name: 'Page' });
   await page.keyboard.press('PageDown');
+  await expect(pageField).toHaveValue('2');
   await page.keyboard.press('PageUp');
+  await expect(pageField).toHaveValue('1');
   await highlight.focus();
   await page.keyboard.press('Delete');
   await expect(highlight).toHaveCount(0);
   await page.keyboard.press('PageDown');
-  await expect(viewer.getByRole('spinbutton', { name: 'Page' })).toHaveValue('2');
+  await expect(pageField).toHaveValue('2');
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
 });
@@ -105,8 +123,8 @@ test('an underline finds its place under the writing, is corrected, and an arrow
   await note.getByRole('button', { name: 'Look at Register' }).click();
   const viewer = page.getByRole('dialog', { name: 'Register' });
   await expect(viewer.locator('canvas')).toBeVisible();
-  const paper = await viewer.locator('app-copy-page').boundingBox();
-  if (!paper) throw new Error('The page is not shown');
+  await viewer.getByRole('button', { name: 'Highlight details' }).click();
+  const paper = await findPaper(viewer);
   const drag = async (...points: readonly (readonly [number, number])[]) => {
     for (const [index, [x, y]] of points.entries()) {
       await page.mouse.move(paper.x + paper.width * x, paper.y + paper.height * y, { steps: 3 });
@@ -131,16 +149,33 @@ test('an underline finds its place under the writing, is corrected, and an arrow
     expect(Math.abs(y - writtenAt)).toBeLessThan(0.006);
   }
 
+  const line = viewer.locator('svg[app-drawn-line]');
+  await expect(line).toHaveAttribute('style', /mask: url\("blob:/);
+  const height = viewer.getByRole('slider', { name: 'Height' });
+  const [, before] = await middleOf('Point 1 of highlight 1');
+  await height.press('End');
+  await expect.poll(async () => (await middleOf('Point 1 of highlight 1'))[1]).toBeLessThan(before);
+  await viewer.getByRole('button', { name: 'Fit to the writing' }).click();
+  await expect(height).toHaveValue('0');
+  for (const point of [1, 2, 3]) {
+    const [, fitted] = await middleOf(`Point ${point} of highlight 1`);
+    expect(Math.abs(fitted - writtenAt)).toBeLessThan(0.008);
+  }
+
   const [x, y] = await middleOf('Point 2 of highlight 1');
   await drag([x, y], [x, y + 0.03]);
   await expect
     .poll(async () => (await middleOf('Point 2 of highlight 1'))[1])
     .toBeCloseTo(y + 0.03, 2);
 
+  await viewer.getByRole('slider', { name: 'Transparency' }).fill('100');
+  await expect(line).toHaveCSS('opacity', '0');
+
   await viewer.getByRole('button', { name: 'Arrow' }).click();
   await drag([0.7, 0.4], [0.5, 0.25]);
   const arrow = viewer.getByRole('button', { name: 'Highlight 2', exact: true });
   await expect(arrow).toBeFocused();
+  await expect(line.first()).toHaveCSS('opacity', '1');
   const tip = await middleOf('Point 2 of highlight 2');
   expect(tip[0]).toBeCloseTo(0.5, 2);
   expect(tip[1]).toBeCloseTo(0.25, 2);

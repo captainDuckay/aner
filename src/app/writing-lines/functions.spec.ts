@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { Point } from '../pan-zoom/models';
-import { followWriting, steadyStroke } from './functions';
+import { findRoomBetweenInk, followWriting, steadyStroke } from './functions';
 import { GrayPicture } from './models';
 
 const width = 900;
@@ -82,6 +82,35 @@ describe('followWriting', () => {
 
   it('finds nothing where nothing is written', () => {
     expect(followWriting(writeRows(straight, 0), drawAlong(straight))).toBeUndefined();
+  });
+});
+
+describe('findRoomBetweenInk', () => {
+  const [size, inkAt] = [60, 30];
+  const drawStroke = (ink: number): GrayPicture => {
+    const shades = new Uint8ClampedArray(size * size).fill(220);
+    for (let y = 0; y < size; y += 1) shades[y * size + inkAt] -= ink;
+    return { width: size, height: size, shades };
+  };
+  const acrossMiddle = (picture: GrayPicture): readonly number[] => {
+    const start = (size / 2) * size;
+    return Array.from(findRoomBetweenInk(picture).slice(start, start + size));
+  };
+
+  it('leaves paper on both sides of a stroke, and ends softly', () => {
+    const room = acrossMiddle(drawStroke(120));
+    expect(room[inkAt]).toBe(0);
+    for (const side of [-1, 1]) {
+      const away = [1, 2, 3, 4].map((by) => room[inkAt + side * by]);
+      expect(away[0]).toBe(0);
+      expect(away[1]).toBeGreaterThan(away[0]);
+      expect(away[2]).toBeGreaterThan(away[1]);
+      expect(away[3]).toBe(255);
+    }
+  });
+
+  it('does not mind the grain of the paper', () => {
+    expect(new Set(acrossMiddle(drawStroke(8)))).toEqual(new Set([255]));
   });
 });
 

@@ -24,17 +24,38 @@ export const boundsAround = (points: readonly Point[], room: number): Bounds => 
 const write = (...points: readonly Point[]): string =>
   points.map(({ x, y }) => `${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
 
+type Bend = readonly [from: Point, leaving: Point, arriving: Point, to: Point];
+
 // A Catmull-Rom curve, which goes through every point, so a point can be moved to where it should be.
-export const curveThrough = (points: readonly Point[]): string => {
-  const parts = points.slice(1).map((to, index) => {
+const bendsThrough = (points: readonly Point[]): readonly Bend[] =>
+  points.slice(1).map((to, index) => {
     const from = points[index];
     const [before, after] = [points[index - 1] ?? from, points[index + 2] ?? to];
     const leaving = { x: from.x + (to.x - before.x) / 6, y: from.y + (to.y - before.y) / 6 };
     const arriving = { x: to.x - (after.x - from.x) / 6, y: to.y - (after.y - from.y) / 6 };
-    return `C${write(leaving, arriving, to)}`;
+    return [from, leaving, arriving, to];
   });
-  return `M${write(points[0])}${parts.join('')}`;
+
+export const curveThrough = (points: readonly Point[]): string =>
+  `M${write(points[0])}${bendsThrough(points)
+    .map(([, ...bend]) => `C${write(...bend)}`)
+    .join('')}`;
+
+const placeOn = (bend: Bend, at: number): Point => {
+  const shares = [(1 - at) ** 3, 3 * at * (1 - at) ** 2, 3 * at ** 2 * (1 - at), at ** 3];
+  return {
+    x: bend.reduce((x, point, index) => x + point.x * shares[index], 0),
+    y: bend.reduce((y, point, index) => y + point.y * shares[index], 0),
+  };
 };
+
+// Places along the same curve, as many between all points.
+export const placesAlong = (points: readonly Point[], perBend: number): readonly Point[] => [
+  points[0],
+  ...bendsThrough(points).flatMap((bend) =>
+    Array.from({ length: perBend }, (_, index) => placeOn(bend, (index + 1) / perBend)),
+  ),
+];
 
 export const arrowTo = (
   from: Point,

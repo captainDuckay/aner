@@ -18,17 +18,19 @@ import { MsrChevronLeftIconComponent } from '@captains-chest/material-symbols-ro
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { MsrCloseIconComponent } from '@captains-chest/material-symbols-rounded-icons/close';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
+import { MsrTuneIconComponent } from '@captains-chest/material-symbols-rounded-icons/tune';
 import { firstMarks } from '../copy-highlights/constants';
-import { Highlight, HighlightShape, Mark } from '../copy-highlights/types';
+import { Highlight, HighlightShape, HighlightedLine, Mark } from '../copy-highlights/types';
 import { CopyPage } from '../copy-page/copy-page';
 import { Editor } from '../editor/editor';
 import { Reference, SourceCopy } from '../family-tree/models';
+import { HighlightDetails } from '../highlight-details/highlight-details';
 import { HighlightTools } from '../highlight-tools/highlight-tools';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
 import { TranslationKey } from '../language/types';
 import { PageTurner } from '../page-turner/page-turner';
-import { Bounds } from '../pan-zoom/models';
+import { Bounds, Point } from '../pan-zoom/models';
 import { PanZoom } from '../pan-zoom/pan-zoom';
 import { openPdf } from '../pdf/functions';
 import { baseNameOf, canBeViewed, isPicture } from '../photos/functions';
@@ -36,19 +38,21 @@ import { Photos } from '../photos/photos';
 import { highlightCopy } from '../source-copies/functions';
 import { TreeDocument } from '../tree-document/tree-document';
 import { pageLimits, pageWidth } from './constants';
-import { findStartBounds, highlightsOn, openPdfPage, openPicture } from './functions';
+import { findMiddle, findStartBounds, highlightsOn, openPdfPage, openPicture } from './functions';
 import { NumberedHighlight } from './models';
 
 @Component({
   selector: 'dialog[app-copy-viewer]',
   imports: [
     CopyPage,
+    HighlightDetails,
     HighlightTools,
     MsrCenterFocusStrongIconComponent,
     MsrChevronLeftIconComponent,
     MsrChevronRightIconComponent,
     MsrCloseIconComponent,
     MsrDownloadIconComponent,
+    MsrTuneIconComponent,
     PageTurner,
     PanZoom,
     Translate,
@@ -92,6 +96,15 @@ export class CopyViewer {
   protected readonly tool = linkedSignal<string | undefined, HighlightShape | undefined>({
     source: this.openFile,
     computation: () => undefined,
+  });
+  protected readonly isDetailed = linkedSignal<string | undefined, boolean>({
+    source: this.openFile,
+    computation: () => false,
+  });
+  // Only to see what is under the highlights, so it is never saved.
+  protected readonly transparency = linkedSignal<string | undefined, number>({
+    source: this.openFile,
+    computation: () => 0,
   });
   protected readonly shownHighlight = linkedSignal<string | undefined, number | undefined>({
     source: this.openFile,
@@ -147,11 +160,31 @@ export class CopyViewer {
     computation: () => undefined,
   });
 
-  protected readonly selectedShape = computed(
-    () => this.#highlights()[this.selected() ?? -1]?.shape,
+  protected readonly selectedHighlight = computed<Highlight | undefined>(
+    () => this.#highlights()[this.selected() ?? -1],
   );
-  protected readonly highlightsHere = computed(() =>
-    highlightsOn(this.#highlights(), this.pageNumber()),
+  // Where a line is while its height is being changed. It is saved when that is done.
+  readonly #raised = linkedSignal<unknown, NumberedHighlight | undefined>({
+    source: () => [this.#highlights(), this.selected()],
+    computation: () => undefined,
+  });
+  protected readonly isWritingMissing = linkedSignal<unknown, boolean>({
+    source: () => [this.#highlights(), this.selected()],
+    computation: () => false,
+  });
+  protected readonly highlightsHere = computed(() => {
+    const raised = this.#raised();
+    return highlightsOn(this.#highlights(), this.pageNumber()).map((numbered) =>
+      numbered.index === raised?.index ? raised : numbered,
+    );
+  });
+  // The details take some of the room, and should not cover what they are about.
+  protected readonly middleOfSelected = computed<Point | undefined>(() => {
+    const highlight = this.selectedHighlight();
+    return highlight && findMiddle(highlight, this.bounds());
+  });
+  protected readonly selectedKey = computed(() =>
+    this.isDetailed() && this.selected() !== undefined ? String(this.selected()) : undefined,
   );
   protected readonly bounds = computed<Bounds>(() => {
     const { width, height } = (this.page.hasValue() && this.page.value()) || {
@@ -170,6 +203,7 @@ export class CopyViewer {
     [this.openFile(), this.pageNumber(), this.#timesShown()].join('/'),
   );
   protected readonly panZoom = viewChild(PanZoom);
+  protected readonly copyPage = viewChild(CopyPage);
   protected readonly scale = computed(() => this.panZoom()?.scale() ?? 1);
 
   readonly #element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
@@ -212,6 +246,17 @@ export class CopyViewer {
     this.#wantedPage.set(highlights[next].page);
     this.shownHighlight.set(next);
     this.#timesShown.update((times) => times + 1);
+    this.#showInvisible();
+  }
+
+  protected chooseTool(tool: HighlightShape | undefined): void {
+    this.tool.set(tool);
+    if (tool) this.isDetailed.set(true);
+  }
+
+  protected select(index: number | undefined): void {
+    this.selected.set(index);
+    if (index !== undefined) this.isDetailed.set(true);
   }
 
   protected stopDrawingFirst(event: Event): void {
@@ -224,7 +269,8 @@ export class CopyViewer {
     const highlights = this.#highlights();
     this.tool.set(undefined);
     this.#save('copyViewer.highlighted', [...highlights, { ...mark, page: this.pageNumber() }]);
-    this.selected.set(highlights.length);
+    this.select(highlights.length);
+    this.#showInvisible();
   }
 
   protected place(shape: HighlightShape): void {
@@ -235,6 +281,22 @@ export class CopyViewer {
     this.#save('copyViewer.movedHighlight', this.#highlights().with(index, highlight));
   }
 
+  protected raise(highlight: HighlightedLine): void {
+    const index = this.selected();
+    if (index !== undefined) this.#raised.set({ index, highlight });
+  }
+
+  protected settle(): void {
+    const raised = this.#raised();
+    if (raised) this.move(raised);
+  }
+
+  protected findWriting(line: HighlightedLine): void {
+    const [index, points] = [this.selected(), this.copyPage()?.findWritingAt(line.points)];
+    this.isWritingMissing.set(!points);
+    if (index !== undefined && points) this.move({ index, highlight: { ...line, points } });
+  }
+
   protected removeAt(index: number | undefined): void {
     this.selected.set(undefined);
     // What had the focus goes away, and the keys should still work.
@@ -243,6 +305,11 @@ export class CopyViewer {
       'copyViewer.removedHighlight',
       this.#highlights().filter((_, position) => position !== index),
     );
+  }
+
+  // What someone draws or asks to see has to be there, also after the others were made invisible.
+  #showInvisible(): void {
+    this.transparency.update((percent) => (percent === 100 ? 0 : percent));
   }
 
   #save(description: TranslationKey, highlights: readonly Highlight[]): void {
