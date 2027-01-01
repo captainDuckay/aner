@@ -184,7 +184,11 @@ export class TreeExport {
       if (!isStillOpen()) return;
     }
     const records = keepStartPerson(read.content.records, this.#document.records());
-    this.#document.replaceWith(records, { ...linked, modifiedAt: file.lastModified });
+    this.#document.replaceWith(
+      records,
+      { ...linked, modifiedAt: file.lastModified },
+      isPackage(file.name) && !damaged?.size,
+    );
     this.#notices.show(
       [
         translate('treeExport.wasChangedByAnotherProgram', { file: file.name }),

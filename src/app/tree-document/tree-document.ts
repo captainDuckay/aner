@@ -132,6 +132,8 @@ export class TreeDocument {
     this.#updateEntry({
       ...(isCurrent && { keptAt: timeAfter(entry.changedAt) }),
       ...(isCurrent && includesPhotos && { photosKeptAt: timeAfter(entry.photosChangedAt) }),
+      // The file holds something else than what is here now, also when that was saved before.
+      ...(!isCurrent && file && { changedAt: timeAfter(entry.keptAt, entry.changedAt) }),
       ...(file && { file, fileName: file.handle.name }),
     });
   }
@@ -142,22 +144,30 @@ export class TreeDocument {
   }
 
   markPhotosChanged(): void {
-    this.#updateEntry({ photosChangedAt: timeAfter(this.#entry()?.photosKeptAt) });
+    const { photosKeptAt, photosChangedAt } = this.#entry() ?? {};
+    this.#updateEntry({ photosChangedAt: timeAfter(photosKeptAt, photosChangedAt) });
   }
 
-  replaceWith(records: GedcomRecords, file: LinkedFile): void {
+  replaceWith(records: GedcomRecords, file: LinkedFile, includesPhotos: boolean): void {
     const history = this.#history();
     if (!history) return;
     this.#savedVersions = new WeakSet([records]);
     this.#history.set(advance(history, records));
-    this.#updateEntry({ file, changedAt: Date.now(), keptAt: Date.now() });
+    const entry = this.#entry();
+    const now = timeAfter(entry?.changedAt, entry?.keptAt);
+    this.#updateEntry({
+      file,
+      changedAt: now,
+      keptAt: now,
+      ...(includesPhotos && { photosKeptAt: timeAfter(entry?.photosChangedAt) }),
+    });
   }
 
   #move(history: History): void {
     this.#history.set(history);
-    const keptAt = this.#entry()?.keptAt ?? 0;
+    const { keptAt = 0, changedAt } = this.#entry() ?? {};
     const isSaved = this.#savedVersions.has(history.present);
-    this.#updateEntry({ changedAt: isSaved ? keptAt : timeAfter(keptAt) });
+    this.#updateEntry({ changedAt: isSaved ? keptAt : timeAfter(keptAt, changedAt) });
   }
 
   #updateEntry(change: Partial<StoredTree>): void {

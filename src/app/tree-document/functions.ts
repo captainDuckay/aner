@@ -32,4 +32,5 @@ export const stepForward = (history: History): History => {
 };
 
 // A tree can come from a device whose clock is ahead. What happens here is still later than that.
-export const timeAfter = (earlier = 0): number => Math.max(Date.now(), earlier + 1);
+export const timeAfter = (...earlier: readonly (number | undefined)[]): number =>
+  Math.max(Date.now(), ...earlier.map((time = 0) => time + 1));
