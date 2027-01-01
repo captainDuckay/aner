@@ -1,8 +1,11 @@
-<a [href]="guideAddress">{{ 'common.guide' | translate }}</a>
 @if (section(); as section) {
+  <a [href]="guideAddress">{{ 'common.guide' | translate }}</a>
   <span aria-hidden="true">/</span>
   <a [href]="guideAddress + '#' + section.anchor">{{ section.name | translate }}</a>
-} @else {
+} @else if (isTag()) {
+  <a [href]="guideAddress">{{ 'common.guide' | translate }}</a>
   <span aria-hidden="true">/</span>
   <span>{{ 'guide.tags' | translate }}</span>
+} @else {
+  <span aria-current="page">{{ 'common.guide' | translate }}</span>
 }

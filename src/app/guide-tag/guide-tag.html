@@ -1,8 +1,4 @@
-<app-reading
-  width="wide"
-  [heading]="details.name | translate"
-  [introduction]="details.holds | translate"
->
+<app-reading [heading]="details.name | translate" [introduction]="details.holds | translate">
   <div app-tag-list [tags]="tags" [current]="tag" [isCounted]="true"></div>
   <ul class="entries">
     @for (article of articles; track article.path) {

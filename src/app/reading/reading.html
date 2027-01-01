@@ -12,8 +12,8 @@
     @if (!isInGuide) {
       <div class="accent-bar" aria-hidden="true"></div>
     }
-    @if (isPartOfGuide) {
-      <nav app-crumbs class="no-print" [article]="article"></nav>
+    @if (isInGuide) {
+      <nav app-crumbs class="no-print" [article]="article" [isTag]="isTag"></nav>
     }
     <h1>{{ heading() }}</h1>
     <p class="introduction">{{ introduction() }}</p>

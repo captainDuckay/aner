@@ -85,6 +85,25 @@ test('the menu of the guide shows where you are, and folds away on a phone', asy
   await expect(page).toHaveURL('/gedcom-viewer/');
 });
 
+test('nothing moves between the pages of the guide', async ({ page }) => {
+  const frames = new Map<number, Set<string>>();
+  for (const width of [1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const found = new Set<string>();
+    for (const path of ['/guide/', '/guide/sources/', '/gedcom-viewer/', '/cousin-chart/']) {
+      await page.goto(path);
+      const [logo, main, title] = await Promise.all([
+        page.getByRole('link', { name: 'Aner', exact: true }).first().boundingBox(),
+        page.getByRole('main').boundingBox(),
+        page.getByRole('heading', { level: 1 }).boundingBox(),
+      ]);
+      found.add(JSON.stringify([logo?.x, logo?.y, main?.x, main?.y, main?.width, title?.y]));
+    }
+    frames.set(width, found);
+  }
+  expect([...frames.values()].map(({ size }) => size)).toEqual([1, 1]);
+});
+
 test('an article leads to its own headings and to the next article', async ({ page }) => {
   await page.goto('/all-your-sources/');
   await page

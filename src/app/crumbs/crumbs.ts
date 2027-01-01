@@ -14,6 +14,7 @@ import { Translate } from '../language/translate';
 })
 export class Crumbs {
   readonly article = input<Article>();
+  readonly isTag = input(false);
 
   protected readonly guideAddress = `${guidePath}/`;
   protected readonly label = computed(() => translate('guide.whereYouAre'));

@@ -74,6 +74,10 @@ body {
   margin: 0;
 }
 
+html:has(app-reading, app-why-i-made-aner) {
+  overflow-y: scroll;
+}
+
 html:has(app-workspace, app-published-tree) {
   overscroll-behavior: none;
 }

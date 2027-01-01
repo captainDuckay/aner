@@ -2,6 +2,7 @@ $generations: 6;
 
 .calculator {
   position: relative;
+  width: calc(100% + var(--room-beside, 0px));
   margin-top: 32px;
   padding: clamp(20px, 3.5vw, 32px);
   overflow: hidden;
@@ -162,6 +163,7 @@ tbody th {
 
 @media print {
   .calculator {
+    width: auto;
     margin-top: 0;
     padding: 0;
     border: 0;

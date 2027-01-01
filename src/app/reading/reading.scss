@@ -4,7 +4,7 @@
   grid-template-rows: auto 1fr auto;
   gap: clamp(32px, 5vw, 56px);
   min-height: 100%;
-  padding: clamp(24px, 4vw, 48px) clamp(20px, 4vw, 40px) 48px;
+  padding: clamp(20px, 2vw, 26px) max(clamp(20px, 4vw, 40px), (100% - 1320px) / 2) 48px;
   background:
     radial-gradient(
       circle 520px at 84% 4%,
@@ -27,9 +27,6 @@ header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -47,20 +44,16 @@ main {
   margin: 0 auto;
 }
 
-:host([data-width='wide']) main {
-  max-width: 960px;
-}
-
 :host(.is-in-guide) {
   --heading-gap: 46px;
   --heading-size: clamp(23px, 2.6vw, 27px);
   --picture-shadow: none;
+  --column-gap: clamp(36px, 4.2vw, 56px);
 
   grid-template-rows: auto auto 1fr auto;
   row-gap: clamp(26px, 3.4vw, 44px);
-  padding-top: clamp(20px, 2vw, 26px);
 
-  header {
+  main {
     max-width: none;
   }
 
@@ -89,16 +82,11 @@ main {
   @media (min-width: 900px) {
     grid-template-columns: 248px minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
-    column-gap: clamp(36px, 4.2vw, 56px);
-    padding-inline: max(clamp(20px, 4vw, 40px), (100% - 1320px) / 2);
+    column-gap: var(--column-gap);
 
     header,
     footer {
       grid-column: 1 / -1;
-    }
-
-    main {
-      margin-inline: 0;
     }
 
     [app-guide-menu],
@@ -113,7 +101,9 @@ main {
 }
 
 @media (min-width: 1140px) {
-  :host(.is-in-guide):has([app-page-contents]) {
+  :host(.is-in-guide) {
+    --room-beside: calc(190px + var(--column-gap));
+
     grid-template-columns: 248px minmax(0, 1fr) 190px;
 
     [app-page-contents] {
@@ -249,8 +239,7 @@ footer {
     padding: 0;
   }
 
-  main,
-  :host([data-width='wide']) main {
+  main {
     max-width: none;
   }
 
