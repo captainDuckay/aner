@@ -13,6 +13,7 @@ import { Entry, OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { isOnPage } from '../copy-highlights/functions';
+import { Highlight } from '../copy-highlights/types';
 import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person, Reference } from '../family-tree/models';
 import { AssociateRole, Doubt, NameKind, ParentKind } from '../family-tree/types';
@@ -485,6 +486,20 @@ export const planFile = (
   };
 };
 
+const readHighlightFacts = (facts: HighlightFacts): Highlight => {
+  const { page = 1, shape = 'box', points, left, top, width, height } = facts;
+  if (shape === 'underline' || shape === 'arrow') {
+    if (!points) {
+      throw new AgentProblem('An underline and an arrow have points instead of left and top.');
+    }
+    return { page, shape, points: points.map(({ x, y }) => ({ x, y })) };
+  }
+  if (left === undefined || top === undefined || width === undefined || height === undefined) {
+    throw new AgentProblem('A box and a circle need left, top, width and height.');
+  }
+  return { page, shape, left, top, width, height };
+};
+
 export const planHighlights = (
   open: OpenTree,
   personId: string,
@@ -497,14 +512,10 @@ export const planHighlights = (
       'Only a picture or a PDF under the "copies" of a source can have highlights.',
     );
   }
-  const wanted = highlights.map(({ page, shape, ...box }) => ({
-    ...box,
-    page: page ?? 1,
-    shape: shape ?? 'box',
-  }));
+  const wanted = highlights.map(readHighlightFacts);
   if (!wanted.every(isOnPage)) {
     throw new AgentProblem(
-      'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. Pages count from 1.',
+      'Every highlight has to be on the page: left, top, width and height are percent of it, and left + width and top + height are 100 at most. The points of a line are percent too: 2 for an arrow, and 2 to 20 for an underline. Pages count from 1.',
     );
   }
   if (isPicture(media) && wanted.some(({ page }) => page > 1)) {

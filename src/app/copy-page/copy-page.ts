@@ -12,15 +12,18 @@ import {
 } from '@angular/core';
 import { CopyHighlight } from '../copy-highlight/copy-highlight';
 import { wholePage } from '../copy-highlights/constants';
-import { boxBetween } from '../copy-highlights/functions';
-import { HighlightShape } from '../copy-highlights/types';
+import { boxBetween, isLine, isLongEnough } from '../copy-highlights/functions';
+import { HighlightShape, Mark } from '../copy-highlights/types';
+import { CopyLine } from '../copy-line/copy-line';
 import { NumberedHighlight, ShownPage } from '../copy-viewer/models';
-import { Bounds, Point } from '../pan-zoom/models';
+import { DrawnLine } from '../drawn-line/drawn-line';
+import { Point } from '../pan-zoom/models';
 import { widthToDraw } from '../pdf/functions';
+import { underlineOn } from './functions';
 
 @Component({
   selector: 'app-copy-page',
-  imports: [CopyHighlight],
+  imports: [CopyHighlight, CopyLine, DrawnLine],
   templateUrl: './copy-page.html',
   styleUrl: './copy-page.scss',
   host: {
@@ -35,20 +38,35 @@ export class CopyPage {
   readonly tool = input<HighlightShape>();
   readonly canEdit = input(false);
   readonly selected = model<number>();
-  readonly draw = output<Bounds>();
+  readonly draw = output<Mark>();
   readonly move = output<NumberedHighlight>();
   readonly remove = output<number>();
   readonly fail = output();
 
   readonly #element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   protected readonly paper = viewChild<ElementRef<HTMLElement>>('paper');
-  protected readonly stroke = signal<{ readonly start: Point; readonly end: Point } | undefined>(
-    undefined,
-  );
-  protected readonly drawn = computed(() => {
-    const stroke = this.stroke();
-    return stroke && boxBetween(stroke.start, stroke.end);
+  protected readonly picture = viewChild<ElementRef<HTMLImageElement>>('picture');
+  protected readonly stroke = signal<readonly Point[]>([]);
+  protected readonly drawn = computed<Mark | undefined>(() => {
+    const [shape, stroke] = [this.tool(), this.stroke()];
+    const [start, end] = [stroke.at(0), stroke.at(-1)];
+    if (!shape || !start || !end) return undefined;
+    if (shape === 'box' || shape === 'circle') {
+      const box = boxBetween(start, end);
+      return box && { shape, ...box };
+    }
+    const points = shape === 'arrow' ? [start, end] : stroke;
+    return isLongEnough(points) ? { shape, points } : undefined;
   });
+  protected readonly drawnArea = computed(() => {
+    const drawn = this.drawn();
+    return drawn && !isLine(drawn) ? drawn : undefined;
+  });
+  protected readonly drawnLine = computed(() => {
+    const drawn = this.drawn();
+    return drawn && isLine(drawn) ? drawn : undefined;
+  });
+  protected readonly isLine = isLine;
 
   // Draws the page again only when it is twice as large, and not for every step on the way.
   readonly #widthPx = computed(() => {
@@ -80,20 +98,28 @@ export class CopyPage {
     event.stopPropagation();
     if (event.button !== 0 || !event.isPrimary) return;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    const start = this.#pointOf(event);
-    this.stroke.set({ start, end: start });
+    this.stroke.set([this.#pointOf(event)]);
   }
 
   protected continueDrawing(event: PointerEvent): void {
     if (!event.isPrimary) return;
-    const end = this.#pointOf(event);
-    this.stroke.update((stroke) => stroke && { start: stroke.start, end });
+    const point = this.#pointOf(event);
+    this.stroke.update((stroke) => (stroke.length > 0 ? [...stroke, point] : stroke));
   }
 
   protected finishDrawing(): void {
     const drawn = this.drawn();
-    this.stroke.set(undefined);
-    if (drawn) this.draw.emit(drawn);
+    this.stroke.set([]);
+    if (!drawn) return;
+    this.draw.emit(
+      drawn.shape === 'underline' ? { ...drawn, points: this.#followWriting(drawn.points) } : drawn,
+    );
+  }
+
+  #followWriting(stroke: readonly Point[]): readonly Point[] {
+    const source =
+      this.picture()?.nativeElement ?? this.paper()?.nativeElement.querySelector('canvas');
+    return underlineOn(source ?? undefined, this.page(), this.scale(), stroke);
   }
 
   #pointOf({ clientX, clientY }: PointerEvent): Point {

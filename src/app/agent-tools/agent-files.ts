@@ -120,7 +120,7 @@ export class AgentFiles {
       name: 'highlightCopy',
       title: 'Highlight the part of a copy that matters',
       description:
-        'Draws boxes or circles on the copy of a source, around the lines that prove what it is a source for. It opens there, also on page 205 of a long PDF. The list replaces the highlights the copy has, and an empty one removes them. Look at the page itself to see where the lines are, and do not guess.',
+        'Draws boxes, circles, underlines or arrows on the copy of a source, at the lines that prove what it is a source for. It opens there, also on page 205 of a long PDF. The list replaces the highlights the copy has, and an empty one removes them. Look at the page itself to see where the lines are, and do not guess.',
       annotations: writes,
       inputSchema: {
         type: 'object',

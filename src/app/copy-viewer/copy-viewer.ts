@@ -18,9 +18,8 @@ import { MsrChevronLeftIconComponent } from '@captains-chest/material-symbols-ro
 import { MsrChevronRightIconComponent } from '@captains-chest/material-symbols-rounded-icons/chevron-right';
 import { MsrCloseIconComponent } from '@captains-chest/material-symbols-rounded-icons/close';
 import { MsrDownloadIconComponent } from '@captains-chest/material-symbols-rounded-icons/download';
-import { firstHighlight } from '../copy-highlights/constants';
-import { Highlight } from '../copy-highlights/models';
-import { HighlightShape } from '../copy-highlights/types';
+import { firstMarks } from '../copy-highlights/constants';
+import { Highlight, HighlightShape, Mark } from '../copy-highlights/types';
 import { CopyPage } from '../copy-page/copy-page';
 import { Editor } from '../editor/editor';
 import { Reference, SourceCopy } from '../family-tree/models';
@@ -148,6 +147,9 @@ export class CopyViewer {
     computation: () => undefined,
   });
 
+  protected readonly selectedShape = computed(
+    () => this.#highlights()[this.selected() ?? -1]?.shape,
+  );
   protected readonly highlightsHere = computed(() =>
     highlightsOn(this.#highlights(), this.pageNumber()),
   );
@@ -199,7 +201,8 @@ export class CopyViewer {
     const page = this.pageNumber() + by;
     if (page < 1 || page > this.pageCount()) return;
     // A highlight goes away with its page, and the keys should still work.
-    if ((event.target as HTMLElement).matches('[app-copy-highlight]')) this.#element.focus();
+    if ((event.target as HTMLElement).closest('[app-copy-highlight], app-copy-line'))
+      this.#element.focus();
     this.turnTo(page);
   }
 
@@ -217,19 +220,15 @@ export class CopyViewer {
     this.tool.set(undefined);
   }
 
-  protected add(box: Bounds, shape = this.tool()): void {
-    if (!shape) return;
+  protected add(mark: Mark): void {
     const highlights = this.#highlights();
     this.tool.set(undefined);
-    this.#save('copyViewer.highlighted', [
-      ...highlights,
-      { ...box, shape, page: this.pageNumber() },
-    ]);
+    this.#save('copyViewer.highlighted', [...highlights, { ...mark, page: this.pageNumber() }]);
     this.selected.set(highlights.length);
   }
 
   protected place(shape: HighlightShape): void {
-    this.add(firstHighlight, shape);
+    this.add(firstMarks[shape]);
   }
 
   protected move({ index, highlight }: NumberedHighlight): void {

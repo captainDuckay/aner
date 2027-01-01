@@ -3,6 +3,9 @@ import { createRecord } from '../gedcom/functions';
 import { highlightTag } from './constants';
 import {
   boxBetween,
+  moveLine,
+  moveLineWithKey,
+  movePoint,
   moveWithKey,
   putHighlights,
   readHighlight,
@@ -10,15 +13,33 @@ import {
   viewAround,
   writeHighlight,
 } from './functions';
-import { Highlight } from './models';
+import { Highlight, HighlightedArea, HighlightedLine } from './types';
 
-const box: Highlight = { page: 205, shape: 'box', left: 12.1, top: 30.4, width: 40, height: 8.5 };
+const box: HighlightedArea = {
+  page: 205,
+  shape: 'box',
+  left: 12.1,
+  top: 30.4,
+  width: 40,
+  height: 8.5,
+};
+
+const at = (...points: readonly (readonly [number, number])[]) =>
+  points.map(([x, y]) => ({ x, y }));
+const underline: HighlightedLine = {
+  page: 205,
+  shape: 'underline',
+  points: at([10, 30.25], [30, 29], [50, 31]),
+};
+const arrow: HighlightedLine = { page: 1, shape: 'arrow', points: at([60, 50], [40, 45.5]) };
 
 describe('a highlight in the file', () => {
   it.each<[string, Highlight]>([
     ['page=205&xywh=percent:12.1,30.4,40,8.5', box],
     ['xywh=percent:12.1,30.4,40,8.5', { ...box, page: 1 }],
     ['page=205&xywh=percent:12.1,30.4,40,8.5&shape=circle', { ...box, shape: 'circle' }],
+    ['page=205&points=percent:10,30.25,30,29,50,31&shape=underline', underline],
+    ['points=percent:60,50,40,45.5&shape=arrow', arrow],
   ])('is written and read as %s', (written, highlight) => {
     expect(writeHighlight(highlight)).toBe(written);
     expect(readHighlight(written)).toEqual(highlight);
@@ -37,6 +58,14 @@ describe('a highlight in the file', () => {
     ['page=1&page=2&xywh=percent:12,30,40,8'],
     ['xywh=percent:12,30,40,8&shape=arrow'],
     ['xywh=percent:12,30,40,8&shape=circle&turned=45'],
+    ['points=percent:12,30,40,8'],
+    ['points=percent:12,30,40,8&shape=box'],
+    ['points=percent:12,30,40&shape=underline'],
+    ['points=percent:12,30&shape=underline'],
+    ['points=percent:12,30,12,30&shape=underline'],
+    ['points=percent:12,30,120,8&shape=underline'],
+    ['points=percent:12,30,40,8,50,9&shape=arrow'],
+    ['points=percent:12,30,40,8&shape=arrow&head=round'],
   ])('is not made up from %j', (written) => {
     expect(readHighlight(written)).toBeUndefined();
   });
@@ -44,6 +73,11 @@ describe('a highlight in the file', () => {
   it('never reaches outside the page', () => {
     const outside = { ...box, left: 90.04, top: -3, width: 20, height: 0 };
     expect(writeHighlight(outside)).toBe('page=205&xywh=percent:80,0,20,0.3');
+  });
+
+  it('keeps every point of a line on the page', () => {
+    const outside = { ...arrow, points: at([-4, 50.126], [40, 101]) };
+    expect(writeHighlight(outside)).toBe('points=percent:0,50.13,40,100&shape=arrow');
   });
 
   it('replaces the ones before, and leaves what it cannot read', () => {
@@ -88,6 +122,33 @@ describe('drawing a highlight', () => {
       width: 40,
     });
     expect(moveWithKey(box, 'Enter', false)).toBeUndefined();
+  });
+});
+
+describe('correcting a line', () => {
+  it('moves all of it, and stops at the edge without changing its shape', () => {
+    const { points } = moveLine(underline, { x: 70, y: -2 });
+    expect(points).toEqual(at([60, 28.25], [80, 27], [100, 29]));
+  });
+
+  it('bends it at one point', () => {
+    const { points } = movePoint(underline, 1, { x: 31, y: 27 });
+    expect(points).toEqual(at([10, 30.25], [31, 27], [50, 31]));
+  });
+
+  it('leaves out the points an end is moved past', () => {
+    expect(movePoint(underline, 2, { x: 20, y: 30 }).points).toEqual(at([10, 30.25], [20, 30]));
+    expect(movePoint(underline, 0, { x: 40, y: 30 }).points).toEqual(at([40, 30], [50, 31]));
+  });
+
+  it('never makes it too short to see', () => {
+    expect(movePoint(arrow, 1, { x: 60, y: 50 })).toBe(arrow);
+  });
+
+  it('can be done with the keys', () => {
+    expect(moveLineWithKey(arrow, 'ArrowUp', undefined)?.points).toEqual(at([60, 49], [40, 44.5]));
+    expect(moveLineWithKey(arrow, 'ArrowLeft', 1)?.points).toEqual(at([60, 50], [39, 45.5]));
+    expect(moveLineWithKey(arrow, 'Enter', 1)).toBeUndefined();
   });
 });
 

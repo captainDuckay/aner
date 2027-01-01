@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { Highlight } from '../copy-highlights/models';
+import { Highlight } from '../copy-highlights/types';
 import { findStartBounds, highlightsOn } from './functions';
 
 const highlight: Highlight = { page: 2, shape: 'box', left: 20, top: 40, width: 50, height: 20 };

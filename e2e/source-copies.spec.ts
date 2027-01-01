@@ -1,7 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 import { findProblems } from './axe';
 import { card, choose, openExample, withoutFilePickers } from './journeys';
-import { makeBook } from './pdf';
+import { makeBook, writtenAt } from './pdf';
 
 const book = {
   name: 'Register.pdf',
@@ -93,6 +93,62 @@ test('a highlight is placed, moved and removed with the keyboard', async ({ page
   await expect(viewer.getByRole('spinbutton', { name: 'Page' })).toHaveValue('2');
   await page.keyboard.press('Escape');
   await expect(viewer).toBeHidden();
+});
+
+test('an underline finds its place under the writing, is corrected, and an arrow points', async ({
+  page,
+}) => {
+  await openExample(page);
+  await openPerson(page);
+  const note = await openSource(page);
+  await choose(page, 'Keep a copy', book);
+  await note.getByRole('button', { name: 'Look at Register' }).click();
+  const viewer = page.getByRole('dialog', { name: 'Register' });
+  await expect(viewer.locator('canvas')).toBeVisible();
+  const paper = await viewer.locator('app-copy-page').boundingBox();
+  if (!paper) throw new Error('The page is not shown');
+  const drag = async (...points: readonly (readonly [number, number])[]) => {
+    for (const [index, [x, y]] of points.entries()) {
+      await page.mouse.move(paper.x + paper.width * x, paper.y + paper.height * y, { steps: 3 });
+      if (index === 0) await page.mouse.down();
+    }
+    await page.mouse.up();
+  };
+  const middleOf = async (name: string) => {
+    const box = await viewer.getByRole('button', { name, exact: true }).boundingBox();
+    if (!box) throw new Error(`${name} is not shown`);
+    return [
+      (box.x + box.width / 2 - paper.x) / paper.width,
+      (box.y + box.height / 2 - paper.y) / paper.height,
+    ] as const;
+  };
+
+  await viewer.getByRole('button', { name: 'Underline' }).click();
+  await drag([0.13, 0.18], [0.3, 0.172], [0.45, 0.182], [0.6, 0.174]);
+  await expect(viewer.getByRole('button', { name: 'Highlight 1', exact: true })).toBeFocused();
+  for (const point of [1, 2, 3]) {
+    const [, y] = await middleOf(`Point ${point} of highlight 1`);
+    expect(Math.abs(y - writtenAt)).toBeLessThan(0.006);
+  }
+
+  const [x, y] = await middleOf('Point 2 of highlight 1');
+  await drag([x, y], [x, y + 0.03]);
+  await expect
+    .poll(async () => (await middleOf('Point 2 of highlight 1'))[1])
+    .toBeCloseTo(y + 0.03, 2);
+
+  await viewer.getByRole('button', { name: 'Arrow' }).click();
+  await drag([0.7, 0.4], [0.5, 0.25]);
+  const arrow = viewer.getByRole('button', { name: 'Highlight 2', exact: true });
+  await expect(arrow).toBeFocused();
+  const tip = await middleOf('Point 2 of highlight 2');
+  expect(tip[0]).toBeCloseTo(0.5, 2);
+  expect(tip[1]).toBeCloseTo(0.25, 2);
+  await page.keyboard.press('Shift+ArrowUp');
+  await expect.poll(async () => (await middleOf('Point 2 of highlight 2'))[1]).toBeCloseTo(0.24, 2);
+  expect(await findProblems(page)).toEqual([]);
+  await arrow.press('Delete');
+  await expect(arrow).toHaveCount(0);
 });
 
 test('the same book is kept once for two sources, and a broken file can still be saved', async ({

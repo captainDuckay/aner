@@ -1,8 +1,13 @@
-import { Bounds } from '../pan-zoom/models';
-import { HighlightShape } from './types';
+import { Bounds, Point } from '../pan-zoom/models';
+import { AreaShape, LineShape } from './types';
 
-// The place and the size are percent of the page, so they fit it at every size.
-export interface Highlight extends Bounds {
-  readonly page: number;
-  readonly shape: HighlightShape;
+// Every place and size is percent of the page, so a mark fits it at every size.
+export interface MarkedArea extends Bounds {
+  readonly shape: AreaShape;
+}
+
+// An underline goes through all of its points, and an arrow from the first to the one it points at.
+export interface MarkedLine {
+  readonly shape: LineShape;
+  readonly points: readonly Point[];
 }

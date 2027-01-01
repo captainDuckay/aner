@@ -4,13 +4,16 @@ import { Bounds, Point } from '../pan-zoom/models';
 import {
   highlightTag,
   keyboardStep,
+  mostPoints,
   roomAround,
   roundingError,
+  shortestLine,
   smallestHighlight,
   smallestView,
   wholePage,
 } from './constants';
-import { Highlight } from './models';
+import { MarkedLine } from './models';
+import { Highlight, HighlightedArea, HighlightedLine, Mark } from './types';
 
 const round = (percent: number): number => Math.round(percent * 10) / 10;
 
@@ -29,33 +32,89 @@ const keepOnPage = <Box extends Bounds>(box: Box): Box => {
   };
 };
 
-export const isOnPage = ({ page, left, top, width, height }: Highlight): boolean =>
-  Number.isInteger(page) &&
-  page >= 1 &&
-  Math.min(left, top) >= 0 &&
-  Math.min(width, height) > 0 &&
-  Math.max(left + width, top + height) <= wholePage + roundingError;
+export const isLine = <Marked extends Mark>(
+  mark: Marked,
+): mark is Extract<Marked, { readonly points: readonly Point[] }> => 'points' in mark;
+
+const roundFinely = (percent: number): number => Math.round(percent * 100) / 100;
+
+const keepPointOnPage = ({ x, y }: Point): Point => ({
+  x: roundFinely(keepWithin(x, 0, wholePage)),
+  y: roundFinely(keepWithin(y, 0, wholePage)),
+});
+
+const keepHighlightOnPage = (highlight: Highlight): Highlight =>
+  isLine(highlight)
+    ? { ...highlight, points: highlight.points.map(keepPointOnPage) }
+    : keepOnPage(highlight);
+
+export const boundsOf = (mark: Mark): Bounds => {
+  if (!isLine(mark)) return mark;
+  const [across, down] = [mark.points.map(({ x }) => x), mark.points.map(({ y }) => y)];
+  const [left, top] = [Math.min(...across), Math.min(...down)];
+  return { left, top, width: Math.max(...across) - left, height: Math.max(...down) - top };
+};
+
+const canBeDrawn = (mark: Mark): boolean => {
+  const { width, height } = boundsOf(mark);
+  if (!isLine(mark)) return Math.min(width, height) > 0;
+  const { length } = mark.points;
+  const isWholeLine = mark.shape === 'arrow' ? length === 2 : length >= 2 && length <= mostPoints;
+  return isWholeLine && Math.max(width, height) > 0;
+};
+
+export const isOnPage = (highlight: Highlight): boolean => {
+  const { left, top, width, height } = boundsOf(highlight);
+  return (
+    highlight.page >= 1 &&
+    canBeDrawn(highlight) &&
+    Math.min(left, top) >= 0 &&
+    Math.max(left + width, top + height) <= wholePage + roundingError
+  );
+};
 
 // The words are those of Media Fragments (https://www.w3.org/TR/media-frags/) and of links to a page
 // in a PDF, so what is written can be read without Aner: page=205&xywh=percent:12.1,30.4,40,8.5
+// Media Fragments has no lines, so they are points in the same manner:
+// page=205&points=percent:12.1,30.4,52.1,29.8&shape=arrow
 // A newer version can write more than this, so a line with anything else in it is not understood.
-const writtenPattern =
-  /^(?:page=([1-9]\d*)&)?xywh=percent:(\d+(?:\.\d+)?(?:,\d+(?:\.\d+)?){3})(?:&shape=(circle))?$/;
+const number = String.raw`\d+(?:\.\d+)?`;
+const areaPattern = new RegExp(
+  `^(?:page=([1-9]\\d*)&)?xywh=percent:(${number}(?:,${number}){3})(?:&shape=(circle))?$`,
+);
+const linePattern = new RegExp(
+  `^(?:page=([1-9]\\d*)&)?points=percent:(${number},${number}(?:,${number},${number})+)&shape=(underline|arrow)$`,
+);
 
-export const readHighlight = (written: string): Highlight | undefined => {
-  const [, page = '1', numbers = '', circle] = writtenPattern.exec(written.trim()) ?? [];
+const readArea = (written: string): Highlight | undefined => {
+  const [, page = '1', numbers, circle] = areaPattern.exec(written) ?? [];
+  if (!numbers) return undefined;
   const [left, top, width, height] = numbers.split(',').map(Number);
-  const shape = circle ? 'circle' : 'box';
-  const highlight: Highlight = { page: Number(page), shape, left, top, width, height };
-  return numbers && isOnPage(highlight) ? highlight : undefined;
+  return { page: Number(page), shape: circle ? 'circle' : 'box', left, top, width, height };
 };
 
-export const writeHighlight = (highlight: Highlight): string => {
-  const { page, shape, left, top, width, height } = keepOnPage(highlight);
+const readLine = (written: string): Highlight | undefined => {
+  const [, page = '1', numbers, shape] = linePattern.exec(written) ?? [];
+  if (!numbers) return undefined;
+  const values = numbers.split(',').map(Number);
+  const points = values.flatMap((x, index) => (index % 2 === 0 ? { x, y: values[index + 1] } : []));
+  return { page: Number(page), shape: shape === 'arrow' ? 'arrow' : 'underline', points };
+};
+
+export const readHighlight = (written: string): Highlight | undefined => {
+  const highlight = readArea(written.trim()) ?? readLine(written.trim());
+  return highlight && isOnPage(highlight) ? highlight : undefined;
+};
+
+export const writeHighlight = (wanted: Highlight): string => {
+  const highlight = keepHighlightOnPage(wanted);
+  const { page, shape } = highlight;
   return [
     page > 1 && `page=${page}`,
-    `xywh=percent:${[left, top, width, height].join()}`,
-    shape === 'circle' && 'shape=circle',
+    isLine(highlight)
+      ? `points=percent:${highlight.points.flatMap(({ x, y }) => [x, y]).join()}`
+      : `xywh=percent:${[highlight.left, highlight.top, highlight.width, highlight.height].join()}`,
+    shape !== 'box' && `shape=${shape}`,
   ]
     .filter(Boolean)
     .join('&');
@@ -66,10 +125,16 @@ export const readHighlights = (link: GedcomRecord | undefined): readonly Highlig
     ? childrenWithTag(link, highlightTag).flatMap(({ value }) => readHighlight(value) ?? [])
     : [];
 
+const partsOf = (highlight: Highlight): readonly unknown[] => [
+  highlight.page,
+  highlight.shape,
+  ...(isLine(highlight)
+    ? highlight.points.flatMap(({ x, y }) => [x, y])
+    : [highlight.left, highlight.top, highlight.width, highlight.height]),
+];
+
 const isSame = (one: Highlight, other: Highlight): boolean =>
-  (['page', 'shape', 'left', 'top', 'width', 'height'] as const).every(
-    (part) => one[part] === other[part],
-  );
+  partsOf(one).join() === partsOf(other).join();
 
 // What this version cannot read was written by a newer one, and stays. So does the line of a
 // highlight that is the same as before, with everything that is under it.
@@ -106,6 +171,34 @@ export const boxBetween = (start: Point, end: Point): Bounds | undefined => {
     : keepOnPage({ left, top, width, height });
 };
 
+// Nothing when it is so short that it was a click.
+export const isLongEnough = (points: readonly Point[]): boolean => {
+  const { width, height } = boundsOf({ shape: 'underline', points });
+  return Math.hypot(width, height) >= shortestLine;
+};
+
+export const moveLine = <Line extends MarkedLine>(line: Line, by: Point): Line => {
+  const { left, top, width, height } = boundsOf(line);
+  const x = keepWithin(by.x, -left, wholePage - left - width);
+  const y = keepWithin(by.y, -top, wholePage - top - height);
+  return {
+    ...line,
+    points: line.points.map((point) => keepPointOnPage({ x: point.x + x, y: point.y + y })),
+  };
+};
+
+// Moving an end inwards makes the line shorter, so the points it passes are left out.
+export const movePoint = <Line extends MarkedLine>(line: Line, index: number, to: Point): Line => {
+  const last = line.points.length - 1;
+  const points = line.points.with(index, keepPointOnPage(to));
+  if (index > 0 && index < last) return { ...line, points };
+  const [end, other] = [points[index], points[last - index]];
+  const isBetween = ({ x, y }: Point): boolean =>
+    (x - end.x) * (other.x - end.x) + (y - end.y) * (other.y - end.y) > 0;
+  const kept = points.filter((point) => point === end || point === other || isBetween(point));
+  return isLongEnough([end, other]) ? { ...line, points: kept } : line;
+};
+
 const directions: Readonly<Record<string, Point>> = {
   ArrowLeft: { x: -keyboardStep, y: 0 },
   ArrowRight: { x: keyboardStep, y: 0 },
@@ -114,22 +207,35 @@ const directions: Readonly<Record<string, Point>> = {
 };
 
 export const moveWithKey = (
-  highlight: Highlight,
+  area: HighlightedArea,
   key: string,
   isResizing: boolean,
-): Highlight | undefined => {
+): HighlightedArea | undefined => {
   const direction = directions[key];
   if (!direction) return undefined;
-  const { left, top, width, height } = highlight;
+  const { left, top, width, height } = area;
   return keepOnPage(
     isResizing
       ? {
-          ...highlight,
+          ...area,
           width: Math.min(width + direction.x, wholePage - left),
           height: Math.min(height + direction.y, wholePage - top),
         }
-      : { ...highlight, left: left + direction.x, top: top + direction.y },
+      : { ...area, left: left + direction.x, top: top + direction.y },
   );
+};
+
+// Moves one point, or the whole line when no point is given.
+export const moveLineWithKey = (
+  line: HighlightedLine,
+  key: string,
+  index: number | undefined,
+): HighlightedLine | undefined => {
+  const direction = directions[key];
+  if (!direction) return undefined;
+  if (index === undefined) return moveLine(line, direction);
+  const { x, y } = line.points[index];
+  return movePoint(line, index, { x: x + direction.x, y: y + direction.y });
 };
 
 export const viewAround = ({ left, top, width, height }: Bounds): Bounds => {

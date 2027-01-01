@@ -7,7 +7,7 @@ import { GedcomRecords } from '../gedcom/types';
 import { emptyEvent, newReferenceIndex } from '../tree-editing/constants';
 import { readEventDraft, saveEvent } from '../tree-editing/functions';
 import { upgradeToVersion7 } from '../gedcom-upgrade/functions';
-import { Highlight } from '../copy-highlights/models';
+import { Highlight } from '../copy-highlights/types';
 import { mergePeople } from '../person-merging/functions';
 import {
   addCopies,

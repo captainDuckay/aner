@@ -1,4 +1,4 @@
-import { Highlight } from '../copy-highlights/models';
+import { Highlight } from '../copy-highlights/types';
 import { Size } from '../pan-zoom/models';
 import { PdfPage } from '../pdf/models';
 

@@ -1475,7 +1475,7 @@
     "whyIMadeAner": "Derfor lavede jeg Aner, et gratis slægtstræ med åben kildekode",
     "whyAnerIsFree": "Udvikleren bag Aner fortæller, hvorfor det er gratis, åbent og privat: om at miste kontrollen over sit slægtstræ, om kærlighed til håndværket og om ikke at tvinge nogen.",
     "highlightTheLine": "Marker linjen, der beviser det",
-    "howToHighlightALine": "Gem kirkebogen ved den fødsel, den beviser, og slå en ring om den linje, det handler om. Næste gang åbner den lige der, også på side 205."
+    "howToHighlightALine": "Gem kirkebogen ved den fødsel, den beviser, og slå en ring om den linje, det handler om, understreg den, eller peg på den med en pil. Næste gang åbner den lige der, også på side 205."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1875,7 +1875,7 @@
     "invented": "Familien Linden er opdigtet, og det er kirkebogen også.",
     "keepIt": "Åbn kilden på personens side, tryk på <strong>Gem en kopi her</strong>, og vælg PDF’en eller billedet.",
     "goToThePage": "Åbn kopien, og gå til siden. I en lang bog kan du skrive sidetallet.",
-    "drawIt": "Vælg <strong>Firkant</strong> eller <strong>Cirkel</strong>, og træk hen over det, der er vigtigt.",
+    "drawIt": "Vælg <strong>Firkant</strong>, <strong>Cirkel</strong>, <strong>Understregning</strong> eller <strong>Pil</strong>, og træk hen over det, der er vigtigt. En understregning finder selv på plads under bogstaverne, også når siden buer.",
     "opensThere": "Det er det hele. Fra nu af står der ved kilden, hvilken side det er på, og bogen åbner lige ved linjen.",
     "sourceAlt": "Christen Lindens fødsel i Aner. Under kilden ligger en kopi af kirkebogen, og der står: Markeret på side 205.",
     "oneBook": "Én bog, en hel familie",
@@ -1931,6 +1931,7 @@
       "other": "Vis næste markering"
     },
     "highlightNumber": "Markering {number}",
+    "linePoint": "Punkt {point} i markering {number}",
     "cannotBeShown": "Filen kan ikke vises her. Gem en kopi, og åbn den i et andet program.",
     "highlighted": "Markerede en del af {name}",
     "movedHighlight": "Flyttede en markering i {name}",
@@ -1940,8 +1941,14 @@
   "highlightTools": {
     "box": "Firkant",
     "circle": "Cirkel",
+    "underline": "Understregning",
+    "arrow": "Pil",
     "remove": "Fjern markering",
-    "howToDraw": "Træk hen over det, der er vigtigt."
+    "howToDraw": "Træk hen over det, der er vigtigt.",
+    "howToUnderline": "Træk langs linjen med skrift. Cirka er nok, for stregen finder selv på plads under bogstaverne.",
+    "howToPoint": "Begynd, hvor der er plads, og slip på det sted, pilen skal pege på.",
+    "howToBend": "Træk i prikkerne for at rette stregen.",
+    "howToAim": "Træk i prikkerne for at flytte enderne."
   },
   "pageTurner": {
     "page": "Side",

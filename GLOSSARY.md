@@ -111,7 +111,7 @@ A picture, a document or a recording of what a **Source** said, held with the **
 _Avoid_: Copy, kept copy, attachment
 
 **Highlight**:
-A box or a circle on one page of a **Source Copy**, around the part that proves the **Fact**. It belongs to the **Reference**, and the copy itself is not changed.
+A box, a circle, an underline or an arrow on one page of a **Source Copy**, at the part that proves the **Fact**. It belongs to the **Reference**, and the copy itself is not changed.
 _Avoid_: Annotation, marker, selection
 
 **Repeated Source**:

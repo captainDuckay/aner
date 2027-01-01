@@ -1,5 +1,5 @@
-import { viewAround } from '../copy-highlights/functions';
-import { Highlight } from '../copy-highlights/models';
+import { boundsOf, viewAround } from '../copy-highlights/functions';
+import { Highlight } from '../copy-highlights/types';
 import { wholePage } from '../copy-highlights/constants';
 import { Bounds, Size } from '../pan-zoom/models';
 import { PdfFile } from '../pdf/models';
@@ -31,7 +31,7 @@ export const highlightsOn = (
     .filter(({ highlight }) => highlight.page === page);
 
 export const findStartBounds = (highlight: Highlight, { width, height }: Size): Bounds => {
-  const view = viewAround(highlight);
+  const view = viewAround(boundsOf(highlight));
   return {
     left: (view.left / wholePage) * width,
     top: (view.top / wholePage) * height,

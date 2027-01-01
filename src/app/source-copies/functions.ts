@@ -1,6 +1,6 @@
 import { withoutChangeDates } from '../change-dates/functions';
 import { putHighlights } from '../copy-highlights/functions';
-import { Highlight } from '../copy-highlights/models';
+import { Highlight } from '../copy-highlights/types';
 import { buildFamilyTree, peopleWithIds } from '../family-tree/functions';
 import { Reference, Family, FamilyTree, Person, SourceCopy } from '../family-tree/models';
 import { referencedId, valueOf } from '../gedcom/functions';

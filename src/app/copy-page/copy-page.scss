@@ -16,6 +16,7 @@ img,
 .sheet {
   position: absolute;
   inset: 0;
+  z-index: 2;
   cursor: crosshair;
   touch-action: none;
 }

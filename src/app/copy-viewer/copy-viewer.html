@@ -92,7 +92,7 @@
     @if (editor.canEdit && !hasProblem()) {
       <app-highlight-tools
         [(tool)]="tool"
-        [hasSelected]="selected() !== undefined"
+        [selected]="selectedShape()"
         (place)="place($event)"
         (remove)="removeAt(selected())"
       />

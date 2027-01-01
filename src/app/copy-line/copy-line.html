@@ -1,0 +1,37 @@
+<svg
+  #line
+  app-drawn-line
+  role="button"
+  tabindex="0"
+  [mark]="shown()"
+  [page]="page()"
+  [scale]="scale()"
+  [attr.aria-label]="label()"
+  [attr.aria-pressed]="canEdit() ? isSelected() : null"
+  [class.can-move]="canMove()"
+  (click)="choose.emit()"
+  (keydown)="onKeydown($event)"
+  (keyup)="finishKeys()"
+  (blur)="finishKeys()"
+  (pointerdown)="startMoving($event)"
+  (pointermove)="continueMoving($event)"
+  (pointerup)="finishMoving()"
+  (pointercancel)="cancelMoving()"
+></svg>
+@for (handle of handles(); track handle.name) {
+  <button
+    type="button"
+    [attr.aria-label]="
+      'copyViewer.linePoint' | translate: { point: handle.index + 1, number: number() }
+    "
+    [style.left.%]="handle.x"
+    [style.top.%]="handle.y"
+    (keydown)="onKeydown($event, handle.index)"
+    (keyup)="finishKeys()"
+    (blur)="finishKeys()"
+    (pointerdown)="startMoving($event, handle.index)"
+    (pointermove)="continueMoving($event)"
+    (pointerup)="finishMoving()"
+    (pointercancel)="cancelMoving()"
+  ></button>
+}

@@ -1,4 +1,4 @@
-import { Highlight } from '../copy-highlights/models';
+import { Highlight } from '../copy-highlights/types';
 import { GedcomDate } from '../dates/models';
 import { RecordPlace } from '../gedcom/models';
 import { AssociateRole, Doubt, Evidence, ParentKind, Sex } from './types';

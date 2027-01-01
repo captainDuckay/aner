@@ -1,0 +1,6 @@
+<svg:path class="reach" [attr.d]="line()" />
+<svg:path class="edge" [attr.d]="line() + head()" />
+<svg:path class="ink" [attr.d]="line()" />
+@if (head()) {
+  <svg:path class="head" [attr.d]="head()" />
+}

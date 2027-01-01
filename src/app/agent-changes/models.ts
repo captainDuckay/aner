@@ -1,6 +1,6 @@
 import { HighlightShape } from '../copy-highlights/types';
 import { AssociateRole, Sex } from '../family-tree/types';
-import { Bounds } from '../pan-zoom/models';
+import { Bounds, Point } from '../pan-zoom/models';
 import { RecordChange } from '../tree-editing/types';
 import { eventTypes } from '../agent-answers/constants';
 
@@ -59,9 +59,10 @@ export interface FileFacts {
   readonly isMainPhoto?: boolean;
 }
 
-export interface HighlightFacts extends Bounds {
+export interface HighlightFacts extends Partial<Bounds> {
   readonly page?: number;
   readonly shape?: HighlightShape;
+  readonly points?: readonly Point[];
 }
 
 export interface SearchFacts {

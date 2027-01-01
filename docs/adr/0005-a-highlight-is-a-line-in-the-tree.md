@@ -11,6 +11,13 @@ A source can be a PDF of 465 pages where a few lines on page 205 are what proves
 
 The words are those of [Media Fragments](https://www.w3.org/TR/media-frags/), and `page` is how a link leads to a page in a PDF, so the line can be understood without Aner. A circle has `&shape=circle` at the end. A highlight without a page is on the first one, or on a picture.
 
+An underline and an arrow are points instead, because writing in an old book is rarely straight. An underline is a smooth curve through all of its points. An arrow goes from the first point to the second, which is the place it points at:
+
+```
+4 _ANERHIGHLIGHT page=205&points=percent:12.1,31,30.5,30.2,48.9,30.6&shape=underline
+4 _ANERHIGHLIGHT page=205&points=percent:70,40,52.3,31.5&shape=arrow
+```
+
 It is under the reference and not with the file, because one book can prove many things on many pages. The book itself is then only kept once.
 
 ## Considered Options
@@ -18,6 +25,8 @@ It is under the reference and not with the file, because one book can prove many
 - **Drawing in the PDF or the picture.** Rejected because it changes what the source said, takes a whole new copy of the file for every highlight, and cannot be undone.
 - **Cutting the part out as a picture.** Rejected because the rest of the page is what makes it a proof, and because it takes far more room than 50 letters.
 - **`CROP`, which GEDCOM 7 has.** Rejected because it counts in pixels and has no page, which says nothing about a PDF, and because other programs then show only that part.
+- **`xywh` for a line as well, with the points after it.** Media Fragments has no lines, and a box around one would let other programs find it. Rejected because the same place would be written twice, and the two could say different things.
+- **Keeping only the ends of an underline, and finding the writing again each time.** Rejected because it would move when the way of finding it changes, and nobody could correct it.
 - **Pixels instead of percent.** Rejected because a page in a PDF has none, and because published photos are made smaller.
 
 ## Consequences

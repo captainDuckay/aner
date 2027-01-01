@@ -1,4 +1,8 @@
 const pageSize = { width: 595, height: 842 };
+const baseline = 700;
+
+// How far down the page the line of text stands.
+export const writtenAt = 1 - baseline / pageSize.height;
 
 // A book with a line of text on every page, in a font that the file does not hold.
 export const makeBook = (pageCount: number): Buffer => {
@@ -9,7 +13,7 @@ export const makeBook = (pageCount: number): Buffer => {
     `<< /Type /Pages /Count ${pageCount} /Kids [${pages.map((page) => `${pageId(page)} 0 R`).join(' ')}] >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>',
     ...pages.flatMap((page) => {
-      const text = `BT /F1 24 Tf 72 700 Td (Page ${page} of the parish register) Tj ET`;
+      const text = `BT /F1 24 Tf 72 ${baseline} Td (Page ${page} of the parish register) Tj ET`;
       return [
         `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageSize.width} ${pageSize.height}] /Resources << /Font << /F1 3 0 R >> >> /Contents ${pageId(page) + 1} 0 R >>`,
         `<< /Length ${text.length} >>\nstream\n${text}\nendstream`,

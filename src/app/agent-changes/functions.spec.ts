@@ -422,6 +422,15 @@ describe('what an agent can do with files', () => {
     expect(drawnSource.copies).toMatchObject([{ highlights: [{ ...line, shape: 'box' }] }]);
     const cleared = change(drawn, planHighlights(drawn, 'I1', copyId, []));
     expect(writeGedcom(cleared.records)).toBe(writeGedcom(kept.records));
+    const points = [10, 40].map((x) => ({ x, y: 12 }));
+    const underlined = change(
+      kept,
+      planHighlights(kept, 'I1', copyId, [{ shape: 'underline', points }]),
+    );
+    const [{ sources: [lined] = [] }] = read(underlined, 'I1').events ?? [];
+    expect(lined.copies).toMatchObject([{ highlights: [{ shape: 'underline', points }] }]);
+    expect(() => planHighlights(kept, 'I1', copyId, [{ shape: 'arrow' }])).toThrow('points');
+    expect(() => planHighlights(kept, 'I1', copyId, [{ left: 1, top: 1 }])).toThrow('width');
     const tooWide = { ...line, left: 90 };
     expect(() => planHighlights(kept, 'I1', copyId, [tooWide])).toThrow('percent');
     expect(() => planHighlights(kept, 'I1', idOf(tree, 'letter.pdf'), [line])).toThrow('copies');

@@ -28,13 +28,25 @@ export const highlights = {
     type: 'object',
     properties: {
       page: { type: 'integer', description: 'The page in the PDF, counted from 1.' },
-      shape: { type: 'string', enum: ['box', 'circle'] },
+      shape: { type: 'string', enum: ['box', 'circle', 'underline', 'arrow'] },
       left: percent('From the left edge, in percent of the width of the page.'),
       top: percent('From the top edge, in percent of the height of the page.'),
       width: percent('In percent of the width of the page.'),
       height: percent('In percent of the height of the page.'),
+      points: {
+        type: 'array',
+        description:
+          'Only for an underline and an arrow, instead of left, top, width and height. An underline goes through 2 to 20 points just below the writing, so it can follow a curved line. An arrow goes from the first point to the second, which is the place it points at.',
+        items: {
+          type: 'object',
+          properties: {
+            x: percent('From the left edge, in percent of the width of the page.'),
+            y: percent('From the top edge, in percent of the height of the page.'),
+          },
+          required: ['x', 'y'],
+        },
+      },
     },
-    required: ['left', 'top', 'width', 'height'],
   },
 } as const;
 

@@ -1475,7 +1475,7 @@
     "whyIMadeAner": "Why I made Aner, a free and open source family tree",
     "whyAnerIsFree": "The developer behind Aner tells why it is free, open source and private: about losing control of a family tree, the love of the craft, and not forcing anyone.",
     "highlightTheLine": "Highlight the line that proves it",
-    "howToHighlightALine": "Keep the parish register with the birth it proves, and draw a box or a circle around the line that matters. Next time it opens right there, also on page 205."
+    "howToHighlightALine": "Keep the parish register with the birth it proves, and draw a box or a circle around the line that matters, underline it, or point at it with an arrow. Next time it opens right there, also on page 205."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1875,7 +1875,7 @@
     "invented": "The Linden family is invented, and so is the register.",
     "keepIt": "Open the source on the person’s page, press <strong>Keep a copy</strong> and choose the PDF or the picture.",
     "goToThePage": "Open the copy, and go to the page. In a long book you can type the number.",
-    "drawIt": "Choose <strong>Box</strong> or <strong>Circle</strong>, and drag across the part that matters.",
+    "drawIt": "Choose <strong>Box</strong>, <strong>Circle</strong>, <strong>Underline</strong> or <strong>Arrow</strong>, and drag across the part that matters. An underline finds its own place under the letters, also when the page curves.",
     "opensThere": "That is all. From now on the source says which page it is on, and the book opens right at the line.",
     "sourceAlt": "The birth of Christen Linden in Aner. Under the source is a copy of the parish register, with the words: Highlighted on page 205.",
     "oneBook": "One book, a whole family",
@@ -1931,6 +1931,7 @@
       "other": "Show the next highlight"
     },
     "highlightNumber": "Highlight {number}",
+    "linePoint": "Point {point} of highlight {number}",
     "cannotBeShown": "This file cannot be shown here. Save a copy, and open it in another program.",
     "highlighted": "Highlighted a part of {name}",
     "movedHighlight": "Moved a highlight in {name}",
@@ -1940,8 +1941,14 @@
   "highlightTools": {
     "box": "Box",
     "circle": "Circle",
+    "underline": "Underline",
+    "arrow": "Arrow",
     "remove": "Remove highlight",
-    "howToDraw": "Drag across the part that matters."
+    "howToDraw": "Drag across the part that matters.",
+    "howToUnderline": "Drag along the line of writing. Roughly is enough, the underline finds its place under the letters.",
+    "howToPoint": "Start where there is room, and let go at the place to point at.",
+    "howToBend": "Drag the dots to correct the line.",
+    "howToAim": "Drag the dots to move the ends."
   },
   "pageTurner": {
     "page": "Page",

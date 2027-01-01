@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 import { moveWithKey } from '../copy-highlights/functions';
-import { Highlight } from '../copy-highlights/models';
+import { HighlightedArea } from '../copy-highlights/types';
 import { translate } from '../language/functions';
 
 @Component({
@@ -31,11 +31,11 @@ import { translate } from '../language/functions';
   },
 })
 export class CopyHighlight {
-  readonly highlight = input.required<Highlight>();
+  readonly highlight = input.required<HighlightedArea>();
   readonly number = input.required<number>();
   readonly isSelected = input(false);
   readonly canEdit = input(false);
-  readonly move = output<Highlight>();
+  readonly move = output<HighlightedArea>();
   readonly remove = output();
 
   protected readonly label = computed(() =>

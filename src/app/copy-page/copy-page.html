@@ -1,37 +1,55 @@
 @if (page().address; as address) {
-  <img alt="" draggable="false" [src]="address" />
+  <img #picture alt="" draggable="false" [src]="address" />
 } @else {
   <div #paper class="paper"></div>
 }
 @for (numbered of highlights(); track numbered.index) {
-  <button
-    app-copy-highlight
-    [highlight]="numbered.highlight"
-    [number]="numbered.index + 1"
-    [isSelected]="selected() === numbered.index"
-    [canEdit]="canEdit()"
-    (click)="selected.set(numbered.index)"
-    (move)="move.emit({ index: numbered.index, highlight: $event })"
-    (remove)="remove.emit(numbered.index)"
-  ></button>
+  @let highlight = numbered.highlight;
+  @if (isLine(highlight)) {
+    <app-copy-line
+      [highlight]="highlight"
+      [number]="numbered.index + 1"
+      [page]="page()"
+      [scale]="scale()"
+      [isSelected]="selected() === numbered.index"
+      [canEdit]="canEdit()"
+      (choose)="selected.set(numbered.index)"
+      (move)="move.emit({ index: numbered.index, highlight: $event })"
+      (remove)="remove.emit(numbered.index)"
+    />
+  } @else {
+    <button
+      app-copy-highlight
+      [highlight]="highlight"
+      [number]="numbered.index + 1"
+      [isSelected]="selected() === numbered.index"
+      [canEdit]="canEdit()"
+      (click)="selected.set(numbered.index)"
+      (move)="move.emit({ index: numbered.index, highlight: $event })"
+      (remove)="remove.emit(numbered.index)"
+    ></button>
+  }
 }
-@if (tool(); as shape) {
+@if (tool()) {
   <div
     class="sheet"
     (pointerdown)="startDrawing($event)"
     (pointermove)="continueDrawing($event)"
     (pointerup)="finishDrawing()"
-    (pointercancel)="stroke.set(undefined)"
+    (pointercancel)="stroke.set([])"
   >
-    @if (drawn(); as box) {
+    @if (drawnArea(); as box) {
       <div
         class="drawn"
-        [class.is-circle]="shape === 'circle'"
+        [class.is-circle]="box.shape === 'circle'"
         [style.left.%]="box.left"
         [style.top.%]="box.top"
         [style.width.%]="box.width"
         [style.height.%]="box.height"
       ></div>
+    }
+    @if (drawnLine(); as line) {
+      <svg app-drawn-line aria-hidden="true" [mark]="line" [page]="page()" [scale]="scale()"></svg>
     }
   </div>
 }
