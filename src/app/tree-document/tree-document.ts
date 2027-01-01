@@ -19,7 +19,7 @@ import { LinkedFile, OpenedTree, StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { RecordChange } from '../tree-editing/types';
 import { TreeRoute } from '../tree-route/tree-route';
-import { advance, startHistory, stepBack, stepForward } from './functions';
+import { advance, startHistory, stepBack, stepForward, timeAfter } from './functions';
 import { History, SavedFile } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -125,12 +125,13 @@ export class TreeDocument {
 
   // The tree can change, or another one be opened, while a file is written.
   markSaved({ treeId, records, file, includesPhotos }: SavedFile): void {
-    if (!treeId || this.#entry()?.id !== treeId) return;
-    this.#savedVersions = new WeakSet([records]);
+    const entry = this.#entry();
+    if (!treeId || entry?.id !== treeId) return;
     const isCurrent = this.records() === records;
+    this.#savedVersions = new WeakSet(isCurrent ? [records] : []);
     this.#updateEntry({
-      ...(isCurrent && { keptAt: Date.now() }),
-      ...(isCurrent && includesPhotos && { photosKeptAt: Date.now() }),
+      ...(isCurrent && { keptAt: timeAfter(entry.changedAt) }),
+      ...(isCurrent && includesPhotos && { photosKeptAt: timeAfter(entry.photosChangedAt) }),
       ...(file && { file, fileName: file.handle.name }),
     });
   }
@@ -141,7 +142,7 @@ export class TreeDocument {
   }
 
   markPhotosChanged(): void {
-    this.#updateEntry({ photosChangedAt: Date.now() });
+    this.#updateEntry({ photosChangedAt: timeAfter(this.#entry()?.photosKeptAt) });
   }
 
   replaceWith(records: GedcomRecords, file: LinkedFile): void {
@@ -156,7 +157,7 @@ export class TreeDocument {
     this.#history.set(history);
     const keptAt = this.#entry()?.keptAt ?? 0;
     const isSaved = this.#savedVersions.has(history.present);
-    this.#updateEntry({ changedAt: isSaved ? keptAt : Date.now() });
+    this.#updateEntry({ changedAt: isSaved ? keptAt : timeAfter(keptAt) });
   }
 
   #updateEntry(change: Partial<StoredTree>): void {

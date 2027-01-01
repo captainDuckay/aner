@@ -95,6 +95,30 @@ test('a tree comes back whole from a backup, and never replaces a newer one', as
     .toBeGreaterThan(0);
 });
 
+test('knows what is saved when the backup is from a device whose clock is ahead', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date('2040-01-01'));
+  await openExample(page);
+  await card(page, 'Clara Linden').click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await choose(page, 'Add photos', picture);
+  await page.getByRole('link', { name: 'Tree', exact: true }).click();
+  const backup = await downloadBackup(page);
+  const file = { name: 'ahead.aner', mimeType: '', buffer: await readFile(await backup.path()) };
+  await page.goto('/#/');
+  await removeTree(page, 'Example: the Linden family');
+
+  await page.clock.setFixedTime(new Date('2027-01-01'));
+  await choose(page, 'Open a GEDCOM file', file);
+  const saved = page.getByText('Saved', { exact: true });
+  await expect(saved).toBeVisible();
+  await renamePerson(page, 'Clara Linden', 'Clara Sofie');
+  await expect(page.getByText('Only in this browser')).toBeVisible();
+  await page.getByRole('button', { name: 'Save file' }).click();
+  await expect(saved).toBeVisible();
+});
+
 test('all trees go into one backup, and come back together', async ({ page }) => {
   await openExample(page);
   await page.goto('/#/');
