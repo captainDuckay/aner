@@ -89,7 +89,9 @@ export class CopyLine {
     }
     if (!this.canEdit()) return;
     const isRemoving = isOnLine && ['Delete', 'Backspace'].includes(event.key);
-    const point = isOnLine && event.shiftKey ? this.shown().points.length - 1 : index;
+    // The end can pass other points and leave them out before its dot is drawn again.
+    const end = this.shown().points.length - 1;
+    const point = isOnLine ? (event.shiftKey ? end : undefined) : Math.min(index, end);
     const moved = moveLineWithKey(this.shown(), event.key, point);
     if (!isRemoving && !moved) return;
     event.preventDefault();
@@ -122,19 +124,24 @@ export class CopyLine {
     this.shown.set(movePoint(line, index, { x: x + by.x, y: y + by.y }));
   }
 
-  protected finishMoving(): void {
-    this.#drag = undefined;
-    this.#isHoldingKey = false;
-    if (this.shown() !== this.highlight()) this.move.emit(this.shown());
+  protected letGo({ isPrimary }: PointerEvent): void {
+    if (isPrimary) this.#finishMoving();
   }
 
   // Pressing a dot takes the focus from the line, which should not end the drag that starts there.
   protected finishKeys(): void {
-    if (!this.#drag) this.finishMoving();
+    if (!this.#drag) this.#finishMoving();
   }
 
-  protected cancelMoving(): void {
+  protected cancelMoving({ isPrimary }: PointerEvent): void {
+    if (!isPrimary) return;
     this.#drag = undefined;
     this.shown.set(this.highlight());
+  }
+
+  #finishMoving(): void {
+    this.#drag = undefined;
+    this.#isHoldingKey = false;
+    if (this.shown() !== this.highlight()) this.move.emit(this.shown());
   }
 }

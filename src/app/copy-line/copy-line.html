@@ -26,8 +26,8 @@
   (blur)="finishKeys()"
   (pointerdown)="startMoving($event)"
   (pointermove)="continueMoving($event)"
-  (pointerup)="finishMoving()"
-  (pointercancel)="cancelMoving()"
+  (pointerup)="letGo($event)"
+  (pointercancel)="cancelMoving($event)"
 ></svg>
 @for (handle of handles(); track handle.name) {
   <button
@@ -42,7 +42,7 @@
     (blur)="finishKeys()"
     (pointerdown)="startMoving($event, handle.index)"
     (pointermove)="continueMoving($event)"
-    (pointerup)="finishMoving()"
-    (pointercancel)="cancelMoving()"
+    (pointerup)="letGo($event)"
+    (pointercancel)="cancelMoving($event)"
   ></button>
 }

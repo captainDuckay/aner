@@ -176,6 +176,8 @@ describe('correcting a line', () => {
 
   it('never makes it too short to see', () => {
     expect(movePoint(arrow, 1, { x: 60, y: 50 })).toBe(arrow);
+    const loop = { ...underline, points: at([10, 30], [40, 30], [10, 30]) };
+    expect(movePoint(loop, 1, { x: 10, y: 30 })).toBe(loop);
   });
 
   it('can be done with the keys', () => {

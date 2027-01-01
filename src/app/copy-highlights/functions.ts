@@ -228,7 +228,10 @@ export const isSameLine = (one: MarkedLine, other: MarkedLine): boolean =>
 export const movePoint = <Line extends MarkedLine>(line: Line, index: number, to: Point): Line => {
   const last = line.points.length - 1;
   const points = line.points.with(index, keepPointOnPage(to));
-  if (index > 0 && index < last) return { ...line, points };
+  if (index > 0 && index < last) {
+    const bent = { ...line, points };
+    return canBeDrawn(bent) ? bent : line;
+  }
   const [end, other] = [points[index], points[last - index]];
   const isBetween = ({ x, y }: Point): boolean =>
     (x - end.x) * (other.x - end.x) + (y - end.y) * (other.y - end.y) > 0;
