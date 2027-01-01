@@ -5,8 +5,10 @@ import {
   buildFamilyTree,
   describeAssociate,
   describeOtherName,
+  otherSiblingsOf,
   parentFamiliesOf,
   parentKindsOf,
+  parentLinkOf,
   parentsOf,
   siblingsOf,
   withChosenParents,
@@ -306,5 +308,72 @@ describe('rebuilding after an edit', () => {
       'I2',
       'I3',
     ]);
+  });
+});
+
+describe('doubt about the parents', () => {
+  const treeWith = (link: string, children = '\n1 CHIL @I1@') =>
+    buildFamilyTree(
+      parseRecords(
+        [
+          `0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@${link}\n1 FAMC @F2@`,
+          '0 @I2@ INDI\n0 @I3@ INDI\n0 @I4@ INDI\n1 FAMC @F1@',
+          `0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I4@${children}`,
+          '0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I1@',
+        ].join('\n'),
+      ),
+    );
+  const annaIn = (tree: ReturnType<typeof treeWith>) => tree.people.get('I1')!;
+
+  it.each([
+    ['challenged', '\n2 STAT challenged\n2 NOTE A guess', 'A guess'],
+    ['CHALLENGED', '\n2 STAT CHALLENGED\n3 PHRASE A guess\n2 NOTE By Bo', 'A guess\n\nBy Bo'],
+  ])('reads %s as uncertain, with what is said about it', (_, link, note) => {
+    const anna = annaIn(treeWith(link));
+    expect(parentLinkOf(anna)).toEqual({ doubt: 'uncertain', note });
+    expect(anna.parentFamilyIds).toEqual(['F1', 'F2']);
+  });
+
+  it('has none when the link is proved, or nothing is said', () => {
+    expect(parentLinkOf(annaIn(treeWith('\n2 STAT proven'))).doubt).toBeUndefined();
+    expect(parentLinkOf(annaIn(treeWith(''))).doubt).toBeUndefined();
+  });
+
+  it.each([
+    ['listed in the family', '\n1 CHIL @I1@'],
+    ['not listed in the family', ''],
+  ])('leaves disproved parents out, also when the child is %s', (_, children) => {
+    const tree = treeWith('\n2 STAT disproven', children);
+    const anna = annaIn(tree);
+    expect(parentsOf(tree, anna).father?.id).toBe('I3');
+    expect(anna.parentFamilyIds).toEqual(['F2']);
+    expect(anna.disprovedFamilyIds).toEqual(['F1']);
+    expect(tree.families.get('F1')?.childIds).toEqual(['I4']);
+    expect(siblingsOf(tree, tree.people.get('I4')!)).toEqual([]);
+  });
+
+  it('does not make siblings of the children in a family that is only possible', () => {
+    const tree = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 FAMC @F2@\n1 FAMC @F1@\n2 STAT challenged',
+          '0 @I2@ INDI\n1 FAMS @F1@\n0 @I3@ INDI\n1 FAMS @F2@\n0 @I4@ INDI\n1 FAMC @F1@',
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I4@\n1 CHIL @I1@',
+          '0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I1@',
+        ].join('\n'),
+      ),
+    );
+    expect(otherSiblingsOf(tree, annaIn(tree))).toEqual([]);
+  });
+
+  it('is read again when only the child was changed', () => {
+    const records = parseRecords(
+      '0 @I1@ INDI\n1 FAMC @F1@\n0 @I2@ INDI\n0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+    );
+    const [changed] = parseRecords('0 @I1@ INDI\n1 FAMC @F1@\n2 STAT disproven');
+    expect(annaIn(buildFamilyTree(records)).parentFamilyIds).toEqual(['F1']);
+    const after = buildFamilyTree([changed, ...records.slice(1)]);
+    expect(after.families.get('F1')?.childIds).toEqual([]);
+    expect(annaIn(buildFamilyTree(records)).parentFamilyIds).toEqual(['F1']);
   });
 });

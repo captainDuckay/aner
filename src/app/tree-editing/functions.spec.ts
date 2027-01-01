@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import {
   buildFamilyTree,
   parentKindsOf,
+  parentLinkOf,
   parentsOf,
   partnershipsOf,
   siblingsOf,
@@ -24,9 +25,11 @@ import {
   saveEvent,
   saveNote,
   setParentKinds,
+  setParentLink,
   stampHeader,
   unlinkRelative,
   updatePerson,
+  withoutTags,
 } from './functions';
 import { Relation } from './types';
 
@@ -265,6 +268,51 @@ describe('setParentKinds', () => {
     const mixed = setParentKinds(adopted, target, { father: 'step', mother: 'birth' });
     expect(parentKindsOf(personIn(mixed, 'I1'))).toEqual({ father: 'step', mother: 'birth' });
     expect(writeGedcom(mixed)).not.toContain('PEDI');
+  });
+});
+
+describe('setParentLink', () => {
+  const family = addRelative(start, link('I1', 'father'), named('Father'));
+  const target = { familyId: 'F1', childId: 'I1' };
+
+  it('writes the doubt and the reason under the link of the child', () => {
+    const doubted = setParentLink(family, target, { doubt: 'uncertain', note: 'A guess' });
+    expect(writeGedcom(doubted)).toContain('1 FAMC @F1@\n2 STAT challenged\n2 NOTE A guess\n');
+    expect(
+      writeGedcom(setParentLink(asVersion7(family), target, { doubt: 'disproved' })),
+    ).toContain('1 FAMC @F1@\n2 STAT DISPROVEN\n');
+  });
+
+  it('keeps the reason when only the answer changes, and the other way round', () => {
+    const doubted = setParentLink(family, target, { doubt: 'uncertain', note: 'A guess' });
+    const explained = setParentLink(doubted, target, { note: 'Baptism, no. 4' });
+    expect(parentLinkOf(personIn(explained, 'I1'))).toEqual({
+      doubt: 'uncertain',
+      note: 'Baptism, no. 4',
+    });
+    const sure = setParentLink(explained, target, { doubt: undefined });
+    expect(writeGedcom(sure)).not.toContain('STAT');
+    expect(parentLinkOf(personIn(sure, 'I1')).note).toBe('Baptism, no. 4');
+    expect(setParentLink(sure, target, { note: '' })).toEqual(family);
+  });
+
+  it('brings disproved parents back, also when the family did not list the child', () => {
+    const disproved = setParentLink(family, target, { doubt: 'disproved' });
+    expect(personIn(disproved, 'I1').parentFamilyIds).toEqual([]);
+    const unlisted = disproved.map((record) =>
+      record.id === 'F1' ? withoutTags(record, ['CHIL']) : record,
+    );
+    for (const records of [disproved, unlisted]) {
+      const back = setParentLink(records, target, { doubt: undefined });
+      expect(personIn(back, 'I1').parentFamilyIds).toEqual(['F1']);
+    }
+  });
+
+  it('does not offer disproved parents as new ones', () => {
+    const tree = buildFamilyTree(setParentLink(family, target, { doubt: 'disproved' }));
+    const [anna, father] = ['I1', 'I2'].map((id) => tree.people.get(id)!);
+    expect(canBeRelative(tree, anna, 'father')(father)).toBe(false);
+    expect(canBeRelative(tree, father, 'child')(anna)).toBe(false);
   });
 });
 

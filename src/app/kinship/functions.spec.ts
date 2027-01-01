@@ -8,6 +8,7 @@ import {
   findRelationPath,
   findSharedDescendant,
   tellStepsNotByBirth,
+  tellUncertainSteps,
 } from './functions';
 
 const people: Readonly<Record<string, string>> = {
@@ -137,6 +138,45 @@ describe('a way that is not by birth all along', () => {
     const path = findRelationPath(adopted, anna, jens);
     expect(path && tellStepsNotByBirth(adopted, path)).toEqual(['Anna was adopted by Hans.']);
     expect(createRelationFinder(adopted, anna)(hans)).toBe('Adoptive father');
+  });
+});
+
+describe('a way that is uncertain', () => {
+  const doubted = buildFamilyTree(
+    parseRecords(
+      [
+        '0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@',
+        '0 @I2@ INDI\n1 NAME Hans //\n1 SEX M\n1 DEAT Y\n1 FAMC @F2@\n2 STAT challenged',
+        '0 @I3@ INDI\n1 NAME Jens //\n1 SEX M',
+        '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+        '0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I2@',
+      ].join('\n'),
+    ),
+  );
+  const [anna, , jens] = doubted.people.values();
+
+  it('says which step it is', () => {
+    const path = findRelationPath(doubted, anna, jens);
+    expect(path && tellUncertainSteps(path)).toEqual([
+      'It is uncertain whether Hans was a child of Jens.',
+    ]);
+  });
+
+  it('makes no relatives of a family that is only possible', () => {
+    const possible = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 NAME Anna //\n1 FAMC @F1@\n1 FAMC @F2@\n2 STAT challenged',
+          '0 @I2@ INDI\n1 NAME Hans //\n1 FAMS @F1@',
+          '0 @I3@ INDI\n1 NAME Jens //\n1 FAMS @F2@',
+          '0 @I4@ INDI\n1 NAME Bo //\n1 FAMC @F2@',
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@',
+          '0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I1@\n1 CHIL @I4@',
+        ].join('\n'),
+      ),
+    );
+    const [child, , , bo] = possible.people.values();
+    expect(createRelationFinder(possible, bo)(child)).toBe('');
   });
 });
 

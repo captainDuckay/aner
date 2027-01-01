@@ -143,6 +143,7 @@ Data can only be shipped with Aner when its licence allows it. That is why the c
 Most programs write version 5.5.1, and some write 7.0. Aner reads both, and saves a file in the version it came in, so the program it came from can read it again. A new tree gets 5.5.1, because every program can open that.
 
 - Inside Aner, write a record with the words of 5.5.1: `TYPE married`, `RELA Godparent`, `DATE (at harvest)`. `gedcom-versions/` turns them into what the version of the file asks for when it is saved, in both directions. That also covers what is taken from a file of the other version.
+- How sure it is that a child belongs to its parents is `STAT` under `FAMC`, which means both parents at once, with the reason in a `NOTE`. Parents that are `disproven` are left out of `childIds` and `parentFamilyIds`, so no chart or relation has to think of them. Anything that guards private people has to look at `disprovedChildIds` and `disprovedFamilyIds` too.
 - Read both forms. `dateOf` reads a date, also one that is told in words.
 - "Download a copy as GEDCOM 7" changes the shape of an older file as well, such as photos and shared notes (`gedcom-upgrade/`). What version 7 has no place for becomes an extension: a tag that starts with `_`. There is no way back to 5.5.1, because the older version cannot hold everything.
 - Whatever Aner does not know stays in the file. Never drop a line because it looks wrong.

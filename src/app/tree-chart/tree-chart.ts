@@ -97,7 +97,10 @@ export class TreeChart {
       : undefined;
   });
   protected readonly hasDashes = computed(() =>
-    Boolean(this.chart()?.links.some(({ isByBirth }) => !isByBirth)),
+    Boolean(this.chart()?.links.some(({ isByBirth, isUncertain }) => !isByBirth && !isUncertain)),
+  );
+  protected readonly hasDots = computed(() =>
+    Boolean(this.chart()?.links.some(({ isUncertain }) => isUncertain)),
   );
   protected readonly personOutsideChart = computed(() => {
     const selected = this.store.selected();

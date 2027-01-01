@@ -52,6 +52,16 @@ describe('writePersonPages', () => {
     expect(factsIn(soren)).not.toHaveProperty('deathDate');
   });
 
+  it('tells search engines only the parents that are certain', () => {
+    expect(factsIn(soren).parent).toHaveLength(1);
+    const doubted = write(family.replace('1 FAMC @F1@', '1 FAMC @F1@\n2 STAT challenged'));
+    const page = doubted.get('people/soren-aero-I1/index.html') ?? '';
+    expect(factsIn(page).parent).toBeUndefined();
+    expect(page).toContain('It is uncertain whether Søren was a child of Ane Ærø.');
+    const mother = doubted.get('people/ane-aero-I2/index.html') ?? '';
+    expect(JSON.stringify(factsIn(mother).children ?? [])).not.toContain('Søren');
+  });
+
   it('says nothing that needs the address when it is not known', () => {
     const unplaced = writePersonPages({
       tree: buildFamilyTree(parseRecords(family)),

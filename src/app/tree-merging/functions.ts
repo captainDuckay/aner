@@ -11,12 +11,20 @@ import {
   createIds,
   findAt,
   replaceChildAt,
-  withChildren,
+  withoutTags,
 } from '../tree-editing/functions';
 
 interface Import {
   readonly added: GedcomRecord[];
   readonly bring: (record: GedcomRecord) => GedcomRecord | undefined;
+}
+
+interface Member {
+  readonly tag: string;
+  readonly id: string;
+  readonly theirId: string;
+  readonly isNew: boolean;
+  readonly child: GedcomRecord;
 }
 
 const noteTags = ['NOTE', 'SNOTE'];
@@ -130,12 +138,6 @@ export const takeDifferences = (
   );
 };
 
-const withoutTags = (record: GedcomRecord, tags: readonly string[]): GedcomRecord =>
-  withChildren(
-    record,
-    record.children.filter(({ tag }) => !tags.includes(tag)),
-  );
-
 const freeSlot = (family: GedcomRecord, wanted: string): string | undefined =>
   [wanted, ...partnerTags].find((tag) => !childWithTag(family, tag));
 
@@ -152,6 +154,7 @@ export const takePeople = (
     ...personIds.map((id) => [id, createId('INDI')] as const),
   ]);
   const changed = new Map(mine.flatMap((record) => (record.id ? [[record.id, record]] : [])));
+  const theirRecords = new Map(theirs.map((record) => [record.id, record]));
   const newIds = new Set<string>();
   const { added, bring } = startImport(mine, theirs, { people, families: new Map() });
 
@@ -164,31 +167,44 @@ export const takePeople = (
     newIds.add(id);
   }
 
-  const link = (personId: string, familyId: string, tag: string) => {
+  // The link tells how the child belongs there, and how sure that is.
+  const bringLinkDetails = (theirId: string, theirFamilyId: string, linkTag: string) =>
+    theirRecords
+      .get(theirId)
+      ?.children.find(({ tag, value }) => tag === linkTag && referencedId(value) === theirFamilyId)
+      ?.children.flatMap((detail) => bring(detail) ?? []) ?? [];
+
+  const link = (
+    { id: personId, theirId, tag }: Member,
+    familyId: string,
+    theirFamilyId: string,
+  ) => {
     const person = changed.get(personId);
     const value = pointerTo(familyId);
     const linkTag = tag === 'CHIL' ? 'FAMC' : 'FAMS';
     if (!person || person.children.some((child) => child.tag === linkTag && child.value === value))
       return;
-    changed.set(personId, addChild(person, { tag: linkTag, id: undefined, value, children: [] }));
+    const children = bringLinkDetails(theirId, theirFamilyId, linkTag);
+    changed.set(personId, addChild(person, { tag: linkTag, id: undefined, value, children }));
   };
 
   for (const family of theirs) {
     if (family.tag !== 'FAM' || !family.id || pairs.disagreeingFamilies.has(family.id)) continue;
-    const members = family.children.flatMap((child) => {
+    const members = family.children.flatMap((child): readonly Member[] => {
       const theirId = referencedId(child.value);
       const id = memberTags.includes(child.tag) ? people.get(theirId) : undefined;
-      return id ? [{ tag: child.tag, id, isNew: wanted.has(theirId), child }] : [];
+      return id ? [{ tag: child.tag, id, theirId, isNew: wanted.has(theirId), child }] : [];
     });
     if (!members.some(({ isNew }) => isNew)) continue;
     const myFamily = changed.get(pairs.families.get(family.id) ?? '');
     if (myFamily?.id) {
       let grown = myFamily;
-      for (const { tag, id, isNew, child } of members) {
+      for (const member of members) {
+        const { tag, id, isNew, child } = member;
         const slot = tag === 'CHIL' ? tag : freeSlot(grown, tag);
         if (!isNew || !slot) continue;
         grown = addChild(grown, { ...child, tag: slot, value: pointerTo(id) });
-        link(id, myFamily.id, tag);
+        link(member, myFamily.id, family.id);
       }
       changed.set(myFamily.id, grown);
     } else if (members.length > 1) {
@@ -203,7 +219,8 @@ export const takePeople = (
       }));
       changed.set(id, { ...copy, id, children: [...children, ...copy.children] });
       newIds.add(id);
-      members.forEach((member) => link(member.id, id, member.tag));
+      const theirFamilyId = family.id;
+      members.forEach((member) => link(member, id, theirFamilyId));
     }
   }
 

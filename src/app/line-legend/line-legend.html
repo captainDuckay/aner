@@ -11,3 +11,9 @@
     {{ 'lineLegend.notByBirth' | translate }}
   </span>
 }
+@if (hasDots()) {
+  <span class="entry">
+    <span class="dots"></span>
+    {{ 'parentDoubt.uncertain' | translate }}
+  </span>
+}

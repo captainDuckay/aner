@@ -105,6 +105,27 @@ describe('someone who was adopted, and a stepmother', () => {
   });
 });
 
+describe('someone whose parents are uncertain', () => {
+  const tellAnna = (life: string): string => {
+    const tree = buildFamilyTree(
+      parseRecords(
+        `0 @I1@ INDI\n1 NAME Anna /Holm/\n${life}\n1 FAMC @F1@\n2 STAT challenged\n0 @I2@ INDI\n1 NAME Hans /Holm/\n0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@`,
+      ),
+    );
+    const [anna] = tree.people.values();
+    return tellLife(tree, anna);
+  };
+
+  it('is not told as a fact', () => {
+    expect(tellAnna('1 BIRT\n2 DATE 1845')).toBe(
+      'Anna was born in 1845. It is uncertain whether Anna was a child of Hans Holm.',
+    );
+    expect(tellAnna('1 OCCU Teacher')).toContain(
+      'It is uncertain whether Anna is a child of Hans Holm.',
+    );
+  });
+});
+
 describe('the age of small children', () => {
   const tellDeathOf = (born: string, died: string, language: 'en' | 'da' = 'en'): string => {
     showTranslations(language, language === 'da' ? danish : english);

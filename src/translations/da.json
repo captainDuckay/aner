@@ -719,7 +719,9 @@
     "professionalName": "Navn i arbejdet",
     "alsoKnownAs": "Også kendt som",
     "otherName": "Et andet slags",
-    "privatePerson": "Privat person"
+    "privatePerson": "Privat person",
+    "uncertainWasChildOf": "Det er usikkert, om {name} var barn af {parents}.",
+    "uncertainIsChildOf": "Det er usikkert, om {name} er barn af {parents}."
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Gratis skabeloner til stamtræ og anetavle",
@@ -1130,6 +1132,15 @@
     "startFromScratch": "Begynd fra bunden",
     "tryExample": "Prøv et eksempel"
   },
+  "parentDoubt": {
+    "uncertain": "Usikkert",
+    "areTheyParents": "Er det forældrene?",
+    "yes": "Ja",
+    "notCertain": "Ikke sikkert",
+    "no": "Nej",
+    "why": "Hvorfor tror du det?",
+    "saved": "Det er gemt, hvor sikre forældrene er"
+  },
   "openFile": {
     "letGoToOpenIt": "Slip for at åbne den",
     "orDropItAnywhereOn": "eller træk den ind på siden"
@@ -1470,7 +1481,8 @@
     "showInChartWho": "Vis i diagrammet: {parents}",
     "howBelongs": "Hvordan {person} hører til her",
     "connectionChanged": "Forbindelsen er ændret",
-    "others": "Andre personer"
+    "others": "Andre personer",
+    "notTheParents": "Ikke forældrene"
   },
   "saveStatus": {
     "saveWithPhotos": "Gem med billeder",

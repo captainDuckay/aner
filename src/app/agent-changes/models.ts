@@ -35,6 +35,11 @@ export interface Connection {
   readonly isParentOfChildren?: boolean;
 }
 
+export interface ParentJudgement {
+  readonly answer: 'yes' | 'uncertain' | 'no';
+  readonly reason?: string;
+}
+
 export interface EventFacts {
   readonly type?: keyof typeof eventTypes;
   readonly partnerId?: string;

@@ -6,7 +6,7 @@ import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
 import { Person } from '../family-tree/models';
-import { NameKind } from '../family-tree/types';
+import { Doubt, NameKind } from '../family-tree/types';
 import { translate } from '../language/functions';
 import { saveName } from '../name-editing/functions';
 import { NameDraft } from '../name-editing/models';
@@ -35,6 +35,7 @@ import {
   saveEvent,
   saveNote,
   saveSearch,
+  setParentLink,
   updatePerson,
 } from '../tree-editing/functions';
 import { PersonDraft, RelativeLink } from '../tree-editing/models';
@@ -44,6 +45,7 @@ import {
   EventFacts,
   LinkName,
   NameFacts,
+  ParentJudgement,
   PersonFacts,
   PlannedChange,
   SearchFacts,
@@ -193,6 +195,32 @@ export const planConnection = (
     description: translate('relativeForm.isNowConnected', { relative: other.name }),
     change: (records) => linkRelative(records, link, other.id),
     personId: person.id,
+  };
+};
+
+const doubtByAnswer: Readonly<Record<ParentJudgement['answer'], Doubt | undefined>> = {
+  yes: undefined,
+  uncertain: 'uncertain',
+  no: 'disproved',
+};
+
+export const planParentJudgement = (
+  open: OpenTree,
+  personId: string,
+  { answer, reason }: ParentJudgement,
+): PlannedChange => {
+  const person = findPerson(open, personId);
+  const familyId = person.parentFamilyIds[0] ?? person.disprovedFamilyIds[0];
+  if (!familyId) throw new AgentProblem(`${person.name} has no parents in this tree.`);
+  return {
+    description: translate('parentDoubt.saved'),
+    change: (records) =>
+      setParentLink(
+        records,
+        { familyId, childId: personId },
+        { doubt: doubtByAnswer[answer], ...(reason !== undefined && { note: reason }) },
+      ),
+    personId,
   };
 };
 

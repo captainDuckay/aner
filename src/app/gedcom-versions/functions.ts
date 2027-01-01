@@ -1,5 +1,5 @@
 import { GedcomRecord } from '../gedcom/models';
-import { nameTypes, pedigrees, roles } from './constants';
+import { linkStatuses, nameTypes, pedigrees, roles } from './constants';
 
 export const phraseTag = 'PHRASE';
 
@@ -70,6 +70,14 @@ const writeOlderDate = (record: GedcomRecord): GedcomRecord => {
   return value === record.value ? record : { ...record, value };
 };
 
+// Here the versions differ only in capitals, and version 7 has no code for anything else.
+const writeStatus = (record: GedcomRecord, isModern: boolean): GedcomRecord => {
+  const word = record.value.trim().toLowerCase();
+  if (!linkStatuses.includes(word)) return record;
+  const value = isModern ? word.toUpperCase() : word;
+  return value === record.value ? record : { ...record, value };
+};
+
 export const speakVersion = (
   record: GedcomRecord,
   parentTag: string | undefined,
@@ -82,6 +90,8 @@ export const speakVersion = (
       return write(record, nameTypes);
     case 'FAMC PEDI':
       return write(record, pedigrees);
+    case 'FAMC STAT':
+      return writeStatus(record, isModern);
     case 'ASSO RELA':
       return isModern ? { ...writeCode(record, roles), tag: 'ROLE' } : record;
     case 'ASSO ROLE':

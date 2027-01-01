@@ -1,5 +1,5 @@
 import { GedcomDate } from '../dates/models';
-import { parentKindsOf, parentsOf } from '../family-tree/functions';
+import { hasUncertainParents, parentKindsOf, parentsOf } from '../family-tree/functions';
 import { Family, FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
 import { currentLocale, translate } from '../language/functions';
@@ -113,7 +113,7 @@ const measureChildren = (tree: FamilyTree): readonly Measure[] =>
 
 const measureParentAges = (tree: FamilyTree): readonly Measure[] =>
   [...tree.people.values()].flatMap((child) => {
-    if (!isWellKnown(child.birth?.date)) return [];
+    if (!isWellKnown(child.birth?.date) || hasUncertainParents(child)) return [];
     const { father, mother } = parentsOf(tree, child);
     const kinds = parentKindsOf(child);
     return [

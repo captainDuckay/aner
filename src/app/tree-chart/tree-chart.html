@@ -36,6 +36,7 @@
             [attr.d]="link.path"
             [attr.data-line]="link.line"
             [class.not-by-birth]="!link.isByBirth"
+            [class.uncertain]="link.isUncertain"
           />
         }
       </svg>
@@ -52,7 +53,11 @@
         />
       }
     </app-pan-zoom>
-    <app-line-legend [hasLines]="kind() !== 'descendants'" [hasDashes]="hasDashes()" />
+    <app-line-legend
+      [hasLines]="kind() !== 'descendants'"
+      [hasDashes]="hasDashes()"
+      [hasDots]="hasDots()"
+    />
     @if (chart.cards.length === 1) {
       <p class="empty">{{ 'treeChart.noChildrenAreRecordedFor' | translate }}</p>
     }

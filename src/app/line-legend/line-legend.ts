@@ -13,6 +13,7 @@ import { TreeStore } from '../tree-store/tree-store';
 export class LineLegend {
   readonly hasLines = input(true);
   readonly hasDashes = input(false);
+  readonly hasDots = input(false);
 
   readonly #store = inject(TreeStore);
 

@@ -1,4 +1,5 @@
 import {
+  hasUncertainParents,
   kindOfParent,
   parentFamiliesOf,
   parentKindsOf,
@@ -40,11 +41,15 @@ interface AncestorSlot {
   readonly otherParents: OtherParents | undefined;
 }
 
-interface Household {
-  readonly key: string;
-  readonly people: readonly Person[];
+interface ChildBond {
   readonly parentPosition: number;
   readonly isByBirth: boolean;
+  readonly isUncertain: boolean;
+}
+
+interface Household extends ChildBond {
+  readonly key: string;
+  readonly people: readonly Person[];
   readonly toggle: CardToggle | undefined;
 }
 
@@ -304,6 +309,7 @@ const drawAncestors = (
           key: `link:${child.data.key}`,
           line: lineOf(child.data.path),
           isByBirth: isParentByBirth(data.person, child.data.path),
+          isUncertain: data.person !== undefined && hasUncertainParents(data.person),
           path: drawBranch(axis, fork, {
             breadth: child.centre - placed.centre,
             depth: depthOf(axis, child.depth) - half,
@@ -313,12 +319,15 @@ const drawAncestors = (
           key: `stem:${data.key}`,
           line: lineOf(data.path),
           isByBirth: true,
+          isUncertain: false,
           path: drawLine(axis, { breadth, depth: edge }, fork),
         },
       ];
     });
   return { cards, links };
 };
+
+const topmost: ChildBond = { parentPosition: 0, isByBirth: true, isUncertain: false };
 
 const householdBreadth = (orientation: Orientation, peopleCount: number): number =>
   peopleCount * cardBreadth(orientation) + (peopleCount - 1) * partnerGap;
@@ -328,8 +337,7 @@ const buildHousehold = (
   person: Person,
   options: ChartOptions,
   edge: Edge,
-  parentPosition = 0,
-  isByBirth = true,
+  bond: ChildBond = topmost,
   ancestry: readonly string[] = [],
 ): Branch<Household> => {
   const line = [...ancestry, person.id];
@@ -345,8 +353,7 @@ const buildHousehold = (
     data: {
       key,
       people,
-      parentPosition,
-      isByBirth,
+      ...bond,
       toggle: hasChildren
         ? {
             key,
@@ -360,10 +367,14 @@ const buildHousehold = (
     breadth: householdBreadth(options.orientation, people.length),
     children: open
       ? partnerships.flatMap(({ family, partner, children }) => {
-          const position = partner ? people.indexOf(partner) : 0;
+          const parentPosition = partner ? people.indexOf(partner) : 0;
           return children.map((child) => {
-            const isChildByBirth = kindOfParent(child, family, person.id) === 'birth';
-            return buildHousehold(tree, child, options, edge, position, isChildByBirth, line);
+            const childBond = {
+              parentPosition,
+              isByBirth: kindOfParent(child, family, person.id) === 'birth',
+              isUncertain: hasUncertainParents(child, family.id),
+            };
+            return buildHousehold(tree, child, options, edge, childBond, line);
           });
         })
       : [],
@@ -418,6 +429,7 @@ const drawDescendants = (
         key: `pair:${household.data.key}`,
         line: undefined,
         isByBirth: true,
+        isUncertain: false,
         path: `M${ends.join(' L')}`,
       };
     });
@@ -434,6 +446,7 @@ const drawDescendants = (
         key: `link:${child.data.key}`,
         line: undefined,
         isByBirth: child.data.isByBirth,
+        isUncertain: child.data.isUncertain,
         path: drawElbow(axis, from, {
           breadth: personCentre(child, 0) - origin,
           depth: depthOf(axis, child.depth) - half,

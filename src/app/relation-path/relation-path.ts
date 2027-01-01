@@ -7,6 +7,7 @@ import {
   findRelationPath,
   findSharedDescendant,
   tellStepsNotByBirth,
+  tellUncertainSteps,
 } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Translate } from '../language/translate';
@@ -45,6 +46,10 @@ export class RelationPath {
   protected readonly path = computed(() => {
     const [tree, origin] = [this.store.tree(), this.origin()];
     return tree && origin ? findRelationPath(tree, origin, this.person()) : undefined;
+  });
+  protected readonly uncertain = computed(() => {
+    const path = this.path();
+    return path ? tellUncertainSteps(path).join(' ') : '';
   });
   protected readonly notByBirth = computed(() => {
     const [tree, path] = [this.store.tree(), this.path()];

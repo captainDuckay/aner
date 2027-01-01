@@ -157,6 +157,25 @@ describe('drawChart', () => {
     expect(offeredIn('descendants', 'F1').offered).toEqual([]);
   });
 
+  it('tells which links are uncertain, from above and from below', () => {
+    const doubted = buildFamilyTree(
+      parseRecords(
+        [
+          '0 @I1@ INDI\n1 FAMC @F1@\n2 STAT challenged',
+          '0 @I2@ INDI\n1 FAMS @F1@\n1 FAMC @F2@\n0 @I3@ INDI\n1 FAMS @F2@',
+          '0 @F1@ FAM\n1 HUSB @I2@\n1 CHIL @I1@\n0 @F2@ FAM\n1 HUSB @I3@\n1 CHIL @I2@',
+        ].join('\n'),
+      ),
+    );
+    const [child, , grandfather] = doubted.people.values();
+    const uncertainIn = (kind: ChartKind, person: Person) =>
+      drawChart(kind, doubted, person, { ...options('vertical'), offersParents: false })
+        .links.filter(({ isUncertain }) => isUncertain)
+        .map(({ key }) => key);
+    expect(uncertainIn('ancestors', child)).toEqual(['link:up:f']);
+    expect(uncertainIn('descendants', grandfather)).toEqual(['link:down:I3/I2/I1']);
+  });
+
   it('stops when a person is recorded as their own ancestor', () => {
     const looped = buildFamilyTree(
       parseRecords('0 @I1@ INDI\n1 FAMC @F1@\n1 FAMS @F1@\n0 @F1@ FAM\n1 HUSB @I1@\n1 CHIL @I1@'),

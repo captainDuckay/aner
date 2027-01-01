@@ -1,6 +1,6 @@
 import { GedcomDate } from '../dates/models';
 import { deathTags, longestLikelyLifeYears } from '../family-tree/constants';
-import { kindOfParent, parentsIn } from '../family-tree/functions';
+import { hasUncertainParents, kindOfParent, parentsIn } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { oldestLikelyParentYears, unbounded, youngestLikelyParentYears } from './constants';
 
@@ -50,7 +50,11 @@ export const findLatestBirths = (tree: FamilyTree): ((person: Person) => number)
       ...familiesWith(person.partnerFamilyIds).flatMap((family) =>
         family.childIds
           .flatMap((id) => tree.people.get(id) ?? [])
-          .filter((child) => kindOfParent(child, family, person.id) === 'birth')
+          .filter(
+            (child) =>
+              kindOfParent(child, family, person.id) === 'birth' &&
+              !hasUncertainParents(child, family.id),
+          )
           .map((child) => visit(child) - youngestLikelyParentYears),
       ),
     ]),
@@ -59,7 +63,9 @@ export const findLatestBirths = (tree: FamilyTree): ((person: Person) => number)
   return rememberEach((person, visit) =>
     earliest([
       fromDescendants(person),
-      ...familiesWith(person.parentFamilyIds).flatMap((family) =>
+      ...familiesWith(
+        person.parentFamilyIds.filter((id) => !hasUncertainParents(person, id)),
+      ).flatMap((family) =>
         parentsIn(tree, family)
           .filter((parent) => kindOfParent(person, family, parent.id) === 'birth')
           .flatMap((parent) => [

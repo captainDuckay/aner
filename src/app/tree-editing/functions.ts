@@ -1,9 +1,9 @@
 import { changeDateTags } from '../change-dates/constants';
 import { monthCodes } from '../dates/constants';
 import { interpretDate, parseDate } from '../dates/functions';
-import { deathTags } from '../family-tree/constants';
+import { deathTags, doubtWords } from '../family-tree/constants';
 import { titleOfReference } from '../family-tree/functions';
-import { FamilyTree, ParentKinds, Person } from '../family-tree/models';
+import { FamilyTree, ParentKinds, ParentLink, Person } from '../family-tree/models';
 import { AssociateRole, Sex } from '../family-tree/types';
 import {
   childWithTag,
@@ -18,6 +18,7 @@ import {
   valueOf,
 } from '../gedcom/functions';
 import { voidPointer } from '../gedcom-versions/constants';
+import { phraseTag } from '../gedcom-versions/functions';
 import { GedcomRecord } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
@@ -458,6 +459,48 @@ export const setParentKinds = (
   );
 };
 
+export const withoutTags = (record: GedcomRecord, tags: readonly string[]): GedcomRecord =>
+  withChildren(
+    record,
+    record.children.filter(({ tag }) => !tags.includes(tag)),
+  );
+
+const ensureLink = (record: GedcomRecord, tag: 'CHIL' | 'FAMC', id: string): GedcomRecord =>
+  childrenWithTag(record, tag).some(({ value }) => referencedId(value) === id)
+    ? record
+    : addChild(record, createRecord(tag, pointerTo(id)));
+
+const setDoubt = (link: GedcomRecord, doubt: ParentLink['doubt']): GedcomRecord =>
+  doubt ? setChildValue(link, 'STAT', doubtWords[doubt]) : withoutTags(link, ['STAT']);
+
+// The reason can also be told in words under the status, so those go when it is written anew.
+const setLinkNote = (link: GedcomRecord, note: string): GedcomRecord => {
+  const children = link.children
+    .filter(({ tag }) => !noteTags.includes(tag))
+    .map((child) => (child.tag === 'STAT' ? withoutTags(child, [phraseTag]) : child));
+  return withChildren(link, [
+    ...children,
+    ...(note.trim() ? [createRecord('NOTE', note.trim())] : []),
+  ]);
+};
+
+export const setParentLink = (
+  records: GedcomRecords,
+  { familyId, childId }: ChildLink,
+  changes: Partial<ParentLink>,
+): GedcomRecords => {
+  const isDisproved = changes.doubt === 'disproved';
+  const withFamily = changeRecord(records, familyId, (family) =>
+    'doubt' in changes && !isDisproved ? ensureLink(family, 'CHIL', childId) : family,
+  );
+  return changeRecord(withFamily, childId, (child) =>
+    changeLinks(ensureLink(child, 'FAMC', familyId), 'FAMC', familyId, (link) => {
+      const judged = 'doubt' in changes ? setDoubt(link, changes.doubt) : link;
+      return changes.note === undefined ? judged : setLinkNote(judged, changes.note);
+    }),
+  );
+};
+
 export const unlinkRelative = (
   records: GedcomRecords,
   familyId: string,
@@ -736,14 +779,21 @@ export const descendantIds = (tree: FamilyTree, person: Person): ReadonlySet<str
 };
 
 const relativesWithin = (tree: FamilyTree, person: Person): ReadonlySet<string> => {
-  const families = [...person.parentFamilyIds, ...person.partnerFamilyIds];
+  const families = [
+    ...person.parentFamilyIds,
+    ...person.disprovedFamilyIds,
+    ...person.partnerFamilyIds,
+  ];
   return new Set(
     families.flatMap((id) => {
       const family = tree.families.get(id);
       return family
-        ? [family.fatherId, family.motherId, ...family.childIds].filter(
-            (member) => member !== undefined,
-          )
+        ? [
+            family.fatherId,
+            family.motherId,
+            ...family.childIds,
+            ...family.disprovedChildIds,
+          ].filter((member) => member !== undefined)
         : [];
     }),
   );

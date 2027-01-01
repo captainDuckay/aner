@@ -1,6 +1,6 @@
 import { TranslationKey } from '../language/types';
-import { ParentKinds } from './models';
-import { AssociateRole, Evidence, NameKind, ParentKind, Sex } from './types';
+import { ParentKinds, ParentLink } from './models';
+import { AssociateRole, Doubt, Evidence, NameKind, ParentKind, Sex } from './types';
 
 export const longestLikelyLifeYears = 110;
 
@@ -95,6 +95,16 @@ export const evidenceExplanations: Readonly<Record<Evidence, TranslationKey>> = 
 export const evidenceLevels: readonly Evidence[] = ['cited', 'noted', 'otherTrees', 'none'];
 
 export const bothByBirth: ParentKinds = { father: 'birth', mother: 'birth' };
+
+export const doubts: readonly Doubt[] = ['uncertain', 'disproved'];
+
+export const withoutDoubt: ParentLink = { doubt: undefined, note: '' };
+
+// The words for the status of a child in a family, as version 5.5.1 writes them.
+export const doubtWords: Readonly<Record<Doubt, string>> = {
+  uncertain: 'challenged',
+  disproved: 'disproven',
+};
 
 export const parentKinds: readonly ParentKind[] = ['birth', 'adopted', 'foster', 'step'];
 

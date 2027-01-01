@@ -15,6 +15,30 @@ test('a child can be adopted, and the tree shows it', async ({ page }) => {
   await expect(page.locator('path.not-by-birth')).toHaveCount(1);
 });
 
+test('parents can be uncertain, or not the parents after all', async ({ page }) => {
+  await openExample(page);
+  await page.getByRole('link', { name: 'People', exact: true }).click();
+  await page.getByRole('row', { name: /^Clara Linden/ }).click();
+  await page.getByRole('link', { name: 'Life story' }).click();
+  await page.getByRole('button', { name: 'Fix connections' }).click();
+  await page.getByLabel('Are these the parents?').selectOption('Not certain');
+  await page.getByLabel('Why do you think so?').fill('No baptism found');
+  await page.getByRole('button', { name: 'Done' }).click();
+  const family = page.locator('app-person-profile app-relatives');
+  await expect(family.locator('app-parent-doubt')).toHaveText(/Uncertain\s*No baptism found/);
+  await expect(page.getByText('It is uncertain whether Clara')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Tree', exact: true }).click();
+  await expect(page.locator('path.uncertain')).toHaveCount(2);
+  await expect(page.locator('app-line-legend')).toContainText('Uncertain');
+
+  await page.goBack();
+  await page.getByRole('button', { name: 'Fix connections' }).click();
+  await page.getByLabel('Are these the parents?').selectOption('No');
+  await expect(family.getByRole('heading', { name: 'Not the parents' })).toBeVisible();
+  await expect(family.getByRole('heading', { name: 'Parents', exact: true })).toBeHidden();
+});
+
 test('a godparent can be added, and leads back to the godchild', async ({ page }) => {
   await openExample(page);
   await page.getByRole('link', { name: 'People', exact: true }).click();

@@ -719,7 +719,9 @@
     "professionalName": "Professional name",
     "alsoKnownAs": "Also known as",
     "otherName": "Another kind",
-    "privatePerson": "Private person"
+    "privatePerson": "Private person",
+    "uncertainWasChildOf": "It is uncertain whether {name} was a child of {parents}.",
+    "uncertainIsChildOf": "It is uncertain whether {name} is a child of {parents}."
   },
   "familyTreeTemplate": {
     "freeTemplatesToPrint": "Free family tree templates to print",
@@ -1130,6 +1132,15 @@
     "startFromScratch": "Start from scratch",
     "tryExample": "Try an example"
   },
+  "parentDoubt": {
+    "uncertain": "Uncertain",
+    "areTheyParents": "Are these the parents?",
+    "yes": "Yes",
+    "notCertain": "Not certain",
+    "no": "No",
+    "why": "Why do you think so?",
+    "saved": "Saved how certain the parents are"
+  },
   "openFile": {
     "letGoToOpenIt": "Let go to open it",
     "orDropItAnywhereOn": "or drop it anywhere on this page"
@@ -1470,7 +1481,8 @@
     "showInChartWho": "Show in the chart: {parents}",
     "howBelongs": "How {person} belongs here",
     "connectionChanged": "Connection changed",
-    "others": "Other people"
+    "others": "Other people",
+    "notTheParents": "Not the parents"
   },
   "saveStatus": {
     "saveWithPhotos": "Save with photos",

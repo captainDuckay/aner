@@ -29,6 +29,12 @@ path {
   &.not-by-birth {
     stroke-dasharray: 5 6;
   }
+
+  &.uncertain {
+    stroke-width: 3;
+    stroke-dasharray: 0 7;
+    stroke-linecap: round;
+  }
 }
 
 .empty {

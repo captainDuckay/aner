@@ -189,6 +189,7 @@ const paintShape = (
     context.strokeStyle = style.stroke;
     context.lineWidth = parseFloat(style.strokeWidth);
     context.setLineDash(readDashes(style.strokeDasharray));
+    context.lineCap = style.strokeLinecap as CanvasLineCap;
     context.lineJoin = 'round';
     context.stroke(shape);
   }

@@ -6,6 +6,7 @@ import { Person } from '../family-tree/models';
 import { ancestorsOf } from '../kinship/functions';
 import { joinInWords, translate } from '../language/functions';
 import { Translate } from '../language/translate';
+import { ParentDoubt } from '../parent-doubt/parent-doubt';
 import { PersonLink } from '../person-link/person-link';
 import { TreeDocument } from '../tree-document/tree-document';
 import { setParentKinds } from '../tree-editing/functions';
@@ -17,7 +18,7 @@ import { Bond, Relative, RelativeGroup } from './models';
 
 @Component({
   selector: 'app-relatives',
-  imports: [MsrLinkOffIconComponent, PersonLink, Translate],
+  imports: [MsrLinkOffIconComponent, ParentDoubt, PersonLink, Translate],
   templateUrl: './relatives.html',
   styleUrl: './relatives.scss',
 })

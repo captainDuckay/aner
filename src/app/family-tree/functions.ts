@@ -10,6 +10,7 @@ import {
   valueOf,
 } from '../gedcom/functions';
 import { fileNumberType, voidPointer } from '../gedcom-versions/constants';
+import { phraseTag } from '../gedcom-versions/functions';
 import { GedcomRecord, RecordPlace } from '../gedcom/models';
 import { GedcomRecords } from '../gedcom/types';
 import { currentLanguage, translate } from '../language/functions';
@@ -22,6 +23,8 @@ import {
   birthTags,
   bothByBirth,
   deathTags,
+  doubtWords,
+  doubts,
   eventLabels,
   longestLikelyLifeYears,
   parentKindWords,
@@ -29,6 +32,7 @@ import {
   upbringings,
   nameChangeWords,
   nameKindLabels,
+  withoutDoubt,
 } from './constants';
 import {
   Associate,
@@ -40,13 +44,14 @@ import {
   Media,
   Note,
   ParentKinds,
+  ParentLink,
   Partnership,
   Person,
   Position,
   OtherName,
   SourceCopy,
 } from './models';
-import { Evidence, ParentKind, Sex, NameKind } from './types';
+import { Doubt, Evidence, ParentKind, Sex, NameKind } from './types';
 
 export const unknownName = (): string => translate('familyTree.nameUnknown');
 export const privateName = (): string => translate('familyTree.privatePerson');
@@ -388,6 +393,7 @@ export const partnerIdIn = (family: Family, personId: string): string | undefine
 interface FamilyLinks {
   readonly families: ReadonlyMap<string, Family>;
   readonly parentFamilyIds: ReadonlyMap<string, readonly string[]>;
+  readonly disprovedFamilyIds: ReadonlyMap<string, readonly string[]>;
   readonly partnerFamilyIds: ReadonlyMap<string, readonly string[]>;
 }
 
@@ -545,6 +551,7 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
     links.parentFamilyIds.get(id),
     referencedIds(record, 'FAMC'),
   );
+  const disprovedFamilyIds = links.disprovedFamilyIds.get(id) ?? [];
 
   return {
     id,
@@ -570,6 +577,13 @@ const readPerson = (record: GedcomRecord, index: RecordIndex, links: FamilyLinks
       ...partnerFamilies.flatMap(({ media }) => media),
     ],
     parentFamilyIds,
+    disprovedFamilyIds,
+    parentLinks: new Map(
+      [...parentFamilyIds, ...disprovedFamilyIds].flatMap((familyId) => {
+        const link = readParentLink(record, familyId, index);
+        return link.doubt || link.note ? [[familyId, link] as const] : [];
+      }),
+    ),
     parentKinds: new Map(
       parentFamilyIds.flatMap((familyId) => {
         const family = links.families.get(familyId);
@@ -628,11 +642,51 @@ const readParentKinds = (person: GedcomRecord, family: Family): ParentKinds => {
   };
 };
 
-const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
+const readDoubt = (link: GedcomRecord): Doubt | undefined => {
+  const status = valueOf(link, 'STAT').trim().toLowerCase();
+  return doubts.find((doubt) => doubtWords[doubt] === status);
+};
+
+const readParentLink = (person: GedcomRecord, familyId: string, index: RecordIndex): ParentLink => {
+  const links = childrenWithTag(person, 'FAMC').filter(
+    ({ value }) => referencedId(value) === familyId,
+  );
+  const remarks = links.flatMap((link) => [
+    valueOf(childWithTag(link, 'STAT'), phraseTag),
+    ...readNotes(link, index).map(({ text }) => text),
+  ]);
+  return {
+    doubt: links.map(readDoubt).find(isDefined),
+    note: remarks.filter(Boolean).join('\n\n'),
+  };
+};
+
+// Read from the children, because a family does not have to list a child that is not its own.
+const findDisprovedChildren = (records: GedcomRecords): ReadonlyMap<string, readonly string[]> => {
+  const found = new Map<string, string[]>();
+  for (const { tag, id, children } of records) {
+    if (tag !== 'INDI' || !id) continue;
+    for (const link of children) {
+      if (link.tag !== 'FAMC' || readDoubt(link) !== 'disproved') continue;
+      const familyId = referencedId(link.value);
+      found.set(familyId, [...new Set([...(found.get(familyId) ?? []), id])]);
+    }
+  }
+  return found;
+};
+
+const readFamily = (
+  record: GedcomRecord,
+  index: RecordIndex,
+  disprovedChildIds: readonly string[],
+): Family => ({
   id: record.id ?? '',
   fatherId: referencedIds(record, 'HUSB').find((id) => index.has(id)),
   motherId: referencedIds(record, 'WIFE').find((id) => index.has(id)),
-  childIds: referencedIds(record, 'CHIL').filter((id) => index.has(id)),
+  childIds: referencedIds(record, 'CHIL').filter(
+    (id) => index.has(id) && !disprovedChildIds.includes(id),
+  ),
+  disprovedChildIds,
   parentKinds: readChildKinds(record),
   events: readEvents(record, index),
   notes: readNotes(record, index),
@@ -643,13 +697,15 @@ const readFamily = (record: GedcomRecord, index: RecordIndex): Family => ({
 export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
   const index = new Map(records.flatMap((record) => (record.id ? [[record.id, record]] : [])));
   const shared = findSharedRecords(records);
+  const disproved = findDisprovedChildren(records);
   const families = new Map(
     records
       .filter(({ tag }) => tag === 'FAM')
       .map((record) => {
         const members = record.children.map(({ value }) => index.has(referencedId(value)));
-        return readOnce(familyReadings, record, [shared, ...members], () =>
-          readFamily(record, index),
+        const disprovedIds = disproved.get(record.id ?? '') ?? [];
+        return readOnce(familyReadings, record, [shared, ...members, ...disprovedIds], () =>
+          readFamily(record, index, disprovedIds),
         );
       })
       .map((family) => [family.id, family]),
@@ -657,6 +713,10 @@ export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
   const links: FamilyLinks = {
     families,
     parentFamilyIds: groupFamilies(families.values(), ({ childIds }) => childIds),
+    disprovedFamilyIds: groupFamilies(
+      families.values(),
+      ({ disprovedChildIds }) => disprovedChildIds,
+    ),
     partnerFamilyIds: groupFamilies(families.values(), ({ fatherId, motherId }) => [
       fatherId,
       motherId,
@@ -671,6 +731,7 @@ export const buildFamilyTree = (records: GedcomRecords): FamilyTree => {
         const basis = [
           shared,
           ...(links.parentFamilyIds.get(id) ?? []),
+          ...(links.disprovedFamilyIds.get(id) ?? []),
           ...partnerFamilyIds.map((family) => families.get(family)),
         ];
         return readOnce(personReadings, record, basis, () => readPerson(record, index, links));
@@ -731,6 +792,22 @@ export const withChosenParents = (
 
 export const parentKindsOf = (person: Person, familyId = person.parentFamilyIds[0]): ParentKinds =>
   person.parentKinds.get(familyId) ?? bothByBirth;
+
+export const parentLinkOf = (person: Person, familyId = person.parentFamilyIds[0]): ParentLink =>
+  person.parentLinks.get(familyId) ?? withoutDoubt;
+
+export const hasUncertainParents = (person: Person, familyId?: string): boolean =>
+  parentLinkOf(person, familyId).doubt === 'uncertain';
+
+// One of several ideas about who the parents were, and not the one the tree goes by.
+export const isOnlyPossibleChild = (person: Person, familyId: string): boolean =>
+  person.parentFamilyIds[0] !== familyId && hasUncertainParents(person, familyId);
+
+export const tellUncertainParents = (child: Person, name: string, parents: string): string =>
+  translate(child.isDeceased ? 'familyTree.uncertainWasChildOf' : 'familyTree.uncertainIsChildOf', {
+    name,
+    parents,
+  });
 
 export const kindOfParent = (person: Person, family: Family, parentId: string): ParentKind =>
   parentKindsOf(person, family.id)[family.fatherId === parentId ? 'father' : 'mother'];
@@ -804,16 +881,20 @@ export const countSharedParents = (tree: FamilyTree, one: Person, other: Person)
 
 // Half-siblings, and the children somebody grew up with because a parent married again.
 export const otherSiblingsOf = (tree: FamilyTree, person: Person): readonly Person[] => {
-  const [firstFamily, ...otherFamilies] = person.parentFamilyIds.flatMap(
-    (id) => tree.families.get(id) ?? [],
-  );
+  const [firstFamily, ...otherFamilies] = person.parentFamilyIds
+    .filter((id) => !isOnlyPossibleChild(person, id))
+    .flatMap((id) => tree.families.get(id) ?? []);
   if (!firstFamily) return [];
   const familiesOfParents = [firstFamily, ...otherFamilies]
     .flatMap((family) => parentsIn(tree, family))
     .flatMap(({ partnerFamilyIds }) => partnerFamilyIds)
     .flatMap((id) => tree.families.get(id) ?? []);
   const known = new Set([person.id, ...firstFamily.childIds]);
-  const ids = [...otherFamilies, ...familiesOfParents].flatMap(({ childIds }) => childIds);
+  const ids = [...otherFamilies, ...familiesOfParents].flatMap(({ id: familyId, childIds }) =>
+    peopleWithIds(tree, childIds).flatMap((child) =>
+      isOnlyPossibleChild(child, familyId) ? [] : [child.id],
+    ),
+  );
   return sortByBirth(
     peopleWithIds(
       tree,

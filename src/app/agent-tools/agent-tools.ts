@@ -25,6 +25,7 @@ import {
   planNewPerson,
   planName,
   planNote,
+  planParentJudgement,
   planPersonFacts,
   planRemoval,
   planSearch,
@@ -336,6 +337,27 @@ export class AgentTools {
               otherPersonId,
             ),
           ),
+      }),
+      describe({
+        name: 'judgeParents',
+        title: 'Say how certain the parents are',
+        description:
+          'Writes down whether the recorded parents of a person are the right ones. Use "uncertain" when the records do not settle it, and "no" when a record proves it wrong: they are then kept as not the parents, and left out of the charts. It holds for both parents at once.',
+        annotations: writes,
+        inputSchema: {
+          type: 'object',
+          properties: {
+            personId,
+            answer: { type: 'string', enum: ['yes', 'uncertain', 'no'] },
+            reason: {
+              type: 'string',
+              description: 'What speaks for or against it. Replaces the reason that is there.',
+            },
+          },
+          required: ['personId', 'answer'],
+        },
+        execute: ({ personId: id, ...judgement }) =>
+          this.#current.change(planParentJudgement(this.#current.read(), id, judgement)),
       }),
       describe({
         name: 'updatePerson',

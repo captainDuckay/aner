@@ -142,6 +142,21 @@ describe('takePeople', () => {
   });
 });
 
+describe('taking over someone whose parents are in doubt', () => {
+  it.each(['challenged', 'disproven'])('keeps that they are %s', (status) => {
+    const doubting = parseRecords(
+      writeGedcom(theirs).replace(
+        '1 NAME Peter /Holm/\n1 SEX M\n1 FAMC @F5@',
+        `1 NAME Peter /Holm/\n1 SEX M\n1 FAMC @F5@\n2 STAT ${status}\n2 NOTE A guess`,
+      ),
+    );
+    const [one, other] = [mine, doubting].map(buildFamilyTree);
+    const { pairs } = compareTrees(one, other, new Set(), new Set());
+    const grown = takePeople(mine, doubting, pairs, ['I4']);
+    expect(writeGedcom(grown)).toContain(`2 STAT ${status}\n2 NOTE A guess`);
+  });
+});
+
 describe('takeDifferences', () => {
   it('leaves behind the days something was added to the other tree', () => {
     const dated = parseRecords(

@@ -36,7 +36,9 @@ export class FanSegment {
     })),
   );
   protected readonly description = computed(() => {
-    const { person } = this.segment();
-    return person ? `${person.name} ${person.lifespan}`.trim() : translate('common.notKnown');
+    const { person, isUncertain } = this.segment();
+    if (!person) return translate('common.notKnown');
+    const described = `${person.name} ${person.lifespan}`.trim();
+    return isUncertain ? `${described}, ${translate('parentDoubt.uncertain')}` : described;
   });
 }

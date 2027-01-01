@@ -1,0 +1,46 @@
+:host {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 6px;
+  font-size: 14px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+strong {
+  font-weight: 600;
+}
+
+app-rich-text {
+  color: var(--muted);
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+select,
+textarea {
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+select {
+  height: 34px;
+}
+
+textarea {
+  max-height: 40dvh;
+  padding-block: 6px;
+  field-sizing: content;
+  resize: vertical;
+}

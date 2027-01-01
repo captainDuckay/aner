@@ -25,6 +25,9 @@
   </p>
 }
 
+@if (uncertain()) {
+  <p>{{ uncertain() }}</p>
+}
 @if (notByBirth()) {
   <p class="not-by-birth">{{ notByBirth() }}</p>
 }

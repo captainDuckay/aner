@@ -4,6 +4,7 @@ import {
   describeAssociate,
   describeAssociateBack,
   describeParent,
+  hasUncertainParents,
   kindOfParent,
   otherSiblingsOf,
   parentKindsOf,
@@ -57,17 +58,41 @@ const listParents = (
       }))
     : [];
 
+const listDisprovedParents = (
+  tree: FamilyTree,
+  person: Person,
+  familyId: string,
+): readonly Relative[] => {
+  const family = tree.families.get(familyId);
+  return family
+    ? parentsIn(tree, family).map((parent) => ({
+        key: parent.id,
+        person: parent,
+        role: '',
+        bond: undefined,
+        detach: leaveFamily(familyId, person.id),
+      }))
+    : [];
+};
+
+const describeChild = (child: Person, family: Family, parentId: string): string => {
+  const kind = kindOfParent(child, family, parentId);
+  return [
+    kind === 'birth' ? '' : translate(bondLabels[kind]),
+    hasUncertainParents(child, family.id) ? translate('parentDoubt.uncertain') : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+};
+
 const listChildren = (person: Person, { family, children }: Partnership): readonly Relative[] =>
-  children.map((child) => {
-    const kind = kindOfParent(child, family, person.id);
-    return {
-      key: child.id,
-      person: child,
-      role: kind === 'birth' ? '' : translate(bondLabels[kind]),
-      bond: describeBond(child, family, person.id),
-      detach: leaveFamily(family.id, child.id),
-    };
-  });
+  children.map((child) => ({
+    key: child.id,
+    person: child,
+    role: describeChild(child, family, person.id),
+    bond: describeBond(child, family, person.id),
+    detach: leaveFamily(family.id, child.id),
+  }));
 
 const listPartner = (person: Person, partnership: Partnership): readonly Relative[] =>
   partnership.partner
@@ -119,13 +144,21 @@ export const listRelatives = (tree: FamilyTree, person: Person): readonly Relati
     {
       key: 'parents',
       title: translate('relatives.parents'),
+      parentFamilyId: parentFamily?.id,
       people: parents,
     },
     ...otherFamilies.map((family) => ({
       key: `${family?.id}-parents`,
       title: translate('relatives.otherParents'),
       otherParentFamilyId: family?.id,
+      parentFamilyId: family?.id,
       people: listParents(tree, person, family).filter(({ key }) => !known.has(key)),
+    })),
+    ...person.disprovedFamilyIds.map((familyId) => ({
+      key: `${familyId}-disproved`,
+      title: translate('relatives.notTheParents'),
+      parentFamilyId: familyId,
+      people: listDisprovedParents(tree, person, familyId),
     })),
     ...partnerships.flatMap((partnership) => [
       {

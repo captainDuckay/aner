@@ -2,6 +2,8 @@ import { countryOfPerson } from '../archives/functions';
 import {
   partnershipsOf,
   parentKindsOf,
+  parentLinkOf,
+  parentsIn,
   parentsOf,
   siblingsOf,
   describeOtherName,
@@ -10,7 +12,12 @@ import { LifeEvent, Person } from '../family-tree/models';
 import { GedcomRecords } from '../gedcom/types';
 import { countWork, tellPlace } from '../place-facts/functions';
 import { listPlaceLinks, soughtPlaceOf } from '../place-links/functions';
-import { ancestorsOf, createRelationFinder, findRelationPath } from '../kinship/functions';
+import {
+  ancestorsOf,
+  createRelationFinder,
+  findRelationPath,
+  tellUncertainSteps,
+} from '../kinship/functions';
 import { currentLanguage } from '../language/functions';
 import { describeSpan } from '../life-chapters/functions';
 import { Chapter } from '../life-chapters/models';
@@ -125,6 +132,7 @@ export const describePerson = (open: OpenTree, person: Person) => {
   const { tree } = open;
   const { father, mother } = parentsOf(tree, person);
   const kinds = parentKindsOf(person);
+  const { doubt, note } = parentLinkOf(person);
   const describeParent = (parent: Person | undefined, kind: string) =>
     parent && { ...nameBriefly(parent), ...(kind !== 'birth' && { kind }) };
   return withoutEmpty({
@@ -135,6 +143,15 @@ export const describePerson = (open: OpenTree, person: Person) => {
     sex: person.sex,
     father: describeParent(father, kinds.father),
     mother: describeParent(mother, kinds.mother),
+    areParentsUncertain: doubt === 'uncertain' || undefined,
+    noteAboutParents: shorten(note),
+    disprovedParents: person.disprovedFamilyIds.map((id) => {
+      const family = tree.families.get(id);
+      return withoutEmpty({
+        parents: family && parentsIn(tree, family).map(nameBriefly),
+        note: shorten(parentLinkOf(person, id).note),
+      });
+    }),
     siblings: siblingsOf(tree, person).map(nameBriefly),
     families: partnershipsOf(tree, person).map(({ partner, children }) =>
       withoutEmpty({
@@ -224,6 +241,7 @@ export const explainRelation = ({ tree }: OpenTree, person: Person, other: Perso
   return withoutEmpty({
     ...people,
     otherPersonIs: createRelationFinder(tree, person)(other),
+    uncertainties: tellUncertainSteps(path),
     sharedAncestors: path.shared.map(nameBriefly),
     downToFirst: path.toStart.map(nameBriefly),
     downToOther: path.toPerson.map(nameBriefly),

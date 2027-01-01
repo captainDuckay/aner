@@ -14,6 +14,9 @@
         </label>
       }
     </header>
+    @if (group.parentFamilyId; as familyId) {
+      <app-parent-doubt [person]="person()" [familyId]="familyId" [isEditing]="canDisconnect()" />
+    }
     @for (relative of group.people; track relative.key) {
       <div class="relative">
         <app-person-link

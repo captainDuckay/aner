@@ -44,6 +44,10 @@ _Avoid_: Spouse, husband, wife
 How a child belongs to one parent: by birth, adopted, foster or step. It can differ between the two parents.
 _Avoid_: Biological, real parent
 
+**Doubt**:
+That a child may not belong to its parents. They are uncertain, or disproved, and then left out of every chart and relation. It holds for both parents at once, and can have a reason.
+_Avoid_: Status, evidence, challenged
+
 **Associate**:
 Someone who stood by a person without being recorded as family, such as a godparent or a witness.
 _Avoid_: Contact, other person

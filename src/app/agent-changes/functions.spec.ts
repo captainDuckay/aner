@@ -9,6 +9,7 @@ import {
   planName,
   planNewPerson,
   planNote,
+  planParentJudgement,
   planPersonFacts,
   planRemoval,
   planSearch,
@@ -60,6 +61,27 @@ describe('what an agent can change', () => {
     expect(() =>
       planConnection(open, { personId: 'I4', relation: 'child', otherParentId: 'unknown' }, 'I1'),
     ).toThrow('cannot become');
+  });
+
+  it('says how certain the parents are, and why', () => {
+    const judge = (answer: 'yes' | 'uncertain' | 'no', from = open, reason?: string) =>
+      openTree(
+        writeGedcom(planParentJudgement(from, 'I4', { answer, reason }).change(from.records)),
+      );
+    const describeAnna = (tree: typeof open) => describePerson(tree, findPerson(tree, 'I4'));
+    const doubted = judge('uncertain', open, 'No baptism found');
+    expect(describeAnna(doubted)).toMatchObject({
+      father: { id: 'I2' },
+      areParentsUncertain: true,
+      noteAboutParents: 'No baptism found',
+    });
+    const disproved = judge('no', doubted);
+    expect(describeAnna(disproved).father).toBeUndefined();
+    expect(describeAnna(disproved).disprovedParents).toMatchObject([
+      { parents: [{ id: 'I2' }, { id: 'I1' }], note: 'No baptism found' },
+    ]);
+    expect(describeAnna(judge('yes', disproved)).father?.id).toBe('I2');
+    expect(() => planParentJudgement(open, 'I5', { answer: 'no' })).toThrow('no parents');
   });
 
   it('corrects only what it was told, and says when a date is not understood', () => {

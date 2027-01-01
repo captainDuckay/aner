@@ -1,0 +1,30 @@
+@if (isEditing()) {
+  <label>
+    {{ 'parentDoubt.areTheyParents' | translate }}
+    <select (change)="answer(answerField.value)" #answerField>
+      @for (option of answers; track option.value) {
+        <option [value]="option.value" [selected]="option.value === (link().doubt ?? '')">
+          {{ option.label | translate }}
+        </option>
+      }
+    </select>
+  </label>
+  @if (link().doubt || link().note) {
+    <label>
+      {{ 'parentDoubt.why' | translate }}
+      <textarea
+        rows="2"
+        [value]="link().note"
+        (change)="explain(noteField.value)"
+        #noteField
+      ></textarea>
+    </label>
+  }
+} @else {
+  @if (link().doubt === 'uncertain') {
+    <strong>{{ 'parentDoubt.uncertain' | translate }}</strong>
+  }
+  @if (link().note; as note) {
+    <app-rich-text [text]="note" />
+  }
+}

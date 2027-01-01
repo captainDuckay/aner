@@ -38,8 +38,8 @@ const collectElders = (tree: FamilyTree, people: readonly NamedPerson[]): Readon
     .flatMap(({ id }) => tree.people.get(id) ?? [])
     .flatMap((person) => [person, ...partnersOf(tree, person)]);
   const elders = new Set(relatives);
-  for (const { parentFamilyIds } of elders) {
-    for (const familyId of parentFamilyIds) {
+  for (const { parentFamilyIds, disprovedFamilyIds } of elders) {
+    for (const familyId of [...parentFamilyIds, ...disprovedFamilyIds]) {
       const family = tree.families.get(familyId);
       for (const parent of family ? parentsIn(tree, family) : []) elders.add(parent);
     }
@@ -81,7 +81,11 @@ export const createMentionFinders = (
   return (about) => {
     const nearest = about.flatMap((person) => {
       const { father, mother } = parentsOf(tree, person);
-      return [person, father, mother].flatMap((relative) => relative?.id ?? []);
+      const disproved = person.disprovedFamilyIds.flatMap((id) => {
+        const family = tree.families.get(id);
+        return family ? parentsIn(tree, family) : [];
+      });
+      return [person, father, mother, ...disproved].flatMap((relative) => relative?.id ?? []);
     });
     const ownNames = new Set(about.flatMap((person) => [...readNames(person).names]));
     const isNamedAt = (words: readonly Word[], at: number): boolean => {

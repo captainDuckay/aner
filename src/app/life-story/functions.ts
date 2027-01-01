@@ -6,6 +6,7 @@ import {
   associatedWith,
   describeParent,
   describeUpbringing,
+  hasUncertainParents,
   kindOfParent,
   parentKindsOf,
   parentsIn,
@@ -13,6 +14,7 @@ import {
   partnershipsOf,
   privateName,
   siblingsOf,
+  tellUncertainParents,
   unknownName,
 } from '../family-tree/functions';
 import { Family, FamilyTree, LifeEvent, Partnership, Person } from '../family-tree/models';
@@ -261,7 +263,9 @@ const describeWhere = (event: LifeEvent | undefined): string =>
   event?.place ? translate('lifeStory.inPlace', { place: event.place.split(',')[0].trim() }) : '';
 
 const nameParents = (tree: FamilyTree, person: Person, kind: ParentKind): string => {
-  const families = person.parentFamilyIds.flatMap((id) => tree.families.get(id) ?? []);
+  const families = person.parentFamilyIds
+    .filter((id) => !hasUncertainParents(person, id))
+    .flatMap((id) => tree.families.get(id) ?? []);
   const namesIn = families.map((family) =>
     parentsIn(tree, family)
       .filter((parent) => kindOfParent(person, family, parent.id) === kind)
@@ -275,6 +279,14 @@ const tellUpbringing = (tree: FamilyTree, person: Person): readonly string[] =>
     const parents = nameParents(tree, person, kind);
     return parents && describeUpbringing(callName(person), parents, kind);
   });
+
+const tellUncertainFamilies = (tree: FamilyTree, person: Person): readonly string[] =>
+  person.parentFamilyIds
+    .filter((id) => hasUncertainParents(person, id))
+    .flatMap((id) => tree.families.get(id) ?? [])
+    .map((family) => joinInWords(parentsIn(tree, family).map(({ name }) => name)))
+    .filter(Boolean)
+    .map((parents) => tellUncertainParents(person, callName(person), parents));
 
 const tellGodparents = (tree: FamilyTree, person: Person): string => {
   const names = person.associates
@@ -308,6 +320,7 @@ const tellBirth = (tree: FamilyTree, person: Person): string => {
 const tellSiblings = (tree: FamilyTree, person: Person, { name, was }: Subject): string => {
   const siblings = siblingsOf(tree, person);
   const all = [...siblings, person];
+  if (hasUncertainParents(person)) return '';
   if (siblings.length === 0 || all.some(({ birth }) => birth?.date?.year === undefined)) return '';
   const older = siblings.filter(
     ({ birth }) => (birth?.date?.sortValue ?? 0) < (person.birth?.date?.sortValue ?? 0),
@@ -380,7 +393,11 @@ const tellDeath = (person: Person, { name, was }: Subject): string => {
 };
 
 export const tellLife = (tree: FamilyTree, person: Person): string => {
-  const beginning = [tellBirth(tree, person), ...tellUpbringing(tree, person)].filter(Boolean);
+  const beginning = [
+    tellBirth(tree, person),
+    ...tellUpbringing(tree, person),
+    ...tellUncertainFamilies(tree, person),
+  ].filter(Boolean);
   const tellers: readonly ((subject: Subject) => string)[] = [
     (subject) => tellParentsKinship(tree, person, subject),
     (subject) => tellSiblings(tree, person, subject),

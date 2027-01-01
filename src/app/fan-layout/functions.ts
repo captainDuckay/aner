@@ -1,4 +1,4 @@
-import { parentsOf } from '../family-tree/functions';
+import { hasUncertainParents, parentsOf } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { lineOf } from '../kinship/functions';
 import { Point } from '../pan-zoom/models';
@@ -147,6 +147,13 @@ const labelRadius = (
   });
 };
 
+// The mark comes first, because a long name is cut short at the end.
+const markUncertain = (person: Person): Person => ({
+  ...person,
+  name: `? ${person.name}`,
+  givenName: `? ${person.givenName}`.trim(),
+});
+
 const collectSegments = (
   tree: FamilyTree,
   person: Person,
@@ -157,6 +164,7 @@ const collectSegments = (
   if (path.length >= maxGeneration || seen.includes(person.id)) return [];
   const { father, mother } = parentsOf(tree, person);
   if (!father && !mother) return [];
+  const isUncertain = hasUncertainParents(person);
   return [
     { parent: father, step: 'f' },
     { parent: mother, step: 'm' },
@@ -168,13 +176,14 @@ const collectSegments = (
       key: parentPath,
       person: parent,
       line: lineOf(parentPath),
+      isUncertain: isUncertain && parent !== undefined,
       generation: sector.generation,
       shape: drawSector(sector),
       centre: positionAt(
         (ringRadius(sector.generation - 1) + ringRadius(sector.generation)) / 2,
         (sector.startAngle + sector.endAngle) / 2,
       ),
-      labels: parent ? label(parent, sector) : [],
+      labels: parent ? label(isUncertain ? markUncertain(parent) : parent, sector) : [],
     };
     const further = parent
       ? collectSegments(tree, parent, maxGeneration, parentPath, [...seen, person.id])

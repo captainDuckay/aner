@@ -12,7 +12,7 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 
 - Begin with `listTrees` and `openTree`, or `startTree` for somebody who has no tree yet. `openTree` with `example` opens an invented family, `example/ravnsmark` one of 30,000 people where cousins married, and `example/skywalker` the one from Star Wars.
 - Read with `getTree`, `findPeople`, `getPerson`, `getTimeAndPlace`, `getLine`, `explainRelation`, `findSources` and `getNextSteps`. Show the person something with `showPerson`.
-- Write with `addPerson`, `connectPeople`, `updatePerson`, `saveEvent`, `addName`, `addNote` and `addSearch`. Give the source of what you write. `removeEvent` and `removePerson` are for when you were asked to.
+- Write with `addPerson`, `connectPeople`, `judgeParents`, `updatePerson`, `saveEvent`, `addName`, `addNote` and `addSearch`. Give the source of what you write. `removeEvent` and `removePerson` are for when you were asked to.
 - `undoChange` takes back your own last change. The person sees all your changes and can undo them.
 - People marked `isLiving` are probably alive. Do not look them up or pass on their details unless you were asked to.
 - The person can turn agents off under Settings. The tools are then gone.

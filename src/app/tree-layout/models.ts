@@ -47,6 +47,7 @@ export interface ChartLink {
   readonly path: string;
   readonly line: FamilyLine | undefined;
   readonly isByBirth: boolean;
+  readonly isUncertain: boolean;
 }
 
 export interface Chart {

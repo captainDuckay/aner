@@ -92,6 +92,34 @@ describe('who is private', () => {
   it('does not count an adoptive parent as a sign of when the child was born', () => {
     expect(relatives(died('1870'), ['1 FAMC @F1@', '2 PEDI adopted'])).toEqual({ I2: 'undated' });
   });
+
+  it.each(['challenged', 'disproven'])('learns nothing from parents that are %s', (status) => {
+    expect(relatives(died('1870'), ['1 FAMC @F1@', `2 STAT ${status}`])).toEqual({
+      I2: 'undated',
+    });
+  });
+});
+
+describe('disproved parents', () => {
+  const { records, reasons } = publish([
+    ...person('I1', 'Anna /Holm/', ...born('1850'), ...died('1900'), '1 FAMC @F1@'),
+    '2 STAT disproven',
+    '2 NOTE Nora says so',
+    '2 NOTE The baptism names another father',
+    ...person('I2', 'Otto /Berg/', ...born('1820'), ...died('1880'), '1 FAMS @F1@'),
+    ...person('I3', 'Nora /Berg/', ...born('1990'), '1 FAMC @F1@'),
+    '0 @F1@ FAM',
+    '1 HUSB @I2@',
+    '1 CHIL @I3@',
+  ]);
+
+  it('stay known in public, without what names someone private', () => {
+    expect(reasons).toEqual({ I3: 'maybeAlive' });
+    const text = writeGedcom(records);
+    expect(text).toContain('2 STAT disproven');
+    expect(text).toContain('The baptism names another father');
+    expect(text).not.toContain('Nora');
+  });
 });
 
 describe('prepareForPublic', () => {

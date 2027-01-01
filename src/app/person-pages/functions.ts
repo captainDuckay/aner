@@ -1,6 +1,7 @@
 import { readDay } from '../dates/functions';
 import { GedcomDate } from '../dates/models';
 import {
+  hasUncertainParents,
   parentsOf,
   partnershipsOf,
   privateName,
@@ -88,10 +89,16 @@ const describeForSearch = (
     deathPlace: person.death?.tag === 'DEAT' ? place(person.death) : undefined,
     jobTitle: person.occupation || undefined,
     image: picture && addressOf(address, picture),
-    parent: referAll([father, mother]),
+    parent: hasUncertainParents(person) ? undefined : referAll([father, mother]),
     spouse: referAll(partnerships.map(({ partner }) => partner)),
-    children: referAll(partnerships.flatMap(({ children }) => children)),
-    sibling: referAll(siblingsOf(tree, person)),
+    children: referAll(
+      partnerships.flatMap(({ family, children }) =>
+        children.filter((child) => !hasUncertainParents(child, family.id)),
+      ),
+    ),
+    sibling: hasUncertainParents(person)
+      ? undefined
+      : referAll(siblingsOf(tree, person).filter((sibling) => !hasUncertainParents(sibling))),
   };
 };
 

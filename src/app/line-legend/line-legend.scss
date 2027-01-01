@@ -31,9 +31,15 @@
   }
 }
 
-.dashes {
+.dashes,
+.dots {
   width: 22px;
   border-top: 2px dashed var(--connector);
+}
+
+.dots {
+  border-top-style: dotted;
+  border-top-width: 3px;
 }
 
 .swatch {

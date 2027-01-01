@@ -15,6 +15,7 @@ const pairs: readonly (readonly [string, string, string])[] = [
     '1 NAME A /B/\n2 TYPE OTHER\n3 PHRASE Stage name',
   ],
   ['a kind of parents', '1 FAMC @F1@\n2 PEDI foster', '1 FAMC @F1@\n2 PEDI FOSTER'],
+  ['doubt about parents', '1 FAMC @F1@\n2 STAT challenged', '1 FAMC @F1@\n2 STAT CHALLENGED'],
   ['a godparent', '1 ASSO @I2@\n2 RELA Godparent', '1 ASSO @I2@\n2 ROLE GODP'],
   [
     'a tie in own words',

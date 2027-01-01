@@ -74,8 +74,10 @@ const findUnneededPeople = (
 ): ReadonlySet<string> => {
   const familiesOf = new Map<string, Set<string>>();
   const membersOf = new Map<string, Set<string>>();
-  for (const { id, fatherId, motherId, childIds } of tree.families.values()) {
-    const members = [fatherId, motherId, ...childIds].filter((member) => member !== undefined);
+  for (const { id, fatherId, motherId, childIds, disprovedChildIds } of tree.families.values()) {
+    const members = [fatherId, motherId, ...childIds, ...disprovedChildIds].filter(
+      (member) => member !== undefined,
+    );
     membersOf.set(id, new Set(members));
     for (const member of members) {
       familiesOf.set(member, (familiesOf.get(member) ?? new Set()).add(id));
@@ -270,7 +272,9 @@ export const prepareForPublic = (
     const family = familyLinkTags.includes(tag) && tree.families.get(referencedId(value));
     return (
       !!family &&
-      [family.fatherId, family.motherId, ...family.childIds].some((id = '') => isPrivate(id))
+      [family.fatherId, family.motherId, ...family.childIds, ...family.disprovedChildIds].some(
+        (id = '') => isPrivate(id),
+      )
     );
   };
 

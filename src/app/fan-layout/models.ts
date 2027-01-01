@@ -14,6 +14,7 @@ export interface FanSegment {
   readonly key: string;
   readonly person: Person | undefined;
   readonly line: FamilyLine | undefined;
+  readonly isUncertain: boolean;
   readonly generation: number;
   readonly shape: string;
   readonly centre: Point;

@@ -21,6 +21,8 @@ export const pedigrees: Readonly<Record<string, string>> = {
   other: 'OTHER',
 };
 
+export const linkStatuses: readonly string[] = ['challenged', 'disproven', 'proven'];
+
 export const roles: Readonly<Record<string, string>> = {
   Child: 'CHIL',
   Clergy: 'CLERGY',

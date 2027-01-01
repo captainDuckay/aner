@@ -2,11 +2,14 @@ import {
   countSharedParents,
   describeParent,
   describeUpbringing,
+  hasUncertainParents,
+  isOnlyPossibleChild,
   kindOfParent,
   parentKindsOf,
   parentsOf,
   partnersOf,
   peopleWithIds,
+  tellUncertainParents,
 } from '../family-tree/functions';
 import { FamilyTree, Person } from '../family-tree/models';
 import { Sex } from '../family-tree/types';
@@ -72,6 +75,13 @@ const childrenOf = (tree: FamilyTree, person: Person): readonly Person[] =>
     person.partnerFamilyIds.flatMap((id) => tree.families.get(id)?.childIds ?? []),
   );
 
+const likelyChildrenOf = (tree: FamilyTree, person: Person): readonly Person[] =>
+  person.partnerFamilyIds.flatMap((id) =>
+    peopleWithIds(tree, tree.families.get(id)?.childIds ?? []).filter(
+      (child) => !isOnlyPossibleChild(child, id),
+    ),
+  );
+
 // Walks down from all ancestors at once, nearest first, so everyone is reached
 // through their closest shared ancestor.
 const findBloodRelations = (
@@ -91,7 +101,7 @@ const findBloodRelations = (
       if (relations.has(person.id)) continue;
       relations.set(person.id, relation);
       const next = { ...relation, down: relation.down + 1 };
-      for (const child of childrenOf(tree, person)) {
+      for (const child of likelyChildrenOf(tree, person)) {
         if (!relations.has(child.id)) enqueue(child, next);
       }
     }
@@ -214,6 +224,7 @@ export const describeParentsKinship = (tree: FamilyTree, person: Person): string
   const { father, mother } = parentsOf(tree, person);
   const kinds = parentKindsOf(person);
   if (!father || !mother || kinds.father !== 'birth' || kinds.mother !== 'birth') return '';
+  if (hasUncertainParents(person)) return '';
   const [ofFather, ofMother] = [father, mother].map((parent) =>
     ancestorsOf(tree, parent, generationsWorthTelling),
   );
@@ -235,6 +246,11 @@ const listSteps = ({ shared, toStart, toPerson }: RelationPath): readonly Parent
     ...(chain.length > 0 ? shared.map((parent) => ({ child: chain[0], parent })) : []),
     ...chain.slice(1).map((child, index) => ({ child, parent: chain[index] })),
   ]);
+
+export const tellUncertainSteps = (path: RelationPath): readonly string[] =>
+  listSteps(path).flatMap(({ child, parent }) =>
+    hasUncertainParents(child) ? [tellUncertainParents(child, child.name, parent.name)] : [],
+  );
 
 export const tellStepsNotByBirth = (tree: FamilyTree, path: RelationPath): readonly string[] =>
   listSteps(path).flatMap(({ child, parent }) => {

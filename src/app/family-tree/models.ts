@@ -1,6 +1,6 @@
 import { GedcomDate } from '../dates/models';
 import { RecordPlace } from '../gedcom/models';
-import { AssociateRole, Evidence, ParentKind, Sex } from './types';
+import { AssociateRole, Doubt, Evidence, ParentKind, Sex } from './types';
 
 export interface Note {
   readonly index: number;
@@ -85,11 +85,18 @@ export interface ParentKinds {
   readonly mother: ParentKind;
 }
 
+// How sure it is that someone is a child of a family. It holds for both parents at once.
+export interface ParentLink {
+  readonly doubt: Doubt | undefined;
+  readonly note: string;
+}
+
 export interface Family {
   readonly id: string;
   readonly fatherId: string | undefined;
   readonly motherId: string | undefined;
   readonly childIds: readonly string[];
+  readonly disprovedChildIds: readonly string[];
   readonly parentKinds: ReadonlyMap<string, Partial<ParentKinds>>;
   readonly events: readonly LifeEvent[];
   readonly notes: readonly Note[];
@@ -123,7 +130,9 @@ export interface Person {
   readonly references: readonly Reference[];
   readonly media: readonly Media[];
   readonly parentFamilyIds: readonly string[];
+  readonly disprovedFamilyIds: readonly string[];
   readonly parentKinds: ReadonlyMap<string, ParentKinds>;
+  readonly parentLinks: ReadonlyMap<string, ParentLink>;
   readonly partnerFamilyIds: readonly string[];
   // Missing for someone who is hidden, because their sources are hidden with them.
   readonly evidence: Evidence | undefined;
