@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const framesPerSecond = 20;
 
-// The same size and look for every recording in the blog.
+// The same size and look for every recording in the guide.
 export const clipContext = {
   viewport: { width: 1080, height: 675 },
   deviceScaleFactor: 1500 / 1080,
