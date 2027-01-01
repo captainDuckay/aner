@@ -32,3 +32,28 @@ button {
     color: #15201d;
   }
 }
+
+// The page needs the room on a phone. The details say the name of the one that is chosen.
+@media (max-width: 560px) {
+  :host {
+    flex: 1 0 auto;
+  }
+
+  button {
+    position: relative;
+    flex: 1;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
