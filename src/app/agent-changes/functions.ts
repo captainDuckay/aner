@@ -13,7 +13,7 @@ import { Entry, OpenTree } from '../agent-answers/models';
 import { interpretDate } from '../dates/functions';
 import { eventLabels, nameKindLabels } from '../family-tree/constants';
 import { parentsIn, parentsOf, partnersOf, partnershipsOf } from '../family-tree/functions';
-import { Person, Reference } from '../family-tree/models';
+import { LifeEvent, Person, Reference } from '../family-tree/models';
 import { AssociateRole, Doubt, NameKind, ParentKind } from '../family-tree/types';
 import { translate } from '../language/functions';
 import { readNameDraft, saveName } from '../name-editing/functions';
@@ -292,10 +292,15 @@ export const planRemoval = (open: OpenTree, personId: string): PlannedChange => 
   };
 };
 
+const isOnlyForCouples = (tag: string): boolean =>
+  coupleEventTags.includes(tag) && tag !== customEventTag;
+
 const ownerOfNewEvent = (open: OpenTree, person: Person, { type, partnerId }: EventFacts) => {
   const tag = eventTypes[type ?? 'other'];
-  const isShared = coupleEventTags.includes(tag) && tag !== customEventTag;
-  if (!isShared && !partnerId) return person.id;
+  if (!isOnlyForCouples(tag) && !partnerId) return person.id;
+  if (!coupleEventTags.includes(tag)) {
+    throw new AgentProblem(`The ${type} belongs to one person. Leave out the partnerId.`);
+  }
   const family = partnershipsOf(open.tree, person).find(
     ({ partner }) => partner && partner.id === partnerId,
   )?.family;
@@ -313,6 +318,17 @@ const checkHappenedOnce = (person: Person, { type }: EventFacts): void => {
   if (!onceOnlyTypes.includes(type) || !person.events.some((event) => event.tag === tag)) return;
   throw new AgentProblem(
     `The ${type} of ${person.name} is already in the tree. Read the eventId with getPerson and give it to change that event.`,
+  );
+};
+
+const checkNewType = (open: OpenTree, { ownerId, tag }: LifeEvent, { type }: EventFacts): void => {
+  const next = type ? eventTypes[type] : tag;
+  const isShared = open.tree.families.has(ownerId);
+  if (next === tag || (isShared ? coupleEventTags.includes(next) : !isOnlyForCouples(next))) return;
+  throw new AgentProblem(
+    isShared
+      ? `This event is shared by a couple, and the ${type} belongs to one person. Add a new event, and remove this one with removeEntry.`
+      : `This event belongs to one person, and the ${type} to a couple. Add a new event with a partnerId, and remove this one with removeEntry.`,
   );
 };
 
@@ -368,7 +384,8 @@ export const planEvent = (
   checkDate(facts.date);
   const current = eventId ? findEvent(open, person, eventId) : undefined;
   if (!current && !facts.type) throw new AgentProblem('Give the type of the new event.');
-  if (!current) checkHappenedOnce(person, facts);
+  if (current) checkNewType(open, current, facts);
+  if (facts.type && eventTypes[facts.type] !== current?.tag) checkHappenedOnce(person, facts);
   const ownerId = current?.ownerId ?? ownerOfNewEvent(open, person, facts);
   const { type, partnerId: _, label, sources = [], ...rest } = facts;
   const before = current && readEventDraft(open.records, ownerId, current.index);
@@ -660,7 +677,7 @@ export const planRepeatedSources = (): PlannedChange => ({
 });
 
 export const planUnusedSources = (open: OpenTree, sourceId: string | undefined): PlannedChange => {
-  if (sourceId) {
+  if (sourceId !== undefined) {
     checkIsSource(open, sourceId);
     if (!findUnusedSources(open.records).some(({ id }) => id === sourceId)) {
       throw new AgentProblem('That source is in use. Remove it from the facts it tells first.');

@@ -45,6 +45,14 @@ describe('what an agent can read', () => {
     expect(findEvent(open, start, event.eventId ?? '')).toBe(start.events[0]);
   });
 
+  it('tells about everyone who brought a child up', () => {
+    const skywalker = openTree(readFileSync('public/examples/skywalker-family.ged', 'utf8'));
+    const luke = [...skywalker.tree.people.values()].find(({ name }) => name === 'Luke Skywalker')!;
+    expect(describePerson(skywalker, luke).otherParents).toMatchObject([
+      { parents: [{ kind: 'foster' }, { kind: 'foster' }] },
+    ]);
+  });
+
   it('does not find an event that was changed since it was read', () => {
     const start = open.start!;
     const [event] = describePerson(open, start).events ?? [];

@@ -182,6 +182,24 @@ describe('what an agent can change', () => {
     expect(() => planEvent(open, 'I1', undefined, { type: 'birth' })).toThrow('already');
     const changed = after(planEvent(open, 'I1', undefined, { type: 'marriage', partnerId: 'I3' }));
     expect(findPerson(changed, 'I3').events.map(({ tag }) => tag)).toContain('MARR');
+    const both = apply(changed, planEvent(changed, 'I1', undefined, { type: 'baptism' }));
+    const retype = (from: string, type: 'marriage' | 'baptism' | 'birth' | 'divorce') => () =>
+      planEvent(
+        both,
+        'I1',
+        read(both, 'I1').events?.find((event) => event.type === from)?.eventId,
+        {
+          type,
+        },
+      );
+    expect(retype('baptism', 'marriage')).toThrow('belongs to one person');
+    expect(retype('marriage', 'baptism')).toThrow('shared by a couple');
+    expect(retype('baptism', 'birth')).toThrow('already');
+    expect(retype('marriage', 'divorce')).not.toThrow();
+    expect(retype('birth', 'birth')).not.toThrow();
+    expect(() => planEvent(open, 'I1', undefined, { type: 'census', partnerId: 'I3' })).toThrow(
+      'Leave out the partnerId',
+    );
   });
 
   it('writes notes and searches, and removes a person', () => {
@@ -294,6 +312,9 @@ describe('what an agent can change', () => {
     const withoutFather = apply(grown, planDisconnection(grown, 'I4', 'I2'));
     expect(read(withoutFather, nielsId).father).toBeUndefined();
     expect(read(withoutFather, 'I4').mother).toMatchObject({ id: 'I1' });
+    const withoutPeder = after(planDisconnection(open, 'I1', 'I2'));
+    expect(read(withoutPeder, 'I4').mother).toMatchObject({ id: 'I1' });
+    expect(read(withoutPeder, 'I4').father).toBeUndefined();
     expect(() => planDisconnection(open, 'I1', 'I5')).toThrow('is not a parent');
   });
 

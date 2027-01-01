@@ -22,6 +22,14 @@ describe('findInputProblems', () => {
     expect(findInputProblems(schema, { personId: 'I1', sex: undefined })).toEqual([]);
   });
 
+  it('does not take null for something left out', () => {
+    expect(findInputProblems(schema, { personId: null, sex: null, sources: [null] })).toEqual([
+      'personId must be of the type string',
+      'sex must be one of male, female',
+      'sources[0] must be of the type object',
+    ]);
+  });
+
   it('tells about everything that does not', () => {
     const input = { sex: 'man', offset: '25', name: 'Anna', sources: [{}, 'Census'] };
     expect(findInputProblems(schema, input)).toEqual([
