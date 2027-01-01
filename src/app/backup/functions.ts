@@ -1,7 +1,8 @@
 import { writeGedcom } from '../gedcom/functions';
 import { translate } from '../language/functions';
 import { PhotoSource } from '../photo-archive/models';
-import { decodePath, listFiles, nameNewFile } from '../photos/functions';
+import { documentType } from '../photos/constants';
+import { decodePath, listFiles, nameNewFile, typeOf } from '../photos/functions';
 import { findSchemaProblems } from '../schema/functions';
 import { stampHeader } from '../tree-editing/functions';
 import { isPlaceInPackage } from '../tree-package/functions';
@@ -14,6 +15,12 @@ import { BackupManifest } from './types';
 
 type TreeEntry = BackupManifest['trees'][number];
 
+// Computers disagree on whether capitals matter, and on how "å" is written.
+const placeKey = (path: string): string => path.normalize('NFC').toLowerCase();
+
+const isPlainPlace = (path: string): boolean =>
+  isPlaceInPackage(path) && path.split('/').every((part) => part !== '' && part !== '.');
+
 const writeDay = (time: number): string => new Date(time).toISOString();
 
 // A photo lies where the GEDCOM file says it is whenever it can, so the folder also makes sense
@@ -22,9 +29,9 @@ const choosePaths = (files: readonly string[]): readonly string[] => {
   const taken = new Set([gedcomName]);
   return files.map((file) => {
     const place = decodePath(file);
-    const isFree = isPlaceInPackage(place) && !taken.has(place);
-    const path = isFree ? place : nameNewFile(file, taken);
-    taken.add(path);
+    const isFree = isPlainPlace(place) && !taken.has(placeKey(place));
+    const path = isFree ? place : nameNewFile(placeKey(file), taken);
+    taken.add(placeKey(path));
     return path;
   });
 };
@@ -112,7 +119,8 @@ export const bringUpToDate = async (
 
 // Someone may have unpacked the backup and packed it again, with a folder around it.
 const findManifest = (entries: readonly ZipEntry[]): ZipEntry | undefined =>
-  entries.find(({ name }) => name === manifestName || name.endsWith(`/${manifestName}`));
+  entries.find(({ name }) => name === manifestName) ??
+  entries.find(({ name }) => name.endsWith(`/${manifestName}`));
 
 export const isBackup = (entries: readonly ZipEntry[]): boolean =>
   findManifest(entries) !== undefined;
@@ -125,7 +133,7 @@ const unpack = async (entries: readonly ZipEntry[]): Promise<BackupContents> => 
     entries
       .filter(({ name }) => name.startsWith(folder))
       .map((entry) => [
-        entry.name.slice(folder.length),
+        entry.name.slice(folder.length).normalize('NFC'),
         async () => {
           const content = await entry.read();
           const checksum = await checksumOf(content);
@@ -142,6 +150,15 @@ const unpack = async (entries: readonly ZipEntry[]): Promise<BackupContents> => 
   }
 };
 
+// A file that claims to be a page must never open as one.
+const isMedia = (type: string): boolean => type === documentType || /^(?:image|audio)\//.test(type);
+
+const readDay = (day: string): number => {
+  const time = Date.parse(day);
+  if (Number.isNaN(time)) throw new BackupProblem('damaged');
+  return time;
+};
+
 const readTree = async (
   tree: TreeEntry,
   savedAt: number,
@@ -153,7 +170,8 @@ const readTree = async (
   if (!gedcom || gedcom.isDamaged) return undefined;
   const damagedPhotos = new Set<string>();
   const photos = tree.photos.flatMap(({ file, path, type }): PhotoSource[] => {
-    const read = files.get(path);
+    const read = files.get(path.normalize('NFC'));
+    const mediaType = isMedia(type) ? type : typeOf(file);
     if (!read) {
       damagedPhotos.add(file);
       return [];
@@ -167,7 +185,7 @@ const readTree = async (
           if (!photo || photo.isDamaged) damagedPhotos.add(file);
           return (
             photo && {
-              content: photo.content.slice(0, photo.content.size, type),
+              content: photo.content.slice(0, photo.content.size, mediaType),
               checksum: photo.checksum,
             }
           );
@@ -179,9 +197,9 @@ const readTree = async (
     id: tree.id,
     title: tree.title,
     savedAt,
-    createdAt: Date.parse(tree.createdAt),
-    changedAt: Date.parse(tree.changedAt),
-    photosChangedAt: tree.photosChangedAt ? Date.parse(tree.photosChangedAt) : undefined,
+    createdAt: readDay(tree.createdAt),
+    changedAt: readDay(tree.changedAt),
+    photosChangedAt: tree.photosChangedAt ? readDay(tree.photosChangedAt) : undefined,
     gedcom: await gedcom.content.text(),
     photos,
     damagedPhotos,
@@ -191,7 +209,7 @@ const readTree = async (
 export const readBackup = async (entries: readonly ZipEntry[]): Promise<Backup> => {
   const { manifest, files } = await bringUpToDate(await unpack(entries));
   const { savedAt, trees } = manifest as BackupManifest;
-  const read = await Promise.all(trees.map((tree) => readTree(tree, Date.parse(savedAt), files)));
+  const read = await Promise.all(trees.map((tree) => readTree(tree, readDay(savedAt), files)));
   const whole = read.filter((tree) => tree !== undefined);
   if (whole.length === 0) throw new BackupProblem('damaged');
   return {

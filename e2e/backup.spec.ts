@@ -144,7 +144,10 @@ test('work goes on in the backup itself, in a browser that can save into it', as
   await page.addInitScript(() => {
     const findFile = async () =>
       (await navigator.storage.getDirectory()).getFileHandle('berg.aner', { create: true });
-    Reflect.set(window, 'showSaveFilePicker', findFile);
+    Reflect.set(window, 'showSaveFilePicker', async () => {
+      document.title = 'Asked where to save';
+      return findFile();
+    });
     Reflect.set(window, 'showOpenFilePicker', async () => [await findFile()]);
   });
   await openExample(page);
@@ -162,4 +165,33 @@ test('work goes on in the backup itself, in a browser that can save into it', as
   await renamePerson(page, 'Clara Sofie Linden', 'Clara');
   await page.getByRole('button', { name: 'Save file' }).click();
   await expect(page.getByText('Saved to berg.aner')).toBeVisible();
+
+  const copyFile = (from: string, to: string) =>
+    page.evaluate(
+      async ([source, target]) => {
+        const folder = await navigator.storage.getDirectory();
+        const stream = await (
+          await folder.getFileHandle(target, { create: true })
+        ).createWritable();
+        await stream.write(await (await folder.getFileHandle(source)).getFile());
+        await stream.close();
+      },
+      [from, to] as const,
+    );
+  await copyFile('berg.aner', 'older.aner');
+  await renamePerson(page, 'Clara Linden', 'Clara Marie');
+  await page.getByRole('button', { name: 'Save file' }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.evaluate(() =>
+    Reflect.set(window, 'showOpenFilePicker', async () => [
+      await (await navigator.storage.getDirectory()).getFileHandle('older.aner'),
+    ]),
+  );
+  await page.evaluate(() => (location.hash = '#/'));
+  await page.getByRole('button', { name: 'Open a GEDCOM file' }).click();
+  await expect(treeMenu(page)).toContainText('(backup from');
+  await renamePerson(page, 'Clara Linden', 'Clara Emilie');
+  await page.evaluate(() => (document.title = 'Not asked'));
+  await page.getByRole('button', { name: 'Save file' }).click();
+  await expect(page).toHaveTitle('Asked where to save');
 });

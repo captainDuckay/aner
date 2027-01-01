@@ -42,6 +42,7 @@ export class TreeImport {
   }
 
   async open(file: File, handle?: FileSystemFileHandle): Promise<void> {
+    if (this.#isReading()) return;
     this.#problem.set(undefined);
     this.#isReading.set(true);
     try {
@@ -143,8 +144,10 @@ export class TreeImport {
     const day = new Date(savedAt).toLocaleDateString(currentLocale(), { dateStyle: 'medium' });
     return this.#keep(read, {
       ...source,
-      title: stored ? translate('backup.titleFrom', { title, day }) : title,
+      title,
       id: stored ? undefined : id,
+      // The older one is not linked, or saving it would write over the backup.
+      ...(stored && { title: translate('backup.titleFrom', { title, day }), file: undefined }),
       createdAt,
       changedAt,
       photosChangedAt,
@@ -166,7 +169,7 @@ export class TreeImport {
   }
 
   async #keep(
-    { content, peopleCount, hasStartPerson, photos }: ReadTree,
+    { content, peopleCount, hasStartPerson, photos, original }: ReadTree,
     source: TreeSource,
     isSavedElsewhere = true,
   ): Promise<string> {
@@ -178,14 +181,17 @@ export class TreeImport {
       ...source,
       id,
       peopleCount,
-      keptAt: isSavedElsewhere ? now : 0,
-      ...(source.photosChangedAt && { photosKeptAt: now }),
+      // The clock of another device can be ahead of this one.
+      keptAt: isSavedElsewhere ? Math.max(now, source.changedAt ?? 0) : 0,
+      ...(source.photosChangedAt && { photosKeptAt: Math.max(now, source.photosChangedAt) }),
     };
     try {
       if (photos.length > 0) await this.#photos.save(id, photos);
-      await this.#archive.save(entry, content);
+      // Saving into a damaged backup would take away the chance to rescue the rest of it.
+      const isDamaged = (original?.damagedPhotos.size ?? 0) > 0;
+      await this.#archive.save(isDamaged ? { ...entry, file: undefined } : entry, content);
     } catch (error) {
-      await this.#photos.remove(id);
+      await this.#photos.remove(id).catch(() => undefined);
       throw error;
     }
     void navigator.storage?.persist?.();

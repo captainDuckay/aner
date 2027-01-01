@@ -8,6 +8,8 @@ export interface History {
 }
 
 export interface SavedFile {
+  readonly treeId: string | undefined;
+  readonly records: GedcomRecords;
   readonly file?: LinkedFile;
   readonly includesPhotos: boolean;
 }

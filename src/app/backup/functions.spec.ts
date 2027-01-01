@@ -84,7 +84,7 @@ describe('a backup', () => {
       'README.txt',
       'trees/1/tree.ged',
       'trees/1/documents/birth-åse.pdf',
-      'trees/1/photos/Aase-1.jpg',
+      'trees/1/photos/aase-1.jpg',
       'trees/1/photos/1.jpg',
       'trees/2/tree.ged',
     ]);
@@ -103,7 +103,15 @@ describe('a backup', () => {
 
   it('never lets a photo take the place of another file, or leave the folder', async () => {
     const [tree] = await inventedTrees();
-    const files = ['a%20b.jpg', 'a b.jpg', 'tree.ged', '%2E%2E/c.jpg', 'caf%E9.jpg'];
+    const files = [
+      'a%20b.jpg',
+      'a b.jpg',
+      'A b.jpg',
+      'TREE.GED',
+      './c.jpg',
+      '%2E%2E/c.jpg',
+      'caf%E9.jpg',
+    ];
     const records = parseRecords(
       `0 HEAD\n0 @I1@ INDI\n${files.map((file) => `1 OBJE\n2 FILE ${file}`).join('\n')}`,
     );
@@ -115,8 +123,8 @@ describe('a backup', () => {
     );
     const entries = await readZip(await packBackup([{ ...tree, records, photos }], now));
     const names = entries.map(({ name }) => name);
-    expect(new Set(names).size).toBe(names.length);
-    expect(names.join()).not.toContain('..');
+    expect(new Set(names.map((name) => name.toLowerCase())).size).toBe(names.length);
+    expect(names.filter((name) => /(?:^|\/)\.{1,2}\//.test(name))).toEqual([]);
     const { trees } = await readBackup(entries);
     expect((await readPhotos(trees[0])).map(([file, text]) => [file, text])).toEqual(
       files.map((file) => [file, file]),
@@ -126,7 +134,7 @@ describe('a backup', () => {
   it('opens when somebody unpacked it and packed it again', async () => {
     const entries = (await readZip(await pack())).map((entry) => ({
       ...entry,
-      name: `2027-01-01 Berg/${entry.name}`,
+      name: `2027-01-01 Berg/${entry.name}`.normalize('NFD'),
     }));
     await checkInventedTrees((await readBackup(entries)).trees);
   });
@@ -193,11 +201,30 @@ describe('a damaged backup', () => {
     await expect(opened).rejects.toMatchObject({ kind: 'damaged' });
   });
 
+  it('never takes a photo for a page', async () => {
+    const entries = await readZip(await pack());
+    const text = await (await entries[0].read()).text();
+    const [manifest] = await readZip(
+      writeZip(
+        [
+          await deflateFile(
+            manifestName,
+            new Blob([text.replaceAll('"image/jpeg"', '"text/html"')]),
+          ),
+        ],
+        now,
+      ),
+    );
+    const { trees } = await readBackup([manifest, ...entries.slice(1)]);
+    expect(await readPhotos(trees[0])).toEqual(everyPhoto);
+  });
+
   it.each([
     ['no tree is whole', 'damaged', (text: string) => text.replaceAll('/tree.ged', '/gone.ged')],
     ['the manifest is cut', 'damaged', (text: string) => text.slice(0, 90)],
     ['the manifest is empty', 'damaged', () => 'null'],
     ['something is missing', 'damaged', (text: string) => text.replaceAll('"title"', '"name"')],
+    ['a day does not exist', 'damaged', (text: string) => text.replaceAll('-12-', '-99-')],
     ['it is something else', 'damaged', (text: string) => text.replace('aner-backup', 'other')],
     ['it is newer', 'newer', (text: string) => text.replace('"version": 1', '"version": 99')],
   ])('says so when %s', async (_, kind, change) => {

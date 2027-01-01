@@ -91,6 +91,15 @@ export const readTrees = async (file: File): Promise<ReadFile | ImportProblem> =
   return 'advice' in read ? read : { trees: [read], damagedTrees: [] };
 };
 
+// For a file that is the place where one tree is saved.
+export const readOnlyTree = async (file: File): Promise<ReadTree | ImportProblem> => {
+  const read = await readTrees(file);
+  if ('advice' in read) return read;
+  return read.trees.length + read.damagedTrees.length === 1
+    ? read.trees[0]
+    : { title: translate('backup.holdsSeveralTrees', { file: file.name }), advice: '' };
+};
+
 // A backup can hold many trees. The one that is asked for is the one that is open already.
 export const readFile = async (file: File, treeId?: string): Promise<ReadTree | ImportProblem> => {
   const read = await readTrees(file);

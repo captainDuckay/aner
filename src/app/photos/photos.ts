@@ -81,12 +81,10 @@ export class Photos {
     this.#files.reload();
   }
 
+  // A photo that is not among the new ones stays until the tree no longer uses it.
   async replaceWith(sources: readonly PhotoSource[]): Promise<void> {
-    const treeId = this.#route.treeId();
-    if (!treeId) return;
-    await this.#archive.remove(treeId);
-    this.#forgetAddresses();
     await this.keep(sources);
+    this.#forgetAddresses();
   }
 
   async readAll(): Promise<readonly PhotoFile[]> {

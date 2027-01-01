@@ -12,6 +12,9 @@ import { KeptPhoto, PackedFile, PhotoFile, PhotoSource, StoredPhoto } from './mo
 
 const everythingIn = (treeId: string): IDBKeyRange => IDBKeyRange.bound([treeId], [treeId, []]);
 
+const everySizeOf = (treeId: string, file: string): IDBKeyRange =>
+  IDBKeyRange.bound([treeId, file], [treeId, file, []]);
+
 @Injectable({ providedIn: 'root' })
 export class PhotoArchive {
   #database: Promise<IDBDatabase> | undefined;
@@ -55,10 +58,12 @@ export class PhotoArchive {
         }),
       );
       const transaction = await this.#begin('readwrite');
+      const thumbnails = transaction.objectStore(thumbnailStore);
       part.forEach(({ file }, index) => {
         const photo = photos[index];
         if (!photo) return;
         transaction.objectStore(photoStore).put({ ...photo, savedAt: Date.now() }, [treeId, file]);
+        thumbnails.delete(everySizeOf(treeId, file));
       });
       await complete(transaction);
     }
@@ -66,9 +71,7 @@ export class PhotoArchive {
 
   async remove(treeId: string, files?: readonly string[]): Promise<void> {
     const transaction = await this.#begin('readwrite');
-    const ranges = files
-      ? files.map((file) => IDBKeyRange.bound([treeId, file], [treeId, file, []]))
-      : [everythingIn(treeId)];
+    const ranges = files ? files.map((file) => everySizeOf(treeId, file)) : [everythingIn(treeId)];
     for (const range of ranges) {
       transaction.objectStore(photoStore).delete(range);
       transaction.objectStore(thumbnailStore).delete(range);

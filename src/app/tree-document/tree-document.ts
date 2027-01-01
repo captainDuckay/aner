@@ -123,11 +123,14 @@ export class TreeDocument {
     this.#updateEntry({ title });
   }
 
-  markSaved({ file, includesPhotos }: SavedFile): void {
-    this.#savedVersions = new WeakSet([this.records()]);
+  // The tree can change, or another one be opened, while a file is written.
+  markSaved({ treeId, records, file, includesPhotos }: SavedFile): void {
+    if (!treeId || this.#entry()?.id !== treeId) return;
+    this.#savedVersions = new WeakSet([records]);
+    const isCurrent = this.records() === records;
     this.#updateEntry({
-      keptAt: Date.now(),
-      ...(includesPhotos && { photosKeptAt: Date.now() }),
+      ...(isCurrent && { keptAt: Date.now() }),
+      ...(isCurrent && includesPhotos && { photosKeptAt: Date.now() }),
       ...(file && { file, fileName: file.handle.name }),
     });
   }

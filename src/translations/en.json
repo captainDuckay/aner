@@ -417,7 +417,8 @@
     "isDamaged": "{file} is damaged",
     "copyItAgain": "Copy it again from where you keep it, or use an older backup. Your trees here are unchanged.",
     "treesAreDamaged": "{trees} could not be read, because the file is damaged. Try another copy of it.",
-    "readme": "This is a backup of one or more family trees, made by Aner (https://aner.app).\n\nOpen the file in Aner to get everything back. It can be any version of Aner that is as new as the one that made it, or newer.\n\nIf Aner is not there any more, the family still is. Give the file a name that ends in .zip and unpack it. Each folder in \"trees\" holds one tree:\n\n- tree.ged is the family as GEDCOM, which most family tree programs can open.\n- The other files are photos, recordings and documents.\n- aner.json tells what each tree is called, and which file belongs to which name in tree.ged.\n"
+    "readme": "This is a backup of one or more family trees, made by Aner (https://aner.app).\n\nOpen the file in Aner to get everything back. It can be any version of Aner that is as new as the one that made it, or newer.\n\nIf Aner is not there any more, the family still is. Give the file a name that ends in .zip and unpack it. Each folder in \"trees\" holds one tree:\n\n- tree.ged is the family as GEDCOM, which most family tree programs can open.\n- The other files are photos, recordings and documents.\n- aner.json tells what each tree is called, and which file belongs to which name in tree.ged.\n",
+    "holdsSeveralTrees": "{file} now holds several trees"
   },
   "beginnersGuide": {
     "howToStart": "How to start your family tree",

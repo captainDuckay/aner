@@ -64,12 +64,19 @@ export class TreeArchive {
   }
 
   // Only the time changes, so a tab where the tree is open keeps what it can undo.
-  async markSaved(ids: readonly string[], savedAt: number): Promise<void> {
+  // What was changed after the saved entries were read stays unsaved.
+  async markSaved(saved: readonly StoredTree[]): Promise<void> {
     const transaction = await this.#begin('readwrite');
     const store = transaction.objectStore(entryStore);
-    for (const id of ids) {
+    for (const { id, changedAt, photosChangedAt = 0 } of saved) {
       const entry = await settle<StoredTree | undefined>(store.get(id));
-      if (entry) store.put({ ...entry, keptAt: savedAt, photosKeptAt: savedAt });
+      if (!entry) continue;
+      const keptAt = Math.max(entry.keptAt, changedAt);
+      store.put({
+        ...entry,
+        keptAt,
+        photosKeptAt: Math.max(entry.photosKeptAt ?? 0, photosChangedAt),
+      });
     }
     await complete(transaction);
     this.#trees.reload();

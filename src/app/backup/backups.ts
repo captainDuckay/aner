@@ -30,8 +30,7 @@ export class Backups {
       const trees = await Promise.all(entries.map((entry) => this.#read(entry)));
       const name = backupNameFor(translate('yourTrees.yourTrees'), now);
       offerDownload(name, await packBackup(trees, now));
-      const ids = entries.map(({ id }) => id);
-      await this.#archive.markSaved(ids, now.getTime());
+      await this.#archive.markSaved(trees.map(({ entry }) => entry));
       this.#notices.show(translate('backup.downloaded'));
       return name;
     } catch {
@@ -43,12 +42,13 @@ export class Backups {
   }
 
   async #read({ id }: StoredTree): Promise<TreeToBackUp> {
-    const [opened, photos, { parseRecords }] = await Promise.all([
+    const [opened, { parseRecords }] = await Promise.all([
       this.#archive.read(id),
-      this.#photos.readAll(id),
       import('../gedcom/functions'),
     ]);
     if (!opened) throw new Error('The tree is gone');
+    // Photos are stored before the tree that uses them, so reading them last finds them all.
+    const photos = await this.#photos.readAll(id);
     return { entry: opened.entry, records: parseRecords(opened.gedcom), photos };
   }
 }

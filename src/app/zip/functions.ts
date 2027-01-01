@@ -120,7 +120,7 @@ export const deflateFile = async (name: string, content: Blob): Promise<ZipFile>
     checksumOf(content),
     new Response(stream).blob(),
   ]);
-  return { name, content, checksum, deflated };
+  return { name, content, checksum, deflated: deflated.size < content.size ? deflated : undefined };
 };
 
 // Photos are packed already, so a file is stored as it is unless it comes with a smaller form.
