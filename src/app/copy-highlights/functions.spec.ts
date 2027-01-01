@@ -3,6 +3,7 @@ import { createRecord } from '../gedcom/functions';
 import { highlightTag } from './constants';
 import {
   boxBetween,
+  isOnPage,
   moveLine,
   moveLineWithKey,
   raiseLine,
@@ -91,6 +92,15 @@ describe('a highlight in the file', () => {
   it('keeps every point of a line on the page', () => {
     const outside = { ...arrow, points: at([-4, 50.126], [40, 101]) };
     expect(writeHighlight(outside)).toBe('points=percent:0,50.13,40,100&shape=arrow');
+  });
+
+  it('is not on the page when it could not be read again', () => {
+    const wanted = [
+      { ...arrow, points: at([10.001, 50], [10.004, 50]) },
+      { ...arrow, page: 1.5 },
+      { ...box, width: 0 },
+    ];
+    expect(wanted.map(isOnPage)).toEqual([false, false, false]);
   });
 
   it('writes a highlighter again when only its thickness is new', () => {
@@ -186,6 +196,11 @@ describe('raising a line', () => {
   it('goes straight up, whichever way it was drawn', () => {
     expect(raiseLine(line([10, 50], [40, 50]), 10, page).points).toEqual(at([10, 48], [40, 48]));
     expect(raiseLine(line([40, 50], [10, 50]), 10, page).points).toEqual(at([40, 48], [10, 48]));
+  });
+
+  it('goes straight up when it ends where it starts', () => {
+    const loop = line([10, 50], [40, 60], [10, 50]);
+    expect(raiseLine(loop, 10, page).points).toEqual(at([10, 48], [40, 58], [10, 48]));
   });
 
   it('goes away from the writing when it is tilted, and keeps its shape', () => {

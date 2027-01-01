@@ -48,6 +48,8 @@ describe('pan and zoom', () => {
     const view = { scale: 1, x: 0, y: 0 };
     expect(revealPoint(view, viewport, { x: 500, y: 300 })).toBe(view);
     expect(revealPoint(view, viewport, { x: 5000, y: 300 }).x).toBe(-4500);
+    expect(revealPoint(view, viewport, { x: 60, y: 300 })).not.toBe(view);
+    expect(revealPoint(view, viewport, { x: 60, y: 300 }, 24)).toBe(view);
   });
 });
 

@@ -25,6 +25,7 @@ import {
   chartLimits,
   dragThresholdPx,
   keyboardPanPx,
+  revealMarginPx,
   smallestReadableScale,
   wheelZoomRate,
   zoomStep,
@@ -78,6 +79,7 @@ export class PanZoom {
   readonly viewKey = input.required<string>();
   readonly target = input<Point>();
   readonly targetKey = input<string>();
+  readonly revealMargin = input(revealMarginPx);
   readonly smallestStartScale = input(smallestReadableScale);
   readonly startBounds = input<Bounds>();
   readonly limits = input(chartLimits);
@@ -284,7 +286,7 @@ export class PanZoom {
   }
 
   #reveal(target: Point, viewport: Size): void {
-    this.#glideTo(revealPoint(this.#view(), viewport, target));
+    this.#glideTo(revealPoint(this.#view(), viewport, target, this.revealMargin()));
   }
 
   #showStart(): void {

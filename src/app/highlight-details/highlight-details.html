@@ -4,11 +4,11 @@
     <p>{{ key | translate }}</p>
   }
 </div>
-@if (raised(); as raised) {
+@if (writingLine(); as line) {
   <app-value-slider
     [label]="'highlightDetails.height' | translate"
     [text]="raisedText()"
-    [value]="raised.by"
+    [value]="raised()?.by ?? 0"
     [smallest]="-mostRaised"
     [largest]="mostRaised"
     [step]="raiseStep"
@@ -23,7 +23,7 @@
       [text]="`${thickness}`"
       [value]="thickness"
       [smallest]="thinnest"
-      [largest]="thickest"
+      [largest]="largestThickness()"
       [step]="thicknessStep"
       [lowest]="'highlightDetails.thinner' | translate"
       [highest]="'highlightDetails.thicker' | translate"
@@ -31,8 +31,8 @@
       (settle)="settle.emit()"
     />
   }
-  <button type="button" (click)="findWriting.emit(raised.from)">
-    @if (thickness()) {
+  <button type="button" (click)="findWriting.emit(line)">
+    @if (line.shape === 'highlighter') {
       <msr-ink-highlighter-icon aria-hidden="true" />
     } @else {
       <msr-format-underlined-icon aria-hidden="true" />

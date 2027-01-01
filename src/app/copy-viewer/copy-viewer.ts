@@ -37,7 +37,7 @@ import { baseNameOf, canBeViewed, isPicture } from '../photos/functions';
 import { Photos } from '../photos/photos';
 import { highlightCopy } from '../source-copies/functions';
 import { TreeDocument } from '../tree-document/tree-document';
-import { pageLimits, pageWidth } from './constants';
+import { pageLimits, pageWidth, revealMarginPx } from './constants';
 import { findMiddle, findStartBounds, highlightsOn, openPdfPage, openPicture } from './functions';
 import { NumberedHighlight } from './models';
 
@@ -77,6 +77,7 @@ export class CopyViewer {
   readonly #photos = inject(Photos);
 
   protected readonly limits = pageLimits;
+  protected readonly revealMargin = revealMarginPx;
   protected readonly copies = computed(() =>
     this.reference().copies.filter(
       (copy) => canBeViewed(copy) && this.#photos.stored().has(copy.file),
@@ -231,6 +232,7 @@ export class CopyViewer {
   }
 
   protected turnBy(by: number, event: Event): void {
+    if ((event.target as HTMLElement).matches('[type=range]')) return;
     event.preventDefault();
     const page = this.pageNumber() + by;
     if (page < 1 || page > this.pageCount()) return;

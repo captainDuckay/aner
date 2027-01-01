@@ -37,8 +37,8 @@
     class="sheet"
     (pointerdown)="startDrawing($event)"
     (pointermove)="continueDrawing($event)"
-    (pointerup)="finishDrawing()"
-    (pointercancel)="stroke.set([])"
+    (pointerup)="finishDrawing($event)"
+    (pointercancel)="stopDrawing($event)"
   >
     @if (drawnArea(); as box) {
       <div

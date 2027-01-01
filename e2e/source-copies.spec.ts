@@ -141,7 +141,17 @@ test('an underline finds its place under the writing, is corrected, and an arrow
     ] as const;
   };
 
-  await viewer.getByRole('button', { name: 'Underline' }).click();
+  const underline = viewer.getByRole('button', { name: 'Underline' });
+  await underline.click();
+  await page.mouse.move(paper.x + paper.width * 0.2, paper.y + paper.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(paper.x + paper.width * 0.6, paper.y + paper.height * 0.5, { steps: 3 });
+  await expect(viewer.locator('svg[app-drawn-line]')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(underline).toHaveAttribute('aria-pressed', 'false');
+  await page.mouse.up();
+  await underline.click();
+  await expect(viewer.locator('svg[app-drawn-line]')).toHaveCount(0);
   await drag([0.13, 0.18], [0.3, 0.172], [0.45, 0.182], [0.6, 0.174]);
   await expect(viewer.getByRole('button', { name: 'Highlight 1', exact: true })).toBeFocused();
   for (const point of [1, 2, 3]) {
@@ -152,6 +162,9 @@ test('an underline finds its place under the writing, is corrected, and an arrow
   const line = viewer.locator('svg[app-drawn-line]');
   await expect(line).toHaveAttribute('style', /mask: url\("blob:/);
   const height = viewer.getByRole('slider', { name: 'Height' });
+  await height.press('PageDown');
+  await expect(viewer.getByRole('spinbutton', { name: 'Page' })).toHaveValue('1');
+  await height.press('Home');
   const [, before] = await middleOf('Point 1 of highlight 1');
   await height.press('End');
   await expect.poll(async () => (await middleOf('Point 1 of highlight 1'))[1]).toBeLessThan(before);

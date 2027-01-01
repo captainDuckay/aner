@@ -24,6 +24,17 @@ import {
 } from './constants';
 import { PageSource } from './types';
 
+// What is outside the page would count as white paper.
+const keepOnPaper = ({ left, top, width, height }: Bounds, page: Size): Bounds => {
+  const [x, y] = [Math.max(0, left), Math.max(0, top)];
+  return {
+    left: x,
+    top: y,
+    width: Math.min(page.width, left + width) - x,
+    height: Math.min(page.height, top + height) - y,
+  };
+};
+
 const sizeOf = (source: PageSource): Size =>
   source instanceof HTMLImageElement
     ? { width: source.naturalWidth, height: source.naturalHeight }
@@ -116,7 +127,7 @@ export const fitToWriting = <Line extends MarkedLine>(
 ): Line | undefined => {
   const drawn = toPagePixels(line.points, page);
   const scale = zoom * pixelsPerScreenPixel;
-  const part = boundsAround(drawn, (reachPx + surroundingsPx) / scale);
+  const part = keepOnPaper(boundsAround(drawn, (reachPx + surroundingsPx) / scale), page);
   const picture = source && tryToRead(source, page, part, scale);
   const inPicture = drawn.map(({ x, y }) => ({
     x: (x - part.left) * scale,

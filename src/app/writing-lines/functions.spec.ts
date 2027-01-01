@@ -106,6 +106,16 @@ describe('coverWriting', () => {
     expect(thickness).toBeLessThan(rowPx * 0.8);
   });
 
+  it('does not mind a ruled line between the rows', () => {
+    const picture = writeRows(straight, 40);
+    const ruledAt = Math.round((row + 0.5) * rowPx) * width;
+    picture.shades.fill(60, ruledAt, ruledAt + 2 * width);
+    const covered = coverWriting(picture, through(straight));
+    const without = coverWriting(writeRows(straight, 40), through(straight));
+    expect(covered?.thickness).toBeCloseTo(without?.thickness ?? 0, 0);
+    expect(covered?.points[3].y).toBeCloseTo(without?.points[3].y ?? 0, 0);
+  });
+
   it('finds nothing where nothing is written', () => {
     expect(coverWriting(writeRows(straight, 0), through(straight))).toBeUndefined();
   });

@@ -16,7 +16,13 @@ import {
 } from '@angular/core';
 import { CopyHighlight } from '../copy-highlight/copy-highlight';
 import { wholePage } from '../copy-highlights/constants';
-import { boxBetween, isLine, isLongEnough, keepThickness } from '../copy-highlights/functions';
+import {
+  boxBetween,
+  isLine,
+  isLongEnough,
+  keepPointOnPage,
+  keepThickness,
+} from '../copy-highlights/functions';
 import { HighlightShape, Mark, MarkedLine } from '../copy-highlights/types';
 import { CopyLine } from '../copy-line/copy-line';
 import { NumberedHighlight, ShownPage } from '../copy-viewer/models';
@@ -55,9 +61,13 @@ export class CopyPage {
   );
   protected readonly paper = viewChild<ElementRef<HTMLElement>>('paper');
   protected readonly picture = viewChild<ElementRef<HTMLImageElement>>('picture');
-  protected readonly stroke = signal<readonly Point[]>([]);
+  // Escape and the page keys can take the sheet away before the pointer is let go.
+  readonly #stroke = linkedSignal<unknown, readonly Point[]>({
+    source: () => [this.tool(), this.page()],
+    computation: () => [],
+  });
   protected readonly drawn = computed<Mark | undefined>(() => {
-    const [shape, stroke] = [this.tool(), this.stroke()];
+    const [shape, stroke] = [this.tool(), this.#stroke()];
     const [start, end] = [stroke.at(0), stroke.at(-1)];
     if (!shape || !start || !end) return undefined;
     if (shape === 'box' || shape === 'circle') {
@@ -151,18 +161,23 @@ export class CopyPage {
     event.stopPropagation();
     if (event.button !== 0 || !event.isPrimary) return;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.stroke.set([this.#pointOf(event)]);
+    this.#stroke.set([this.#pointOf(event)]);
   }
 
   protected continueDrawing(event: PointerEvent): void {
     if (!event.isPrimary) return;
     const point = this.#pointOf(event);
-    this.stroke.update((stroke) => (stroke.length > 0 ? [...stroke, point] : stroke));
+    this.#stroke.update((stroke) => (stroke.length > 0 ? [...stroke, point] : stroke));
   }
 
-  protected finishDrawing(): void {
+  protected stopDrawing({ isPrimary }: PointerEvent): void {
+    if (isPrimary) this.#stroke.set([]);
+  }
+
+  protected finishDrawing(event: PointerEvent): void {
+    if (!event.isPrimary) return;
     const drawn = this.drawn();
-    this.stroke.set([]);
+    this.stopDrawing(event);
     if (!drawn) return;
     if (!isLine(drawn) || drawn.shape === 'arrow') {
       this.draw.emit(drawn);
@@ -179,9 +194,9 @@ export class CopyPage {
 
   #pointOf({ clientX, clientY }: PointerEvent): Point {
     const { left, top, width, height } = this.#element.getBoundingClientRect();
-    return {
+    return keepPointOnPage({
       x: ((clientX - left) / width) * wholePage,
       y: ((clientY - top) / height) * wholePage,
-    };
+    });
   }
 }

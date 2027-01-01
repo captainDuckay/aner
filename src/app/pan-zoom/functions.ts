@@ -67,14 +67,16 @@ export const zoomAt = (view: View, point: Point, factor: number, limits = chartL
   };
 };
 
-export const revealPoint = (view: View, viewport: Size, target: Point): View => {
+export const revealPoint = (
+  view: View,
+  viewport: Size,
+  target: Point,
+  margin = revealMarginPx,
+): View => {
   const x = view.x + target.x * view.scale;
   const y = view.y + target.y * view.scale;
   const isVisible =
-    x > revealMarginPx &&
-    x < viewport.width - revealMarginPx &&
-    y > revealMarginPx / 2 &&
-    y < viewport.height - revealMarginPx / 2;
+    x > margin && x < viewport.width - margin && y > margin / 2 && y < viewport.height - margin / 2;
   return isVisible
     ? view
     : {

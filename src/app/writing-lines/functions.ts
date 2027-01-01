@@ -307,8 +307,10 @@ export const coverWriting = (picture: GrayPicture, drawn: readonly Point[]): Str
   const highest = Math.round(row.height * coveredAbove.most);
   const strip = stripAlong(row.ink, row.feet, row.down, highest);
   const inked = Array.from(strip[0], (_, place) => sum(strip.map((column) => column[place])));
-  const enough = fewLetters * Math.max(...inked);
-  const middle = inked.indexOf(Math.max(...inked));
+  // Below its feet is the next row, which can have more ink than this one.
+  const most = Math.max(...inked.slice(0, highest + 1));
+  const enough = fewLetters * most;
+  const middle = inked.indexOf(most);
   const above = inked.findLastIndex((ink, place) => place < middle && ink < enough);
   const below = inked.findIndex((ink, place) => place > middle && ink < enough);
   const rowsAway = (place: number): number => (place - highest) / row.height;

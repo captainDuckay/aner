@@ -38,7 +38,7 @@ export const isLine = <Marked extends Mark>(
 
 const roundFinely = (percent: number): number => Math.round(percent * 100) / 100;
 
-const keepPointOnPage = ({ x, y }: Point): Point => ({
+export const keepPointOnPage = ({ x, y }: Point): Point => ({
   x: roundFinely(keepWithin(x, 0, wholePage)),
   y: roundFinely(keepWithin(y, 0, wholePage)),
 });
@@ -75,8 +75,10 @@ const canBeDrawn = (mark: Mark): boolean => {
 export const isOnPage = (highlight: Highlight): boolean => {
   const { left, top, width, height } = boundsOf(highlight);
   return (
+    Number.isSafeInteger(highlight.page) &&
     highlight.page >= 1 &&
     canBeDrawn(highlight) &&
+    canBeDrawn(keepHighlightOnPage(highlight)) &&
     Math.min(left, top) >= 0 &&
     Math.max(left + width, top + height) <= wholePage + roundingError
   );
@@ -207,10 +209,10 @@ export const moveLine = <Line extends MarkedLine>(line: Line, by: Point): Line =
 // Straight up from the line, also when it is tilted, so it keeps its shape.
 export const raiseLine = <Line extends MarkedLine>(line: Line, by: number, page: Size): Line => {
   const [start, end] = [line.points[0], line.points[line.points.length - 1]];
-  const along = {
-    x: (end.x - start.x) * page.width,
-    y: (end.y - start.y) * page.height,
-  };
+  const isLoop = start.x === end.x && start.y === end.y;
+  const along = isLoop
+    ? { x: 1, y: 0 }
+    : { x: (end.x - start.x) * page.width, y: (end.y - start.y) * page.height };
   const length = Math.hypot(along.x, along.y) * (along.x < 0 ? -1 : 1);
   return moveLine(line, {
     x: ((along.y / length) * by * wholePage) / page.width,

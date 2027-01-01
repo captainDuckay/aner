@@ -53,7 +53,6 @@ export class HighlightDetails {
   protected readonly mostRaised = mostRaised;
   protected readonly raiseStep = raiseStep;
   protected readonly thinnest = thinnest;
-  protected readonly thickest = thickest;
   protected readonly thicknessStep = thicknessStep;
   protected readonly name = computed<TranslationKey>(() => {
     const shape = this.tool() ?? this.selected()?.shape;
@@ -68,14 +67,14 @@ export class HighlightDetails {
   protected readonly correctable = computed(() =>
     this.canEdit() && !this.tool() ? this.selected() : undefined,
   );
-  readonly #writingLine = computed(() => {
+  protected readonly writingLine = computed(() => {
     const highlight = this.correctable();
     return highlight && isLine(highlight) && highlight.shape !== 'arrow' ? highlight : undefined;
   });
   // Stays where it was put when the line is saved there, and starts over when the line was moved in
   // another way.
   protected readonly raised = linkedSignal<HighlightedLine | undefined, RaisedLine | undefined>({
-    source: this.#writingLine,
+    source: this.writingLine,
     computation: (line, before) => {
       if (!line) return undefined;
       const last = before?.value;
@@ -94,14 +93,19 @@ export class HighlightDetails {
   });
 
   protected readonly thickness = linkedSignal<number | undefined>(() => {
-    const line = this.#writingLine();
+    const line = this.writingLine();
     if (line?.shape !== 'highlighter') return undefined;
     const thickness = (line.thickness / wholePage) * this.page().height;
-    return Math.round(thickness / thicknessStep) * thicknessStep;
+    return Math.max(thinnest, Math.round(thickness / thicknessStep) * thicknessStep);
+  });
+  // Writing that fills a small picture is thicker than most, and can be made that thick again.
+  protected readonly largestThickness = linkedSignal<number | undefined, number>({
+    source: this.thickness,
+    computation: (thickness, before) => Math.max(thickest, thickness ?? 0, before?.value ?? 0),
   });
 
   protected thicken(thickness: number): void {
-    const line = this.#writingLine();
+    const line = this.writingLine();
     if (line?.shape !== 'highlighter') return;
     this.thickness.set(thickness);
     this.adjust.emit({
