@@ -55,7 +55,7 @@ test('a tag leads to articles in several sections, and every article to its tags
   page,
 }) => {
   await page.goto('/keep-a-source-copy/');
-  const tags = page.getByRole('navigation', { name: 'Tags' });
+  const tags = page.getByRole('list', { name: 'Tags' }).first();
   await tags.getByRole('link', { name: 'Church books' }).click();
   await expect(page).toHaveURL('/guide/church-books/');
   await expect(tags.getByRole('link', { name: 'Church books' })).toHaveAttribute(
@@ -65,7 +65,7 @@ test('a tag leads to articles in several sections, and every article to its tags
 
   const entries = page.getByRole('main').getByRole('listitem');
   await expect(entries.filter({ hasText: 'Sources and proof' })).toHaveCount(2);
-  await entries.filter({ hasText: 'Research' }).getByRole('link').click();
+  await entries.getByRole('link', { name: 'Free archives' }).click();
   await expect(page).toHaveURL('/free-archives/');
 });
 
@@ -79,7 +79,7 @@ test('the menu of the guide shows where you are, and folds away on a phone', asy
 
   await page.setViewportSize(phone);
   await expect(menu.getByText('Get started')).toBeHidden();
-  await menu.getByText('Everything in the guide').click();
+  await menu.getByText('Print and share').first().click();
   await menu.getByText('Get started').click();
   await menu.getByRole('link', { name: 'Open a GEDCOM file' }).click();
   await expect(page).toHaveURL('/gedcom-viewer/');

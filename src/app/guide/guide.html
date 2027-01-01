@@ -4,7 +4,7 @@
   [introduction]="'guide.introduction' | translate"
 >
   <h2 class="by-tag">{{ 'guide.findByTag' | translate }}</h2>
-  <nav app-tag-list [tags]="tags" [isCounted]="true"></nav>
+  <div app-tag-list [tags]="tags" [isCounted]="true"></div>
   <div class="sections">
     @for (section of sections; track section.anchor) {
       <section app-guide-section [id]="section.anchor" [section]="section"></section>

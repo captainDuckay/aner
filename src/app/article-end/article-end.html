@@ -1,4 +1,3 @@
-<time [attr.datetime]="article().updated">{{ updated() }}</time>
 <nav [attr.aria-label]="'guide.moreInGuide' | translate">
   @if (neighbours().previous; as previous) {
     <a rel="prev" [href]="previous.path + '/'">
@@ -13,3 +12,4 @@
     </a>
   }
 </nav>
+<time [attr.datetime]="article().updated">{{ updated() }}</time>

@@ -2,4 +2,7 @@
 @if (section(); as section) {
   <span aria-hidden="true">/</span>
   <a [href]="guideAddress + '#' + section.anchor">{{ section.name | translate }}</a>
+} @else {
+  <span aria-hidden="true">/</span>
+  <span>{{ 'guide.tags' | translate }}</span>
 }

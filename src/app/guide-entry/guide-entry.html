@@ -5,3 +5,6 @@
   <a [href]="article().path + '/'">{{ article().name | translate }}</a>
 </h2>
 <p class="description">{{ article().description | translate }}</p>
+@if (otherTags().length > 0) {
+  <div app-tag-list [tags]="otherTags()" [isSmall]="true"></div>
+}

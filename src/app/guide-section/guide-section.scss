@@ -1,9 +1,7 @@
 :host {
-  padding: 22px 24px 18px;
-  border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--family);
-  border-radius: 18px;
-  background: var(--surface);
+  display: block;
+  padding-bottom: 36px;
+  break-inside: avoid;
   scroll-margin-top: 24px;
 
   h2 {
@@ -13,7 +11,7 @@
   }
 
   p {
-    margin: 4px 0 0;
+    margin: 3px 0 0;
     color: var(--muted);
     font-size: 16px;
     line-height: 1.5;
@@ -21,15 +19,17 @@
 
   ul {
     gap: 0;
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     padding: 0;
     list-style: none;
   }
 }
 
 a {
-  display: block;
-  padding: 6px 0;
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 16px;
+  line-height: 1.5;
   text-decoration: none;
 
   @media (hover: hover) {

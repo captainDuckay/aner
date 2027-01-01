@@ -1,6 +1,6 @@
 <details class="menu">
   <summary>
-    {{ 'guide.allArticles' | translate }}
+    {{ section()?.name ?? 'guide.allArticles' | translate }}
     <msr-expand-more-icon aria-hidden="true" />
   </summary>
   @for (section of sections; track section.anchor) {

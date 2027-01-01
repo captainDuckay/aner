@@ -3,10 +3,10 @@
   [heading]="details.name | translate"
   [introduction]="details.holds | translate"
 >
-  <nav app-tag-list [tags]="tags" [current]="tag" [isCounted]="true"></nav>
+  <div app-tag-list [tags]="tags" [current]="tag" [isCounted]="true"></div>
   <ul class="entries">
     @for (article of articles; track article.path) {
-      <li app-guide-entry [article]="article"></li>
+      <li app-guide-entry [article]="article" [listedUnder]="tag"></li>
     }
   </ul>
 </app-reading>

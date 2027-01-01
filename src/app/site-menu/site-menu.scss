@@ -14,6 +14,11 @@ a {
   letter-spacing: normal;
   text-decoration: none;
 
+  &[aria-current] {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
   @media (hover: hover) {
     &:hover {
       color: var(--ink);

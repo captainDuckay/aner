@@ -7,7 +7,6 @@ import { Translate } from '../language/translate';
   imports: [Translate],
   templateUrl: './guide-section.html',
   styleUrl: './guide-section.scss',
-  host: { '[attr.data-line]': 'section().line' },
 })
 export class GuideSection {
   readonly section = input.required<Section>();

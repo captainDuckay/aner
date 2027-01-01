@@ -1,4 +1,4 @@
-<ul>
+<ul [attr.aria-label]="'guide.tags' | translate">
   @for (entry of entries(); track entry.tag) {
     <li>
       <a [href]="entry.address" [attr.aria-current]="entry.tag === current() ? 'page' : null">

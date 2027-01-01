@@ -1,6 +1,6 @@
 <header>
   <a app-logo href="./"></a>
-  <div class="no-print" app-site-menu></div>
+  <div class="no-print" app-site-menu [isInGuide]="isInGuide"></div>
 </header>
 
 @if (isInGuide) {
@@ -9,14 +9,16 @@
 
 <main>
   <div class="page-hero">
-    <div class="accent-bar" aria-hidden="true"></div>
+    @if (!isInGuide) {
+      <div class="accent-bar" aria-hidden="true"></div>
+    }
     @if (isPartOfGuide) {
       <nav app-crumbs class="no-print" [article]="article"></nav>
     }
     <h1>{{ heading() }}</h1>
     <p class="introduction">{{ introduction() }}</p>
     @if (article) {
-      <nav app-tag-list class="no-print" [tags]="article.tags"></nav>
+      <div app-tag-list class="no-print" [tags]="article.tags"></div>
     }
   </div>
   <ng-content />

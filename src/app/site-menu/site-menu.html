@@ -1,2 +1,4 @@
-<a href="guide/">{{ 'common.guide' | translate }}</a>
+<a href="guide/" [attr.aria-current]="isInGuide() ? 'true' : null">{{
+  'common.guide' | translate
+}}</a>
 <button app-settings-button></button>

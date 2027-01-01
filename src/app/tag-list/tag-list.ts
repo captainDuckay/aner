@@ -3,19 +3,21 @@ import { tagDetails } from '../guide/constants';
 import { listTagged, pathOfTag } from '../guide/functions';
 import { Tag } from '../guide/types';
 import { currentLocale, translate } from '../language/functions';
+import { Translate } from '../language/translate';
 
 @Component({
-  selector: 'nav[app-tag-list]',
+  selector: 'div[app-tag-list]',
+  imports: [Translate],
   templateUrl: './tag-list.html',
   styleUrl: './tag-list.scss',
-  host: { '[attr.aria-label]': 'label()' },
+  host: { '[class.is-small]': 'isSmall()' },
 })
 export class TagList {
   readonly tags = input.required<readonly Tag[]>();
   readonly current = input<Tag>();
   readonly isCounted = input(false);
+  readonly isSmall = input(false);
 
-  protected readonly label = computed(() => translate('guide.tags'));
   protected readonly entries = computed(() =>
     this.tags()
       .map((tag) => ({

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Translate } from '../language/translate';
 import { SettingsButton } from '../settings-button/settings-button';
 
@@ -8,4 +8,6 @@ import { SettingsButton } from '../settings-button/settings-button';
   templateUrl: './site-menu.html',
   styleUrl: './site-menu.scss',
 })
-export class SiteMenu {}
+export class SiteMenu {
+  readonly isInGuide = input(false);
+}

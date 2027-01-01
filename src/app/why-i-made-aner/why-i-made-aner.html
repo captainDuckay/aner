@@ -1,6 +1,6 @@
 <header>
   <a app-logo href="./"></a>
-  <div class="no-print" app-site-menu></div>
+  <div class="no-print" app-site-menu [isInGuide]="true"></div>
 </header>
 
 <main>
@@ -15,7 +15,7 @@
       <nav app-crumbs class="no-print" [article]="article"></nav>
       <h1>{{ 'whyIMadeAner.heading' | translate }}</h1>
       <div class="spectrum" aria-hidden="true"></div>
-      <nav app-tag-list class="no-print" [tags]="article.tags"></nav>
+      <div app-tag-list class="no-print" [tags]="article.tags"></div>
     </div>
     <app-story-art class="hero-art" scene="origin" />
   </div>

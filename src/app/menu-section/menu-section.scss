@@ -27,17 +27,17 @@ msr-chevron-right-icon {
 }
 
 ul {
-  margin: 0 -10px 12px;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
 }
 
 a {
   display: block;
-  padding: 7px 10px;
+  padding: 6px 12px;
   border-radius: 8px;
   color: var(--muted);
-  line-height: 1.35;
+  line-height: 1.4;
   text-decoration: none;
 
   @media (hover: hover) {
