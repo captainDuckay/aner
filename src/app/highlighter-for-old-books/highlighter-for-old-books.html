@@ -1,0 +1,52 @@
+<app-reading
+  [heading]="'highlighterForOldBooks.heading' | translate"
+  [introduction]="'highlighterForOldBooks.introduction' | translate"
+>
+  <p class="opening">{{ 'highlighterForOldBooks.theUrge' | translate }}</p>
+  <p app-phrase="highlighterForOldBooks.nowYouCan"></p>
+
+  <h2>{{ 'highlighterForOldBooks.anotherChristen' | translate }}</h2>
+  <p app-phrase="highlighterForOldBooks.grandfather" [links]="{ link: 'highlight-a-source/' }"></p>
+  <details class="no-print">
+    <summary>
+      <img appScreenshot="marks" [alt]="'highlighterForOldBooks.clipAlt' | translate" />
+      <span class="play">
+        <msr-play-arrow-icon aria-hidden="true" />
+        {{ 'highlighterForOldBooks.play' | translate }}
+      </span>
+      <span class="stop">
+        <msr-stop-icon aria-hidden="true" /> {{ 'highlighterForOldBooks.stop' | translate }}
+      </span>
+    </summary>
+    <img
+      width="1200"
+      height="750"
+      loading="lazy"
+      [src]="clip()"
+      [alt]="'highlighterForOldBooks.movingAlt' | translate"
+    />
+  </details>
+  <p class="remark">{{ 'highlighterForOldBooks.invented' | translate }}</p>
+
+  <h2>{{ 'highlighterForOldBooks.highlighter' | translate }}</h2>
+  <p>{{ 'highlighterForOldBooks.roughly' | translate }}</p>
+
+  <h2>{{ 'highlighterForOldBooks.underline' | translate }}</h2>
+  <p>{{ 'highlighterForOldBooks.onTop' | translate }}</p>
+  <img appScreenshot="marks-close" [alt]="'highlighterForOldBooks.closeAlt' | translate" />
+
+  <h2>{{ 'highlighterForOldBooks.arrow' | translate }}</h2>
+  <p>{{ 'highlighterForOldBooks.inTheMargin' | translate }}</p>
+  <p app-phrase="highlighterForOldBooks.boxAndCircle"></p>
+
+  <h2>{{ 'highlighterForOldBooks.whenItMisses' | translate }}</h2>
+  <p app-phrase="highlighterForOldBooks.correctIt"></p>
+
+  <h2>{{ 'highlighterForOldBooks.assistants' | translate }}</h2>
+  <p>{{ 'highlighterForOldBooks.whichOneFits' | translate }}</p>
+
+  <h2>{{ 'highlighterForOldBooks.staysHere' | translate }}</h2>
+  <p>{{ 'highlighterForOldBooks.readsNoWords' | translate }}</p>
+  <p class="closing" app-phrase="highlighterForOldBooks.underlineIt"></p>
+  <p app-phrase="highlighterForOldBooks.begin" [links]="{ link: './', link2: '#/example' }"></p>
+</app-reading>

@@ -130,7 +130,7 @@ It needs `ffmpeg`, and takes about a minute. The words are in `scripts/film/word
 
 The film is only fetched when someone presses play, and in one piece: Safari does not play a file from a host that cannot send a part of it.
 
-The recording in `highlight-a-source/` is made the same way, with an invented parish register, by `node scripts/make-highlight-clip.ts`. The pages to read have no code to fetch a film with, so it is a moving picture (AVIF) inside a `<details>`, which the browser fetches when it is opened.
+The recording in `highlight-a-source/` is made the same way, with an invented parish register, by `node scripts/make-highlight-clip.ts`, and the one in `highlighter-for-old-books/` by `node scripts/make-marking-clip.ts`. The pages to read have no code to fetch a film with, so it is a moving picture (AVIF) inside a `<details>`, which the browser fetches when it is opened.
 
 ## The map
 

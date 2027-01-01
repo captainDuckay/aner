@@ -1,0 +1,64 @@
+.opening {
+  margin-top: 32px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.closing {
+  margin-top: 28px;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+// The moving picture takes the place of the still one, and the button stays where it is.
+details {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+summary {
+  display: block;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    .play,
+    .stop {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.play,
+.stop {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+
+  .msr-icon {
+    font-size: 24px;
+  }
+}
+
+details[open] :is(summary img, .play),
+details:not([open]) .stop {
+  display: none;
+}

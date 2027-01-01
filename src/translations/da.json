@@ -1475,7 +1475,9 @@
     "whyIMadeAner": "Derfor lavede jeg Aner, et gratis slægtstræ med åben kildekode",
     "whyAnerIsFree": "Udvikleren bag Aner fortæller, hvorfor det er gratis, åbent og privat: om at miste kontrollen over sit slægtstræ, om kærlighed til håndværket og om ikke at tvinge nogen.",
     "highlightTheLine": "Marker linjen, der beviser det",
-    "howToHighlightALine": "Gem kirkebogen ved den fødsel, den beviser, og slå en ring om den linje, det handler om, understreg den, eller peg på den med en pil. Næste gang åbner den lige der, også på side 205."
+    "howToHighlightALine": "Gem kirkebogen ved den fødsel, den beviser, og slå en ring om den linje, det handler om, understreg den, eller peg på den med en pil. Næste gang åbner den lige der, også på side 205.",
+    "aHighlighterForOldBooks": "En overstregningstusch til gamle bøger",
+    "howToMarkOldHandwriting": "Gamle bøger ligger ikke fladt. Aner har nu en overstregningstusch og en understregning, der selv følger håndskriften, og en pil til det, der er let at overse."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1887,6 +1889,35 @@
     "oneDay": "En dag er der en anden, der åbner det her træ. Måske et barnebarn, måske en, der ikke er født endnu. De kender måske ikke sognet, og måske kan de ikke læse håndskriften. Men de kan åbne kilden og se præcis det sted, hvor en, de stammer fra, blev skrevet ned for første gang.",
     "youFoundIt": "<strong>Det var dig, der fandt den. Nu bliver den ved med at være fundet.</strong>",
     "begin": "<link>Åbn dit træ</link>, og begynd med det fund, du er mest stolt af, eller <link2>se dig om i familien Linden</link2> først."
+  },
+  "highlighterForOldBooks": {
+    "heading": "En overstregningstusch til gamle bøger",
+    "introduction": "Gamle bøger ligger ikke fladt, og ingen skrev i lige linjer. De nye værktøjer i Aner følger håndskriften alligevel.",
+    "theUrge": "Hvis du har fundet en af dine aner i en gammel bog, kender du trangen. Du har lyst til at tage en gul tusch og trække den lige hen over linjen. Det gør du selvfølgelig ikke. Bogen er to hundrede år gammel, og den er ikke din.",
+    "nowYouCan": "Nu kan du gøre det alligevel. <strong>Blækket er stadig mørkt, siden er stadig urørt, og linjen bliver ved med at være fundet.</strong>",
+    "anotherChristen": "Mød en anden Christen",
+    "grandfather": "<link>Sidst</link> tegnede vi en firkant om Christen Lindens dåb fra 1898. Her er hans farfar og navnebror, Christen Pedersen Linden, født i Varde i 1832. Siden buer ind mod bogens ryg, og linjerne stiger undervejs. En firkant om hans dåb ville få lidt af naboerne med.",
+    "clipAlt": "En buet side i en kirkebog i Aner. Navnene på Christen og hans forældre er streget over med gult langs buen, hans fødselsdato er understreget, og en pil peger på en lille note i margenen.",
+    "movingAlt": "En optagelse af, hvordan den samme side bliver markeret: Et løst strøg langs skriften bliver til en pæn gul overstregning, en dato bliver understreget, en pil peger på en note i margenen, og det hele toner væk og kommer tilbage.",
+    "play": "Afspil, 24 sekunder uden lyd",
+    "stop": "Stop",
+    "invented": "Familien Linden er opdigtet, og det er kirkebogen også.",
+    "highlighter": "Overstregningstuschen, til de ord, der beviser det",
+    "roughly": "Træk nogenlunde langs linjen, og slip. Aner finder bogstaverne, følger buen og gør strøget lige så tykt, som skriften er høj. Her dækker det barnet og hans forældre, med ét strøg for hver linje.",
+    "underline": "Understregningen, til et navn eller en dato",
+    "onTop": "Nogle gange er det kun ét ord i linjen, der er dit. Understregningen ligger lige under bogstaverne, og hvor et g eller et j når ned igennem den, ligger blækket øverst. Her er det dagen, hvor Christen blev født.",
+    "closeAlt": "Den samme side tæt på. Den gule overstregning følger den buede linje med mørkt blæk ovenpå, og den røde understregning gør plads til de bogstaver, der når ned igennem den.",
+    "arrow": "Pilen, til det, der er let at overse",
+    "inTheMargin": "Se i margenen. Mange år senere har nogen tilføjet et lille kors og en dato: 11. december 1901, dagen hvor Christen døde. En markering ovenpå ville skjule det. En pil peger på det.",
+    "boxAndCircle": "<strong>Firkanten</strong> og <strong>cirklen</strong> er der stadig. En firkant er god til en hel indførsel eller en del af et skema, og en cirkel til et tal, der står alene.",
+    "whenItMisses": "Når den rammer ved siden af",
+    "correctIt": "Håndskrift fra 1832 kan narre enhver, også Aner. Hvis en streg lander lidt forkert, kan du trække i prikkerne, flytte den op eller ned eller trykke på <strong>Tilpas til skriften</strong>. Og når du vil se, hvad der er nedenunder, kan du tone alle markeringerne ned et øjeblik. Det er kun til at kigge med og bliver ikke gemt.",
+    "assistants": "Din AI-assistent kan også bruge dem",
+    "whichOneFits": "Hvis du lader en AI-agent i din browser hjælpe med dit træ, kan den også markere på siderne. Aner fortæller den, hvilket værktøj der passer til hvad, og at den skal bruge så få som muligt, så du ikke ender med en firkant om det hele. Du kan se alt, hvad den har gjort, og fortryde det.",
+    "staysHere": "Siden bliver hos dig",
+    "readsNoWords": "Bogstaverne bliver fundet i din egen browser. Aner kigger kun efter, hvor der er blæk. Den læser ingen ord og sender ingen sider nogen steder hen. Markeringerne bliver gemt i din egen fil med slægtstræet, og selve bogen bliver aldrig ændret.",
+    "underlineIt": "<strong>Engang dyppede nogen en pen, for at Christen skulle blive husket. Det mindste, vi kan gøre, er at understrege det.</strong>",
+    "begin": "<link>Åbn dit træ</link>, og find den side, du aldrig vil miste igen, eller <link2>prøv det i familien Linden</link2> først."
   },
   "personPages": {
     "everyone": "Alle fra A til Å",

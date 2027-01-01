@@ -1475,7 +1475,9 @@
     "whyIMadeAner": "Why I made Aner, a free and open source family tree",
     "whyAnerIsFree": "The developer behind Aner tells why it is free, open source and private: about losing control of a family tree, the love of the craft, and not forcing anyone.",
     "highlightTheLine": "Highlight the line that proves it",
-    "howToHighlightALine": "Keep the parish register with the birth it proves, and draw a box or a circle around the line that matters, underline it, or point at it with an arrow. Next time it opens right there, also on page 205."
+    "howToHighlightALine": "Keep the parish register with the birth it proves, and draw a box or a circle around the line that matters, underline it, or point at it with an arrow. Next time it opens right there, also on page 205.",
+    "aHighlighterForOldBooks": "A highlighter for old books",
+    "howToMarkOldHandwriting": "Old books do not lie flat. Aner now has a highlighter and an underline that follow the handwriting by themselves, and an arrow for what is easy to miss."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1887,6 +1889,35 @@
     "oneDay": "One day somebody else will open this tree. Perhaps a grandchild, perhaps someone who is not born yet. They may not know the parish, and they may not be able to read the handwriting. But they can open the source and see the very place where somebody they come from was written down for the first time.",
     "youFoundIt": "<strong>You were the one who found it. Now it stays found.</strong>",
     "begin": "<link>Open your tree</link> and begin with the find you are proudest of, or <link2>look around in the Linden family</link2> first."
+  },
+  "highlighterForOldBooks": {
+    "heading": "A highlighter for old books",
+    "introduction": "Old books do not lie flat, and nobody wrote in straight lines. The new tools in Aner follow the handwriting anyway.",
+    "theUrge": "If you have ever found an ancestor in an old book, you know the urge. You want to take a yellow pen and pull it right across the line. Of course you don’t. The book is two hundred years old, and it is not yours.",
+    "nowYouCan": "Now you can do it all the same. <strong>The ink stays dark, the page stays untouched, and the line stays found.</strong>",
+    "anotherChristen": "Meet another Christen",
+    "grandfather": "<link>Last time</link> we drew a box around the baptism of Christen Linden from 1898. This is his grandfather and namesake, Christen Pedersen Linden, born in Varde in 1832. Here the page bends into the spine, and the lines climb as they go. A box around his entry would take some of the neighbours with it.",
+    "clipAlt": "A curved page of a parish register in Aner. The names of Christen and his parents are highlighted in yellow along the bend, his date of birth is underlined, and an arrow points at a small note in the margin.",
+    "movingAlt": "A recording of the same page being marked: a rough stroke along the writing becomes a neat yellow highlight, a date is underlined, an arrow points at a note in the margin, and all of it fades away and comes back.",
+    "play": "Play, 24 seconds without sound",
+    "stop": "Stop",
+    "invented": "The Linden family is invented, and so is the register.",
+    "highlighter": "The highlighter, for the words that prove it",
+    "roughly": "Drag roughly along the line and let go. Aner finds the letters, follows the bend, and makes the stroke as thick as the writing is tall. Here it covers the child and his parents, with one stroke for each line.",
+    "underline": "The underline, for a name or a date",
+    "onTop": "Sometimes only one word in the line is yours. The underline lies right below the letters, and where a g or a j reaches down through it, the ink stays on top. Here it is the day Christen was born.",
+    "closeAlt": "The same page up close. The yellow highlight follows the curved line with the ink dark on top, and the red underline makes room for the letters that reach down through it.",
+    "arrow": "The arrow, for what is easy to miss",
+    "inTheMargin": "Look at the margin. Many years later, somebody added a tiny cross and a date: 11 December 1901, the day Christen died. A mark on top would hide it. An arrow points it out.",
+    "boxAndCircle": "The <strong>box</strong> and the <strong>circle</strong> are still there. A box is good for a whole entry or a part of a table, and a circle for a number that stands alone.",
+    "whenItMisses": "When it misses",
+    "correctIt": "Handwriting from 1832 can fool anyone, Aner included. If a line lands a little wrong, drag its dots, move it up or down, or press <strong>Fit to the writing</strong>. And when you want to see what is underneath, you can fade all the highlights for a moment. That is only for looking, and is not saved.",
+    "assistants": "Your AI assistant can use them too",
+    "whichOneFits": "If you let an AI agent in your browser help with your tree, it can mark the pages as well. Aner tells it which tool fits what, and to use as few as it takes, so you don’t end up with a box around everything. You can see all it did, and undo it.",
+    "staysHere": "The page stays with you",
+    "readsNoWords": "Finding the letters happens in your own browser. Aner only looks for where the ink is. It reads no words, and it sends no pages anywhere. The highlights are saved in your own family tree file, and the book itself is never changed.",
+    "underlineIt": "<strong>Somebody once dipped a pen so that Christen would be remembered. The least we can do is underline it.</strong>",
+    "begin": "<link>Open your tree</link> and find the page you never want to lose again, or <link2>try it in the Linden family</link2> first."
   },
   "personPages": {
     "everyone": "Everyone from A to Z",

@@ -113,20 +113,35 @@ test('the signature lines finish drawing at the bottom of Why I made Aner', asyn
     .toEqual([0, 0, 0, 0]);
 });
 
-test('the recording of a highlight is only fetched when somebody plays it', async ({ page }) => {
-  const clips: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().endsWith('.avif')) clips.push(new URL(request.url()).pathname);
-  });
-  await page.goto('/highlight-a-source/');
-  const clip = page.getByRole('img', { name: 'A recording of the same page being found' });
-  await page.getByText('Play, 29 seconds').scrollIntoViewIfNeeded();
-  await expect(clip).toBeHidden();
-  expect(clips).toEqual([]);
+for (const { address, name, play, file } of [
+  {
+    address: '/highlight-a-source/',
+    name: 'A recording of the same page being found',
+    play: 'Play, 29 seconds',
+    file: 'highlight-clip.avif',
+  },
+  {
+    address: '/highlighter-for-old-books/',
+    name: 'A recording of the same page being marked',
+    play: 'Play, 24 seconds',
+    file: 'marks-clip.avif',
+  },
+]) {
+  test(`the recording in ${address} is only fetched when somebody plays it`, async ({ page }) => {
+    const clips: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().endsWith('.avif')) clips.push(new URL(request.url()).pathname);
+    });
+    await page.goto(address);
+    const clip = page.getByRole('img', { name });
+    await page.getByText(play).scrollIntoViewIfNeeded();
+    await expect(clip).toBeHidden();
+    expect(clips).toEqual([]);
 
-  await page.getByText('Play, 29 seconds').click();
-  await expect(clip).toBeVisible();
-  await expect.poll(() => clips).toEqual(['/pictures/en/highlight-clip.avif']);
-  await page.getByText('Stop', { exact: true }).click();
-  await expect(clip).toBeHidden();
-});
+    await page.getByText(play).click();
+    await expect(clip).toBeVisible();
+    await expect.poll(() => clips).toEqual([`/pictures/en/${file}`]);
+    await page.getByText('Stop', { exact: true }).click();
+    await expect(clip).toBeHidden();
+  });
+}

@@ -5,6 +5,7 @@ import { FamilyTreeTemplate } from '../family-tree-template/family-tree-template
 import { FreeArchives } from '../free-archives/free-archives';
 import { GedcomViewer } from '../gedcom-viewer/gedcom-viewer';
 import { HighlightASource } from '../highlight-a-source/highlight-a-source';
+import { HighlighterForOldBooks } from '../highlighter-for-old-books/highlighter-for-old-books';
 import { MoveYourTree } from '../move-your-tree/move-your-tree';
 import { MyheritageAlternative } from '../myheritage-alternative/myheritage-alternative';
 import { NordicSurnames } from '../nordic-surnames/nordic-surnames';
@@ -15,6 +16,14 @@ import { Post } from './models';
 
 // The newest first, which is the order the blog shows them in.
 export const posts: readonly Post[] = [
+  {
+    path: 'highlighter-for-old-books',
+    component: HighlighterForOldBooks,
+    title: 'reading.aHighlighterForOldBooks',
+    description: 'reading.howToMarkOldHandwriting',
+    topic: 'mf',
+    published: '2027-01-01',
+  },
   {
     path: 'highlight-a-source',
     component: HighlightASource,
