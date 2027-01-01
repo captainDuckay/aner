@@ -130,6 +130,8 @@ It needs `ffmpeg`, and takes about a minute. The words are in `scripts/film/word
 
 The film is only fetched when someone presses play, and in one piece: Safari does not play a file from a host that cannot send a part of it.
 
+The recording in `highlight-a-source/` is made the same way, with an invented parish register, by `node scripts/make-highlight-clip.ts`. The pages to read have no code to fetch a film with, so it is a moving picture (AVIF) inside a `<details>`, which the browser fetches when it is opened.
+
 ## The map
 
 `scripts/make-map.ts` fetches place names and coastlines, and writes two small files to `public/map/`. The browser fetches them the first time someone opens "Places", and keeps them. They hold every place for every tree, on purpose: asking for one country at a time would tell the host where a family is from.

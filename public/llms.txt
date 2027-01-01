@@ -41,6 +41,7 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 - [Print your family tree](https://aner.app/print-family-tree/): which paper a fan or a tree of 4 to 8 generations needs, and how to print it at home or as a poster
 - [Cousin chart](https://aner.app/cousin-chart/): what two people are to each other, counted from the ancestor they share, with the average share of DNA
 - [Nordic surnames](https://aner.app/nordic-surnames/): how patronymics such as Jensen and Jensdatter worked, how to find the father from them, and when names became fixed in each country
+- [The line that proves it](https://aner.app/highlight-a-source/): how to keep a book with the event it proves, and highlight the line that matters on a page of it
 - [Free archives](https://aner.app/free-archives/): church books, censuses and civil records by country
 - [What was it like back then?](https://aner.app/what-was-it-like-back-then/): how Aner tells what a parish or town was like when somebody lived there, where the figures and events come from, how far to trust them, and which sites it links to for each country
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do

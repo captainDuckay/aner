@@ -112,3 +112,21 @@ test('the signature lines finish drawing at the bottom of Why I made Aner', asyn
     )
     .toEqual([0, 0, 0, 0]);
 });
+
+test('the recording of a highlight is only fetched when somebody plays it', async ({ page }) => {
+  const clips: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('.avif')) clips.push(new URL(request.url()).pathname);
+  });
+  await page.goto('/highlight-a-source/');
+  const clip = page.getByRole('img', { name: 'A recording of the same page being found' });
+  await page.getByText('Play, 29 seconds').scrollIntoViewIfNeeded();
+  await expect(clip).toBeHidden();
+  expect(clips).toEqual([]);
+
+  await page.getByText('Play, 29 seconds').click();
+  await expect(clip).toBeVisible();
+  await expect.poll(() => clips).toEqual(['/pictures/en/highlight-clip.avif']);
+  await page.getByText('Stop', { exact: true }).click();
+  await expect(clip).toBeHidden();
+});

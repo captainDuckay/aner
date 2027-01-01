@@ -4,6 +4,7 @@ import { dirname, extname, join, normalize } from 'node:path';
 
 const root = join(import.meta.dirname, '../dist/aner/browser');
 const types = {
+  '.avif': 'image/avif',
   '.css': 'text/css',
   '.html': 'text/html',
   '.js': 'text/javascript',

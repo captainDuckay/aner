@@ -1,0 +1,52 @@
+<app-reading
+  [heading]="'highlightASource.heading' | translate"
+  [introduction]="'highlightASource.introduction' | translate"
+>
+  <p class="opening">{{ 'highlightASource.aNameYouKnow' | translate }}</p>
+  <p>{{ 'highlightASource.noLongerAName' | translate }}</p>
+
+  <h2>{{ 'highlightASource.andThenItIsGone' | translate }}</h2>
+  <p>{{ 'highlightASource.howDoYouKnow' | translate }}</p>
+  <p app-phrase="highlightASource.bestPart"></p>
+
+  <h2>{{ 'highlightASource.putARingAroundIt' | translate }}</h2>
+  <p>{{ 'highlightASource.christen' | translate }}</p>
+  <details class="no-print">
+    <summary>
+      <img appScreenshot="highlight" [alt]="'highlightASource.clipAlt' | translate" />
+      <span class="play">
+        <msr-play-arrow-icon aria-hidden="true" /> {{ 'highlightASource.play' | translate }}
+      </span>
+      <span class="stop">
+        <msr-stop-icon aria-hidden="true" /> {{ 'highlightASource.stop' | translate }}
+      </span>
+    </summary>
+    <img
+      width="1200"
+      height="750"
+      loading="lazy"
+      [src]="clip()"
+      [alt]="'highlightASource.movingAlt' | translate"
+    />
+  </details>
+  <p class="remark">{{ 'highlightASource.invented' | translate }}</p>
+  <ol>
+    <li app-phrase="highlightASource.keepIt"></li>
+    <li>{{ 'highlightASource.goToThePage' | translate }}</li>
+    <li app-phrase="highlightASource.drawIt"></li>
+  </ol>
+  <p>{{ 'highlightASource.opensThere' | translate }}</p>
+  <img appScreenshot="highlight-in-source" [alt]="'highlightASource.sourceAlt' | translate" />
+
+  <h2>{{ 'highlightASource.oneBook' | translate }}</h2>
+  <p>{{ 'highlightASource.bookFillsUp' | translate }}</p>
+
+  <h2>{{ 'highlightASource.nobodyWroteInIt' | translate }}</h2>
+  <p>{{ 'highlightASource.likeASlip' | translate }}</p>
+  <p>{{ 'highlightASource.staysWithYou' | translate }}</p>
+
+  <h2>{{ 'highlightASource.whoComesAfter' | translate }}</h2>
+  <p>{{ 'highlightASource.oneDay' | translate }}</p>
+  <p class="closing" app-phrase="highlightASource.youFoundIt"></p>
+  <p app-phrase="highlightASource.begin" [links]="{ link: './', link2: '#/example' }"></p>
+</app-reading>

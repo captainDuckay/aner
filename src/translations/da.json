@@ -1473,7 +1473,9 @@
     "publishYourFamilyTree": "Sådan udgiver du dit slægtstræ på din egen hjemmeside",
     "howToPublishYourTree": "Lav en GEDCOM-fil til en hjemmeside, som du selv har liggende, uden nulevende personer. Gratis og uden database, hos Cloudflare eller med Docker.",
     "whyIMadeAner": "Derfor lavede jeg Aner, et gratis slægtstræ med åben kildekode",
-    "whyAnerIsFree": "Udvikleren bag Aner fortæller, hvorfor det er gratis, åbent og privat: om at miste kontrollen over sit slægtstræ, om kærlighed til håndværket og om ikke at tvinge nogen."
+    "whyAnerIsFree": "Udvikleren bag Aner fortæller, hvorfor det er gratis, åbent og privat: om at miste kontrollen over sit slægtstræ, om kærlighed til håndværket og om ikke at tvinge nogen.",
+    "highlightTheLine": "Marker linjen, der beviser det",
+    "howToHighlightALine": "Gem kirkebogen ved den fødsel, den beviser, og slå en ring om den linje, det handler om. Næste gang åbner den lige der, også på side 205."
   },
   "relationPath": {
     "howTheyAreRelated": "Sådan er de i familie",
@@ -1855,6 +1857,36 @@
     "chooseHost": "Vælg, hvor hjemmesiden skal ligge.",
     "showWhatIsNew": "Når du udgiver igen, viser <strong>Seneste tilføjelser</strong> i hjemmesidens menu, hvad der er nyt. De, der har været der før, ser det markeret. Det husker deres egen browser, og ingen får det at vide.",
     "copiesLeftOut": "Kopier af kilder, medmindre du vælger at tage dem med. En side kan nævne andre, og et arkiv kan have noget at sige om, hvem der må udgive den."
+  },
+  "highlightASource": {
+    "heading": "Linjen, der beviser det",
+    "introduction": "Et sted i en bog på 465 sider skrev nogen ned, hvilken dag din oldefar blev født. Når du først har fundet den linje, bør du aldrig skulle lede efter den igen.",
+    "aNameYouKnow": "Du bladrer side efter side i en fremmeds håndskrift. Hans, Jens, Anders, Hans igen. Og så et navn, du kender. Faren passer, sognet passer, og det gør datoen også.",
+    "noLongerAName": "Et øjeblik er en, der kun var et navn i en tavle, et nyfødt barn på vej til kirke. Præsten dyppede sin pen og skrev to linjer om det. Han kunne ikke vide, at du ville komme og lede mere end hundrede år senere.",
+    "andThenItIsGone": "Og så er den væk igen",
+    "howDoYouKnow": "Du gemmer bogen, skriver »side 12« i dit træ og går videre. Et år senere spørger en fætter, hvor du ved det fra. Side 12 i kirkebogen viser sig at være side 205 i filen, og håndskriften er ikke blevet lettere at læse.",
+    "bestPart": "Det er synd, for det var det bedste ved det hele at finde den. <strong>Et navn og en dato er kun en påstand. Linjen i bogen er beviset.</strong>",
+    "putARingAroundIt": "Så slå en ring om den",
+    "christen": "I Aner kan du nu gemme bogen lige ved den begivenhed, den beviser, og markere den linje, det handler om. Her er Christen Linden fra vores eksempel, født i Varde i 1898. Hans dåb er nummer 80 i kirkebogen, på side 205 af 465.",
+    "clipAlt": "En side i en kirkebog i Aner. Der er en firkant om Christens dåb og en cirkel om hans navn.",
+    "movingAlt": "En optagelse af, hvordan siden bliver fundet: En kopi af kirkebogen bliver gemt ved Christen Lindens fødsel, side 205 bliver åbnet, der bliver tegnet en firkant og en cirkel, og næste gang åbner kirkebogen lige der.",
+    "play": "Afspil, 29 sekunder uden lyd",
+    "stop": "Stop",
+    "invented": "Familien Linden er opdigtet, og det er kirkebogen også.",
+    "keepIt": "Åbn kilden på personens side, tryk på <strong>Gem en kopi her</strong>, og vælg PDF’en eller billedet.",
+    "goToThePage": "Åbn kopien, og gå til siden. I en lang bog kan du skrive sidetallet.",
+    "drawIt": "Vælg <strong>Firkant</strong> eller <strong>Cirkel</strong>, og træk hen over det, der er vigtigt.",
+    "opensThere": "Det er det hele. Fra nu af står der ved kilden, hvilken side det er på, og bogen åbner lige ved linjen.",
+    "sourceAlt": "Christen Lindens fødsel i Aner. Under kilden ligger en kopi af kirkebogen, og der står: Markeret på side 205.",
+    "oneBook": "Én bog, en hel familie",
+    "bookFillsUp": "I den bog, hvor dåben står, finder du måske også forældrenes vielse, en bror og en bedstemors begravelse. Gem den hos dem alle. Aner gemmer kun filen én gang, og hver kilde har sine egne markeringer. Linje for linje bliver en gammel bog om et sogn til en bog om din familie.",
+    "nobodyWroteInIt": "Ingen har skrevet i bogen",
+    "likeASlip": "En markering ændrer aldrig dokumentet. Den er mere som en seddel mellem siderne: Du kan flytte den, tage den ud igen eller fortryde den. Den bliver gemt i din egen fil med slægtstræet, så den følger med, når du gemmer, og når du tager en sikkerhedskopi.",
+    "staysWithYou": "Og som altid i Aner forlader hverken bogen eller din familie din enhed.",
+    "whoComesAfter": "Til den, der kommer efter dig",
+    "oneDay": "En dag er der en anden, der åbner det her træ. Måske et barnebarn, måske en, der ikke er født endnu. De kender måske ikke sognet, og måske kan de ikke læse håndskriften. Men de kan åbne kilden og se præcis det sted, hvor en, de stammer fra, blev skrevet ned for første gang.",
+    "youFoundIt": "<strong>Det var dig, der fandt den. Nu bliver den ved med at være fundet.</strong>",
+    "begin": "<link>Åbn dit træ</link>, og begynd med det fund, du er mest stolt af, eller <link2>se dig om i familien Linden</link2> først."
   },
   "personPages": {
     "everyone": "Alle fra A til Å",

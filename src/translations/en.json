@@ -1473,7 +1473,9 @@
     "publishYourFamilyTree": "How to publish your family tree on your own website",
     "howToPublishYourTree": "Turn a GEDCOM file into a website you host yourself, with living people left out. Free, with no database, on Cloudflare or with Docker.",
     "whyIMadeAner": "Why I made Aner, a free and open source family tree",
-    "whyAnerIsFree": "The developer behind Aner tells why it is free, open source and private: about losing control of a family tree, the love of the craft, and not forcing anyone."
+    "whyAnerIsFree": "The developer behind Aner tells why it is free, open source and private: about losing control of a family tree, the love of the craft, and not forcing anyone.",
+    "highlightTheLine": "Highlight the line that proves it",
+    "howToHighlightALine": "Keep the parish register with the birth it proves, and draw a box or a circle around the line that matters. Next time it opens right there, also on page 205."
   },
   "relationPath": {
     "howTheyAreRelated": "How they are related",
@@ -1855,6 +1857,36 @@
     "chooseHost": "Choose where the website will be.",
     "showWhatIsNew": "When you publish again, <strong>Latest additions</strong> in the menu of the website shows what is new. Those who have been there before see it marked. That is remembered in their own browser, and nobody is told.",
     "copiesLeftOut": "Copies of sources, unless you choose to include them. A page can name others, and an archive can have a say in who may publish it."
+  },
+  "highlightASource": {
+    "heading": "The line that proves it",
+    "introduction": "Somewhere in a book of 465 pages, someone wrote down the day your great-grandfather was born. Once you have found that line, you should never have to look for it again.",
+    "aNameYouKnow": "You turn page after page of a stranger’s handwriting. Hans, Jens, Anders, Hans again. And then a name you know. The father is right, the village is right, and so is the date.",
+    "noLongerAName": "For a moment, somebody who was only a name in a chart is a newborn child being carried to church. A clerk dipped his pen and wrote two lines about it. He could not have known that you would come looking, more than a hundred years later.",
+    "andThenItIsGone": "And then it is gone again",
+    "howDoYouKnow": "You save the book, write “page 12” in your tree and go on. A year later, a cousin asks how you know. Page 12 in the register turns out to be page 205 in the file, and the handwriting has not become any easier to read.",
+    "bestPart": "That is a pity, because finding it was the best part. <strong>A name and a date are only a claim. The line in the book is the proof.</strong>",
+    "putARingAroundIt": "So put a ring around it",
+    "christen": "In Aner you can now keep the book right beside the event it proves, and mark the line that matters. This is Christen Linden from our example tree, born in Varde in 1898. His baptism is number 80 in the register, on page 205 of 465.",
+    "clipAlt": "A page of a parish register in Aner. A box is drawn around the baptism of Christen, and a circle around his name.",
+    "movingAlt": "A recording of the same page being found: a copy of the register is kept with the birth of Christen Linden, page 205 is opened, a box and a circle are drawn, and the register opens right there the next time.",
+    "play": "Play, 29 seconds without sound",
+    "stop": "Stop",
+    "invented": "The Linden family is invented, and so is the register.",
+    "keepIt": "Open the source on the person’s page, press <strong>Keep a copy</strong> and choose the PDF or the picture.",
+    "goToThePage": "Open the copy, and go to the page. In a long book you can type the number.",
+    "drawIt": "Choose <strong>Box</strong> or <strong>Circle</strong>, and drag across the part that matters.",
+    "opensThere": "That is all. From now on the source says which page it is on, and the book opens right at the line.",
+    "sourceAlt": "The birth of Christen Linden in Aner. Under the source is a copy of the parish register, with the words: Highlighted on page 205.",
+    "oneBook": "One book, a whole family",
+    "bookFillsUp": "The book that has the baptism may also have the parents’ wedding, a brother and a grandmother’s burial. Keep it with each of them. Aner stores the file once, and every source has highlights of its own. Line by line, an old book about a parish becomes a book about your family.",
+    "nobodyWroteInIt": "Nobody has written in the book",
+    "likeASlip": "A highlight never changes the document. It is more like a slip of paper between the pages: you can move it, take it out again, or undo it. It is saved in your own family tree file, so it comes along when you save and when you make a backup.",
+    "staysWithYou": "And as always in Aner, neither the book nor your family leaves your device.",
+    "whoComesAfter": "For whoever comes after you",
+    "oneDay": "One day somebody else will open this tree. Perhaps a grandchild, perhaps someone who is not born yet. They may not know the parish, and they may not be able to read the handwriting. But they can open the source and see the very place where somebody they come from was written down for the first time.",
+    "youFoundIt": "<strong>You were the one who found it. Now it stays found.</strong>",
+    "begin": "<link>Open your tree</link> and begin with the find you are proudest of, or <link2>look around in the Linden family</link2> first."
   },
   "personPages": {
     "everyone": "Everyone from A to Z",
