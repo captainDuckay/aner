@@ -89,8 +89,7 @@ export class Photos {
     await this.keep(sources);
   }
 
-  async readAll(): Promise<readonly PhotoFile[]> {
-    const treeId = this.#route.treeId();
+  async readAll(treeId = this.#route.treeId()): Promise<readonly PhotoFile[]> {
     return treeId ? this.#archive.readAll(treeId) : [];
   }
 

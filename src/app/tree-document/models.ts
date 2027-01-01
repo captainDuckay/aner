@@ -10,4 +10,5 @@ export interface History {
 export interface SavedFile {
   readonly file?: LinkedFile;
   readonly includesPhotos: boolean;
+  readonly records: GedcomRecords;
 }

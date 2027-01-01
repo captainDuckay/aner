@@ -166,6 +166,34 @@ test('an agent merges two people, names the tree and downloads it', async ({ pag
   expect(gedcom).toContain('2 DATE 4 MAY 1990');
 });
 
+test('a download holds the tree it was asked for, also when another one is opened meanwhile', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await waitForTools(page);
+  await use(page, 'startTree', { givenName: 'Asta', surname: 'Vang' });
+  const { trees } = (await use(page, 'listTrees')) as {
+    trees: readonly { treeId: string }[];
+  };
+  await openExample(page);
+  await waitForTools(page);
+
+  const isSwitched = Promise.withResolvers<void>();
+  await page.route('**/*.js', async (route) => {
+    await isSwitched.promise;
+    await route.continue();
+  });
+  const downloading = page.waitForEvent('download');
+  const exporting = use(page, 'exportTree', { format: 'withoutPrivatePeople' });
+  await use(page, 'openTree', { treeId: trees[0].treeId });
+  await expect(page.getByRole('button', { name: /^Asta Vang|1 person/ }).first()).toBeVisible();
+  isSwitched.resolve();
+  await exporting;
+  const gedcom = await readFile(await (await downloading).path(), 'utf8');
+  expect(gedcom).toContain('/Linden/');
+  expect(gedcom).not.toContain('Asta');
+});
+
 const pixel =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
 

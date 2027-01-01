@@ -219,7 +219,7 @@ export class AgentFiles {
     ...choice: Parameters<typeof chooseFiles>
   ): Promise<readonly File[]> {
     const files = await chooseFiles(...choice);
-    if (this.#route.treeId() === treeId) return files;
+    if (files.length === 0 || this.#route.treeId() === treeId) return files;
     throw new AgentProblem('Another tree was opened.');
   }
 

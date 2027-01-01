@@ -116,7 +116,7 @@ export class PhotoImport {
     const target = findTarget();
     return this.#add(
       files,
-      () => findTarget() === target,
+      () => target !== undefined && findTarget() === target,
       () => description,
       (records, added) =>
         addCopies(

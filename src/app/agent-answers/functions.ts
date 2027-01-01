@@ -4,6 +4,7 @@ import {
   describeAssociate,
   describeAssociateBack,
   partnershipsOf,
+  kindOfParent,
   parentKindsOf,
   parentLinkOf,
   parentsIn,
@@ -322,23 +323,32 @@ export const describePerson = (open: OpenTree, person: Person) => {
     ...describeBriefly(open, person),
     givenName: person.givenName,
     surname: person.surname,
-    otherNames: person.otherNames
-      .filter(({ name }) => name)
-      .map(({ name, kind, index }) =>
-        withoutEmpty({
-          nameId:
-            index === undefined
-              ? undefined
-              : entryIdOf(open.records, { ownerId: person.id, index }),
-          name,
-          kind,
-        }),
-      ),
+    otherNames: person.otherNames.map(({ name, kind, index }) =>
+      withoutEmpty({
+        nameId:
+          index === undefined ? undefined : entryIdOf(open.records, { ownerId: person.id, index }),
+        name,
+        kind,
+      }),
+    ),
     sex: person.sex,
     father: describeParent(father, kinds.father),
     mother: describeParent(mother, kinds.mother),
     areParentsUncertain: doubt === 'uncertain' || undefined,
     noteAboutParents: note,
+    otherParents: person.parentFamilyIds.slice(1).map((id) => {
+      const family = tree.families.get(id);
+      const link = parentLinkOf(person, id);
+      return withoutEmpty({
+        parents:
+          family &&
+          parentsIn(tree, family).map((parent) =>
+            describeParent(parent, kindOfParent(person, family, parent.id)),
+          ),
+        areUncertain: link.doubt === 'uncertain' || undefined,
+        note: link.note,
+      });
+    }),
     disprovedParents: person.disprovedFamilyIds.map((id) => {
       const family = tree.families.get(id);
       return withoutEmpty({

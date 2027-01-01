@@ -94,7 +94,7 @@ const listChildren = (person: Person, { family, children }: Partnership): readon
     detach: leaveFamily(family.id, child.id),
   }));
 
-const listPartner = (person: Person, partnership: Partnership): readonly Relative[] =>
+const listPartner = (partnership: Partnership): readonly Relative[] =>
   partnership.partner
     ? [
         {
@@ -102,7 +102,7 @@ const listPartner = (person: Person, partnership: Partnership): readonly Relativ
           person: partnership.partner,
           role: describeMarriage(partnership),
           bond: undefined,
-          detach: leaveFamily(partnership.family.id, person.id),
+          detach: leaveFamily(partnership.family.id, partnership.partner.id),
         },
       ]
     : [];
@@ -164,7 +164,7 @@ export const listRelatives = (tree: FamilyTree, person: Person): readonly Relati
       {
         key: `${partnership.family.id}-partner`,
         title: translate('common.partner'),
-        people: listPartner(person, partnership),
+        people: listPartner(partnership),
       },
       {
         key: `${partnership.family.id}-children`,

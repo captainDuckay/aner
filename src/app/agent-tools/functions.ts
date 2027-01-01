@@ -10,6 +10,7 @@ interface Property {
 }
 
 const kindOf = (value: unknown): string => {
+  if (value === null) return 'null';
   if (Array.isArray(value)) return 'array';
   return Number.isInteger(value) ? 'integer' : typeof value;
 };
@@ -35,7 +36,7 @@ export const findInputProblems = (
   input: object,
   prefix = '',
 ): readonly string[] => {
-  const given = Object.entries(input).filter(([, value]) => value !== undefined && value !== null);
+  const given = Object.entries(input).filter(([, value]) => value !== undefined);
   const names = given.map(([name]) => name);
   return [
     ...required

@@ -783,7 +783,8 @@ export class AgentTools {
   #makeSafe(tool: Tool): Tool {
     return {
       ...tool,
-      execute: async (input, options) => {
+      execute: async (given, options) => {
+        const input = given ?? {};
         const problems = findInputProblems(tool.inputSchema ?? {}, input);
         if (problems.length > 0) return { error: `${problems.join('. ')}.` };
         if (options?.signal?.aborted) return { error: 'The call was cancelled.' };
