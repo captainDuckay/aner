@@ -32,7 +32,8 @@ describe('the guide', () => {
       'move-your-tree',
       'keep-a-source-copy',
     ]);
-    expect(pathsAround('myheritage-alternative')).toEqual(['why-i-made-aner', undefined]);
+    expect(pathsAround('myheritage-alternative')).toEqual(['why-i-made-aner', 'smaller-backups']);
+    expect(pathsAround('smaller-backups')).toEqual(['myheritage-alternative', undefined]);
   });
 });
 

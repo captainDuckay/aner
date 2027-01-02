@@ -221,6 +221,16 @@ export const sections: readonly GuideSection[] = [
         tags: ['myheritage', 'privacy'],
         updated: '2026-12-29',
       },
+      {
+        path: 'smaller-backups',
+        load: () =>
+          import('../smaller-backups/smaller-backups').then(({ SmallerBackups }) => SmallerBackups),
+        name: 'guide.smallerBackups',
+        title: 'reading.smallerBackupsTitle',
+        description: 'reading.smallerBackupsDescription',
+        tags: ['gedcom', 'sources', 'pdf', 'privacy'],
+        updated: '2027-01-02',
+      },
     ],
   },
 ];
