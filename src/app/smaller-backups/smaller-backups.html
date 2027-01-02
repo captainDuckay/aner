@@ -1,0 +1,101 @@
+<app-reading
+  [heading]="'smallerBackups.heading' | translate"
+  [introduction]="'smallerBackups.introduction' | translate"
+>
+  <p class="opening">{{ 'smallerBackups.opening' | translate }}</p>
+  <p app-phrase="smallerBackups.constraint"></p>
+
+  <h2>{{ 'smallerBackups.whereSizeLives' | translate }}</h2>
+  <p>{{ 'smallerBackups.measuredTwoBackups' | translate }}</p>
+  <p app-phrase="smallerBackups.breakdown"></p>
+  <p>{{ 'smallerBackups.zipStoreReason' | translate }}</p>
+
+  <h2>{{ 'smallerBackups.freeWin' | translate }}</h2>
+  <p app-phrase="smallerBackups.deflateAttachments"></p>
+  <p>{{ 'smallerBackups.whyNotEnough' | translate }}</p>
+
+  <h2>{{ 'smallerBackups.browsersAndWasm' | translate }}</h2>
+  <p>{{ 'smallerBackups.canvasFirstTry' | translate }}</p>
+  <ul>
+    <li app-phrase="smallerBackups.chromiumQuirk"></li>
+    <li app-phrase="smallerBackups.webkitQuirk"></li>
+  </ul>
+  <p app-phrase="smallerBackups.wasmSolution"></p>
+
+  <h2>{{ 'smallerBackups.cleverTrickThrownAway' | translate }}</h2>
+  <p>{{ 'smallerBackups.grainFilterIdea' | translate }}</p>
+  <p>{{ 'smallerBackups.grainFilterFirstLook' | translate }}</p>
+  <p app-phrase="smallerBackups.grainFilterFailed"></p>
+  <p app-phrase="smallerBackups.grainFilterLesson"></p>
+
+  <h2>{{ 'smallerBackups.sizeAndLegibility' | translate }}</h2>
+  <p>{{ 'smallerBackups.twoMoreTraps' | translate }}</p>
+  <ul>
+    <li app-phrase="smallerBackups.trapQuality"></li>
+    <li app-phrase="smallerBackups.trapGrayscale"></li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">{{ 'smallerBackups.colSetting' | translate }}</th>
+        <th scope="col" class="number">{{ 'smallerBackups.colSaved' | translate }}</th>
+        <th scope="col">{{ 'smallerBackups.colFaintInk' | translate }}</th>
+        <th scope="col">{{ 'smallerBackups.colColourInk' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of qualityRows; track row.setting) {
+        <tr [class.is-chosen]="row.chosen">
+          <th scope="row">{{ row.setting | translate }}</th>
+          <td class="number">{{ row.saved | translate }}</td>
+          <td>{{ row.faintInk | translate }}</td>
+          <td>{{ row.colourInk | translate }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="remark">{{ 'smallerBackups.tableNote' | translate }}</p>
+  <p app-phrase="smallerBackups.why444Won"></p>
+
+  <h2>{{ 'smallerBackups.keepingOriginals' | translate }}</h2>
+  <p>{{ 'smallerBackups.writeBackMistake' | translate }}</p>
+  <ul>
+    <li app-phrase="smallerBackups.lostExif"></li>
+    <li app-phrase="smallerBackups.lostFrames"></li>
+    <li app-phrase="smallerBackups.lostHonestExports"></li>
+  </ul>
+  <p app-phrase="smallerBackups.hardLine"></p>
+  <p>{{ 'smallerBackups.skipRules' | translate }}</p>
+
+  <h2>{{ 'smallerBackups.versionOneAndComparisons' | translate }}</h2>
+  <p app-phrase="smallerBackups.formatPromise"></p>
+  <p>{{ 'smallerBackups.renameAttempt' | translate }}</p>
+  <ol>
+    <li>{{ 'smallerBackups.renameBreakRestore' | translate }}</li>
+    <li>{{ 'smallerBackups.renameBreakLinked' | translate }}</li>
+    <li>{{ 'smallerBackups.renameBreakUrls' | translate }}</li>
+  </ol>
+  <p app-phrase="smallerBackups.manifestDecoupling"></p>
+  <p app-phrase="smallerBackups.packedJsonSidecar"></p>
+
+  <h2>{{ 'smallerBackups.realBrowsers' | translate }}</h2>
+  <p>{{ 'smallerBackups.hundredsOfScans' | translate }}</p>
+  <ul>
+    <li app-phrase="smallerBackups.memoryBudget"></li>
+    <li app-phrase="smallerBackups.cacheRules"></li>
+    <li app-phrase="smallerBackups.warmupTimeout"></li>
+    <li app-phrase="smallerBackups.progressAndRaces"></li>
+  </ul>
+
+  <h2>{{ 'smallerBackups.honestTradeoffs' | translate }}</h2>
+  <p>{{ 'smallerBackups.openAboutIt' | translate }}</p>
+  <ul>
+    <li app-phrase="smallerBackups.tradeoffOriginals"></li>
+    <li app-phrase="smallerBackups.tradeoffBackup"></li>
+    <li app-phrase="smallerBackups.tradeoffRestored"></li>
+    <li app-phrase="smallerBackups.tradeoffNoEncryption"></li>
+  </ul>
+  <p class="closing" app-phrase="smallerBackups.closing"></p>
+  <p app-phrase="smallerBackups.begin" [links]="{ link: './', link2: '#/example' }"></p>
+</app-reading>

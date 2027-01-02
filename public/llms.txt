@@ -67,6 +67,7 @@ Aner has tools for agents through WebMCP (`document.modelContext`), on the front
 
 - [Why I made Aner](https://aner.app/why-i-made-aner/): the developer behind Aner on why it is free, open source and private
 - [Aner or MyHeritage](https://aner.app/myheritage-alternative/): what each of them does and does not do
+- [Smaller backups](https://aner.app/smaller-backups/): how Aner shrinks `.aner` backups with AVIF and deflate in the browser while protecting faint handwriting, originals and version 1 compatibility
 - [Privacy and GDPR](https://aner.app/privacy/): what is kept in the browser, what the web host sees, and what the GDPR says about a family tree
 
 ## In Danish
