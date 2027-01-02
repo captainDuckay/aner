@@ -1,0 +1,8 @@
+The AVIF WebAssembly encoder files in this folder come from:
+
+- @jsquash/avif v3.0.0 (Apache License 2.0, see LICENSE in this folder)
+  https://github.com/jamsinclair/jSquash
+- libavif v1.0.1 (BSD 2-Clause License, Copyright 2019 Joe Drago)
+  https://github.com/AOMediaCodec/libavif/blob/v1.0.1/LICENSE
+- libaom v3.7.0 (BSD 2-Clause License & Alliance for Open Media Patent License 1.0, Copyright 2016 Alliance for Open Media)
+  https://aomedia.googlesource.com/aom/+/refs/tags/v3.7.0/LICENSE

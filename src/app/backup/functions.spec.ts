@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vite-plus/test';
 import { areSameRecords, parseRecords, writeGedcom } from '../gedcom/functions';
+import { isSamePhoto } from '../photo-archive/functions';
 import { stampHeader } from '../tree-editing/functions';
 import { unpackTree } from '../tree-package/functions';
 import { checksumOf, deflateFile, readZip, writeZip } from '../zip/functions';
@@ -146,6 +147,124 @@ describe('a backup', () => {
     expect(unpacked?.photosFor(parseRecords(text)).map(({ file }) => file)).toContain(
       'documents/birth-åse.pdf',
     );
+  });
+
+  it('deflates compressible PDFs, packs photos to AVIF paths, and keeps original GEDCOM names and URLs', async () => {
+    const [tree] = await inventedTrees();
+    const bigPdf = new Blob(['%PDF-1.4\n' + 'Church register entry line.\n'.repeat(200)], {
+      type: 'application/pdf',
+    });
+    const fakeJpg = new Blob([new Uint8Array(20 * 1024)], { type: 'image/jpeg' });
+    const webJpg = new Blob([new Uint8Array(20 * 1024)], { type: 'image/jpeg' });
+    const alreadyAvif = new Blob([new Uint8Array(20 * 1024)], { type: 'image/avif' });
+    const fakeAvif = new Blob(['avif-bytes'], { type: 'image/avif' });
+    const webUrl = 'https://example.com/photos/1.jpg?size=large';
+    const records = parseRecords(
+      [
+        '0 HEAD',
+        '0 @I1@ INDI',
+        '1 OBJE',
+        '2 FILE documents/book.pdf',
+        '3 FORM pdf',
+        '1 OBJE',
+        '2 FILE photos/scan.jpg',
+        '3 FORM jpg',
+        '1 OBJE',
+        `2 FILE ${webUrl}`,
+        '3 FORM jpg',
+        '1 OBJE',
+        '2 FILE photos/done.avif',
+        '3 FORM avif',
+      ].join('\n'),
+    );
+    const fakeJpgChecksum = await checksumOf(fakeJpg);
+    const webJpgChecksum = await checksumOf(webJpg);
+    const photos = [
+      { file: 'documents/book.pdf', content: bigPdf, checksum: await checksumOf(bigPdf) },
+      { file: 'photos/scan.jpg', content: fakeJpg, checksum: fakeJpgChecksum },
+      { file: webUrl, content: webJpg, checksum: webJpgChecksum },
+      {
+        file: 'photos/done.avif',
+        content: alreadyAvif,
+        checksum: await checksumOf(alreadyAvif),
+      },
+    ];
+    const steps: (readonly [number, number])[] = [];
+    const backup = await packBackup([{ ...tree, records, photos }], now, {
+      packPhoto: async (photo) => ({
+        ...photo,
+        content: fakeAvif,
+        checksum: await checksumOf(fakeAvif),
+        original: { checksum: photo.checksum, size: photo.content.size },
+      }),
+      onProgress: (done, total) => steps.push([done, total]),
+    });
+    expect(steps).toEqual([
+      [0, 2],
+      [1, 2],
+      [2, 2],
+    ]);
+    expect(backup.size).toBeLessThan(bigPdf.size + alreadyAvif.size);
+    const entries = await readZip(backup);
+    const names = entries.map(({ name }) => name);
+    expect(names).toContain('packed.json');
+    expect(names).toContain('trees/1/photos/scan.avif');
+    expect(names).toContain('trees/1/photos/1.avif');
+    const { trees } = await readBackup(entries);
+    // Original file keys (including web URLs) stay intact in tree.ged and aner.json.
+    expect(trees[0].gedcom).toContain('2 FILE photos/scan.jpg\n3 FORM jpg');
+    expect(trees[0].gedcom).toContain(`2 FILE ${webUrl}\n3 FORM jpg`);
+    expect(await readPhotos(trees[0])).toEqual([
+      ['documents/book.pdf', await bigPdf.text(), 'application/pdf'],
+      ['photos/scan.jpg', 'avif-bytes', 'image/avif'],
+      [webUrl, 'avif-bytes', 'image/avif'],
+      ['photos/done.avif', await alreadyAvif.text(), 'image/avif'],
+    ]);
+    // Packed photos carry their original (checksum, size) identity for comparisons and reloads.
+    const restoredScan = await trees[0].photos[1].read();
+    expect(restoredScan?.original).toEqual({ checksum: fakeJpgChecksum, size: fakeJpg.size });
+    expect(isSamePhoto({ content: fakeJpg, checksum: fakeJpgChecksum }, restoredScan)).toBe(true);
+    const otherJpg = new Blob(['different-image-bytes'], { type: 'image/jpeg' });
+    expect(
+      isSamePhoto({ content: otherJpg, checksum: await checksumOf(otherJpg) }, restoredScan),
+    ).toBe(false);
+  });
+
+  it('avoids archive path collisions when both scan.jpg and scan.avif exist', async () => {
+    const [tree] = await inventedTrees();
+    const fakeJpg = new Blob([new Uint8Array(20 * 1024)], { type: 'image/jpeg' });
+    const existingAvif = new Blob(['existing-avif'], { type: 'image/avif' });
+    const packedAvif = new Blob(['packed-avif'], { type: 'image/avif' });
+    const records = parseRecords(
+      [
+        '0 HEAD',
+        '0 @I1@ INDI',
+        '1 OBJE',
+        '2 FILE photos/scan.jpg',
+        '1 OBJE',
+        '2 FILE photos/scan.avif',
+      ].join('\n'),
+    );
+    const photos = [
+      { file: 'photos/scan.jpg', content: fakeJpg, checksum: await checksumOf(fakeJpg) },
+      { file: 'photos/scan.avif', content: existingAvif, checksum: await checksumOf(existingAvif) },
+    ];
+    const backup = await packBackup([{ ...tree, records, photos }], now, {
+      packPhoto: async (photo) => ({
+        ...photo,
+        content: packedAvif,
+        checksum: await checksumOf(packedAvif),
+      }),
+    });
+    const entries = await readZip(backup);
+    const names = entries.map(({ name }) => name);
+    expect(names).toContain('trees/1/photos/scan.avif');
+    expect(names).toContain('trees/1/photos/scan-2.avif');
+    const { trees } = await readBackup(entries);
+    expect(await readPhotos(trees[0])).toEqual([
+      ['photos/scan.jpg', 'packed-avif', 'image/avif'],
+      ['photos/scan.avif', 'existing-avif', 'image/avif'],
+    ]);
   });
 });
 

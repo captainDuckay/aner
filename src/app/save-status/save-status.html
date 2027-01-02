@@ -2,7 +2,13 @@
   <span class="state" [class.is-alarming]="document.hasSaveFailed()" [title]="explanation()">
     {{ state() }}
   </span>
-  <button type="button" class="button is-primary" [title]="explanation()" (click)="export.save()">
+  <button
+    type="button"
+    class="button is-primary"
+    [disabled]="export.isPacking()"
+    [title]="explanation()"
+    (click)="export.save()"
+  >
     <msr-download-icon aria-hidden="true" />
     @if (export.onlyLacksPhotos()) {
       <span>{{ 'saveStatus.saveWithPhotos' | translate }}</span>

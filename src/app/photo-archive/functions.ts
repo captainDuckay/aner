@@ -1,6 +1,6 @@
 import { complete } from '../indexed-db/functions';
 import { photoStore } from './constants';
-import { PackedFile } from './models';
+import { PackedFile, PhotoIdentity, StoredPhoto } from './models';
 
 const trialKey = ['', ''];
 
@@ -24,3 +24,19 @@ export const packFile = async (file: Blob): Promise<PackedFile> => ({
 
 export const unpackFile = (file: Blob | PackedFile): Blob =>
   file instanceof Blob ? file : new Blob([file.bytes], { type: file.type });
+
+const originalOf = (photo: StoredPhoto): PhotoIdentity =>
+  photo.original ?? { checksum: photo.checksum, size: photo.content.size };
+
+export const isSamePhoto = (
+  first: StoredPhoto | undefined,
+  second: StoredPhoto | undefined,
+): boolean => {
+  if (!first || !second) return false;
+  if (first.checksum === second.checksum && first.content.size === second.content.size) return true;
+  const firstOriginal = originalOf(first);
+  const secondOriginal = originalOf(second);
+  return (
+    firstOriginal.checksum === secondOriginal.checksum && firstOriginal.size === secondOriginal.size
+  );
+};

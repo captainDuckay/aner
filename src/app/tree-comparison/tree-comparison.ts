@@ -7,6 +7,7 @@ import { GedcomRecords } from '../gedcom/types';
 import { ancestorsOf } from '../kinship/functions';
 import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
+import { isSamePhoto } from '../photo-archive/functions';
 import { PhotoSource, StoredPhoto } from '../photo-archive/models';
 import { PhotoArchive } from '../photo-archive/photo-archive';
 import { listFiles, nameNewFile } from '../photos/functions';
@@ -168,7 +169,7 @@ export class TreeComparison {
         photo.read(),
         this.#photoArchive.read(treeId, photo.file),
       ]);
-      if (their?.checksum === my?.checksum) continue;
+      if (isSamePhoto(their, my)) continue;
       const name = nameNewFile(photo.file, taken);
       taken.add(name);
       newNames.set(photo.file, name);

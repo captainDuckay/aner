@@ -210,7 +210,7 @@ export class AgentTools {
               type: 'string',
               enum: exportFormats,
               description:
-                '"whole" if left out. "gedcom7" is for newer programs, "withoutPrivatePeople" to share, and "backup" keeps everything for Aner.',
+                '"whole" if left out. "gedcom7" is for newer programs, "withoutPrivatePeople" to share, and "backup" keeps everything for Aner (packing photos smaller in the backup while keeping originals here).',
             },
           },
         },
@@ -746,6 +746,12 @@ export class AgentTools {
   async #exportTree(format: (typeof exportFormats)[number]) {
     if (format !== 'backupOfAllTrees') this.#current.read();
     const files = this.#injector.get(TreeExport);
+    if (format === 'backup' && files.isPacking()) {
+      throw new AgentProblem('A backup is already being packed. Wait until it finishes.');
+    }
+    if (format === 'backupOfAllTrees' && this.#injector.get(Backups).isPacking()) {
+      throw new AgentProblem('A backup is already being packed. Wait until it finishes.');
+    }
     if (format === 'gedcom7' && files.isVersion7()) {
       throw new AgentProblem('This tree is already GEDCOM 7. Use the format "whole".');
     }

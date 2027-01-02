@@ -114,10 +114,14 @@ const toZipDate = (date: Date): number =>
 const toZipTime = (date: Date): number =>
   (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1);
 
-export const deflateFile = async (name: string, content: Blob): Promise<ZipFile> => {
+export const deflateFile = async (
+  name: string,
+  content: Blob,
+  knownChecksum?: number,
+): Promise<ZipFile> => {
   const stream = content.stream().pipeThrough(new CompressionStream('deflate-raw'));
   const [checksum, deflated] = await Promise.all([
-    checksumOf(content),
+    knownChecksum ?? checksumOf(content),
     new Response(stream).blob(),
   ]);
   return { name, content, checksum, deflated: deflated.size < content.size ? deflated : undefined };

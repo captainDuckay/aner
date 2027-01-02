@@ -1,5 +1,6 @@
 import { GedcomRecords } from '../gedcom/types';
-import { History } from './models';
+import { StoredTree } from '../tree-archive/models';
+import { History, SavedFile } from './models';
 
 const longestHistory = 200;
 
@@ -34,3 +35,22 @@ export const stepForward = (history: History): History => {
 // A tree can come from a device whose clock is ahead. What happens here is still later than that.
 export const timeAfter = (...earlier: readonly (number | undefined)[]): number =>
   Math.max(Date.now(), ...earlier.map((time = 0) => time + 1));
+
+export const savedEntryChange = (
+  entry: StoredTree,
+  currentRecords: GedcomRecords,
+  { records, photosChangedAt, file, includesPhotos }: SavedFile,
+): Partial<StoredTree> => {
+  const isCurrent = currentRecords === records;
+  const arePhotosCurrent =
+    photosChangedAt === undefined || (entry.photosChangedAt ?? 0) <= photosChangedAt;
+  return {
+    ...(isCurrent && { keptAt: timeAfter(entry.changedAt) }),
+    ...(isCurrent &&
+      includesPhotos &&
+      arePhotosCurrent && { photosKeptAt: timeAfter(entry.photosChangedAt) }),
+    // The file holds something else than what is here now, also when that was saved before.
+    ...(!isCurrent && file && { changedAt: timeAfter(entry.keptAt, entry.changedAt) }),
+    ...(file && { file, fileName: file.handle.name }),
+  };
+};

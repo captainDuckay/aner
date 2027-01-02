@@ -1,6 +1,12 @@
 import { writeGedcom } from '../gedcom/functions';
 import { translate } from '../language/functions';
-import { PhotoSource } from '../photo-archive/models';
+import { PhotoFile, PhotoIdentity, PhotoSource } from '../photo-archive/models';
+import { avifType } from '../photo-packing/constants';
+import {
+  isDeflatableAttachment,
+  shouldPackPhoto,
+  withAvifExtension,
+} from '../photo-packing/functions';
 import { documentType } from '../photos/constants';
 import { decodePath, listFiles, nameNewFile, typeOf } from '../photos/functions';
 import { findSchemaProblems } from '../schema/functions';
@@ -9,8 +15,22 @@ import { isPlaceInPackage } from '../tree-package/functions';
 import { checksumOf, deflateFile, writeZip } from '../zip/functions';
 import { ZipEntry, ZipFile } from '../zip/models';
 import { BackupProblem } from './backup-problem';
-import { backupFormats, formatName, gedcomName, manifestName, readmeName } from './constants';
-import { BackedUpTree, Backup, BackupContents, BackupFormat, TreeToBackUp } from './models';
+import {
+  backupFormats,
+  formatName,
+  gedcomName,
+  manifestName,
+  packedOriginsName,
+  readmeName,
+} from './constants';
+import {
+  BackedUpTree,
+  Backup,
+  BackupContents,
+  BackupFormat,
+  PackBackupOptions,
+  TreeToBackUp,
+} from './models';
 import { BackupManifest } from './types';
 
 type TreeEntry = BackupManifest['trees'][number];
@@ -24,27 +44,58 @@ const isPlainPlace = (path: string): boolean =>
 const writeDay = (time: number): string => new Date(time).toISOString();
 
 // A photo lies where the GEDCOM file says it is whenever it can, so the folder also makes sense
-// to other programs. What the tree calls it is written in the manifest in any case.
-const choosePaths = (files: readonly string[]): readonly string[] => {
+// to other programs. What the tree calls it is always kept unchanged in tree.ged and the manifest.
+const choosePaths = (photos: readonly PhotoFile[]): readonly string[] => {
   const taken = new Set([gedcomName]);
-  return files.map((file) => {
+  return photos.map(({ file, content }) => {
     const place = decodePath(file);
-    const isFree = isPlainPlace(place) && !taken.has(placeKey(place));
-    const path = isFree ? place : nameNewFile(placeKey(file), taken);
+    const raw =
+      isPlainPlace(place) && !taken.has(placeKey(place))
+        ? place
+        : nameNewFile(placeKey(file), taken);
+    const isPackedAvif = content.type === avifType && typeOf(raw) !== avifType;
+    const candidate = isPackedAvif ? withAvifExtension(raw) : raw;
+    const path = taken.has(placeKey(candidate))
+      ? nameNewFile(placeKey(candidate), taken)
+      : candidate;
     taken.add(placeKey(path));
     return path;
   });
 };
 
+const packAttachment = (name: string, { file, content, checksum }: PhotoFile): Promise<ZipFile> =>
+  isDeflatableAttachment(file, content)
+    ? deflateFile(name, content, checksum)
+    : Promise.resolve({ name, content, checksum });
+
 const packTree = async (
-  { entry, records, photos }: TreeToBackUp,
+  { entry, records }: TreeToBackUp,
+  usedPhotos: readonly PhotoFile[],
   folder: string,
   now: Date,
-): Promise<{ readonly tree: TreeEntry; readonly files: readonly ZipFile[] }> => {
-  const used = new Set(listFiles(records));
-  const kept = photos.filter(({ file }) => used.has(file));
-  const paths = choosePaths(kept.map(({ file }) => file)).map((path) => folder + path);
+  packPhoto?: (photo: PhotoFile, treeId: string) => Promise<PhotoFile>,
+): Promise<{
+  readonly tree: TreeEntry;
+  readonly files: readonly ZipFile[];
+  readonly origins: readonly (readonly [string, PhotoIdentity])[];
+}> => {
+  const kept = packPhoto
+    ? await Promise.all(
+        usedPhotos.map((photo) =>
+          shouldPackPhoto(photo.file, photo.content)
+            ? packPhoto(photo, entry.id)
+            : Promise.resolve(photo),
+        ),
+      )
+    : usedPhotos;
+  const paths = choosePaths(kept).map((path) => folder + path);
   const gedcom = folder + gedcomName;
+  const attachments = await Promise.all(
+    kept.map((photo, index) => packAttachment(paths[index], photo)),
+  );
+  const origins = kept.flatMap(({ original }, index) =>
+    original ? ([[paths[index], original]] as const) : [],
+  );
   return {
     tree: {
       id: entry.id,
@@ -61,14 +112,40 @@ const packTree = async (
     },
     files: [
       await deflateFile(gedcom, new Blob([writeGedcom(stampHeader(records, now))])),
-      ...kept.map(({ content, checksum }, index) => ({ name: paths[index], content, checksum })),
+      ...attachments,
     ],
+    origins,
   };
 };
 
-export const packBackup = async (trees: readonly TreeToBackUp[], now: Date): Promise<Blob> => {
+export const packBackup = async (
+  trees: readonly TreeToBackUp[],
+  now: Date,
+  options?: PackBackupOptions,
+): Promise<Blob> => {
+  const usedByTree = trees.map(({ records, photos }) => {
+    const used = new Set(listFiles(records));
+    return photos.filter(({ file }) => used.has(file));
+  });
+  const total = options?.packPhoto
+    ? usedByTree.flat().filter(({ file, content }) => shouldPackPhoto(file, content)).length
+    : 0;
+  let done = 0;
+  if (total > 0) options?.onProgress?.(0, total);
+  const packPhoto = options?.packPhoto
+    ? async (photo: PhotoFile, treeId: string): Promise<PhotoFile> => {
+        try {
+          return await options.packPhoto!(photo, treeId);
+        } finally {
+          done += 1;
+          options.onProgress?.(done, total);
+        }
+      }
+    : undefined;
   const packed = await Promise.all(
-    trees.map((tree, index) => packTree(tree, `trees/${index + 1}/`, now)),
+    trees.map((tree, index) =>
+      packTree(tree, usedByTree[index], `trees/${index + 1}/`, now, packPhoto),
+    ),
   );
   const manifest: BackupManifest = {
     format: formatName,
@@ -76,10 +153,16 @@ export const packBackup = async (trees: readonly TreeToBackUp[], now: Date): Pro
     savedAt: now.toISOString(),
     trees: packed.map(({ tree }) => tree),
   };
+  const origins = Object.fromEntries(packed.flatMap((item) => item.origins));
+  const packedOrigins =
+    Object.keys(origins).length > 0
+      ? [await deflateFile(packedOriginsName, new Blob([JSON.stringify(origins)]))]
+      : [];
   return writeZip(
     [
       await deflateFile(manifestName, new Blob([JSON.stringify(manifest, null, 2)])),
       await deflateFile(readmeName, new Blob([translate('backup.readme')])),
+      ...packedOrigins,
       ...packed.flatMap(({ files }) => files),
     ],
     now,
@@ -159,10 +242,41 @@ const readDay = (day: string): number => {
   return time;
 };
 
+const readPackedOrigins = async (
+  files: BackupContents['files'],
+): Promise<ReadonlyMap<string, PhotoIdentity>> => {
+  const entry = await files
+    .get(packedOriginsName)?.()
+    .catch(() => undefined);
+  if (!entry || entry.isDamaged) return new Map();
+  try {
+    const parsed: unknown = JSON.parse(await entry.content.text());
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return new Map();
+    const origins = new Map<string, PhotoIdentity>();
+    for (const [path, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!value || typeof value !== 'object') continue;
+      const { checksum, size } = value as Partial<PhotoIdentity>;
+      if (
+        typeof checksum === 'number' &&
+        Number.isFinite(checksum) &&
+        typeof size === 'number' &&
+        Number.isInteger(size) &&
+        size >= 0
+      ) {
+        origins.set(path.normalize('NFC'), { checksum, size });
+      }
+    }
+    return origins;
+  } catch {
+    return new Map();
+  }
+};
+
 const readTree = async (
   tree: TreeEntry,
   savedAt: number,
   files: BackupContents['files'],
+  origins: ReadonlyMap<string, PhotoIdentity>,
 ): Promise<BackedUpTree | undefined> => {
   const gedcom = await files
     .get(tree.gedcom)?.()
@@ -170,7 +284,9 @@ const readTree = async (
   if (!gedcom || gedcom.isDamaged) return undefined;
   const damagedPhotos = new Set<string>();
   const photos = tree.photos.flatMap(({ file, path, type }): PhotoSource[] => {
-    const read = files.get(path.normalize('NFC'));
+    const normalizedPath = path.normalize('NFC');
+    const read = files.get(normalizedPath);
+    const original = origins.get(normalizedPath);
     const mediaType = isMedia(type) ? type : typeOf(file);
     if (!read) {
       damagedPhotos.add(file);
@@ -187,6 +303,7 @@ const readTree = async (
             photo && {
               content: photo.content.slice(0, photo.content.size, mediaType),
               checksum: photo.checksum,
+              ...(original && { original }),
             }
           );
         },
@@ -209,7 +326,10 @@ const readTree = async (
 export const readBackup = async (entries: readonly ZipEntry[]): Promise<Backup> => {
   const { manifest, files } = await bringUpToDate(await unpack(entries));
   const { savedAt, trees } = manifest as BackupManifest;
-  const read = await Promise.all(trees.map((tree) => readTree(tree, readDay(savedAt), files)));
+  const origins = await readPackedOrigins(files);
+  const read = await Promise.all(
+    trees.map((tree) => readTree(tree, readDay(savedAt), files, origins)),
+  );
   const whole = read.filter((tree) => tree !== undefined);
   if (whole.length === 0) throw new BackupProblem('damaged');
   return {

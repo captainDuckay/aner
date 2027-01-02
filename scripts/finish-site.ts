@@ -199,6 +199,7 @@ for (const language of otherLanguages) rmSync(join(site, language), { recursive:
 const savedForOffline = [
   'main-*.js',
   'chunk-*.js',
+  'worker-*.js',
   `${translatedPages}/*/index-*.txt`,
   'media/*',
   'examples/*',

@@ -523,7 +523,9 @@
     "keepThem": "The list also shows which sources are only on the web. <link>Keep a copy</link> before the page disappears."
   },
   "backup": {
-    "downloaded": "Downloaded a backup. Keep it somewhere safe, and open it here to get everything back.",
+    "downloaded": "Downloaded a backup. Keep it somewhere safe. Large photos are packed smaller as AVIF inside it, while the originals stay here.",
+    "packing": "Making the backup smaller: {done} of {total}",
+    "alreadyPacking": "A backup is already being made. Wait for it to finish and try again.",
     "couldNotBeMade": "The backup could not be made. A backup can hold 4 GB, so with that many photos, back up one tree at a time from its menu.",
     "titleFrom": "{title} (backup from {day})",
     "isFromNewerAner": "{file} was made by a newer Aner than this one",
@@ -531,7 +533,7 @@
     "isDamaged": "{file} is damaged",
     "copyItAgain": "Copy it again from where you keep it, or use an older backup. Your trees here are unchanged.",
     "treesAreDamaged": "{trees} could not be read, because the file is damaged. Try another copy of it.",
-    "readme": "This is a backup of one or more family trees, made by Aner (https://aner.app).\n\nOpen the file in Aner to get everything back. It can be any version of Aner that is as new as the one that made it, or newer.\n\nIf Aner is not there any more, the family still is. Give the file a name that ends in .zip and unpack it. Each folder in \"trees\" holds one tree:\n\n- tree.ged is the family as GEDCOM, which most family tree programs can open.\n- The other files are photos, recordings and documents.\n- aner.json tells what each tree is called, and which file belongs to which name in tree.ged.\n",
+    "readme": "This is a backup of one or more family trees, made by Aner (https://aner.app).\n\nOpen the file in Aner to get your trees back. It can be any version of Aner that is as new as the one that made it, or newer.\n\nIf Aner is not there any more, the family still is. Give the file a name that ends in .zip and unpack it. Each folder in \"trees\" holds one tree:\n\n- tree.ged is the family as GEDCOM, which most family tree programs can open.\n- The other files are photos, recordings and documents. Large photos may be stored as smaller .avif files at full resolution (without EXIF camera details), while tree.ged keeps their original file names.\n- aner.json tells what each tree is called, and which file belongs to which name in tree.ged.\n",
     "holdsSeveralTrees": "{file} now holds several trees"
   },
   "beginnersGuide": {

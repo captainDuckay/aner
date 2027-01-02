@@ -9,6 +9,9 @@
 /chunk-*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
+/worker-*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
 /main-*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
@@ -32,6 +35,9 @@
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
 /pdf/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=31536000
+
+/avif/*
   Cache-Control: public, max-age=60, stale-while-revalidate=31536000
 
 /film/*

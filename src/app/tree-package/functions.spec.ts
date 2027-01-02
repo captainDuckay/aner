@@ -62,6 +62,42 @@ describe('a tree packed with its photos', () => {
     expect(await namesIn(zip)).toEqual(['gedcom.ged']);
   });
 
+  it('writes AVIF photos restored from a backup under .avif names instead of .jpg', async () => {
+    const records = parseRecords(
+      [
+        '0 HEAD\n1 GEDC\n2 VERS 5.5.1',
+        '0 @I1@ INDI\n1 NAME Karen //',
+        '1 OBJE\n2 FILE photos/scan.jpg\n3 FORM jpg',
+        '1 OBJE\n2 FILE photos/scan.avif\n3 FORM avif',
+        '0 TRLR',
+      ].join('\n'),
+    );
+    const restoredAvif = new Blob(['packed-avif'], { type: 'image/avif' });
+    const existingAvif = new Blob(['existing-avif'], { type: 'image/avif' });
+    const zip = await packTree(
+      records,
+      [
+        {
+          file: 'photos/scan.jpg',
+          content: restoredAvif,
+          checksum: await checksumOf(restoredAvif),
+        },
+        {
+          file: 'photos/scan.avif',
+          content: existingAvif,
+          checksum: await checksumOf(existingAvif),
+        },
+      ],
+      'Berg.ged',
+      now,
+    );
+    expect(await namesIn(zip)).toEqual(['Berg.ged', 'photos/scan-2.avif', 'photos/scan.avif']);
+    const unpacked = await unpackTree(zip);
+    const read = readGedcom(unpacked?.data ?? new ArrayBuffer());
+    expect(writeGedcom(read)).toContain('2 FILE photos/scan-2.avif\n3 FORM avif');
+    expect(writeGedcom(read)).not.toContain('photos/scan.jpg');
+  });
+
   it('knows when there is no tree inside', async () => {
     const { writeZip } = await import('../zip/functions');
     const { content, checksum } = await photo('a.jpg', 'a');

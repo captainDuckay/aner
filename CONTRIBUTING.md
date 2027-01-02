@@ -190,6 +190,8 @@ To change the format:
 
 `format` and `version` stay at the top of `aner.json` forever. They are how an older Aner knows that a file is too new for it, and says so instead of losing something.
 
+To keep backups small without altering the copies stored in the browser, `packBackup` deflates compressible attachments (such as PDFs) and packs large still raster photos into full-resolution AVIF via the lazy worker pool in `photo-packing/` whenever that saves at least 10%. `aner.json` keeps the original `file` key and records the `.avif` `path` and `image/avif` `type`, so version 1 opens them unchanged. An optional `packed.json` sidecar maps each packed archive `path` to its original `{ checksum, size }` identity so tree comparisons and linked-file reloads still recognize packed copies as the same picture without changing the version 1 schema.
+
 ## Copies of sources
 
 A copy is an `OBJE` under the reference (`SOUR`) it proves, as both versions of GEDCOM allow, so other programs find it too. The file is kept like a photo. Aner never fetches the page itself: that would be a request to another site, and most archives would not answer it.

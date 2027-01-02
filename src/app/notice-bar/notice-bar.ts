@@ -7,11 +7,11 @@ import { Notices } from '../notices/notices';
   imports: [Translate],
   templateUrl: './notice-bar.html',
   styleUrl: './notice-bar.scss',
-  host: { role: 'status' },
 })
 export class NoticeBar {
   readonly #notices = inject(Notices);
   protected readonly notice = this.#notices.current;
+  protected readonly progress = this.#notices.progress;
   protected readonly question = this.#notices.question;
 
   protected act(): void {
