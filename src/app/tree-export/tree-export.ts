@@ -1,4 +1,13 @@
-import { DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  DestroyRef,
+  Injectable,
+  Injector,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { gedcomType } from '../file-access/constants';
 import {
   askPermission,
@@ -17,7 +26,10 @@ import { usesVersion7, writeGedcom } from '../gedcom/functions';
 import { GedcomRecords } from '../gedcom/types';
 import { translate } from '../language/functions';
 import { Notices } from '../notices/notices';
+import { isSamePhoto } from '../photo-archive/functions';
 import { PhotoFile } from '../photo-archive/models';
+import { PhotoArchive } from '../photo-archive/photo-archive';
+import { avifType } from '../photo-packing/constants';
 import { Photos } from '../photos/photos';
 import {
   backupNameFor,
@@ -32,7 +44,9 @@ import { keepStartPerson, stampHeader } from '../tree-editing/functions';
 @Injectable({ providedIn: 'root' })
 export class TreeExport {
   readonly #document = inject(TreeDocument);
+  readonly #injector = inject(Injector);
   readonly #notices = inject(Notices);
+  readonly #photoArchive = inject(PhotoArchive);
   readonly #photos = inject(Photos);
 
   readonly canChooseFile = findFilePickers() !== undefined;
@@ -46,6 +60,8 @@ export class TreeExport {
   readonly #newerFile = signal<File | undefined>(undefined);
   readonly newerFile = this.#newerFile.asReadonly();
   readonly hasNewerFile = computed(() => this.#newerFile() !== undefined);
+  readonly #isPacking = signal(false);
+  readonly isPacking = this.#isPacking.asReadonly();
   readonly #treeId = computed(() => this.#document.entry()?.id);
 
   constructor() {
@@ -62,6 +78,10 @@ export class TreeExport {
   }
 
   async save(): Promise<void> {
+    if (this.#isPacking()) {
+      this.#notices.show(translate('backup.alreadyPacking'));
+      return;
+    }
     const file = this.#document.entry()?.file;
     const cannotHoldPhotos = this.onlyLacksPhotos() && !isPackage(file?.handle.name ?? '');
     if (!file || cannotHoldPhotos) {
@@ -81,6 +101,10 @@ export class TreeExport {
   }
 
   async saveAs(): Promise<void> {
+    if (this.#isPacking()) {
+      this.#notices.show(translate('backup.alreadyPacking'));
+      return;
+    }
     try {
       const handle = await findFilePickers()?.showSaveFilePicker({
         suggestedName: this.#fileName(this.#extension()),
@@ -105,6 +129,10 @@ export class TreeExport {
   }
 
   async downloadBackup(): Promise<string | undefined> {
+    if (this.#isPacking()) {
+      this.#notices.show(translate('backup.alreadyPacking'));
+      return undefined;
+    }
     const now = new Date();
     const name = backupNameFor(this.#document.entry()?.title ?? '', now);
     const open = this.#open();
@@ -158,8 +186,8 @@ export class TreeExport {
 
   async useNewerFile(): Promise<void> {
     const [file, linked] = [this.#newerFile(), this.#document.entry()?.file];
-    if (!file || !linked) return;
     const treeId = this.#document.entry()?.id;
+    if (!file || !linked || !treeId) return;
     const isStillOpen = () => this.#document.entry()?.id === treeId;
     const { readOnlyTree } = await import('../tree-import/functions');
     const read = await readOnlyTree(file);
@@ -171,13 +199,26 @@ export class TreeExport {
     }
     const damaged = read.original?.damagedPhotos;
     if (isPackage(file.name)) {
-      const stored = this.#photos.stored();
+      const isBackup = isBackupName(file.name);
       await this.#photos.replaceWith(
         read.photos.map((source) => ({
           file: source.file,
           read: async () => {
-            const photo = await source.read();
-            return damaged?.has(source.file) && stored.has(source.file) ? undefined : photo;
+            const [photo, existing] = await Promise.all([
+              source.read(),
+              this.#photoArchive.read(treeId, source.file),
+            ]);
+            if (!photo || (damaged?.has(source.file) && existing)) return undefined;
+            // Keep a stored original when a linked backup only has a packed copy of the same photo.
+            if (
+              isBackup &&
+              existing &&
+              existing.content.type !== avifType &&
+              isSamePhoto(existing, photo)
+            ) {
+              return undefined;
+            }
+            return photo;
           },
         })),
       );
@@ -198,9 +239,13 @@ export class TreeExport {
   }
 
   async keepMine(): Promise<void> {
+    if (this.#isPacking()) {
+      this.#notices.show(translate('backup.alreadyPacking'));
+      return;
+    }
     const linked = this.#document.entry()?.file;
     this.#newerFile.set(undefined);
-    if (linked) await this.#writeTo(linked.handle);
+    if (linked) await this.#writeTo(linked.handle, false);
   }
 
   async #checkLinkedFile(): Promise<void> {
@@ -213,13 +258,22 @@ export class TreeExport {
     if (!this.#document.hasUnsavedChanges()) await this.useNewerFile();
   }
 
-  async #writeTo(handle: FileSystemFileHandle): Promise<void> {
+  async #writeTo(handle: FileSystemFileHandle, checkChanges = true): Promise<void> {
     const includesPhotos = isPackage(handle.name);
     const open = this.#open();
+    const linked = this.#document.entry()?.file;
     const content = isBackupName(handle.name)
       ? await this.#packBackup(new Date())
       : await this.#createFile(includesPhotos);
     if (!content) return;
+    // Packing a backup can take a while, so check again before writing over a linked file.
+    if (checkChanges && linked?.handle === handle) {
+      const current = await handle.getFile().catch(() => undefined);
+      if (current && current.lastModified > linked.modifiedAt) {
+        this.#newerFile.set(current);
+        return;
+      }
+    }
     const file = await writeToFile(handle, content);
     this.#document.markSaved({
       ...open,
@@ -242,23 +296,53 @@ export class TreeExport {
   }
 
   async #packBackup(now: Date): Promise<Blob | undefined> {
+    if (this.#isPacking()) return undefined;
     const entry = this.#document.entry();
     if (!entry) return undefined;
     const records = this.#document.records();
+    this.#isPacking.set(true);
+    const progress = this.#notices.startProgress();
     try {
-      const [{ packBackup }, photos] = await Promise.all([
+      const [{ packBackup }, { PhotoPacking }, photos] = await Promise.all([
         import('../backup/functions'),
+        import('../photo-packing/photo-packing'),
         this.#photos.readAll(),
       ]);
-      return await packBackup([{ entry, records, photos }], now);
+      const packing = this.#injector.get(PhotoPacking);
+      return await packBackup([{ entry, records, photos }], now, {
+        packPhoto: async (photo) => {
+          const packed = await packing.pack(photo.file, photo.content, photo.checksum);
+          return packed.wasPacked
+            ? {
+                ...photo,
+                content: packed.content,
+                checksum: packed.checksum,
+                original: photo.original ?? {
+                  checksum: photo.checksum,
+                  size: photo.content.size,
+                },
+              }
+            : photo;
+        },
+        onProgress: (done, total) =>
+          progress.update(done, total, translate('backup.packing', { done, total })),
+      });
     } catch {
       this.#notices.show(translate('backup.couldNotBeMade'));
       return undefined;
+    } finally {
+      progress.finish();
+      this.#isPacking.set(false);
     }
   }
 
   #open() {
-    return { treeId: this.#document.entry()?.id, records: this.#document.records() };
+    const entry = this.#document.entry();
+    return {
+      treeId: entry?.id,
+      records: this.#document.records(),
+      photosChangedAt: entry?.photosChangedAt ?? 0,
+    };
   }
 
   #toFile(records: GedcomRecords): Blob {

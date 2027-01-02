@@ -523,7 +523,9 @@
     "keepThem": "Listen viser også, hvilke kilder der kun er på nettet. <link>Gem en kopi</link>, før siden forsvinder."
   },
   "backup": {
-    "downloaded": "Sikkerhedskopien er hentet. Gem den et sikkert sted, og åbn den her for at få det hele tilbage.",
+    "downloaded": "Sikkerhedskopien er hentet. Gem den et sikkert sted. Store billeder er pakket mindre som AVIF i filen, mens originalerne bliver her.",
+    "packing": "Gør sikkerhedskopien mindre: {done} af {total}",
+    "alreadyPacking": "En sikkerhedskopi er allerede ved at blive lavet. Vent til den er færdig, og prøv igen.",
     "couldNotBeMade": "Sikkerhedskopien kunne ikke laves. Den kan rumme 4 GB, så har du så mange billeder, kan du kopiere et træ ad gangen fra dets menu.",
     "titleFrom": "{title} (sikkerhedskopi fra {day})",
     "isFromNewerAner": "{file} er lavet af en nyere Aner end den her",
@@ -531,7 +533,7 @@
     "isDamaged": "{file} er beskadiget",
     "copyItAgain": "Kopiér den igen derfra, hvor du har den, eller brug en ældre sikkerhedskopi. Dine træer her er uændrede.",
     "treesAreDamaged": "{trees} kunne ikke læses, fordi filen er beskadiget. Prøv en anden kopi af den.",
-    "readme": "Det her er en sikkerhedskopi af et eller flere slægtstræer, lavet af Aner (https://aner.app).\n\nÅbn filen i Aner for at få det hele tilbage. Det kan være enhver udgave af Aner, der er lige så ny som den, der lavede filen, eller nyere.\n\nHvis Aner ikke findes mere, gør familien stadig. Giv filen et navn, der ender på .zip, og pak den ud. Hver mappe i \"trees\" rummer et træ:\n\n- tree.ged er familien som GEDCOM, som de fleste slægtsprogrammer kan åbne.\n- De andre filer er billeder, optagelser og dokumenter.\n- aner.json fortæller, hvad hvert træ hedder, og hvilken fil der hører til hvilket navn i tree.ged.\n",
+    "readme": "Det her er en sikkerhedskopi af et eller flere slægtstræer, lavet af Aner (https://aner.app).\n\nÅbn filen i Aner for at få dine træer tilbage. Det kan være enhver udgave af Aner, der er lige så ny som den, der lavede filen, eller nyere.\n\nHvis Aner ikke findes mere, gør familien stadig. Giv filen et navn, der ender på .zip, og pak den ud. Hver mappe i \"trees\" rummer et træ:\n\n- tree.ged er familien som GEDCOM, som de fleste slægtsprogrammer kan åbne.\n- De andre filer er billeder, optagelser og dokumenter. Store billeder kan være gemt som mindre .avif-filer i fuld opløsning (uden EXIF-kameraoplysninger), mens tree.ged beholder deres oprindelige filnavne.\n- aner.json fortæller, hvad hvert træ hedder, og hvilken fil der hører til hvilket navn i tree.ged.\n",
     "holdsSeveralTrees": "{file} rummer nu flere træer"
   },
   "beginnersGuide": {

@@ -19,7 +19,14 @@ import { LinkedFile, OpenedTree, StoredTree } from '../tree-archive/models';
 import { TreeArchive } from '../tree-archive/tree-archive';
 import { RecordChange } from '../tree-editing/types';
 import { TreeRoute } from '../tree-route/tree-route';
-import { advance, startHistory, stepBack, stepForward, timeAfter } from './functions';
+import {
+  advance,
+  savedEntryChange,
+  startHistory,
+  stepBack,
+  stepForward,
+  timeAfter,
+} from './functions';
 import { History, SavedFile } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -124,18 +131,12 @@ export class TreeDocument {
   }
 
   // The tree can change, or another one be opened, while a file is written.
-  markSaved({ treeId, records, file, includesPhotos }: SavedFile): void {
+  markSaved(saved: SavedFile): void {
     const entry = this.#entry();
-    if (!treeId || entry?.id !== treeId) return;
-    const isCurrent = this.records() === records;
-    this.#savedVersions = new WeakSet(isCurrent ? [records] : []);
-    this.#updateEntry({
-      ...(isCurrent && { keptAt: timeAfter(entry.changedAt) }),
-      ...(isCurrent && includesPhotos && { photosKeptAt: timeAfter(entry.photosChangedAt) }),
-      // The file holds something else than what is here now, also when that was saved before.
-      ...(!isCurrent && file && { changedAt: timeAfter(entry.keptAt, entry.changedAt) }),
-      ...(file && { file, fileName: file.handle.name }),
-    });
+    if (!saved.treeId || entry?.id !== saved.treeId) return;
+    const current = this.records();
+    this.#savedVersions = new WeakSet(current === saved.records ? [saved.records] : []);
+    this.#updateEntry(savedEntryChange(entry, current, saved));
   }
 
   // Waits until the latest change is in the browser's storage.

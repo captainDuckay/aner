@@ -17,3 +17,4 @@ The version belongs to the whole file. Opening an older one takes it through one
 - A backup has everything about the living in it. It is never what is published.
 - The settings are not in it, because they belong to the browser and not to the family.
 - An `.aner` file can hold 4 GB, like every other file Aner writes.
+- Compressible attachments (such as PDFs) are deflated in the zip, and large still raster photos are packed into full-resolution AVIF inside the backup when that saves at least 10%. `tree.ged` and `aner.json` keep each photo's original `file` name while `aner.json` maps it to its `.avif` archive `path` and `image/avif` type, and an optional `packed.json` sidecar records each packed photo's original checksum and size so comparisons and linked-file reloads recognize it without altering the version 1 schema. Originals in browser storage stay untouched (including when reloading a linked `.aner` file).

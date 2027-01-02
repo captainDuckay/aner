@@ -9,6 +9,11 @@ export interface TreeToBackUp {
   readonly photos: readonly PhotoFile[];
 }
 
+export interface PackBackupOptions {
+  readonly packPhoto?: (photo: PhotoFile, treeId: string) => Promise<PhotoFile>;
+  readonly onProgress?: (done: number, total: number) => void;
+}
+
 export interface CheckedFile {
   readonly content: Blob;
   readonly checksum: number;

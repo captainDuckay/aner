@@ -1,15 +1,27 @@
-@if (question(); as question) {
-  <p animate.enter="notice-enter" animate.leave="notice-leave">
-    {{ question.text }}
-    <button type="button" (click)="answer()">{{ question.actionLabel }}</button>
-    <button type="button" (click)="dismiss()">{{ 'noticeBar.notNow' | translate }}</button>
-  </p>
+@for (item of progress(); track item.id) {
+  <div class="progress" animate.enter="notice-enter" animate.leave="notice-leave">
+    <span [id]="'progress-' + item.id">{{ item.text }}</span>
+    <progress
+      [attr.aria-labelledby]="'progress-' + item.id"
+      [value]="item.done"
+      [max]="item.total"
+    ></progress>
+  </div>
 }
-@if (notice(); as notice) {
-  <p animate.enter="notice-enter" animate.leave="notice-leave">
-    {{ notice.text }}
-    @if (notice.actionLabel) {
-      <button type="button" (click)="act()">{{ notice.actionLabel }}</button>
-    }
-  </p>
-}
+<div class="messages" role="status">
+  @if (question(); as question) {
+    <p animate.enter="notice-enter" animate.leave="notice-leave">
+      {{ question.text }}
+      <button type="button" (click)="answer()">{{ question.actionLabel }}</button>
+      <button type="button" (click)="dismiss()">{{ 'noticeBar.notNow' | translate }}</button>
+    </p>
+  }
+  @if (notice(); as notice) {
+    <p animate.enter="notice-enter" animate.leave="notice-leave">
+      {{ notice.text }}
+      @if (notice.actionLabel) {
+        <button type="button" (click)="act()">{{ notice.actionLabel }}</button>
+      }
+    </p>
+  }
+</div>

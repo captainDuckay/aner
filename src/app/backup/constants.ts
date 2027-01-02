@@ -8,6 +8,9 @@ export const formatName = 'aner-backup';
 
 export const readmeName = 'README.txt';
 export const gedcomName = 'tree.ged';
+// Optional sidecar mapping packed archive paths to their original (checksum, size) identity.
+// Kept outside aner.json so version-1 readers remain 100% compatible.
+export const packedOriginsName = 'packed.json';
 
 // From the oldest to the newest.
 export const backupFormats: readonly BackupFormat[] = [{ version: 1, schema: version1 }];
